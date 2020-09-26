@@ -1,0 +1,135 @@
+<h2>Members</h2>
+<%= form_tag('/reports/download', format: "xls",id:"report_form") do %>
+	<div class="row" style="width: 100%;">          
+	<div class="radio col-md-2">
+            <label>
+              <input type="radio" name="download_type" id="download_type_o1" value="all_users" class="report_download_select" checked>
+              All
+            </label>
+          </div>
+         <div class="radio col-md-5" style="margin-top:10px;">
+            <label>
+              <input type="radio" name="download_type" id="download_type_o2" class="report_download_select" value="current_users">
+              Current user
+            </label>
+          </div>
+          <div class="radio col-md-5" style="margin-top:10px;padding-left:unset;">
+            <label>
+              <input type="radio" name="download_type" id="download_type_o3" class="report_download_select" value="specific_users">
+              Specific Users
+            </label>
+          </div>
+	</div>
+          <div id="specific_user_names_div">
+            <input placeholder="Please select the users" type="text" id="specific_user_names" name="specific_user_names" style="width:300px;">
+          </div>
+	<div style="text-align:center">	
+          <span onclick="validate()" type="" class="btn btn-success">Download Report</span>
+        </div> 
+        <% end %>
+
+<br>
+
+<div class="input-group stylish-input-group">
+	<input type="text" class="form-control pagesearch" placeholder="Search" results="5" data-searchdiv="user_member_list">
+	<span class="input-group-addon">
+	<button type="submit">
+	<span class="glyphicon glyphicon-search"></span>
+	</button>
+	</span>
+</div>
+<div class="patient-list" id="user_member_list">
+	<%@members.each do |user|%>
+		<div class="row pagesearch_div" id="user-highlights-<%=user.id%>" onclick="highlight_patient('<%=user.id%>');choosed()">
+			<div class="col-xs-2 patient-img"><span class="<%= user.avatar_icon %>"></span><img class="patient-profile-pic" src="<%=user.avatar_url_small%>" alt="user" class="img-circle"></div>
+			<div class="col-xs-10 patient-name pagesearch_text">
+				<a href="<%=goal_report_path(user.id)%>" class="patient_list_row" data-remote="true" data-itemid="<%=user.id%>">
+					<%=user.name%>
+				</a>
+				<span class="hide"><%=user.email.downcase%></span>
+                <span  class="hide"><%=user.name.downcase%></span>
+			</div>
+		</div>
+	<%end%>
+</div>
+
+<script type="text/javascript">
+ function highlight_patient(id){
+      // highlightDiv("#user-highlights-"+id);
+       $(".pagesearch_div").css('background-color','#fff');
+       $("#user-highlights-"+id).css('background-color','#ffff00');
+}
+</script>
+
+<script type="text/javascript">
+  var options=[
+  <% if current_user.is_superadmin == true %>
+      <% @users_mem = User.where("is_admin = ?", 'false') .order('screen_name asc')  %>
+  <% else %>
+      <% @users_mem = User.where("is_admin = ? AND  healthcoach_user_id = ?  and healthcoach_indicator = ?", 'false', current_user.id,1).order('screen_name asc') %>
+  <% end %>
+  <% count = @users_mem.count %>
+  <% @users_mem.each_with_index do |user, index|%>
+    {
+      "_id": <%= user.id %>,
+      "_name": "<%= user.name%>",
+      "_email": "<%= user.email%>"
+    }<% unless count - 1 ==  index %>,<% end %>
+  <% end %>
+];
+
+
+$('#specific_user_names').selectize({
+    "options": options,
+    valueField: '_id',
+    labelField: '_name',
+    searchField: ['_id', '_name', '_email']
+
+});
+
+$(document).ready(function () {
+    $("#specific_user_names_div").hide();
+    $("#download_type_o3").click(function () {
+        $("#specific_user_names_div").show();
+    });
+    $("#download_type_o1").click(function () {
+        $("#specific_user_names_div").hide();
+    });
+    $("#download_type_o2").click(function () {
+        $("#specific_user_names_div").hide();
+    });
+});
+
+var choosen=0;
+function choosed()
+{
+	choosen=1;
+}
+
+function validate()
+{
+    
+	if ($('#download_type_o2').is(':checked'))
+	{		 		
+			if(choosen==0)
+			{
+				alert('Please choose a user');
+			}
+			else
+			{
+			document.getElementById("report_form").submit(); 
+
+			$("#content").removeAttr("style");	
+			}
+	}
+	else
+	{
+			document.getElementById("report_form").submit(); 
+
+			$("#content").removeAttr("style");
+	}	
+}
+
+
+
+</script>

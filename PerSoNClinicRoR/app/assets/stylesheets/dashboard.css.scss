@@ -1,0 +1,84 @@
+.sidebar{
+	position: fixed;
+	top: 51px;
+	bottom: 0;
+	left: 0;
+	z-index: 1000;
+	display: block;
+	padding: 20px;
+	overflow-x: hidden;
+	overflow-y: auto;
+	background-color: #222222;
+	border-right: 1px solid #eee;
+	width: 50px;
+}
+
+.nav-sidebar {
+	margin-right: -28px;
+	margin-bottom: 20px;
+	margin-left: -28px;
+}
+
+.main {
+padding-right: 20px;
+padding-left: 20px;
+}
+
+span.glyphicon {
+    font-size: 2em;
+}
+.content-box-4 {
+    border: 1px solid #e0e0e0;
+    margin: 16px;
+    height: 410px;
+    background: #fff;
+    padding: 10px;
+}
+@media only screen and (max-width: 600px) {
+
+.patient-list .patient-name {
+    text-align: left;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 300;
+    font-size: 17px;
+}
+
+div.btn-group.btn-group-sm.pull-right
+
+{
+    margin-left: 12%;
+    margin-right: 3%;
+}
+
+
+.user-type-patient {
+    position: absolute;
+    top: 30px;
+    right: 0;
+    left: 24px;
+}
+
+.user-type-supporter {
+    position: absolute;
+    top: 30px;
+    right: 0;
+    left: 24px;
+}
+
+
+#forum_list .patient-img img.patient-profile-pic {
+    width: 60px;
+    border-radius: 100px;
+    height: 60px;
+    float: left;
+    margin-left: -92%;
+}
+
+.patient-activity .patient-img img.patient-profile-pic {
+    width: 60px;
+    border-radius: 100px;
+    height: 60px;
+    float: left;
+}
+
+}

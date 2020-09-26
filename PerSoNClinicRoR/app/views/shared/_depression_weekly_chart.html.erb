@@ -1,0 +1,254 @@
+
+<% depression_description = [] %>
+<% depression_level = [] %>
+<% depression_date = [] %>
+<% depression_time = [] %>
+<% depression_date_levels = [] %>
+<% depression_severity = [] %>
+
+<% end_dates = Time.now.in_time_zone(current_user.time_zone).to_date %>
+<% start_dates = end_dates - 10.days %>
+<% start_dates1= start_dates.strftime("%Y-%m-%d") %>	
+<% end_dates1= end_dates.strftime("%Y-%m-%d") %>	
+<% @daydepressions =  DepressionWidget.where("user_id= ?   AND healthcoach_indicator=? AND to_char(DATE(depression_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",@user.id,1,start_dates1,end_dates1).order("depression_date ASC,depression_time ASC") %>
+
+<% @day_depresults = DepressionResult.where("user_id= ?   AND healthcoach_indicator=? AND to_char(DATE(depression_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",@user.id,1,start_dates1,end_dates1).order("severity ASC") %>
+
+<% @daydepresults = DepressionResult.where("user_id= ?    AND healthcoach_indicator=? AND to_char(DATE(depression_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",@user.id,1,start_dates1,end_dates1).order("depression_date DESC,depression_time DESC") %>
+
+<%  if @day_depresults.blank? %>
+
+<% else %>
+<div id="container" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
+<% @day_depresults.each do |dep| %>   
+
+    <% dep_date_time =  (dep.depression_date.to_s + "T"+ dep.depression_time.to_s) + "Z"%> 
+    <% depression_date_levels << [dep_date_time,dep.score.to_i,dep.severity.to_s,dep.depression_date.to_s,dep.depression_time.to_s]  %>     
+    <% depression_level << dep.score.to_i %> 
+    <% depression_date <<  dep.depression_date.to_s %>
+    <% depression_time <<  dep.depression_time.split(",").map { |depression_time| depression_time.to_s} %>
+    <% depression_description <<  dep.description.to_s %> 
+    <% depression_severity <<  dep.severity.to_s %>
+  <% end %>
+
+<% end %>
+
+<input type="hidden" id="depressiondate" name ="depressiondate" value = "<%= depression_date_levels %>" >
+<textarea id="depression_date" name ="depression_date" style="display:none;" ><%= depression_date_levels %></textarea>
+
+
+
+<script type="text/javascript">
+var i = 0 ;
+
+
+//var yourData = [["2017-10-01 14:31:03", 4], ["2017-10-01 14:31:17", 9], ["2017-10-03 12:55:33", 2], ["2017-10-03 12:55:46", 5], ["2017-10-03 13:22:25", 4], ["2017-10-03 13:22:34", 7], ["2017-10-04 09:40:57", 7], ["2017-10-04 18:34:40", 2], ["2017-10-04 18:35:35", 5], ["2017-10-04 21:35:35", 5]]
+
+yourData = <%= depression_date_levels.inspect.html_safe %>;
+//alert(yourData);
+var myJSON = JSON.stringify(yourData);
+//alert(myJSON);
+var formattedData = []; // will be an array of arrays
+var series = [];
+var series_data = '';
+var arr = [];
+var name_array = [];
+var x_array = [];
+var y_array = [];
+var arra = [];
+var result = [];
+
+
+for(var i = 0; i < yourData.length; i++){
+//var date = new Date(yourData[i].x);
+var date = new Date(yourData[i][0]);
+var year = date.getFullYear();
+var month = date.getMonth();
+var day = date.getDate();
+var hours = date.getHours();
+var minutes = date.getMinutes();
+var seconds = date.getSeconds();
+//console.log(new Date(Date.UTC(year, month, day, hours, minutes, seconds)));
+formattedData.push([ new Date(year, month, day, hours, minutes, seconds).getTime(), parseInt(yourData[i][1])]);
+x= new Date(year, month, day, hours, minutes, seconds).getTime();
+y = parseInt(yourData[i][1]);
+name = yourData[i][2];
+//arr.push({x: x, y: y,name: name})
+//Array.prototype.push.apply(array1, array2);
+name_array.push(name);
+x_array.push(x);
+y_array.push(y);
+arr.push({name:name, data:[{x:x, y:y}]});
+ }
+
+var i, j, n;
+var x,y,z;
+var result1 = [];
+var final_data = '';
+n = name_array.length;
+for (i=0; i < n  ; i++) {                        // outer loop uses each item i at 0 through n
+         name  = name_array[i];
+		 x    = x_array[i];
+		 y    = y_array[i];
+         data1 =  '['+ x +','+ y +']';
+		 var data = '';
+		 var k = 0;
+		for (j=i+1; j < n ; j++) { 
+		      // inner loop only compares items j at i+1 to n
+			if (name_array[i] == name_array[j])
+			 {
+			 name  = name_array[i];
+			 x    =  x_array[j];
+			 y    =  y_array[j];
+			 k = k + 1;
+			 if (data == '')  { data = data1 +',['+ x +','+ y +']'; }
+			else      {  data =  data+','+ '['+ x +','+ y +']'; }
+			//alert(k);
+            }
+		 }	
+		 if (data == '')
+		 {
+		 name  =  name_array[i];
+		 data = data1;
+		 }
+		 else{i = i + k;}
+		 if ( i == n- 1)
+		 {data ='{ "name": "' + name + '" , "data": ['+data+']}'; }else { data ='{ "name": "' + name + '" , "data": ['+data+']},';}
+		final_data +=  data ;
+		}
+	var final_datas = '[ ' + final_data + ' ]';
+       //alert(final_datas);
+
+
+
+
+$('#container').highcharts({
+//Highcharts.chart('container', {
+    chart: {
+        type: 'line'
+    },
+    title: {
+        text: '10 days Report'
+    },
+    subtitle: {
+            text: '* Depression Date Vs DepressionLevel',
+            floating: true,
+            align: 'right',
+            verticalAlign: 'bottom'
+            //y: 15
+        },
+    xAxis: {
+           type: 'datetime',
+            //tickInterval:  3600 * 1000,
+            dateTimeLabelFormats: {
+                day: '%e %b',
+                month: '%e. %b',
+                 year: '%b' 
+                 },
+                  
+         startOnTick: true,
+        endOnTick: true
+    },
+    
+  yAxis: {
+            title: {
+                text: 'Depression Levels'
+            },
+            labels: {
+                formatter: function () {
+                    return this.value;
+                }
+            }
+        },  
+
+
+ tooltip: {
+            shared: false,
+            formatter: function() {
+                var serie = this.series;
+                var index = this.series.data.indexOf(this.point);
+                var s = '<span style="color:' + serie.color + '">Depression Date</span>: <b>' + (new Date(this.x)).toUTCString().slice(0,16)
+ + '</b><br>';
+		 s += '<span style="color:' + serie.color + '">Depression Time</span>: <b>' + (new Date(this.x)).toUTCString().slice(17,25) + '</b><br/>';
+
+                s += '<span style="color:' + serie.color + '">Depression Score</span>: <b>' + this.y + '</b><br/>';
+		 s += '<span style="color:' + serie.color + '">Depression Severity</span>: <b>' + serie.name + '</b><br/>';
+               // $.each(serie.options.composition, function(name, value) {
+                //   s += '<b>' + name + ':</b> ' + value[index] + '<br>';
+                //});
+                return s;
+            }
+        },
+
+
+    plotOptions: {
+        line: {
+            dataLabels: {
+                enabled: true
+            },
+            enableMouseTracking: true
+        }
+    },
+    credits: {
+            enabled: false
+        },
+    
+   series: JSON.parse(final_datas),
+   chart: {
+            "type": "scatter"
+        }
+       
+
+       
+});
+
+</script>
+
+
+
+
+<% if @daydepresults.blank? %>
+	<br>
+	<div class="alert alert-norecord" role="alert">
+
+      <strong>There is no Report available.</strong>
+	</div>
+<% else %>
+
+	<div class="row">
+		<div class="col-md-12">
+			<table class="table table-bordered" id= "test">
+		      <caption>Depression Details</caption>
+		      <thead>
+		        <tr>
+                          <th>Diagnosis Test Type</th>
+		          <th>Depression Date</th>
+                          <th>Depression Time</th>
+                          <th>Score</th>
+		          <th>Severity</th>
+		        </tr>
+		      </thead>
+		      <tbody>
+                        <% @daydepresults.each do |depression| %>
+		        <tr>
+                          <td><%= depression.diagnostic_test_type %></td>
+		          <td><%= depression.depression_date.strftime("%m/%d/%Y") unless depression.depression_date.blank? %></td>
+			  <td><%= depression.depression_time %></td>
+		          <td><%= depression.score %></td>
+                          <td><%= depression.severity %></td>
+                        </tr>
+                      <% end %> 
+		      </tbody>
+		    </table>
+		</div>
+	</div>
+
+<% end %>
+
+
+
+
+
+
+
+

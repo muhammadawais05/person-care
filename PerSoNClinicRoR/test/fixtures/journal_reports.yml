@@ -1,0 +1,17 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user_activity_id: 
+  write_attribute_ids: MyString
+  read_attribute_ids: MyString
+  read_attribute_count: 1
+  start_time: 2016-03-20 12:50:07
+  end_time: 2016-03-20 12:50:07
+
+two:
+  user_activity_id: 
+  write_attribute_ids: MyString
+  read_attribute_ids: MyString
+  read_attribute_count: 1
+  start_time: 2016-03-20 12:50:07
+  end_time: 2016-03-20 12:50:07

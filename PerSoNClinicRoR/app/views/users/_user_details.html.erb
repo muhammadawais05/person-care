@@ -1,0 +1,61 @@
+<div class="content-box">
+  <h1><%=@user.name%></h1>
+  <%= render :partial => "users/subnav", :locals=>{active: "basic_info"} %>
+  <div id="user_details">
+  	<br><br>
+  	<%= render :partial => "users/basic_info" %>
+  </div>
+
+</div>
+<%= render :partial => "users/account_permission", locals: { user: @user } %>
+<%= render :partial => "users/delete_user", locals: { user: @user } %>
+<div id="new_wall_div"></div>
+
+<div class="modal fade" id="HealthcoachIndicatorModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+        <h4 class="modal-title" id="myModalLabel">HealthCoach Confirmation</h4>
+      </div>
+ <%= form_tag("/users/#{@user.id}/healthcoach_status", method: "post", remote: true) do %>
+  <div class="modal-body">
+    <p>Are you sure, Do you wish to invite this user as health coach user?</p>
+  </div>
+  <div class="modal-footer">
+    <button type="submit" class="btn btn-success">Yes</button>
+    <button type="button" class="btn btn-danger" data-dismiss="modal">No</button>
+  </div>
+  <% end %>
+    </div>
+  </div>
+</div>
+ 
+<div class="modal fade" id="userModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+          <h3 class="modal-title" style="text-align: center;font-weight: bold" id="myModalLabel">Edit user</h3>
+      </div>
+	    <%= form_tag("/users/#{@user.id}/editpatient", method: "get", remote: true)  do |f| %>
+             
+               <div class="modal-body">
+		    <div class="form-group">
+				<div class="col-sm-8">
+					<%= text_field_tag 'screen_name', @user.screen_name, class: "form-control"%>
+					<div id="screen_name_error" class="error_div"></div>
+				</div>
+                                <%= label_tag 'screen_name', nil, class: 'col sm-4 control-label'%>
+			</div><hr>
+			
+
+                    </div>
+               <div class="modal-footer" style="text-align: center;">
+		    <button type="submit" class="btn btn-success">Update</button>
+	            <button type="button" class="btn btn-danger" data-dismiss="modal">cancel</button>
+            </div>
+         <% end %>
+    </div>
+  </div>
+</div>

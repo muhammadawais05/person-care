@@ -1,0 +1,60 @@
+ 
+
+
+
+
+<% if @depressions.blank? %>
+	<br>
+	<div class="alert alert-norecord" role="alert">
+      <strong>There is no Report available.</strong>
+	</div>
+<% else %>
+
+<div class="row">
+		<div class="col-md-12 pull-right">
+			<div class="btn-group" role="group" aria-label="Large button group">
+		      <button type="button" class="btn btn-success report_btn" id="weeklychart" data-divid="depression_weekly_chart">10 days Report</button>
+		      <button type="button" class="btn btn-success report_btn" id="monthlychart" data-divid="depression_monthly_chart">Monthly Report</button>
+		    </div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-12">
+			<div id="depressionweekly_chart">
+                                <%= render :partial => "shared/depression_weekly_chart_new" %>
+			</div>
+                        <div id="depressionmonthly_chart" class="hide">
+		            <%= render :partial => "shared/depression_monthly_chart_new" %>
+	               </div>
+                       
+			
+	 </div>
+         
+</div>
+
+ 
+
+<% end %>
+
+ <script type = "text/javascript">
+document.getElementById("weeklychart").style.background = "darkgrey";
+$('#weeklychart').click(function(){
+document.getElementById("weeklychart").style.background = "darkgrey";
+document.getElementById("monthlychart").style.background = "";
+});
+
+$('#monthlychart').click(function(){
+document.getElementById("weeklychart").style.background = "";
+document.getElementById("monthlychart").style.background = "darkgrey";
+});
+
+</script>
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,16 @@
+<% unless @message != "Forum posted successfully &nbsp;" %>
+$("#notification").fadeIn("slow").append('Forum posted successfully!');
+//setInterval(function() {("#notification").fadeOut("slow");
+    //},1000);
+$(".dismiss").click(function(){
+       $("#notification").fadeOut("slow");
+});
+$.ajax({
+  url: window.location.reload(), //"http://124.124.120.106:3000/forums?forum_id=110",
+  success: function() {
+     //window.location.reload(); // This is not jQuery but simple plain ol' JS
+   }
+});
+<% end %>
+
+

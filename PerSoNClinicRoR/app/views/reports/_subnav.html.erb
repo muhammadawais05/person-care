@@ -1,0 +1,17 @@
+ <ul class="nav nav-pills">
+<% if (@user.healthcoach_indicator == 1 && current_user.is_superadmin ==  false) then %>
+  <li id="subnav_goal" class="<%if active == 'goal'%>active<%end%> subnav"><a href="<%=goal_report_path(@user.id)%>" data-remote="true">GOAL</a></li>
+  <li id="subnav_daily_usage" class="<%if active == 'wall'%>active<%end%> subnav"><a href="<%=daily_usage_report_path(@user.id)%>" data-remote="true">DAILY USAGE</a></li>
+  <li id="subnav_cig_counter_data" class="<%if active == 'report'%>active<%end%> subnav"><a href="<%=cig_counter_data_report_path(@user.id)%>" data-remote="true">CIG COUNTER DATA</a></li>
+<li id="subnav_wall" class="<%if active == 'wall'%>active<%end%> subnav"><a href="<%=wall_report_path(@user.id)%>" data-remote="true">WALL
+</a></li>
+  <li id="subnav_journal" class="<%if active == 'journal'%>active<%end%> subnav"><a href="<%=journal_report_path(@user.id)%>" data-remote="true">JOURNAL</a></li>
+<li id="subnav_pain" class="<%if active == 'pain'%>active<%end%> subnav"><a href="/reports/<%=@user.id%>/pains" data-remote="true">PAIN & SYMPTOMS</a></li>
+<li id="subnav_depression" class="<%if active == 'depression'%>active<%end%> subnav"><a href="/reports/<%=@user.id%>/depressions" data-remote="true">DEPRESSION</a></li>
+<li id="subnav_weightlogs" class="<%if active == 'weight_logs'%>active<%end%> subnav"><a href="/reports/<%=@user.id%>/weight_logs" data-remote="true">WEIGHT</a></li>
+<li id="subnav_therapists" class="<%if active == 'therapist'%>active<%end%> subnav"><a href="<%=therapists_report_path(@user.id)%>" data-remote="true">THERAPIST NOTES</a></li>
+<% end %>
+
+<li id="subnav_audits" class="<%if active == 'audit_logs'%>active<%end%> subnav"><a href="<%=audit_report_path(@user.id)%>" data-remote="true">SESSION TRACK</a></li>
+
+</ul>

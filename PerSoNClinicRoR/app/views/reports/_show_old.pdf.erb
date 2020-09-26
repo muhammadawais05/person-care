@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset='utf-8' />
+<style> table{
+ border: 1px solid black;
+  margin-top: 30 ;
+}
+ th, td { border: 1px solid black; }
+ </style>
+  </head>
+  <body onload='number_pages'>
+
+<% if @pains.blank? %>
+	<br>
+      <strong>There is no Report available.</strong>
+<% else %>
+            <br> <br>
+            <table>
+		      <thead>
+			<tr>
+			  <th>Pain Date</th>
+                          <th>Pain Time</th>
+		          <th>Pain Type</th>
+                          <th>Pain Level</th>
+			  <th>Pain Name</th>
+			  <th>Pain Location</th>
+			  <th>Symptoms</th>
+			</tr>
+		      </thead>
+		      <tbody>
+		       <% @pains.each do |pain| %>
+			<tr>
+                           <td><%= pain.scheduling_date.strftime("%m/%d/%Y") unless pain.scheduling_date.blank? %></td>
+                          <td><%= pain.scheduling_time  %></td>
+		          <td><%= pain.pain_type.gsub("~",",").to_s unless pain.pain_type.blank? %></td>
+                          <td><%= pain.pain_level %></td>
+                          <td><%= pain.name.gsub("~",",").to_s unless pain.name.blank? %></td>
+		          <td><%= pain.location unless pain.location.blank? %></td>
+		          <td><%= pain.pain_symptoms.gsub("~",",").to_s unless pain.pain_symptoms.blank? %></td>
+			</tr>
+		      <% end %> 
+		      </tbody>
+	</table>
+<% end %>
+   <%= yield %>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+

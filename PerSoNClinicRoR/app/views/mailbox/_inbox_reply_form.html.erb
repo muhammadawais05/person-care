@@ -1,0 +1,33 @@
+ <!--<% unless message.wallattachments.blank? %>
+	<div class="media-container">
+	  <% message.wallattachments.each do |attachment| %>            
+	     <%=render :partial => 'walls/wall_attachment', locals: {attachment: attachment}%> 
+	  <% end %>
+	</div>
+<% end %>-->
+
+<% message.comments.each do |comment| %>
+	<hr />
+	<div class="row">
+	  <div class="col-md-12">
+	  <i class="fa fa-user "></i>
+	  <strong><%= comment.user.name%></strong>
+	    <p>
+	      <small><%= comment.content.html_safe%></small>
+	    </p>
+	  </div>
+	</div>
+<% end %>
+<hr />
+<%= form_for Wall.new(parent_id: message.id), :url => comments_circle_wall_path(message.circle_id, message.id), :html => {:method => :post, class: "", id: "new_wall_#{message.id}", remote:true} do |f| %>
+	<div class="form-group">
+	  <div class="input-group col-sm-12">
+		<label class="sr-only" for="exampleInputEmail2">Comment</label>
+		<%= f.text_area :content, class: "form-control", placeholder: "Reply"%>
+	  </div>
+	</div>
+	<div class="form-group">
+		<button type="submit" class="btn btn-success">Send</button>
+		<a href="#" class="btn btn-danger close-message" data-itemid="<%=message.id%>">Cancel</a>
+	</div>
+<% end %>

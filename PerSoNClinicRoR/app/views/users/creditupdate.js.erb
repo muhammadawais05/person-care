@@ -1,0 +1,8 @@
+<% unless params[:user_payment][:credit_card_name].blank? %>
+alert("Credit card details updated successfully!");
+$(".subnav").removeClass("active");
+$("#subnav_creditcard").addClass("active");
+$("#user_details").html('<%= escape_javascript(render :partial=>"users/creditcard") %>');
+<% else %>
+ alert("Please enter credit_card_name");
+<% end %>

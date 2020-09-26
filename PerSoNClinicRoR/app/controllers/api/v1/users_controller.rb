@@ -1,0 +1,289 @@
+include Api::V1::UsersHelper
+class Api::V1::UsersController < Api::V1::BaseController
+	def basic_info
+		circles = current_user.user_circle_roles
+
+		if circles.blank?
+			failure_response("No records found")
+		else
+			success_array_response("Record found", nil, circles, UserCircleRoleSerializer)
+		end
+	end
+
+
+	def update_profile
+		user = current_user
+		if user.blank?
+			failure_response("No records found")
+		else
+			message = validate_user_fields(params[:age_group], params[:gender], params[:preferred])
+			unless params[:relationship_type].blank?
+				rt = RelationshipType.where(name: params[:relationship_type])
+				if rt.blank?
+					message = "relationship_type not found."
+				else
+					user.user_circle_roles.first.update_attributes(relationship_type_id: rt.first.id) if user.user_circle_roles.first.role_name == 'Support Member'
+				end
+			end
+			
+			if params[:phone].blank?
+			  user.update_attributes(:phone => nil, :phone_status => nil, :activation_code => nil)
+			else
+			  unless (user.phone == params[:phone] && user.phone_status == 'ACTIVATED')
+			    message = "Phone number needs to be verified first"
+			  end
+			end
+
+			if message.blank?
+                                puts params[:pain_module] 
+				puts params[:depression_module] 
+				puts params[:smoking_module]
+				puts params[:healthcoach_indicator]
+				user.update_attributes( screen_name: params[:screen_name], 
+									first_name: params[:first_name], 
+									last_name: params[:last_name], 
+									age_group: params[:age_group], 
+									gender: params[:gender], 
+									city: params[:city], 
+									state: params[:state], 
+									location: params[:location], 
+                                                                        pain_module: params[:pain_module],
+									depression_module: params[:depression_module], 
+									smoking_module: params[:smoking_module],
+									healthcoach_indicator: params[:healthcoach_indicator],
+									preferred: params[:preferred])
+				unless params[:avatar].blank?
+					user.update_attributes(avatar: params[:avatar])
+				end
+				unless params[:background_image].blank?
+					user.update_attributes(background_image: params[:background_image])
+				end 
+                                if(params[:healthcoach_indicator] == "0")
+                                        user.update_attributes(health_coach_invited: 0,healthcoach_indicator: params[:healthcoach_indicator],healthcoach_user_id: 0)
+                                 end
+				
+				#data = user.as_json(only:[:id, :screen_name, :first_name, :last_name, :email, :age_group, :gender, :city, :state, :location, :phone, :preferred,:sms_subscription,:phone_status,:relationship_type,:healthcoach_indicator,:pain_module,:depression_module,:smoking_module,:healthcoach_user_id], methods: [:avatar_url_small, :avatar_url_thumb, :avatar_url_original, :background_image_url ], include: { user_circle_roles: { only: [:circle_id], methods: :role_name }})
+				circles = current_user.user_circle_roles
+				success_array_response("User profile updated.", nil, circles, UserCircleRoleSerializer)
+				#render :json => {status: "success", code: 200,  message: "User profile updated.", meta: nil, data:data}
+			else
+				failure_response(message)
+			end
+		end
+	end
+
+	def change_password
+		message = validate_change_password_fields(params[:current_password], params[:password], params[:password_confirmation])
+		if message.blank?
+			user = current_user
+			user.update_attributes(password: params[:password])
+			success_message_response("Password changed successfully. Please sign in with your new password.")
+		else
+			failure_response(message)
+		end
+	end
+    
+    def change_subscription
+        message = validate_change_sms_fields(params[:sms_subscription])                 
+        if message.blank?
+            user = current_user
+            user.update_attributes(sms_subscription: params[:sms_subscription])
+            success_message_response("Subscription updated successfully.")
+        else
+            failure_response(message)
+        end
+    end
+
+   def subscription_date
+        message = validate_change_sms_fields(params[:subscription_date])                 
+        if message.blank?
+            user = current_user
+            user.update_attributes(subscription_date: params[:subscription_date])
+            success_message_response("Subscription Date updated successfully.")
+        else
+            failure_response(message)
+        end
+    end
+
+    
+       
+     def change_healthcoach_old
+             @userpay  = UserPayment.where(:user_id => current_user.id).last
+           #if params[:healthcoach_indicator] == 1
+            if(params[:healthcoach_indicator] == "1")
+             unless @userpay.blank?
+                 if(@userpay.subs_end_date <= Time.now)
+                      render :json => {status: "success", code: 200,  message: "Need_to_renew", meta: nil, data: @userpay.subs_end_date  }
+                 else
+                      render :json => {status: "success", code: 200,  message: "Already_subcription_exists", meta: nil, data: @userpay.subs_end_date }
+                 end
+             else
+                  current_user.update_attributes(health_coach_invited: 0,healthcoach_indicator: params[:healthcoach_indicator])
+              render :json => {status: "success", code: 200,  message: "Need_to_renew", meta: nil, data: 'user not updated'}
+           end
+          else
+                current_user.update_attributes(health_coach_invited: 0,healthcoach_indicator: params[:healthcoach_indicator])
+                render :json => {status: "success", code: 200,  message: "disable_subscription", meta: nil, data: @userpay.subs_end_date }
+          end
+
+        end
+
+         
+      def change_healthcoach
+             @user  = User.where(:id => current_user.id).last
+             if(params[:healthcoach_indicator] == "1")
+                if (@user.healthcoach_user_id.to_i == 0)
+                      render :json => {status: "success", code: 200,  message: "Need_to_renew", meta: nil, data: "We need to update helathcoach user" }
+                 else
+                       current_user.update_attributes(health_coach_invited: 0,healthcoach_indicator: params[:healthcoach_indicator])
+                      render :json => {status: "success", code: 200,  message: "Already_helathcoach_exists", meta: nil, data: "Alreday helathcoach user exsits" }
+                 end
+             else
+                SendNotification.send_email_to_disablehealth(@user.healthcoach_user_id,current_user.id) 
+                current_user.update_attributes(health_coach_invited: 0,healthcoach_indicator: params[:healthcoach_indicator],healthcoach_user_id: 0)
+                render :json => {status: "success", code: 200,  message: "disable_subscription", meta: nil, data: "Disabled helathcoach" }
+             end
+       end
+
+
+        def healthcoach_update
+                user = current_user
+                 if(params[:healthcoach_indicator] == "1")
+                   user.update_attributes(health_coach_invited: 0,healthcoach_indicator: params[:healthcoach_indicator])
+                 else
+                   user.update_attributes(health_coach_invited: 0,healthcoach_indicator: params[:healthcoach_indicator],healthcoach_user_id: 0)
+                 end
+                circles = user.user_circle_roles
+                  if(params[:healthcoach_indicator] == "0")
+                     SendNotification.email_user_reject(current_user.id) 
+                  end    
+              success_array_response("Success", nil, circles, UserCircleRoleSerializer)
+        end
+
+       def forum_countreset           
+            user = current_user
+            user.update_attributes(forum_count: 0)
+            success_message_response("success")
+        end
+
+	def circle_feeds
+		circle_id = current_user.circles.first.id
+	#	user_wall_ids = UserWall.where("circle_id = ? AND user_id = ?", circle_id, current_user.id).pluck(:wall_id)
+		
+		user_wall_ids = []
+                all_user_wall_ids = UserWall.where("circle_id = ? AND user_id = ?", circle_id, current_user.id).pluck(:wall_id)
+                all_user_wall_ids.each do |uw|
+                        user_wall_ids << uw if UserWall.where(wall_id: uw).count > 1
+                end
+               
+                walls = Wall.where('abuse_action != ? OR abuse_action is null', "Approved").where("parent_id is null AND circle_id = ? AND (shared_with = ? OR id in (?)) AND healthcoach_indicator = ?", circle_id, "all", user_wall_ids,current_user.healthcoach_indicator).paginate(page: params[:page], per_page: params[:per_page])               
+
+		#walls = Wall.where('abuse_action != ? OR abuse_action is null', "Approved").where("parent_id is null AND circle_id = ? AND (shared_with = ? OR id in (?))", circle_id, "all", user_wall_ids).page(params[:page]).per(params[:per_page])
+		if walls.blank?
+			failure_response("No records found")
+		else
+			meta = { total_pages: walls.total_pages}
+			success_array_response("Records found", meta.as_json, walls, WallSerializer)
+		end
+	end
+
+	def activity
+		require 'json'
+		activities = []
+
+		marray = params[:module_accessed]
+
+		marray.each do |m|
+			activity = UserActivity.new(
+					user_id: current_user.id,
+					module_name: m["module_name"],
+					location: m["location"],
+					start_time: Time.at(m["start_time"].to_f).utc,
+					end_time: Time.at(m["end_time"].to_f).utc,
+					parent_start_time: Time.at(m["parent_start_time"].to_f).utc
+					)
+			unless m["read_attribute_ids"].blank?
+				m["read_attribute_ids"].each do |d|
+					if m["module_name"] == "Library" && (d["view_start_time"] == 0 || d["view_start_time"].blank?)
+					else
+						activity.activity_details << ActivityDetail.new(
+							user_id: current_user.id,
+							activity_module_name: m["module_name"],
+							activity_type: "Read",
+							activity_attribute_id: d["id"].to_i,
+							start_time: Time.at(d["start_time"].to_f).utc,
+							end_time: Time.at(d["end_time"].to_f).utc,
+							view_start_time: Time.at(d["view_start_time"].to_f).utc,
+							view_end_time: Time.at(d["view_end_time"].to_f).utc
+							)
+					end
+				end
+			end
+
+			unless m["write_attribute_ids"].blank?
+				write_ids = m["write_attribute_ids"].split(",")
+				write_ids.each do |d|
+					activity.activity_details << ActivityDetail.new(
+						user_id: current_user.id,
+						activity_module_name: m["module_name"],
+						activity_type: "Write",
+						activity_attribute_id: d.to_i,
+						start_time: Time.at(m["start_time"].to_f).utc,
+						end_time: Time.at(m["end_time"].to_f).utc,
+						)
+				end
+			end
+			activities << activity
+		end
+		if activities.each(&:save)
+			render :json => {status: "success", code: 200,  message: "User activity recorded.", meta: nil, data: nil}
+		else
+			failure_response("Activity can not be created")
+		end
+	end
+
+	def relationship_types
+		relationships = RelationshipType.all
+
+		if relationships.blank?
+			failure_response("No records found")
+		else
+			success_array_response("Record found", nil, relationships, RelationshipTypeSerializer)
+		end
+	end
+
+      def email_user_reject
+                 @user = User.where(:id => params[:id]).first
+                 @admin = User.where(:id => @user.healthcoach_user_id)
+                 SendNotification.email_user_reject(params[:id])        
+       end
+
+       def healthcoach_state
+             @user  = User.where(:id => current_user.id).last
+                @health_coach_state=0    
+    
+                if (@user.healthcoach_user_id != 0)
+                
+                    @health_coach_id=@user.healthcoach_user_id;
+                    
+                    @heal_coach_types=User.joins("LEFT OUTER JOIN user_healthcoaches on user_healthcoaches.user_id !=0").select("users.*,user_healthcoaches.healthcoach_type").where("user_healthcoaches.user_id = ? AND users.account_status_id = 1",@health_coach_id).first                
+
+ 
+
+                        if @heal_coach_types.blank?
+
+ 
+
+                        @health_coach_state=0    
+                        else
+                         @health_coach_state=1
+                        end         
+                end    
+
+ 
+
+                render :json => {status: "success", code: 200,  message: "healthcoach_state", meta: nil, data: @health_coach_state}
+       end
+
+
+end

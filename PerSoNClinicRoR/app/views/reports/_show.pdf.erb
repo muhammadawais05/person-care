@@ -1,0 +1,210 @@
+<!doctype html>
+<html>
+  <head>
+<script src="https://code.jquery.com/jquery-2.2.2.min.js" integrity="sha256-36cp2Co+/62rEAAYHLmRCPIych47CvdM+uTBJwSzWjI=" crossorigin="anonymous"></script>
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/heatmap.js"></script>
+    <%= wicked_pdf_javascript_include_tag "chart_templates/chart_bar_combined" %>
+
+    <meta charset='utf-8' />
+<style> 
+/*table{
+ border-collapse: collapse;
+
+}
+th, td { border: 1px solid black; }  
+
+table, tr, td, th, tbody, thead, tfoot {
+    page-break-inside: avoid !important;
+}*/
+table{ border-collapse: collapse;}
+th, td { border: 1px solid black; }  
+tr {page-break-inside: avoid !important;padding-top:2px;}
+thead { display: table-header-group; }
+tfoot { display: table-row-group; }
+</style>
+  </head>
+  <body onload='number_pages'>
+
+<% depression_description = [] %>
+<% depression_level = [] %>
+<% depression_date = [] %>
+<% depression_time = [] %>
+<% depression_date_levels = [] %>
+<% depression_severity = [] %>
+
+
+<%  if @depressions.blank? %>
+<% else %>
+ <br> <br>
+<div id="container" style="width: 1000px; height: 500px;"></div>
+<% @depressions.each do |dep| %>   
+    <% dep_date_time =  (dep.depression_date.to_s + "T"+ dep.depression_time.to_s)+ "Z"  %> 
+    <% depression_date_levels << [dep_date_time,dep.depression_level.to_i]  %>     
+    <% depression_level << dep.depression_level.to_i %> 
+    <% depression_date <<  dep.depression_date.to_s %>
+  <% end %>
+
+<% end %>
+
+
+<input type="hidden" id="depressiondate" name ="depressiondate" value = "<%= depression_date_levels %>" >
+<textarea id="depression_date" name ="depression_date" style="display:none;" ><%= depression_date_levels %></textarea>
+
+<script type="text/javascript">
+var i = 0 ;
+
+
+
+yourData = <%= depression_date_levels.inspect.html_safe %>;
+
+var formattedData = []; // will be an array of arrays
+// formattedData = [[x1,y1],[x2,y2], [x3,y3] ....] 
+for(var i = 0; i < yourData.length; i++){
+//var date = new Date(yourData[i].x);
+var date = new Date(yourData[i][0]);
+var year = date.getFullYear();
+var month = date.getMonth();
+var day = date.getDate();
+var hours = date.getHours();
+var minutes = date.getMinutes();
+var seconds = date.getSeconds();
+//console.log(new Date(Date.UTC(year, month, day, hours, minutes, seconds)));
+formattedData.push([ new Date(Date.UTC(year, month, day, hours, minutes, seconds)).getTime(), parseInt(yourData[i][1])]);
+//formattedData.push([Date.UTC(year, month, day, hours, minutes, seconds), parseInt(yourData[i][1])]);
+if(i == 0)
+{
+var point_start = Date.UTC(year, month, day, hours, minutes, seconds);
+}
+   }
+
+
+
+$('#container').highcharts({
+//Highcharts.chart('container', {
+    chart: {
+        type: 'scatter'
+    },
+    title: {
+        text: 'Mood Report'
+    },
+    subtitle: {
+            text: '* Mood Date Vs Mood Level',
+            floating: true,
+            align: 'right',
+            verticalAlign: 'bottom'
+            //y: 15
+        },
+    xAxis: {
+           type: 'datetime',
+            //tickInterval:  3600 * 1000,
+            dateTimeLabelFormats: {
+                day: '%e %b',
+                month: '%e. %b',
+                 year: '%b' 
+                 },
+                  
+         startOnTick: true,
+        endOnTick: true
+    },
+    
+  yAxis: {
+            title: {
+                text: 'Mood Levels'
+            },
+            labels: {
+                formatter: function () {
+                    return this.value;
+                }
+            }
+        },  
+
+
+ tooltip: {
+            shared: false,
+            formatter: function() {
+                var serie = this.series;
+                var index = this.series.data.indexOf(this.point);
+               // var s = '<span style="color:' + serie.color + '">Mood Date</span>: <b>' + this.x + '</b><br>';
+                 var s = '';
+                s += '<span style="color:' + serie.color + '">Mood Level</span>: <b>' + this.y + '</b><br/>';
+                $.each(serie.options.composition, function(name, value) {
+                   s += '<b>' + name + ':</b> ' + value[index] + '<br>';
+                });
+                return s;
+            }
+        },
+
+
+    plotOptions: {
+  series: {
+    enableMouseTracking: false,
+    shadow: false, 
+    animation: false
+  }
+},
+    credits: {
+            enabled: false
+        },
+    
+    series: [{
+	name: 'Mood Date',
+        type: 'scatter',
+	composition: {
+                 "Date": <%= depression_date.inspect.html_safe %>,
+                 "Time": <%= depression_time.inspect.html_safe %>,
+                 "Severity": <%= depression_severity.inspect.html_safe %>
+            },
+               pointStart: point_start,
+               data: formattedData
+          
+
+        }]
+     
+       
+
+       
+});
+
+</script>
+
+<br><br><br><br><br>
+
+<% if @depressions.blank? %>
+	<br>
+      <strong>There is no Report available.</strong>
+<% else %>
+            <br> 
+                    <table><br><br><br>
+		        <thead>
+		          <th><br>Mood Date</th>
+                          <th><br>Mood Time</th>
+                          <th><br>Mood Level</th>
+		          <th><br>Description</th>
+		        </thead>
+		      <tbody>
+                       <% @depressions.each do |depression| %>
+		        <tr>
+		          <td><%= depression.depression_date.strftime("%m/%d/%Y") unless depression.depression_date.blank? %></td>
+			  <td><%= depression.depression_time %></td>
+		          <td><%= depression.depression_level.to_s %></td>
+                          <td><%= depression.description %></td>
+                        </tr>
+                      <% end %> 
+		      </tbody>
+		    </table>
+<% end %>
+   <%= yield %>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+

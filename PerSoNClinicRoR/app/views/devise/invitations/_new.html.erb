@@ -1,0 +1,164 @@
+<h2>Create New Patient</h2>
+<!-- <div id="main_error_div" class="main_error_div"></div> -->
+
+<%= form_for resource,  :as => resource_name, :url => invitation_path(resource_name), :html => {:method => :post, class: "form-horizontal"} do |f| %>
+         <% if cookies[:message] == 'success' %>
+             <div class="alert alert-success">User created sucessfully!<a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a></div>
+          <% elsif  cookies[:message] == 'failure' %>
+               <div class="alert alert-danger">User email already exists!<a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a></div>
+           <% end %>
+              <% cookies[:message] = nil %>
+	<%#= devise_error_messages! %>
+<% if current_user.is_superadmin == false %> 	
+<%= f.hidden_field :healthcoach_user_id, value: current_user.id %>
+<%= f.hidden_field :account_status_id, :value => 0 %>
+<%= f.hidden_field :healthcoach_indicator, :value => 1  %>
+<% else %>
+<%= f.hidden_field :healthcoach_user_id, value:current_user.id %>
+<%= f.hidden_field :account_status_id, :value => 0 %>
+<%= f.hidden_field :healthcoach_indicator, :value => 0  %>
+
+
+<% end %>
+
+
+	<div class="form-group">
+		<%= f.label "Screen Name *", class: "col-sm-3 control-label" %>
+		<div class="col-sm-9">
+			<%= f.text_field :screen_name, class: "form-control"%>
+			<div id="screen_name_error" class="error_div"></div>
+		</div>
+	</div>
+	<div class="form-group">
+		<%= f.label "First Name *", class: "col-sm-3 control-label" %>
+		<div class="col-sm-9">
+			<%= f.text_field :first_name, class: "form-control"%>
+			<div id="first_name_error" class="error_div"></div>
+		</div>
+	</div>
+	<div class="form-group">
+		<%= f.label :last_name, class: "col-sm-3 control-label" %>
+		<div class="col-sm-9">
+			<%= f.text_field :last_name, class: "form-control"%>
+			<div id="last_name_error" class="error_div"></div>
+		</div>
+	</div>
+	<div class="form-group">
+		<%= f.label "Gender *", class: "col-sm-3 control-label" %>
+		<div class="col-sm-9">
+			<%= f.select :gender, User::GENDER, {:prompt => "-- Select --"}, {class: "form-control"} %>
+			<div id="gender_error" class="error_div"></div>
+		</div>
+	</div>
+	<div class="form-group">
+		<%= f.label :age_group, class: "col-sm-3 control-label" %>
+		<div class="col-sm-9">
+			<%= f.select :age_group, User::AGE_GROUP, {:prompt => "-- Select --"}, {class: "form-control"} %>
+		</div>
+	</div>
+	<div class="form-group">
+		<%= f.label "Email *", class: "col-sm-3 control-label" %>
+		<div class="col-sm-9">
+			<%= f.email_field :email, class: "form-control"%>
+			<div id="email_error" class="error_div"></div>
+		</div>
+	</div>
+	<div class="form-group">
+		<%= f.label :location, class: "col-sm-3 control-label" %>
+		<div class="col-sm-9">
+			<%= f.text_field :location, class: "form-control"%>
+			<div id="location_error" class="error_div"></div>
+		</div>
+	</div>
+
+
+	<div class="form-group">
+		<div class="col-sm-offset-2 col-sm-10">
+			<%= f.submit "Create User", id: "create_user_submit_btn", class: "btn btn-lg btn-success" %>
+		</div>
+	</div>
+
+<% end %>
+
+<%= link_to "Create Healthcoach", new_admin_path, class: "btn btn-info btn-lg hide"  %>
+
+
+<script type="text/javascript">
+	$(document).on("ready page:load", function() {
+		$(function() {
+			$('#create_user_submit_btn').click(function() {
+				var valid = true;
+				var regex = /^[a-zA-Z ]*$/;
+				$(".error_div").addClass('hide');
+				$(".form-group").removeClass('active_error')
+				var email_regex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+				if($.trim($("#user_screen_name").val()).length == 0){
+					$("#screen_name_error").html("Screen name can't be blank.");
+					$("#screen_name_error").removeClass('hide');
+					$("#screen_name_error").closest('.form-group').addClass('active_error');
+					valid = false;
+				}
+				if($.trim($("#user_first_name").val()).length == 0){
+					$("#first_name_error").html("First name can't be blank.");
+					$("#first_name_error").removeClass('hide');
+					$("#first_name_error").closest('.form-group').addClass('active_error');
+					valid = false;
+				}
+				if($.trim($("#user_gender").val()).length == 0){
+					$("#gender_error").html("Gender can't be blank.");
+					$("#gender_error").removeClass('hide');
+					$("#gender_error").closest('.form-group').addClass('active_error');
+					valid = false;
+				}
+				if($.trim($("#user_email").val()).length == 0){
+					$("#email_error").html("Email can't be blank.");
+					$("#email_error").removeClass('hide');
+					$("#email_error").closest('.form-group').addClass('active_error');
+					valid = false;
+				}else{
+					if(!$("#user_email").val().match(email_regex)){
+			          $("#email_error").html("Wrong email format.");
+			          $("#email_error").removeClass('hide');
+			          $("#email_error").closest('.form-group').addClass('active_error');
+			          valid = false;
+		        	}
+				}
+
+				if(!$("#user_screen_name").val().match(regex)){
+					$("#screen_name_error").html("Only characters are allowed.");
+					$("#screen_name_error").removeClass('hide');
+					$("#screen_name_error").closest('.form-group').addClass('active_error');
+					valid = false;
+				}
+
+				if(!$("#user_first_name").val().match(regex)){
+					$("#first_name_error").html("Only characters are allowed.");
+					$("#first_name_error").removeClass('hide');
+					$("#first_name_error").closest('.form-group').addClass('active_error');
+					valid = false;
+				}
+
+				if(!$("#user_last_name").val().match(regex)){
+					$("#last_name_error").html("Only characters are allowed.");
+					$("#last_name_error").removeClass('hide');
+					$("#last_name_error").closest('.form-group').addClass('active_error');
+					valid = false;
+				}
+
+				if(!$("#user_location").val().match(regex)){
+					$("#location_error").html("Only characters are allowed.");
+					$("#location_error").removeClass('hide');
+					$("#location_error").closest('.form-group').addClass('active_error');
+					valid = false;
+				}
+
+				if(valid){
+		            $("#new_user").submit();
+		        }else{
+		          return valid;
+		        }
+			});     
+		});
+		
+	});
+</script>

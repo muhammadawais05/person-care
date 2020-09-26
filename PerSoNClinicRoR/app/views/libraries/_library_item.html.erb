@@ -1,0 +1,24 @@
+<div class="row" id="library_item_<%=library.id%>">
+    <div class="col-md-3">
+        <img class=" book-thumb" src="<%= library.cover%>" alt="">
+    </div>
+    <div class="col-md-9">
+        <div class="dropdown pull-right">
+            <i class="fa fa-angle-down" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            
+            </i>
+            <ul class="dropdown-menu" role="menu" aria-labelledby="dLabel">
+               <li><%= link_to '<i class="fa fa-pencil-square-o"></i> Edit'.html_safe, edit_library_path(library), remote: true %></li>
+               <li><%= link_to '<i class="fa fa-trash-o"></i> Delete'.html_safe, library, method: :delete, data: { confirm: 'Are you sure?', remote: true }%></li>
+            </ul>
+        </div>
+        <h3><%= library.title %></h3>
+        <small><%= library.author %></small>
+        <div class="clearfix"></div>
+        <% unless library.web_link_url.blank? %>
+            <small>Click <%= link_to "<u>here</u>".html_safe, library.web_link_url, :target => "_blank"%> to view Location/URL</small>
+            <div class="clearfix"></div>
+        <% end %>
+        <%= library.description %>
+    </div>
+</div>

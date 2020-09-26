@@ -1,0 +1,11 @@
+# Logfile created on 2017-01-22 02:00:02 -0500 by logger.rb/47272
+I, [2017-01-22T02:00:02.262124 #11198]  INFO -- : ======================================= 2017-01-22 02:00:02 -0500 ================================================
+I, [2017-01-22T02:00:02.491574 #11198]  INFO -- : user_id : 123 | message: Your goal is to smoke no more than 4 cigarette(s) today. Good luck!
+I, [2017-01-22T02:00:02.563416 #11198]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-22T02:00:02.567992 #11198]  INFO -- : user_id : 281 | message: Your goal is to smoke no more than 6 cigarette(s) today. Good luck!
+I, [2017-01-22T02:00:04.665553 #11198]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-22T16:00:03.469906 #11198]  INFO -- : ======================================= 2017-01-22 16:00:03 -0500 ================================================
+I, [2017-01-22T16:00:03.708044 #11198]  INFO -- : user_id : 123 | message: Your goal is to smoke no more than 4 cigarette(s) today. Good luck!
+I, [2017-01-22T16:00:03.836113 #11198]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-22T16:00:03.840775 #11198]  INFO -- : user_id : 281 | message: Your goal is to smoke no more than 5 cigarette(s) today. Good luck!
+I, [2017-01-22T16:00:05.948319 #11198]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed

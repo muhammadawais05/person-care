@@ -1,0 +1,40 @@
+<body style="background-color:white">
+ <div class="container-fluid" style="color:black;background-color:white;">
+ <div class="">
+ <div class="" align="center">
+ <div class="" style="text-align:right"></div>
+ <div class="" style="text-align:right">
+ <% if @user.blank? %>
+    <div class="text-center">
+        <h2 class="white-text">You are not authorized to access this page</h2>
+    </div>
+ <%else%>
+     
+     <div class="" align="center" style="width:100%">
+     <h1 style="font-size:185%" ><b>Welcome to...<img width="35px" src="https://person-clinic.com/apps/PerSoN/smile2.png" alt=""> </b> <img width="280px" style=" margin-left:0px;" src="https://demo.technologydigest.net/apps/PerSoN/person_logo2.png" alt=""></h1>
+     <h2 ><b>Dear <%=@user.screen_name %>, thank you for singing up <img width="30px" src="https://person-clinic.com/apps/PerSoN/smile2.png" alt=""></b></h2>
+               <p >Your account has been activated successfully!</p>
+        <p >Your login ID is: <%=@user.email %></p>
+<p><a style="color:darkblue; text-decoration: underline;-webkit-text-decoration-color: darkblue;text-decoration-color: darkblue;"  href="https://person-clinic.com/">Click here </a>to login, use the login credential given in the mail</p>
+<p >We are absolutely thrilled that you have decided to give PerSoN a try.</p>
+<p >Please watch our <a style="color:orange;text-decoration: underline;-webkit-text-decoration-color: orange;text-decoration-color: orange;" href="https://www.youtube.com/watch?v=Ve1H9XoENo4" target="_blank">video</a> to learn more about PerSoN features.</p>
+<p >We are here to help!</p>
+<p >If run into any problems or have suggestion for us, please contact us at</p>
+<a style="color:darkblue; text-decoration: underline;-webkit-text-decoration-color: darkblue;text-decoration-color: darkblue;" href="mailto:Hello@personclinic.net" ><b>Hello@personclinic.net</b></a> <br/><br/><br/>
+<p >Take care of yourself.</p>
+<p >Best regards</p>
+<p >PerSoN team.</p>
+              <img width="80%" src="https://person-clinic.com/apps/PerSoN/planes.png" alt="">  
+      </div>
+  <%end%>
+ <div class="col-md-2" style="text-align:left"></div>
+</div>  
+</div>
+
+<footer></footer>
+</body>
+<style>
+p{
+font-size:150%
+}
+

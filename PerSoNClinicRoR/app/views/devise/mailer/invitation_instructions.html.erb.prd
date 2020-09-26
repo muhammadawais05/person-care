@@ -1,0 +1,11 @@
+<p>Hello there,</p>
+<p>You will need to download the PerSoN app from the link given below.</p>
+<p><a href="https://stage.person-clinic.com/apps/PerSoN/PerSoNApp.html">Download PerSoN App</a></p>
+
+<p>Once you have downloaded the app, use the following information to log in.</p>
+
+<p>Username: <%= @resource.email %></p>
+<p>Registration Id: <%= @token %></p>
+
+<p>Regards,</p>
+<p>PerSoN Team.</p>

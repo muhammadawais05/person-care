@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+<style>
+body {
+  font-family: Arial;
+  font-size: 17px;
+  padding: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.rowsss {
+  display: -ms-flexbox; /* IE10 */
+  display: flex;
+  -ms-flex-wrap: wrap; /* IE10 */
+  flex-wrap: wrap;
+  margin: 0 -16px;
+}
+
+.col-25 {
+  -ms-flex: 25%; /* IE10 */
+  flex: 25%;
+}
+
+.col-50 {
+  -ms-flex: 50%; /* IE10 */
+  flex: 50%;
+}
+
+.col-75 {
+  -ms-flex: 75%; /* IE10 */
+  flex: 75%;
+}
+
+.col-25,
+.col-50,
+.col-75 {
+  padding: 0 16px;
+}
+
+.container {
+  background-color: #f2f2f2;
+  padding: 5px 20px 15px 20px;
+  border: 1px solid lightgrey;
+  border-radius: 3px;
+}
+
+input[type=text],input[type=number],select {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+}
+
+
+label {
+  margin-bottom: 10px;
+  display: block;
+}
+
+.icon-container {
+  margin-bottom: 20px;
+  padding: 7px 0;
+  font-size: 24px;
+}
+
+.btn {
+  background-color: #4CAF50;
+  color: white;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+ /* width: 100%;*/
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.btn:hover {
+  background-color: #45a049;
+}
+
+a {
+  color: #2196F3;
+}
+
+hr {
+  border: 1px solid lightgrey;
+}
+
+span.price {
+  float: right;
+  color: grey;
+}
+
+/* Responsive layout - when the screen is less than 800px wide, make the two columns stack on top of each other instead of next to each other (also change the direction - make the "cart" column go on top) */
+@media (max-width: 800px) {
+  .row {
+    flex-direction: column-reverse;
+  }
+  .col-25 {
+    margin-bottom: 20px;
+  }
+}
+</style>
+</head>
+<body>
+<h2 style="text-align: center;">Payment Registration</h2>
+<div class="row">
+  <div class="col-75">
+    <div class="containers">
+       <%= form_for(User, as: @user, url: userdetails_update_user_path(@user) , :html => {:method => :post, remote:true}) do |f| %>
+           <%= f.hidden_field :userid, value:@user.id %>
+               <div class="row">
+		  <div class="col-25" style="text-align:right;">
+		   <!-- <label for="fname"><b>Accepted Cards</b></label>-->
+			    <div class="icon-container">
+			      <i class="fa fa-cc-visa" style="color:navy;"></i>
+			      <i class="fa fa-cc-amex" style="color:blue;"></i>
+			      <i class="fa fa-cc-mastercard" style="color:red;"></i>
+			      <i class="fa fa-cc-discover" style="color:orange;"></i>
+			    </div>
+                     </div>
+                 </div>
+              <div class="row">
+		    <div class="form-group">
+			<%= f.label "Name on card *", class: "col-sm-3 control-label" %>
+			<div class="col-sm-6">
+				<%= f.text_field :credit_card_name%>
+				<div id="credit_card_name_error" class="error_div"></div>
+			</div>
+		      </div>
+              </div>
+             <div class="row"> 
+                   <%   @doctors = User.where(id: @user.healthcoach_user_id).first  %>
+		      <div class="form-group">
+			<%= f.label 'Doctor Name ', class: "col-sm-3 control-label" %>
+			   <div class="col-sm-6">
+
+                                <%= f.collection_select :healthcoach_user_id, User.where("is_admin = ? AND id != ?", 'true',1).order('screen_name asc') , :id, :screen_name %>
+		           </div>
+		       </div>
+              </div>
+              <div class="row"> 
+		      <div class="form-group">
+			<%= f.label 'Select credit card *', class: "col-sm-3 control-label" %>
+			   <div class="col-sm-6">
+		                <%= f.collection_select :credit_card_type, CreditcardType.all, :card_name, :card_name %>
+		           </div>
+		       </div>
+              </div>
+              <div class="row">
+                 <div class="form-group">
+		    <%= f.label 'Credit Card Number *', class: "col-sm-3 control-label" %>
+			    <div class="col-sm-4">
+		                  <%= f.text_field :credit_card_number  , :maxlength=>"16" %>
+		            </div>
+                      <%= f.label 'CVV *', class: "col-sm-2 control-label" %>
+			    <div class="col-sm-3">
+		                  <%= f.number_field :cvv  , :maxlength=>"3" %>
+		            </div>
+	          </div>
+              </div>
+
+               <div class="row">
+		         <div class="form-group">
+			    <%= f.label 'Exp Month *', class: "col-sm-3 control-label" %>
+				    <div class="col-sm-4">
+				            <%= select_month(Date.today, {:prompt => "month",use_short_month: true, prefix: 'select'},{:field_name => 'expmonth', :id => 'expmonth'}) %>
+				     </div>
+		              <%= f.label 'Exp Year *', class: "col-sm-2 control-label" %>
+				    <div class="col-sm-3">
+				           <%= select_year(Date.today, {:prompt => "Year",:start_year => DateTime.now.year,:end_year => DateTime.now.year + 10, prefix: 'select'},{:field_name => 'expyear', :id => 'expyear'}) %>
+				    </div>
+			  </div>
+               </div>
+	       <div class="row" style="text-align: center;">
+		     <input type="submit"  value="Register" class="btn" id="register"  >
+               </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+</body>
+ <!-- <script src="/public/javascripts/creditcard.js" type="text/javascript" /> -->
+<script type="text/javascript">
+    $('#register').click(function () {
+                          var ccErrorNo = 0;
+			var ccErrors = new Array ()
+
+			ccErrors [0] = "Unknown card type";
+			ccErrors [1] = "No card number provided";
+			ccErrors [2] = "Credit card number is in invalid format";
+			ccErrors [3] = "Credit card number is invalid";
+			ccErrors [4] = "Credit card number has an inappropriate number of digits";
+			ccErrors [5] = "Warning! This credit card number is associated with a scam attempt";
+                var access_token = getUrlParameter('action');
+	        $(".loader").show();
+			var card_name =$('#user_credit_card_name').val();
+			var card_number =$('#user_credit_card_number').val();
+		    var card_type = $('#user_credit_card_type').val();
+			var expmonth = $('#expmonth').val(); 
+			var expyear = $('#expyear').val();
+			var cvv = $('#user_cvv').val();
+			var currentTime = new Date()// returns the month (from 0 to 11)
+            var month = currentTime.getMonth() + 1;
+			var year = currentTime.getFullYear();
+		
+			if (card_name == '' ){ alert("Please Enter name of Card");return false;  }
+			else if (card_type == '' ){ alert("Please Select Type of Card");return false;  }
+			else if (card_number == '' ){ alert("Please Enter Card Number");return false;  }
+			else if (expmonth  == '' ){ alert("Please Enter Expired Month");return false;  }
+			else if (expyear == '' ){ alert("Please Enter Expired Year");return false; }
+			else if (cvv == '' || cvv.length != '3' || $.isNumeric( $('#user_cvv').val()) == false ){ 
+alert("Please Enter correct CVV Number");return false; }
+			else if ( month > expmonth && expyear <= year){ alert("You Card Expired");return false; }
+			else if ( month < expmonth && expyear < year){ alert("You Card Expired");return false; }
+		    else if (checkCreditCard (card_number,card_type)) {
+		           return true;
+			   //alert("Credit card has a valid format");
+		    } 
+		    else {alert (ccErrors[ccErrorNo]);return false;};
+              function getUrlParameter(name) {
+                 name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+                 var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+                 var results = regex.exec(location.search);
+                 return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+             };
+
+   
+
+function checkCreditCard (cardnumber, cardname) {
+     
+  // Array to hold the permitted card characteristics
+  var cards = new Array();
+
+  // Define the cards we support. You may add addtional card types as follows.
+  
+  //  Name:         As in the selection box of the form - must be same as user's
+  //  Length:       List of possible valid lengths of the card number for the card
+  //  prefixes:     List of possible prefixes for the card
+  //  checkdigit:   Boolean to say whether there is a check digit
+  
+  cards [0] = {name: "Visa", 
+               length: "13,16", 
+               prefixes: "4",
+               checkdigit: true};
+  cards [1] = {name: "MasterCard", 
+               length: "16", 
+               prefixes: "51,52,53,54,55",
+               checkdigit: true};
+  cards [2] = {name: "DinersClub", 
+               length: "14,16", 
+               prefixes: "36,38,54,55",
+               checkdigit: true};
+  cards [3] = {name: "CarteBlanche", 
+               length: "14", 
+               prefixes: "300,301,302,303,304,305",
+               checkdigit: true};
+  cards [4] = {name: "AmEx", 
+               length: "15", 
+               prefixes: "34,37",
+               checkdigit: true};
+  cards [5] = {name: "Discover", 
+               length: "16", 
+               prefixes: "6011,622,64,65",
+               checkdigit: true};
+  cards [6] = {name: "JCB", 
+               length: "16", 
+               prefixes: "35",
+               checkdigit: true};
+  cards [7] = {name: "enRoute", 
+               length: "15", 
+               prefixes: "2014,2149",
+               checkdigit: true};
+  cards [8] = {name: "Solo", 
+               length: "16,18,19", 
+               prefixes: "6334,6767",
+               checkdigit: true};
+  cards [9] = {name: "Switch", 
+               length: "16,18,19", 
+               prefixes: "4903,4905,4911,4936,564182,633110,6333,6759",
+               checkdigit: true};
+  cards [10] = {name: "Maestro", 
+               length: "12,13,14,15,16,18,19", 
+               prefixes: "5018,5020,5038,6304,6759,6761,6762,6763",
+               checkdigit: true};
+  cards [11] = {name: "VisaElectron", 
+               length: "16", 
+               prefixes: "4026,417500,4508,4844,4913,4917",
+               checkdigit: true};
+  cards [12] = {name: "LaserCard", 
+               length: "16,17,18,19", 
+               prefixes: "6304,6706,6771,6709",
+               checkdigit: true};
+               
+  // Establish card type
+  var cardType = -1;
+  for (var i=0; i<cards.length; i++) {
+
+    // See if it is this card (ignoring the case of the string)
+    if (cardname.toLowerCase () == cards[i].name.toLowerCase()) {
+      cardType = i;
+      break;
+    }
+  }
+  
+  // If card type not found, report an error
+  if (cardType == -1) {
+     ccErrorNo = 0;
+     return false; 
+  }
+   
+  // Ensure that the user has provided a credit card number
+  if (cardnumber.length == 0)  {
+     ccErrorNo = 1;
+     return false; 
+  }
+    
+  // Now remove any spaces from the credit card number
+  cardnumber = cardnumber.replace (/\s/g, "");
+  
+  // Check that the number is numeric
+  var cardNo = cardnumber
+  var cardexp = /^[0-9]{13,19}$/;
+  if (!cardexp.exec(cardNo))  {
+     ccErrorNo = 2;
+     return false; 
+  }
+       
+  // Now check the modulus 10 check digit - if required
+  if (cards[cardType].checkdigit) {
+    var checksum = 0;                                  // running checksum total
+    var mychar = "";                                   // next char to process
+    var j = 1;                                         // takes value of 1 or 2
+  
+    // Process each digit one by one starting at the right
+    var calc;
+    for (i = cardNo.length - 1; i >= 0; i--) {
+    
+      // Extract the next digit and multiply by 1 or 2 on alternative digits.
+      calc = Number(cardNo.charAt(i)) * j;
+    
+      // If the result is in two digits add 1 to the checksum total
+      if (calc > 9) {
+        checksum = checksum + 1;
+        calc = calc - 10;
+      }
+    
+      // Add the units element to the checksum total
+      checksum = checksum + calc;
+    
+      // Switch the value of j
+      if (j ==1) {j = 2} else {j = 1};
+    } 
+  
+    // All done - if checksum is divisible by 10, it is a valid modulus 10.
+    // If not, report an error.
+    if (checksum % 10 != 0)  {
+     ccErrorNo = 3;
+     return false; 
+    }
+  }  
+  
+  // Check it's not a spam number
+  if (cardNo == '5490997771092064') { 
+    ccErrorNo = 5;
+    return false; 
+  }
+
+  // The following are the card-specific checks we undertake.
+  var LengthValid = false;
+  var PrefixValid = false; 
+  var undefined; 
+
+  // We use these for holding the valid lengths and prefixes of a card type
+  var prefix = new Array ();
+  var lengths = new Array ();
+    
+  // Load an array with the valid prefixes for this card
+  prefix = cards[cardType].prefixes.split(",");
+      
+  // Now see if any of them match what we have in the card number
+  for (i=0; i<prefix.length; i++) {
+    var exp = new RegExp ("^" + prefix[i]);
+    if (exp.test (cardNo)) PrefixValid = true;
+  }
+      
+  // If it isn't a valid prefix there's no point at looking at the length
+  if (!PrefixValid) {
+     ccErrorNo = 3;
+     return false; 
+  }
+    
+  // See if the length is valid for this card
+  lengths = cards[cardType].length.split(",");
+  for (j=0; j<lengths.length; j++) {
+    if (cardNo.length == lengths[j]) LengthValid = true;
+  }
+  
+  // See if all is OK by seeing if the length was valid. We only check the length if all else was 
+  // hunky dory.
+  if (!LengthValid) {
+     ccErrorNo = 4;
+     return false; 
+  };   
+  
+  // The credit card is in the required format.
+  return true;
+};
+
+/*================================================================================================*/
+	});
+
+
+
+
+</script>
+</html>

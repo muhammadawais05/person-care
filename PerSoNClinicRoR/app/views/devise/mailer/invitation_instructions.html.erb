@@ -1,0 +1,22 @@
+<img src="https://stage.person-clinic.com/apps/PerSoN/person_logo.png" />
+<% @user = User.where("id = ?",@resource.healthcoach_user_id).first %>
+<p><b>Hello there,</b></p>
+<br>
+<p><%= @user.screen_name %> has invited you to join PerSoN Clinic network. This will enable the “ Health Coach” to communicate with you in your private wall and you can ask question via your private wall. By accepting the health coach invitation, you give access to your health coach to view all your entries within PerSoN Clinic app, including Wall, Pain and Symptom, Daily Journal, Smoking ,Depression and Weight health modules. This will help your health coach to remotely monitor your progress and better answer any question you may have.</p>
+<br>
+<p>Please click on the appropriate icon below to download the PerSoN Clinic app for Apple or Android and register using your User Name: <%= @resource.email %>
+</p>
+<br>
+<a style="margin-left: 10%;" href="https://itunes.apple.com/us/app/personclinic/id1019512489?ls=1&mt=8" target="_blank">
+<img src="https://stage.person-clinic.com/apps/PerSoN/appstore.png" /></a>
+<a style="margin-left: 10%;" href="https://play.google.com/store/apps/details?id=net.tdi.PerSoNClinic" target="_blank">
+<img src="https://stage.person-clinic.com/apps/PerSoN/playstore.png" /></a>
+<br>
+<p>If you are not interested in accepting this invitation, please ignore this email.</p>
+<p>An account will not be created for you unless you use the link above to access the app PerSoN Clinic  and register yourself.</p>
+<br>
+<br>
+<p>Sincerely Yours,</p>
+<p>The PerSoN Team.</p>
+<p >Helping Patient, Caregiver, Doctors and Researchers for Better Outcome</p>
+<p ><a  href="https://stage.person-clinic.com/"><b>PerSoN</b></a></p>

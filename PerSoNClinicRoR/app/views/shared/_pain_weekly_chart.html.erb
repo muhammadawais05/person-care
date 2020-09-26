@@ -1,0 +1,346 @@
+
+<% pain_name = [] %>
+<% pain_time = [] %>
+<% pain_level = [] %>
+<% scheduling_date = [] %>
+<% scheduling_time = [] %>
+<% pain_locations = [] %>
+<% pain_date_levels = [] %>
+
+<% end_dates = Time.now.in_time_zone(current_user.time_zone).to_date %>
+<% start_dates = end_dates - 10.days %>
+<% start_dates1= start_dates.strftime("%Y-%m-%d") %>	
+<% end_dates1= end_dates.strftime("%Y-%m-%d") %>
+<% if(current_user.is_superadmin == false) %> 	
+<% @daypains =  Pain.where("user_id= ?   AND healthcoach_indicator=? AND  status = ? AND to_char(DATE(scheduling_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",@user.id,1,'active',start_dates1,end_dates1).order("scheduling_date DESC,scheduling_time DESC") %>
+
+<% @day_pains =  Pain.where("user_id= ?   AND healthcoach_indicator=? AND  status = ? AND to_char(DATE(scheduling_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",@user.id,1,'active',start_dates1,end_dates1).order("location ASC") %>
+<% else %>
+<% @daypains =  Pain.where("user_id= ?  AND healthcoach_indicator=? AND  status = ? AND to_char(DATE(scheduling_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",@user.id,1,'active',start_dates1,end_dates1).order("scheduling_date DESC,scheduling_time DESC") %>
+
+<% @day_pains =  Pain.where("user_id= ?  AND healthcoach_indicator=? AND  status = ? AND to_char(DATE(scheduling_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",@user.id,1,'active',start_dates1,end_dates1).order("location ASC") %>
+
+<%end %>
+
+<%  puts start_dates %>
+<%  if @daypains.blank? %>
+
+<% else %>
+<div id="container" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
+<% @daypains.each do |pain| %>
+    <% pain_date_time =  (pain.scheduling_date.to_s + "T"+ pain.scheduling_time.to_s)+ "Z" %> 
+    <% pain_date_levels << [pain_date_time,pain.pain_level.to_i,pain.location]  %>  
+    <% pain_level << pain.pain_level.to_i %> 
+    <% scheduling_date <<  pain.scheduling_date.to_s %>
+    <% scheduling_time <<  pain.scheduling_time.split(",").map { |scheduling_time| scheduling_time.to_s} %>
+    <% pain_name <<  pain.name.gsub("~",",").to_s  %>
+    <% pain_locations <<  pain.location.to_s  %>
+<% end %>
+<% end %>
+
+
+
+<script type="text/javascript">
+
+yourData = <%= pain_date_levels.inspect.html_safe %>;
+
+
+var myJSON = JSON.stringify(yourData);
+//alert(myJSON);
+var formattedData = []; // will be an array of arrays
+var series = [];
+var series_data = '';
+var arr = [];
+var name_array = [];
+var x_array = [];
+var y_array = [];
+var arra = [];
+var result = [];
+
+
+for(var i = 0; i < yourData.length; i++){
+//var date = new Date(yourData[i].x);
+var date = new Date(yourData[i][0]);
+var year = date.getFullYear();
+var month = date.getMonth();
+var day = date.getDate();
+var hours = date.getHours();
+var minutes = date.getMinutes();
+var seconds = date.getSeconds();
+//console.log(new Date(Date.UTC(year, month, day, hours, minutes, seconds)));
+formattedData.push([ new Date(year, month, day, hours, minutes, seconds).getTime(), parseInt(yourData[i][1])]);
+x= new Date(year, month, day, hours, minutes, seconds).getTime();
+y = parseInt(yourData[i][1]);
+name = yourData[i][2];
+//arr.push({x: x, y: y,name: name})
+//Array.prototype.push.apply(array1, array2);
+name_array.push(name);
+x_array.push(x);
+y_array.push(y);
+arr.push({name:name, data:[{x:x, y:y}]});
+ }
+
+var i, j, n;
+var x,y,z;
+var result1 = [];
+var final_data = '';
+n = name_array.length;
+for (i=0; i < n  ; i++) {                        // outer loop uses each item i at 0 through n
+         name  = name_array[i];
+		 x    = x_array[i];
+		 y    = y_array[i];
+         data1 =  '['+ x +','+ y +']';
+		 var data = '';
+		 var k = 0;
+		for (j=i+1; j < n ; j++) { 
+		      // inner loop only compares items j at i+1 to n
+			if (name_array[i] == name_array[j])
+			 {
+			 name  = name_array[i];
+			 x    =  x_array[j];
+			 y    =  y_array[j];
+			 k = k + 1;
+			 if (data == '')  { data = data1 +',['+ x +','+ y +']'; }
+			else      {  data =  data+','+ '['+ x +','+ y +']'; }
+			//alert(k);
+            }
+		 }	
+		 if (data == '')
+		 {
+		 name  =  name_array[i];
+		 data = data1;
+		 }
+		 else{i = i + k;}
+		 if ( i == n- 1)
+		 {data ='{ "name": "' + name + '" , "data": ['+data+']}'; }else { data ='{ "name": "' + name + '" , "data": ['+data+']},';}
+		final_data +=  data ;
+		}
+	var final_datas = '[ ' + final_data + ' ]';
+
+
+var i = 0 ;
+//Highcharts.chart('container', {
+$('#container').highcharts({
+
+   chart: {
+        type: 'line'
+    },
+
+   title: {
+        text: '10 days Report'
+    },
+   subtitle: {
+            text: '* Pain Date Vs PainLevel',
+            //floating: true,
+            align: 'right',
+            verticalAlign: 'bottom',
+            y: 15
+        },
+    xAxis: {
+       // categories: <%= scheduling_date.inspect.html_safe %>
+          type: 'datetime',
+            dateTimeLabelFormats: {
+                day: '%e %b',
+                month: '%e. %b',
+                 year: '%b' 
+                 },
+                  
+         startOnTick: true,
+        endOnTick: true
+    },
+    
+  yAxis: {
+            title: {
+                text: 'Pain Levels'
+            },
+            labels: {
+                formatter: function () {
+                    return this.value;
+                }
+            }
+        },  
+
+
+ tooltip: {
+            shared: false,
+            formatter: function() {
+                var serie = this.series;
+                var index = this.series.data.indexOf(this.point);
+                var s = '<span style="color:' + serie.color + '">Pain Date</span>: <b>' + (new Date(this.x)).toUTCString().slice(0,16)
+ + '</b><br>';
+		 s += '<span style="color:' + serie.color + '">Pain Time</span>: <b>' + (new Date(this.x)).toUTCString().slice(17,25) + '</b><br/>';
+
+                s += '<span style="color:' + serie.color + '">Pain Level</span>: <b>' + this.y + '</b><br/>';
+                s += '<span style="color:' + serie.color + '">Pain Location</span>: <b>' + serie.name + '</b><br/>';
+
+                //var s = '<span style="color:' + serie.color + '">Pain Date</span>: <b>' + this.x + '</b><br>';
+                //s += '<span style="color:' + serie.color + '">Pain value</span>: <b>' + this.y + '</b><br/>';
+                //$.each(serie.options.composition, function(name, value) {
+                //   s += '<b>' + name + ':</b> ' + value[index] + '<br>';
+                //});
+                return s;
+            }
+        },
+
+
+    plotOptions: {
+        line: {
+            dataLabels: {
+                enabled: true
+            },
+            enableMouseTracking: true
+        }
+    },
+    credits: {
+            enabled: false
+        },
+   
+   series: JSON.parse(final_datas),
+   chart: {
+            "type": "scatter"
+        }
+     
+       
+
+       
+});
+
+</script>
+
+<% if @daypains.blank? %>
+	<br>
+	<div class="alert alert-norecord" role="alert">
+      <strong>There is no Report available.</strong>
+	</div>
+<% else %>
+
+	<div class="row" style="height: 500px; overflow: auto;">
+		<div class="col-md-12">
+			<table class="table table-bordered" id= "test">
+		      <caption>Pain Details</caption>
+		      <thead>
+		        <tr>
+		          <th>Pain Date</th>
+                          <th>Pain Time</th>   
+                          <th>Pain Level</th>                        		         
+		          <th>Pain Location</th>
+                          <th>Pain Type</th> 
+		          <th>Symptoms</th>
+                          <th>Description</th>
+                          <th>City</th> 
+                          <th>Weather</th> 
+                          <th>Min Temp</th>  
+                          <th>Max Temp</th>  		           
+		        </tr>
+		      </thead>
+		      <tbody>
+                       <% @daypains.each do |pain| %>
+                         <% @answerlists = PainsymptomQuestion.joins(:painsymptom_answers).select("painsymptom_answers.id, painsymptom_answers.painsymptom_question_id, painsymptom_answers.pains_id, painsymptom_answers.answer, painsymptom_answers.painsymptom_id,painsymptom_questions.question,painsymptom_questions.question_type,painsymptom_questions.symptom_term").where("painsymptom_answers.painsymptom_id = painsymptom_questions.question_type AND painsymptom_answers.painsymptom_question_id = painsymptom_questions.id AND (painsymptom_answers.other_symptoms is null  OR  painsymptom_answers.other_symptoms = '') AND  painsymptom_answers.status = 'active' AND painsymptom_answers.pains_id = ?",pain.id).order("painsymptom_questions.id ASC")  %>
+		        <tr>
+		          <td><%= pain.scheduling_date.strftime("%m/%d/%Y") unless pain.scheduling_date.blank? %></td>
+                          <td><%= pain.scheduling_time  %></td>
+                          <td><%= pain.pain_level.to_s  %></td>   
+                          <td><%= pain.location %></td> 
+		          <td><%= pain.pain_type.gsub("~",", ").to_s unless pain.pain_type.blank?%></td>  
+		          <td><%= pain.pain_symptoms.gsub("~",",").to_s %>&nbsp;&nbsp;&nbsp;<% if @answerlists.length  > 0 %> <i class="fa fa-arrow-down" onclick="open_symptoms(<%= pain.id %>);" id="image_<%= pain.id %>" aria-hidden="true"></i><% end %></td>
+                          <td><%= pain.description %></td>
+                          <td><%= pain.city %></td>
+                          <td><%= pain.climate_name %></td>
+                          <td><%= pain.min_temperature %> &#8457;</td>
+                          <td><%= pain.max_temperature %> &#8457;</td>       		         
+		        </tr>
+                          <% sym_id = '' %>
+                         <% @answerlists.each do |ans| %>  
+                             <% if sym_id != ans.painsymptom_id %>
+                             <% sym = PainsSymptom.where("id  = ?",ans.painsymptom_id).first  %>
+                             <tr   rowspan="2" class="symptoms_<%= pain.id %>"style="display:none;"><td><b>Symptoms:</b></td> <td colspan ="10"><b><%= sym.symptoms.to_s %></b></td></tr>
+                             <% end %> 
+                            <tr rowspan="2" class="question_<%= pain.id %>" style="display:none;"><td colspan="11"><b>Ques:&nbsp;&nbsp;</b><%= ans.question.to_s %><br><b>Ans&nbsp;:&nbsp;&nbsp;</b><%= ans.answer.to_s %></td></tr>
+                               <!-- <tr rowspan="2"  class="answer_<%= pain.id %>" style="display:none;"><td><b>Answer:</b> </td> <td colspan ="11"><%= ans.answer.to_s %></td></tr> -->
+                           <% sym_id = ans.painsymptom_id %>
+			  <% end %>
+                          <% @other_sym =  PainsymptomAnswer.where("pains_id = ? AND other_symptoms is not null",pain.id) %> 
+                          <% @other_sym.each do |oth_sym| %>  
+                             <tr   rowspan="2" class="symptoms_<%= pain.id %>"style="display:none;"><td><b>Symptoms:</b></td> <td colspan ="10"><b><%= oth_sym.other_symptoms.to_s %></b></td></tr>
+                            <tr rowspan="2" class="question_<%= pain.id %>" style="display:none;"><td colspan="11"><b>Ques:&nbsp;&nbsp;</b>what was the SEVERITY of this symptom at its WORST?<br><b>Ans&nbsp;:&nbsp;&nbsp;</b><%= oth_sym.answer.to_s %></td></tr>
+                           <% end %> 
+                      <% end %> 
+		      </tbody>
+		    </table>
+		</div>
+	</div>
+<% end %>
+ 
+
+<script type = "text/javascript">
+
+function open_symptoms(data){
+
+if(document.getElementsByClassName("symptoms_"+data)[0].style.display == "none")
+{
+document.getElementById("image_"+data).classList.remove('fa-arrow-down');
+document.getElementById("image_"+data).classList.add('fa-arrow-up');
+var elements = document.getElementsByClassName("symptoms_"+data);
+for(var i=0; i<elements.length; i++) {
+       elements[i].removeAttribute("style");
+}
+var elements = document.getElementsByClassName("question_"+data);
+for(var i=0; i<elements.length; i++) {
+     elements[i].removeAttribute("style");
+}
+}
+else
+{
+document.getElementById("image_"+data).classList.remove('fa-arrow-up');
+document.getElementById("image_"+data).classList.add('fa-arrow-down');
+$(".symptoms_"+data).attr('style', 'display: none');
+$(".question_"+data).attr('style', 'display: none');
+}
+
+}
+
+
+function open_symptoms_old(data){
+
+if(document.getElementsByClassName("symptoms_"+data)[0].style.display == "none")
+{
+document.getElementById("image_"+data).classList.remove('fa-arrow-down');
+document.getElementById("image_"+data).classList.add('fa-arrow-up');
+//document.getElementById("tr_open_"+data).style.display='block';
+var elements = document.getElementsByClassName("symptoms_"+data);
+for(var i=0; i<elements.length; i++) { 
+  //elements[i].style.display='block';
+     elements[i].style='';
+}
+var elements = document.getElementsByClassName("question_"+data);
+for(var i=0; i<elements.length; i++) { 
+  elements[i].style='';
+}
+//var elements = document.getElementsByClassName("answer_"+data);
+//for(var i=0; i<elements.length; i++) { 
+//  elements[i].style='';
+//}
+}
+else
+{
+document.getElementById("image_"+data).classList.remove('fa-arrow-up');
+document.getElementById("image_"+data).classList.add('fa-arrow-down');
+//document.getElementById("tr_open_"+data).style.display='none';
+var elements = document.getElementsByClassName("symptoms_"+data);
+for(var i=0; i<elements.length; i++) { 
+  //elements[i].style.display='none';
+   elements[i].style='display:none';
+}
+var elements = document.getElementsByClassName("question_"+data);
+for(var i=0; i<elements.length; i++) { 
+  elements[i].style='display:none';
+}
+///var elements = document.getElementsByClassName("answer_"+data);
+//for(var i=0; i<elements.length; i++) { 
+ // elements[i].style='display:none';
+//}
+}
+
+}
+
+</script>

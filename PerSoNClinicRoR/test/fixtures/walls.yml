@@ -1,0 +1,19 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  parent_id: 1
+  from_user_id: 1
+  circle_id: 1
+  content: MyText
+  location: MyString
+  shared_with: MyString
+  threat_id: 1
+
+two:
+  parent_id: 1
+  from_user_id: 1
+  circle_id: 1
+  content: MyText
+  location: MyString
+  shared_with: MyString
+  threat_id: 1

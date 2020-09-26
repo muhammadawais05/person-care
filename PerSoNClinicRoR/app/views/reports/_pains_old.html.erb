@@ -1,0 +1,41 @@
+<% if @pains.blank? %>
+	<br>
+	<div class="alert alert-norecord" role="alert">
+      <strong>There is no Report available.</strong>
+	</div>
+<% else %>
+
+	<div class="row">
+		<div class="col-md-12">
+			<table class="table table-bordered" id= "test">
+		      <caption>Pain Details</caption>
+		      <thead>
+		        <tr>
+		          <th>Pain Date</th>
+                          <th>pain Type</th>
+		          <th>Pain Name</th>
+		          <th>Pain Location</th>
+		          <th>pain Symptoms</th>
+		          <th>pain Status</th>
+		        </tr>
+		      </thead>
+		      <tbody>
+                       <% @pains.each do |pain| %>
+		        <tr>
+		          <td><%= pain.scheduling_date.strftime("%m/%d/%Y") unless pain.scheduling_date.blank? %></td>
+		          <td><%= pain.pain_type.gsub("~",",").to_s %></td>
+                          <td><%= pain.name.gsub("~",",").to_s %></td>
+		          <td><%= pain.location %></td>
+		          <td><%= pain.pain_symptoms.gsub("~",",").to_s %></td>
+		          <td><%= pain.status %></td>
+		        </tr>
+                      <% end %> 
+		      </tbody>
+		    </table>
+		</div>
+	</div>
+
+<% end %>
+
+
+

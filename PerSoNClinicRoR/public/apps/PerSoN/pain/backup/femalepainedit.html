@@ -1,0 +1,2580 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="https://www.w3.org/1999/xhtml">
+<head>
+    <title>Female Pain Edit</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/swiper.min.css" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.0.0-alpha.6/css/bootstrap.css"
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.10.3/themes/smoothness/jquery-ui.css" />
+<script src="https://code.jquery.com/jquery-1.9.1.js"></script>
+<script src="https://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
+<script src="https://cdn.jsdelivr.net/timepicker.js/latest/timepicker.min.js"></script>
+<link href="https://cdn.jsdelivr.net/timepicker.js/latest/timepicker.min.css" rel="stylesheet"/>
+
+  <script async src="//jsfiddle.net/6zqFq/305/embed/"></script>
+     <link rel="stylesheet" href="css/accordion.css" />
+  <style>
+      #slider label {
+          position: absolute;
+          width: 20px;
+          margin-left: -10px;
+          text-align: center;
+          margin-top: 20px;
+          color: #fff;
+      }
+
+      /* below is not necessary, just for style */
+      #slider {
+          width: 50%;
+          margin: 2em auto;
+          color: blue;
+      }
+  </style>
+  
+<style>
+     .modal-footer{
+        align-self: center;
+margin-top: -13px;
+margin-bottom: -13px;
+    }
+     table, th, td {border: 1px solid black;}
+textarea { vertical-align: top; }
+    /* Popup container - can be anything you want */
+    .popup {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+    }
+
+        /* The actual popup */
+        .popup .popuptext {
+            visibility: hidden;
+            width: 160px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px 0;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -80px;
+        }
+
+            /* Popup arrow */
+            .popup .popuptext::after {
+                content: "";
+                position: absolute;
+                top: 100%;
+                left: 50%;
+                margin-left: -5px;
+                border-width: 5px;
+                border-style: solid;
+                border-color: #555 transparent transparent transparent;
+            }
+
+        /* Toggle this class - hide and show the popup */
+        .popup .show {
+            visibility: visible;
+            -webkit-animation: fadeIn 1s;
+            animation: fadeIn 1s;
+        }
+
+    /* Add animation (fade in the popup) */
+    @-webkit-keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+    /*ol {
+        margin-bottom:-8px;
+    }*/
+
+    
+/*-------------------------------------attributes-------------------------------------*/
+
+  input[type="radio"]
+{
+    width:auto;
+    margin-left:25px;
+    margin: 0 10px 0 10px;
+}
+
+   .modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    /*padding-top: 100px;*/ /* Location of the box */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgb(0,0,0); /* Fallback color */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+/* Modal Content */
+.modal-content {
+    position: relative;
+    background-color: #fefefe;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #888;
+    width: 90%;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+    -webkit-animation-name: animatetop;
+    -webkit-animation-duration: 0.4s;
+    animation-name: animatetop;
+    animation-duration: 0.4s
+}
+
+.button {
+     -webkit-align-self: center;
+    background-color:gray;
+    border: none;
+    color: white;
+    padding: 10px 32px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius:6%;
+}
+
+
+/*-------------------------------------attributes-ends-------------------------------------*/
+
+
+</style>
+
+<script type="text/javascript">
+    //$( document ).ready(function() {
+
+    function sliders() {
+        $("#slider").slider({
+            value: 4,
+            min: 0,
+            max: 9,
+            step: 1
+        })
+.each(function () {
+
+    //
+    // Add labels to slider whose values 
+    // are specified by min, max and whose
+    // step is set to 1
+    //
+
+    // Get the options for this slider
+    var opt = $(this).data().uiSlider.options;
+
+    // Get the number of possible values
+    var vals = opt.max - opt.min;
+
+    // Space out values
+    for (var i = 0; i <= vals; i++) {
+        var el = $('<label style="padding: 1px;background-color: #5454d0;border: 1px solid #5454d0;color: #ffffff;text-decoration:none;border-radius: 10px;font-weight: bold;">' + (i) + '</label>').css('left', (i / vals * 100) + '%');
+        //var el = $('<label>'+(i)+'</label>').css('left',(i));
+        $("#slider").append(el);
+
+    }
+    //document.getElementsByClassName("ui-slider-handle ui-corner-all ui-state-default")[0].onclick= "getvalue();";
+});
+        document.getElementsByClassName("ui-slider-handle ui-corner-all ui-state-default")[0].style.left = 0;
+        $('.ui-slider-handle').css('z-index', 'auto');
+        //});
+    }
+
+  </script>
+
+      <script type="text/javascript">
+          $(window).load(function () {
+
+              window.localStorage.clear();
+              $(".loader").show();
+              $(".loader").fadeOut(2500);
+              //  var urlParams = new URLSearchParams(window.location.search);
+              //location_key = urlParams.get('location_key');
+              //alert(location_key);
+              //  alert(urlParams.has('post')); // true
+              //  alert(urlParams.get('post')); // "edit"
+              //  alert(urlParams.get('action')); // ["edit"]
+              var access_token = getUrlParameter('action');
+              var gender = getUrlParameter('gender');
+              var id = getUrlParameter('id');
+              var userid = getUrlParameter('userid');
+              var health_coach = getUrlParameter('health_coach');
+              var location_key = getUrlParameter('locationkey');
+              var lat_long = getUrlParameter('lat_long');
+              window.localStorage.setItem('lat_long', lat_long);
+              window.localStorage.setItem('userid', userid);
+              window.localStorage.setItem('access_token', access_token);
+              window.localStorage.setItem('health_coach', health_coach);
+              window.localStorage.setItem('location_key', location_key);
+              window.localStorage.setItem('select_sympt', "");
+              var pain_id = '?id=' + id;
+              var userid = window.localStorage.getItem('userid');
+              var health_coach = window.localStorage.getItem('health_coach');
+              var location_key = window.localStorage.getItem('location_key');
+              var health_coach = getUrlParameter('health_coach');
+           
+              $("#slider").slider({
+                  value: 4,
+                  min: 0,
+                  max: 9,
+                  step: 1
+              })
+    .each(function () {
+
+        // Get the options for this slider
+        var opt = $(this).data().uiSlider.options;
+
+        // Get the number of possible values
+        var vals = opt.max - opt.min;
+
+        // Space out values
+        for (var i = 0; i <= vals; i++) {
+            var el = $('<label style="padding: 1px;background-color: #5454d0;border: 1px solid #5454d0;color: #ffffff;text-decoration:none;border-radius: 10px;font-weight: bold;">' + (i) + '</label>').css('left', (i / vals * 100) + '%');
+            //var el = $('<label>'+(i)+'</label>').css('left',(i));
+            $("#slider").append(el);
+
+        }
+        //document.getElementsByClassName("ui-slider-handle ui-corner-all ui-state-default")[0].onclick= "getvalue();";
+    });
+              document.getElementsByClassName("ui-slider-handle ui-corner-all ui-state-default")[0].style.left = 0;
+              $('.ui-slider-handle').css('z-index', 'auto');
+
+              // alert(access_token+userid+health_coach);
+              //alert(gender);
+              //alert(id);
+              //if (gender == "Male") {
+
+              //    document.getElementById("back").src = "humanback.jpg";
+              //    document.getElementById("front").src = "humanfrond.jpg";
+              //} else if (gender == "Female") {
+              document.getElementById("back").src = "women_back.jpg";
+              document.getElementById("front").src = "women_front.jpg";
+              //}
+              function getUrlParameter(name) {
+                  name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+                  var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+                  var results = regex.exec(location.search);
+                  return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+              };
+               // var localUrl = "http://124.124.120.106:3000";
+              var locationUrl = "https://personclinic.elevationdirect.com";
+              //  var locationUrl = "http://124.124.120.106:3000";
+              var kPainname = "/api/v1/pain/pain_list/";
+              var kPainsymtoms = "/api/v1/pain/pain_symptoms/";
+              var kPaintype = "/api/v1/pain/pain_types/";
+              var kpainwidget = "/api/v1/pain/pains_widget";
+              var kpainforecast = "/api/v1/pain/weathers_forecast";
+              var kweatherlist = "/api/v1/pain/weather_list";
+              var kPainreports = "/api/v1/pain/pain_reports";
+              var kPainlist = "/api/v1/pain/userpain_list";
+              var kweatherforecast = "/api/v1/pain/weather_forecastlist";
+              var kgetpain = "/api/v1/pain/pain_detailsbyid";
+              var painedit = "/api/v1/pain/get_painsymptom_answer"
+
+              var now = new Date();
+              var year = now.getFullYear();
+              var month = now.getMonth() + 1;
+              var day = now.getDate();
+              var hour = now.getHours();
+              var minute = now.getMinutes();
+              var second = now.getSeconds();
+              var ampm = now.getHours() >= 12 ? 'PM' : 'AM';
+              if (month.toString().length == 1) {
+                  var month = '0' + month;
+              }
+              if (day.toString().length == 1) {
+                  var day = '0' + day;
+              }
+              if (hour.toString().length == 1) {
+                  var hour = '0' + hour;
+              }
+              if (minute.toString().length == 1) {
+                  var minute = '0' + minute;
+              }
+              if (second.toString().length == 1) {
+                  var second = '0' + second;
+              }
+              // var dateTime = day + '/' + month + '/' + year + ' ' + hour + ':' + minute + ':' + second + ampm;
+              var Times = hour + ':' + minute + ':' + second;
+              var date = year + '-' + month + '-' + day;
+             // $('#today_date').val(Times);
+              $('#dates').val(date);
+              // alert(dateTime);
+              var current_time = new Date().toLocaleTimeString();
+              var current_date = new Date().toLocaleDateString();
+            
+              $('#today_date').val(Times);
+              var timepicker = new TimePicker('today_date', {
+                  // lang: 'en',
+                  // theme: 'dark'
+                  dateFormat: 'HH:mm:ss'
+              });
+              timepicker.on('change', function (evt) {
+                  var hour = evt.hour;
+                  if (hour != undefined) {
+                                     if (hour.length == 1) {
+                                     hour = "0" + hour;
+                                  }
+                                   } else {
+                                    hour = now.getHours();
+                                   if (hour.length == 1) {
+                                     hour = "0" + hour;
+                              }
+                                }
+                 var seconds = now.getSeconds();
+                              if (seconds<10) {
+                                      seconds = "0" + seconds;
+                                 }
+                            var value = (hour || '00') + ':' + (evt.minute || '00') + ':' + seconds;
+                          evt.element.value = value;
+
+              });
+
+              sliders();
+
+              var typeUrl = locationUrl.concat(kPaintype);
+              var postRequest_data = ({ access_token: access_token });
+              $.ajax({
+                  type: "POST",
+                  url: typeUrl,
+                  Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                  dataType: "html",
+                  data: postRequest_data,
+                  //   ContentType: "text/Application; charset=utf-8",
+                  cache: false,                    // Use cache for better reponse times
+                  // jsonpCallback: "awxCallback",   // Prevent unique callback name for better reponse times
+                  success: paintypes,
+                  error: function (xmlhttprequest, textstatus, errorthrown) {
+                      alert('Please check your internet connection');
+                      //alert('reject your request...' + textstatus);
+                      //  alert('reject your request...' + xmlhttprequest.status);
+                      //  alert('reject your request...' + errorthrown);
+                      get_pains_all();
+                  }
+              });
+
+
+
+
+              
+             
+
+
+
+
+
+          });
+          // $('#painname').multiselect({
+          //    includeSelectAllOption: true
+          //});
+
+          function sliders() {
+              $("#slider").slider({
+                  value: 4,
+                  min: 0,
+                  max: 9,
+                  step: 1
+              })
+      .each(function () {
+
+          //
+          // Add labels to slider whose values 
+          // are specified by min, max and whose
+          // step is set to 1
+          //
+
+          // Get the options for this slider
+          var opt = $(this).data().uiSlider.options;
+
+          // Get the number of possible values
+          var vals = opt.max - opt.min;
+
+          // Space out values
+          for (var i = 0; i <= vals; i++) {
+              var el = $('<label style="padding: 1px;background-color: #5454d0;border: 1px solid #5454d0;color: #ffffff;text-decoration:none;border-radius: 10px;font-weight: bold;">' + (i) + '</label>').css('left', (i / vals * 100) + '%');
+              //var el = $('<label>'+(i)+'</label>').css('left',(i));
+              $("#slider").append(el);
+
+          }
+          //document.getElementsByClassName("ui-slider-handle ui-corner-all ui-state-default")[0].onclick= "getvalue();";
+      });
+              document.getElementsByClassName("ui-slider-handle ui-corner-all ui-state-default")[0].style.left = 0;
+              $('.ui-slider-handle').css('z-index', 'auto');
+              //});
+          }
+
+          function getvalue() {
+              // var x = document.getElementById("pain_level").value;
+              //            document.getElementById("painlevelvalue").value = x;
+              var number = document.getElementsByClassName("ui-slider-handle ui-corner-all ui-state-default")[0].style.left;
+              $('.ui-slider-handle').css('z-index', 'auto');
+              var one = String(number).charAt(0);
+              var one_as_number = Number(one);
+              //var x = document.getElementById("pain_level").value;
+              if (number != '100%') {
+                  document.getElementById("painlevelvalue").value = one_as_number;
+              }
+              else {
+                  document.getElementById("painlevelvalue").value = 9;
+              }
+          }
+
+
+          function pains_name() {
+
+              var myElem = document.getElementById('painname');
+              if (myElem === null) var painname = ''; else var painname = document.getElementById("painname").value
+
+              var myElem = document.getElementById('painsymptoms');
+              if (myElem === null) var painsymptoms = ''; else var painsymptoms = document.getElementById("painsymptoms").value;
+
+              var myElem = document.getElementById('paintype');
+              if (myElem === null) var paintype = ''; else var paintype = document.getElementById("paintype").value;
+
+              //var painsymptoms  = document.getElementById("painsymptoms").value;
+              //var paintype = document.getElementById("paintype").value;
+              //if (painname.indexOf('Other') !== -1) {
+
+              //    document.getElementById("text112").style.display = 'block';
+
+              //}
+              //else {
+              //    //alert(document.getElementById("painname").value);
+              //    document.getElementById("text112").style.display = 'none';
+              //}
+
+
+              //if ( painsymptoms.indexOf('Other') !== -1 ) {
+              //    document.getElementById("text111").style.display = 'block';
+              //}
+              //else {
+              //    document.getElementById("text111").style.display = 'none';
+              //}
+
+
+              if (paintype.indexOf('Other') !== -1) {
+                  document.getElementById("text113").style.display = 'block';
+              }
+              else {
+                  document.getElementById("text113").style.display = 'none';
+              }
+          }
+
+          function painname(data) {
+              //alert("success");
+              // alert(data);
+              var myDiv = document.getElementById("painname_div");
+              var selectList = document.createElement("select");
+              selectList.setAttribute("id", "painname");
+              selectList.setAttribute("class", "form-control");
+              selectList.setAttribute("style", "background-color:#5454d0;color:white");
+              selectList.setAttribute("onChange", "pains_name();");
+              //selectList.setAttribute("size", "6"); 
+              selectList.setAttribute("multiple", "multiple");
+              myDiv.appendChild(selectList);
+
+              var selet = document.getElementById("pain_name");
+              var json = JSON.parse(data);
+              var painnames = json["data"];
+              for (i = 0; i < painnames.length ; i++) {
+                  var names = painnames[i]["name"];
+                  var option = document.createElement("option");
+                  option.value = names;
+                  option.text = names;
+                  $("#pain_name").append("<option value=" + names + ">" + names + "</option>")
+                  selectList.appendChild(option);
+              }
+              // sliders();
+
+          }
+
+          function paintypes(data) {
+              //alert(data);
+
+              var myDiv = document.getElementById("paintype_div");
+              var selectList = document.createElement("select");
+              selectList.setAttribute("id", "paintype");
+              selectList.setAttribute("class", "form-control");
+              selectList.setAttribute("style", "background-color:#5454d0;color:white");
+              selectList.setAttribute("onChange", "pains_name();");
+              selectList.setAttribute("size", "6");
+              selectList.setAttribute("multiple", "multiple");
+              myDiv.appendChild(selectList);
+
+              var selet = document.getElementById("Pain_type");
+              var json = JSON.parse(data);
+              var painnames = json["data"];
+              for (i = 0; i < painnames.length ; i++) {
+                  var names = painnames[i]["pain_type"];
+                  var option = document.createElement("option");
+                  option.value = names;
+                  option.text = names;
+                  $("#Pain_type").append("<option value=" + names + ">" + names + "</option>")
+                  selectList.appendChild(option);
+              }
+              get_pains_all();
+          }
+
+
+          function painsymptoms(data) {
+              // alert("success");
+              //alert(data);
+              var myDiv = document.getElementById("painsymptoms_div");
+              var selectList = document.createElement("select");
+              selectList.setAttribute("id", "painsymptoms");
+              selectList.setAttribute("class", "form-control");
+              selectList.setAttribute("style", "background-color:#5454d0;color:white");
+              selectList.setAttribute("onChange", "pains_name();");
+              selectList.setAttribute("size", "6");
+              selectList.setAttribute("multiple", "multiple");
+              myDiv.appendChild(selectList);
+
+              var selet = document.getElementById("Pain_Symptoms");
+              var json = JSON.parse(data);
+              var painnames = json["data"];
+              for (i = 0; i < painnames.length ; i++) {
+                  var names = painnames[i]["Symptoms_type"];
+                  var option = document.createElement("option");
+                  option.value = names;
+                  option.text = names;
+                  $("#Pain_Symptoms").append("<option value=" + names + ">" + names + "</option>")
+                  selectList.appendChild(option);
+              }
+              get_pains_all();
+
+          }
+
+
+          function getUrlParameter(name) {
+              name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+              var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+              var results = regex.exec(location.search);
+              return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+          };
+
+
+          function get_pains_all() {
+              var access_token = getUrlParameter('action');
+              var gender = getUrlParameter('gender');
+              var id = getUrlParameter('id');
+              var pain_id = '?id=' + id;
+              var userid = window.localStorage.getItem('userid');
+              var health_coach = window.localStorage.getItem('health_coach');
+              var location_key = window.localStorage.getItem('locationkey');
+              var userid = getUrlParameter('userid');
+              var health_coach = getUrlParameter('health_coach');
+              window.localStorage.setItem('userid', userid);
+              window.localStorage.setItem('access_token', access_token);
+              window.localStorage.setItem('health_coach', health_coach);
+              window.localStorage.setItem('location_key', location_key);
+
+
+
+              var locationUrl = "https://personclinic.elevationdirect.com";
+             // var localUrl = "http://124.124.120.106:3000";
+              var kgetpain = "/api/v1/pain/pain_detailsbyid";
+
+              var get_url = locationUrl.concat(kgetpain).concat(pain_id);
+              var postRequest_data = ({ access_token: access_token });
+              $.ajax({
+                  type: "POST",
+                  url: get_url,
+                  Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                  dataType: "html",
+                  data: postRequest_data,
+                  //   ContentType: "text/Application; charset=utf-8",
+                  cache: false,                    // Use cache for better reponse times
+                  // jsonpCallback: "awxCallback",   // Prevent unique callback name for better reponse times
+                  success: getpain,
+                  error: function (xmlhttprequest, textstatus, errorthrown) {
+                      alert('Please check your internet connection');
+                      // alert('reject your request...' + textstatus);
+                      //  alert('reject your request...' + xmlhttprequest.status);
+                      // alert('reject your request...' + errorthrown);
+                  }
+              });
+          }
+
+
+          function getpain(data) {
+              //alert(data);
+              var json = JSON.parse(data);
+              var pains = json["data"];
+
+
+              var Pain_name = pains["name"];
+              var pain_type = pains["pain_type"]; //alert(QueryString["WndStage"]);
+              var pain_symptoms = pains["pain_symptoms"]; //alert(QueryString["WndStatus"]);
+
+              //$('#location').val(pains["location"]);
+              document.getElementById("text110").value = pains["location"];
+              //$('#pain_level').val(pains["pain_level"]);
+              //document.getElementById("pain_level").value = parseInt(pains["pain_level"]);
+              var painslevels = parseInt(pains["pain_level"]) * 11.11;
+
+              var elem = document.getElementsByClassName("ui-slider-handle ui-corner-all ui-state-default")[0];
+              $('.ui-slider-handle').css('z-index', 'auto');
+              elem.style.left = painslevels + "%";
+
+              document.getElementById("painlevelvalue").value = parseInt(pains["pain_level"]);
+              //$('#today_date').val(date_time); 
+              //document.getElementById("today_date").value = date_time ;
+              var date_time = pains["scheduling_date"] + ' ' + pains["scheduling_time"];
+              document.getElementById("today_date").value = pains["scheduling_time"];
+              document.getElementById("dates").value = pains["scheduling_date"];
+              if (pains["description"] != null && pains["description"] != 'null') {
+                  document.getElementById("Description").value = pains["description"];
+              }
+              document.getElementById("location_key").value = pains["location_key"];
+              document.getElementById("climate").value = pains["climate_name"];
+              document.getElementById("city").value = pains["city"];
+              document.getElementById("id").value = pains["id"];
+              //var text112 = pains["name"].split("Other~");
+
+              //if (text112.length >= 2)
+              //{
+              //document.getElementById("text112").style.display = "block";
+              //document.getElementById("text112").value = pains["name"].slice(6);
+              //}
+
+
+              //var painname = document.getElementById("painname");
+              //var name = pains["name"].split("~");
+              ////Set selected
+              //for (var j = 0; j < name.length; j++)
+              //{ 
+              ////alert(name[j]);
+              //setSelectedValue(painname, name[j]);
+              //}
+
+
+              var pain_type = document.getElementById("paintype");
+              if (pains["pain_type"] != null && pains["pain_type"] != "null") {
+                  var paintype = pains["pain_type"].split("~");
+                  for (var j = 0; j < paintype.length; j++) {
+                      setSelectedValue(pain_type, paintype[j]);
+                  }
+              }
+             
+              //Set selected
+             
+
+              var pains_symptoms = document.getElementById("painsymptoms");
+              var painsymptoms = pains["pain_symptoms"].split("~");
+              //alert(painsymptoms);
+              //Set selected
+              var text = "";
+              var i = 0;
+              var clicklicount = 0;
+              var setname = "";
+              var setcount = 0;
+              
+              for (var j = 0; j < painsymptoms.length; j++) {
+                  var heada = "";
+                  if (painsymptoms[j] != "Others") {
+                      var clas = document.getElementById(painsymptoms[j]).parentElement;
+                       heada = clas.parentElement;
+                      $(heada).find('a').css('color', '#ff0000');
+                      var name = $(heada).find('a').text();
+                      var val = document.getElementById(painsymptoms[j]);
+                      val.style.backgroundColor = "#b1b1cd";
+                  } else {
+                      var othid = document.getElementById(painsymptoms[j]);
+                      window.localStorage.setItem('current_select_sympt', "Others");
+                      $(othid).css('color', '#ff0000');
+                  }
+                //  alert(heada.textContent);
+                  if (text == "") {
+                      //  alert(name);
+                      count = window.localStorage.getItem(name);
+
+                      if (count == NaN || count == null) {
+                          i = 0;
+                          i++;
+                      } else {
+                          i = parseInt(count);
+                          i++;
+
+                      }
+                      //alert(i);
+                      text = "~" + painsymptoms[j];
+                      window.localStorage.setItem('select_sympt', text);
+                      window.localStorage.setItem(name, i);
+                      if (painsymptoms[j] != "Others") {
+                          if (setname == "" || setname != heada.textContent) {
+                              setname = heada.textContent;
+                              setcount = 0;
+                              setcount++;
+                              window.localStorage.setItem(heada.textContent, setcount);
+                          } else {
+                              setcount++;
+                              window.localStorage.setItem(heada.textContent, setcount);
+                          }
+                      } else {
+                          if (setname == "" || setname != painsymptoms[j]) {
+                              setname = painsymptoms[j];
+                              setcount = 0;
+                              setcount++;
+                              window.localStorage.setItem(painsymptoms[j], setcount);
+                          } else {
+                              setcount++;
+                              window.localStorage.setItem(painsymptoms[j], setcount);
+                          }
+                      }
+                    
+                  } else {
+                      count = window.localStorage.getItem(name);
+
+                      if (count == NaN || count == null) {
+                          i = 0;
+                          i++;
+                      } else {
+                          i = parseInt(count);
+                          i++;
+
+                      }
+                      // alert(i)
+                      var prv_text = window.localStorage.getItem('select_sympt');
+                      text = prv_text + "~" + painsymptoms[j];
+                      window.localStorage.setItem('select_sympt', text);
+                      window.localStorage.setItem(name, i);
+                      if (painsymptoms[j] != "Others") {
+                          if (setname == "" || setname != heada.textContent) {
+                              setname = heada.textContent;
+                              setcount = 0;
+                              setcount++;
+                              window.localStorage.setItem(heada.textContent, setcount);
+                          } else {
+                              setcount++;
+                              window.localStorage.setItem(heada.textContent, setcount);
+                          }
+                      } else {
+                          if (setname == "" || setname != painsymptoms[j]) {
+                              setname = painsymptoms[j];
+                              setcount = 0;
+                              setcount++;
+                              window.localStorage.setItem(painsymptoms[j], setcount);
+                          } else {
+                              setcount++;
+                              window.localStorage.setItem(painsymptoms[j], setcount);
+                          }
+                      }
+                  }
+                 // alert(prv_text);
+
+                  //setSelectedValue(pains_symptoms,  painsymptoms[j]);
+              }
+              getquestion_answer();
+              $.each(pain_type.split("~"), function (i, e) {
+
+                  if (e != "") {
+                      $("#paintype").find("option:contains(" + e + ")").prop('selected', true).end().change();
+                  }
+              });
+   
+             
+          }
+
+          function getquestion_answer() {
+              //  $('.model').remove();
+
+              //alert("hi");
+              var locationUrl = "https://personclinic.elevationdirect.com";
+              // var locationUrl = "http://124.124.120.106:3000";
+              var questions = "/api/v1/pain/get_painsymptom_answer";
+              var pain_id = getUrlParameter('id');
+              var typeUrl = locationUrl.concat(questions);
+              var access_token = window.localStorage.getItem('access_token');
+              var postRequest_data = ({
+                  access_token: access_token, pains_id: pain_id
+              });
+              $.ajax({
+                  type: "POST",
+                  url: typeUrl,
+                  Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                  dataType: "html",
+                  data: postRequest_data,
+                  //   ContentType: "text/Application; charset=utf-8",
+                  cache: false,                    // Use cache for better reponse times
+                  success: questionsanswerlist,
+                  error: function (xmlhttprequest, textstatus, errorthrown) {
+                      // document.getElementById("error").style.display = "block";
+                      $("#dialog_message").dialog({
+                          modal: true,
+                          buttons: {
+                              Ok: function () {
+                                  $(this).dialog("close");
+                                  //$(".loader").show();
+                                  //$(".loader").fadeOut(10000);
+                              }
+                          }
+                      });
+                  }
+              });
+          }
+
+          function questionsanswerlist(data) {
+              // modal.style.display = "block";             
+              var json = JSON.parse(data);
+              var question_answer = json["data"];
+              var set_sym = 0;
+              var painsymptom_id = 0;
+              var count = 1;
+              var quet_id_array;
+              //  alert(data);
+              for (var i = 0; i < question_answer.length; i++) {
+                  var painsymptom_question_id = question_answer[i]["painsymptom_question_id"];
+                  var answer = question_answer[i]["answer"];
+                  var symptom_term = question_answer[i]["symptom_term"];
+                  painsymptom_id = question_answer[i]["painsymptom_id"];
+                  var sym_class = document.getElementsByClassName(painsymptom_id);
+                  var symptoms_name = question_answer[i]["symptoms"];
+                  var other_symptoms = question_answer[i]["other_symptoms"];
+                  // alert(painsymptom_id + " : " + set_sym);
+                  if (set_sym == painsymptom_id) {
+                      count++;
+                      quet_id_array += "," + painsymptom_question_id;
+                      var qid_key = symptoms_name + count;
+                      window.localStorage.setItem(symptoms_name, count);
+                      window.localStorage.setItem(qid_key, quet_id_array);
+                      // alert(qid_key + "  : " + count + ":" + symptoms_name + ":" + quet_id_array);
+                      //var minus_qid_key = symptoms_name + count--;
+                      //window.localStorage.setItem(minus_qid_key, '');
+
+                  } else {
+                      count = 1;
+                      set_sym = painsymptom_id;
+                      quet_id_array = painsymptom_question_id;
+                      var qid_key = symptoms_name + count;
+                      window.localStorage.setItem(symptoms_name, count);
+                      //  alert(symptoms_name + " " + count);
+                      window.localStorage.setItem(qid_key, quet_id_array);
+                      //alert(window.localStorage.getItem(symptoms_name));
+                  }
+
+                  
+
+                  if (other_symptoms == null) {
+                      var quest_syptoms_id = painsymptom_question_id + "~" + answer + "~" + symptom_term + "~" + painsymptom_id + ";";
+                      var key = symptoms_name + "_" + painsymptom_question_id;
+                      var ans = painsymptom_question_id + answer;
+                   //   alert(symptoms_name + " : " + answer);
+                    //  window.localStorage.setItem(painsymptom_question_id, answer);
+                      window.localStorage.setItem(painsymptom_question_id, ans);
+                      window.localStorage.setItem(key, quest_syptoms_id);
+                      if (symptoms_name == "Others" && answer == "Yes") {
+                          window.localStorage.setItem('others_click', 'set');
+                          window.localStorage.setItem('others_answer', 'Yes');
+                      } else if (symptoms_name == "Others" && answer == "No") {
+                          window.localStorage.setItem('others_click', 'set');
+                          window.localStorage.setItem('others_answer', 'No');
+                      }
+                  } else {
+                      var quest_syptoms_id = painsymptom_question_id + "~" + answer + "~" + "S" + "~" + painsymptom_id + "~" + other_symptoms + ";";
+                      var key = symptoms_name + "_" + painsymptom_question_id;
+                      var ans = painsymptom_question_id + answer;
+                      var en_symp_key = painsymptom_question_id + "text";
+                      //alert(en_symp_key + " " + enter_symptoms);
+                      window.localStorage.setItem(en_symp_key, other_symptoms);
+                      window.localStorage.setItem(painsymptom_question_id, ans);
+                      window.localStorage.setItem(key, quest_syptoms_id);
+                  }
+              }
+              
+          }
+
+
+          function setSelectedValue(selectObj, valueToSet) {
+              for (var i = 0; i < selectObj.options.length; i++) {
+                  if (selectObj.options[i].text == valueToSet) {
+                      selectObj.options[i].selected = true;
+                      return;
+                  }
+              }
+          }
+
+         
+    </script>
+    <style>
+        .loader {
+            position: fixed;
+            left: 0px;
+            top: 0px;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            opacity:0.5;
+            background: url('img/loadingmhcb.gif') center no-repeat rgb(249,249,249);
+        }
+    </style> 
+    <script type="text/javascript">
+        function bindmap_old(val, event) {
+            var imgObj = null;
+            $(".abody").css('display', 'none');
+            var width = "";
+            var high = "";
+            var fields = event.split(',');
+            width = fields[0] - 50 + "px";
+            high = fields[1] + "px";
+            //alert(width + " "+high);
+
+            document.getElementById("text110").value = val
+            var namepop = document.getElementById(val);
+            var dotset = document.getElementById(val + "1");
+            namepop.style.top = high;
+            namepop.style.left = width;
+            namepop.style.display = 'block';
+            setTimeout(function () {
+                namepop.style.display = "none";
+
+            }, 4000);
+            //with (document.getElementById('dot')) {
+            //    style.left = '10px';
+            //    style.top = '10px';
+            //    style.top = '10px';
+            //    style.display = 'block';
+            //}
+        }
+
+        function bindmap(val, event) {
+            var imgObj = null;
+            $(".abody").css('display', 'none');
+            $(".abodydot").css('display', 'none');
+            var width = "";
+            var high = "";
+            var fields = event.split(',');
+            if (val == "Anterior Left Elbow/Forearm") {
+                width = fields[0] - 98 + "px";
+                high = fields[1] + "px";
+            }
+            else if (val == "Left hand fingers") {
+                width = "175" + "px";
+                high = fields[1] + "px";
+            }
+            else if (val == "Left hand palm") {
+                width = fields[0] - 20 + "px";
+                high = fields[1] + "px";
+            }
+            else if (val == "Anterior Left Elbow/Forearm") {
+                width = fields[0] - 90 + "px";
+                high = fields[1] + "px";
+            }
+            else if (val == "Anterior Left Wrist/Hand") {
+                width = fields[0] - 90 + "px";
+                high = fields[1] + "px";
+            }
+            else if (val == "Anterior Left Upper Arm") {
+                width = fields[0] - 90 + "px";
+                high = fields[1] + "px";
+            }
+            else if (val == "Anterior Left Shoulder") {
+                width = fields[0] - 10 + "px";
+                high = fields[1] + "px";
+            }
+            else if (val == "Anterior Left Foot") {
+                width = fields[0] - 100 + "px";
+                high = fields[1] - 50 + "px";
+            }
+            else if (val == "Anterior Right Foot") {
+                width = fields[0] - 100 + "px";
+                high = fields[1] - 50 + "px";
+            }
+            else if (val == "Posterior Right Heel" || val == "Posterior Left Heel") {
+                width = fields[0] + "px";
+                high = fields[1] - 40 + "px";
+            } else if (val == "Posterior Right Elbow/Forearm") {
+                width = fields[0] - 100 + "px";
+                high = fields[1] - 50 + "px";
+            } else {
+                width = fields[0] + "px";
+                high = fields[1] + "px";
+            }
+            if (val == "Posterior Right Ankle/Foot" || val == "Posterior Left Ankle/Foot" || val == "Posterior Right Wrist") {
+                width = fields[0] - 100 + "px";
+                high = fields[1] - 50 + "px";
+            }
+            document.getElementById("text110").value = val;
+
+            var namepop = document.getElementById(val);
+            var dotset = document.getElementById(val + "1");
+
+            namepop.style.top = high;
+            namepop.style.left = width;
+            namepop.style.display = 'block';
+            var x = width - this.offsetLeft;
+            var y = high - this.offsetTop;
+            var val2 = val + "1";
+
+
+
+            if (val2 == "Anterior Left Breast1" || val2 == "Anterior Right Breast1") {
+                dotset.style.top = "22%";
+                dotset.style.left = y;
+            } else {
+                dotset.style.top = x;
+                dotset.style.left = y;
+            }
+            dotset.style.display = 'block';
+
+            setTimeout(function () {
+                namepop.style.display = "none";
+
+            }, 4000);
+
+           
+        }
+
+        function bindmap_back(val, event) {
+
+            var imgObj = null;
+            $(".abody").css('display', 'none');
+            $(".abodydot").css('display', 'none');
+            var width = "";
+            var high = "";
+            var fields = event.split(',');
+            document.getElementById("text110").value = val;
+            var namepop = document.getElementById(val);
+            var dotset = document.getElementById(val + "1");
+            if (val != "Posterior Right Heel" && val != "Posterior Left Heel" && val != "Posterior Right Elbow/Forearm") {
+                width = fields[0] + "px";
+                high = fields[1] + "px";
+            } else {
+                width = fields[0] + "px";
+                high = fields[1] - 40 + "px";
+
+            }
+            if (val == "Posterior Right Ankle/Foot" || val == "Posterior Left Ankle/Foot") {
+                width = fields[0] - 100 + "px";
+                high = fields[1] - 50 + "px";
+            }
+            namepop.style.top = high;
+            namepop.style.left = width;
+            namepop.style.display = 'block';
+            if (val == "Posterior Right Head") {
+                width = "49%";
+                high = "1%";
+            } if (val == "Posterior Left Head") {
+                width = "41%";
+                high = "1%";
+            } else if (val == "Posterior Midline") {
+                width = "47%";
+                high = "30%";
+            } else if (val == "Posterior Midline") {
+                width = "210px";
+                high = "84px";
+            } else if (val == "Posterior Left Shoulder") {
+                width = "34%";
+                high = "15%";
+            } else if (val == "Posterior Left Arm") {
+                width = "27%";
+                high = "28%";
+            } else if (val == "Posterior Right Arm") {
+                width = "64%";
+                high = "27%";
+            } else if (val == "Posterior Left Hand") {
+                width = "19%";
+                high = "49%";
+            } else if (val == "Posterior Right Hand") {
+                width = "76%";
+                high = "48%";
+            } else if (val == "Posterior Left Wrist") {
+                width = "20%";
+                high = "44%";
+            } else if (val == "Posterior Left Buttock") {
+                width = "42%";
+                high = fields[1];
+            } else if (val == "Posterior Right Buttock") {
+                width = "52%";
+                high = fields[1];
+            } else if (val == "Posterior Left Thigh") {
+                width = "38%";
+                high = "60%";
+            } else if (val == "Posterior Right Thigh") {
+                width = "52%";
+                high = "60%";
+            } else if (val == "Posterior Left Knee") {
+                width = "38%";
+                high = "67%";
+            } else if (val == "Posterior Right Knee") {
+                width = "52%";
+                high = "67%";
+            } else if (val == "Posterior Left Calf") {
+                width = "37%";
+                high = "76%";
+            } else if (val == "Posterior Left Ankle/Foot") {
+                width = "42%";
+                high = "90%";
+            } else if (val == "Posterior Left Heel") {
+                width = "37%";
+                high = "94%";
+            } else if (val == "Posterior Right Heel") {
+                width = "51%";
+                high = "94%";
+            } else if (val == "Posterior Right Ankle/Foot") {
+                width = "52%";
+                high = "90%";
+            } else if (val == "Posterior Right Calf") {
+                width = "52%";
+                high = "75%";
+            } else if (val == "left ear") {
+                width = "39%";
+                high = "5%";
+            } else if (val == "Right ear") {
+                width = "52%";
+                high = "5%";
+            } else if (val == "Posterior Right Shoulder") {
+                width = "55%";
+                high = "16%";
+            } else if (val == "Posterior Left Elbow/Forearm") {
+                width = "25%";
+                high = "32%";
+            } else if (val == "Posterior Reft Arm") {
+                width = "59%";
+                high = "27%";
+            } else if (val == "Posterior Right Elbow/Forearm") {
+                width = "66%";
+                high = "32%";
+            } else if (val == "Posterior Left Hand") {
+                width = "67%";
+                high = "50%";
+            } else if (val == "Posterior Right Wrist") {
+                width = "74%";
+                high = "43%";
+            } else if (val == "Posterior Right Back") {
+                width = "53%";
+                high = "18%";
+            } else if (val == "Posterior Left Back") {
+                width = "36%";
+                high = "18%";
+            } else if (val == "Posterior Right Neck") {
+                width = "48%";
+                high = "10%";
+            } else if (val == "Posterior Left Neck") {
+                width = "40%";
+                high = "10%";
+            }
+
+
+            var x = width - this.offsetLeft;
+            var y = high - this.offsetTop;
+            // alert(x + y);
+            dotset.style.top = high;
+            dotset.style.left = width;
+            dotset.style.display = 'block';
+
+
+
+            setTimeout(function () {
+                namepop.style.display = "none";
+
+            }, 4000);
+            document.getElementById(val).style.display = "block";
+         
+        }
+
+
+    </script>
+    <style>
+        select {
+            width: 200px;
+        }
+
+        input[type="text"] {
+            width: 500px;
+        }
+
+        #male_btn, #female_btn {
+            border-radius: 9px;
+            font-size: 10px;
+            width: 70px;
+            background-color: #5454d0;
+            color: white;
+        }
+
+        .abody {
+            background: #fff none repeat scroll 0 0;
+            opacity: 0.8;
+            padding: 2px 3px 3px;
+            position: absolute;
+            color: white;
+            border: 2px solid blue;
+        }
+
+        .abodydot {
+            background: #fff none repeat scroll 0 0;
+            opacity: 0.8;
+            padding: 2px 3px 3px;
+            position: absolute;
+            color: white;
+            /*border:2px solid blue;*/
+        }
+
+        .swiper-container {
+            /*width: 500px;
+        height: 753px;*/
+            /*margin: 20px auto;*/
+        }
+
+        .swiper-slide {
+            text-align: center;
+            font-size: 18px;
+            background: #fff;
+            /* Center slide text vertically */
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: -webkit-flex;
+            display: flex;
+            -webkit-box-pack: center;
+            -ms-flex-pack: center;
+            -webkit-justify-content: center;
+            justify-content: center;
+            -webkit-box-align: center;
+            -ms-flex-align: center;
+            -webkit-align-items: center;
+            align-items: center;
+        }
+
+        .swiper-button-next, .swiper-button-prev {
+            top: 70%;
+            height: 20px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+
+</head>
+<body>
+    <div class="container text-right" style="background-color: white; height: 1px; height:35px;">
+  <input type="text"  id="dates" style="width: 120px;" name="dates"  disabled="disabled"/> 
+ 	
+  <input id="today_date"  style="margin-right: 0%; width: 120px;" readonly="readonly" />   
+  <input type="hidden"  id="location_key" name="location_key" />
+  <input type="hidden"  id="climate" name="climate" />
+  <input type="hidden"  id="city" name="city" />
+   <input type="hidden"  id="id" name="id" />
+  
+</div>
+     <div class="loader"></div>
+    <div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+       	
+			
+      <div class="swiper-container">
+       <div class="swiper-wrapper">
+         <div class="swiper-slide" style="width:240px">	 
+              <div id="frontimage" style="display:block; margin-left:0%;">
+         <img id="front" class="popphoto" src="women_front.jpg" width="250px" align="right" alt="Paris, France" class="ui-btn-right" usemap="#planetmap">
+                
+                  <map name="planetmap">
+                      <!--<span class="more_info" title="also "> -->
+                      <!--<area shape="circle" id="Anterior Left Shoulder" title="Anterior Left Shoulder" coords="104,74,19" style="cursor: pointer;background-color:#5454d0" onClick="javascript:bindmap('Anterior Left Shoulder');"  />-->
+                      <!--</span>-->
+                      <!--    <div class="popup"><span class="popuptext" id="myPopup"></span></div>-->
+                      <area shape="circle" coords="115,30,13" title="Right Eye" style="cursor: pointer;background-color:blue;" onclick="javascript: bindmap('Right eye',coords);" />
+                      <a class="abody" style=" left: 18%; top: 3%; display:none;color:blue" id="Right eye">Right Eye</a>
+                      <a class="abodydot" style=" left: 44%; top: 4%; display:none;color:blue;background-color:transparent;" id="Right eye1"> <img src="dot.png" id="Img1" /></a>
+
+
+                      <a class="abody" style=" left: 62%; top: 4%; display:none;color:blue" id="Left eye">Left Eye</a>
+                      <a class="abodydot" style=" left: 52%; top: 4%; display:none;color:blue;background-color:transparent;" id="Left eye1"> <img src="dot.png" id="Img2" /></a>
+                      <area shape="circle" coords="140,34,12" title="Left eye" style="cursor: pointer" onclick="javascript:bindmap('Left eye',coords);" />
+
+                      <a class="abody" style=" left: 62%; top: 4%; display:none;color:blue" id="Nostril">Nostril</a>
+                      <a class="abodydot" style=" left: 48%; top: 4%; display:none;color:blue;background-color:transparent;" id="Nostril1"> <img src="dot.png" id="Img3" /></a>
+                      <area shape="circle" coords="130,42,10" title="Nostril" style="cursor: pointer" onclick="javascript:bindmap('Nostril',coords);" />
+
+                      <a class="abody" style="  left: 63%; top: 11%; display:none;color:blue" id="Anterior Left side neck">Left side neck</a>
+                      <a class="abodydot" style="  left: 54%; top: 11%; display:none;color:blue;background-color:transparent;" id="Anterior Left side neck1"> <img src="dot.png" id="Img4" /></a>
+                      <area shape="circle" coords="149,84,13" title="left side neck" style="cursor: pointer" onclick="javascript:bindmap('Anterior Left side neck',coords);" />
+
+                      <a class="abody" style=" left: 5%; top: 11%; display:none;color:blue" id="Anterior Right side neck">Right side neck</a>
+                      <a class="abodydot" style="left: 42%; top: 11%; display:none;color:blue;background-color:transparent;" id="Anterior Right side neck1"> <img src="dot.png" id="Img5" /></a>
+                      <area shape="circle" coords="109,84,13" title="right side neck" style="cursor: pointer" onclick="javascript:bindmap('Anterior Right side neck',coords);" />
+
+                      <a class="abody" style=" left: 63%; top: 10%; display:none;color:blue" id="Throat">Throat</a>
+                      <a class="abodydot" style=" left: 48%; top: 11%; display:none;color:blue;background-color:transparent;" id="Throat1"> <img src="dot.png" id="Img6" /></a>
+                      <area shape="circle" coords="130,85,11" title="throat" style="cursor: pointer" onclick="javascript:bindmap('Throat',coords);" />
+
+                      <a class="abody" style=" left: 65%; top: 37%; display:none;color:blue" id="Stomach">Stomach</a>
+                      <a class="abodydot" style=" left: 49%; top: 37%; display:none;color:blue;background-color:transparent;" id="Stomach1"> <img src="dot.png" id="Img7" /></a>
+                      <area shape="circle" coords="133,248,22" title="stomach" style="cursor: pointer" onclick="javascript:bindmap('Stomach',coords);" />
+
+
+                      <a class="abody" style=" top: 51%; left: -10%; display:none;color:blue" id="Right hand palm">Right hand palm</a>
+                      <a class="abodydot" style=" left: 15%; top: 46%;display:none;color:blue;background-color:transparent;" id="Right hand palm1"> <img src="dot.png" id="Img8" /></a>
+                      <area shape="circle" coords="35,280,13" title="right hand palm" style="cursor: pointer" onclick="javascript:bindmap('Right hand palm',coords);" />
+
+                      <a class="abody" style=" left: 91%; top: 42%; display:none;color:blue" id="Left hand palm">Left hand palm</a>
+                      <a class="abodydot" style=" left: 77%; top: 46%; display:none;color:blue;background-color:transparent;" id="Left hand palm1"> <img src="dot.png" id="Img9" /></a>
+                      <area shape="circle" coords="212,280,12" title="left hand palm" style="cursor: pointer" onclick="javascript:bindmap('Left hand palm',coords);" />
+
+
+                      <a class="abody" style=" left: -14%; top: 57%; display:none;color:blue" id="Right hand fingers">Right hand fingers</a>
+                      <a class="abodydot" style=" left: 12%; top: 50%; display:none;color:blue;background-color:transparent;" id="Right hand fingers1"> <img src="dot.png" id="Img10" /></a>
+                      <area shape="circle" coords="30,305,15" title="right hand fingers" style="cursor: pointer" onclick="javascript:bindmap('Right hand fingers',coords);" />
+
+                      <a class="abody" style=" left: 71%; top: 57%; display:none;color:blue" id="Left hand fingers">Left hand fingers</a>
+                      <a class="abodydot" style=" left: 77%; top: 51%; display:none;color:blue;background-color:transparent;" id="Left hand fingers1"> <img src="dot.png" id="Img11" /></a>
+                      <area shape="circle" coords="214,310,20" title="left hand fingers" style="cursor: pointer" onclick="javascript:bindmap('Left hand fingers',coords);" />
+
+
+                      <a class="abody" style=" left: -18%; top: 10%; display:none;color:blue" id="Anterior Right Shoulder">Anterior Right Shoulder</a>
+                      <a class="abodydot" style=" left: 35%; top: 15%; display:none;color:blue;background-color:transparent;" id="Anterior Right Shoulder1"> <img src="dot.png" id="Img16" /></a>
+                      <area shape="circle" coords="90,98,20" title="Anterior Right Shoulder" style="cursor: pointer" onclick="javascript: bindmap('Anterior Right Shoulder',coords);" />
+
+                      <a class="abody" style=" left: 67%; top: 3%; display:none;color:blue" id="Anterior Left Shoulder">Anterior Left Shoulder</a>
+                      <a class="abodydot" style=" left: 56%; top: 15%; display:none;color:blue;background-color:transparent;" id="Anterior Left Shoulder1"> <img src="dot.png" id="Img14" /></a>
+                      <area shape="circle" coords="165,98,20" title="Anterior Left Shoulder" style="cursor: pointer" onclick="javascript: bindmap('Anterior Left Shoulder',coords);" />
+
+
+                      <a class="abody" style=" left: 18%; top: 12%; display:none;color:blue" id="Anterior Right Breast">Anterior Right Breast</a>
+                      <a class="abodydot" style=" left: 41%; top: 16%; display:none;color:blue;background-color:transparent;" id="Anterior Right Breast1"> <img src="dot.png" id="Img17" /></a>
+                      <area shape="circle" coords="110,145,22" title="Anterior Right Breast" style="cursor: pointer" onclick="javascript:bindmap('Anterior Right Breast',coords);" />
+
+
+                      <a class="abody" style=" left: 18%; top: 12%; display:none;color:blue" id="Anterior Left Breast">Anterior Left Breast</a>
+                      <a class="abodydot" style=" left: 56%; top: 17%; display:none;color:blue;background-color:transparent;" id="Anterior Left Breast1"> <img src="dot.png" id="Img20" /></a>
+                      <area shape="circle" coords="155,145,22" title="Anterior Left Breast" style="cursor: pointer" onclick="javascript:bindmap('Anterior Left Breast',coords);" />
+
+                      <a class="abody" style=" left: 20%; top: 55%; display:none;color:blue" id="Anterior Right Above Knee">Anterior Right Above Knee</a>
+                      <a class="abodydot" style=" left: 39%; top: 57%; display:none;color:blue;background-color:transparent;" id="Anterior Right Above Knee1"> <img src="dot.png" id="Img18" /></a>
+                      <area shape="circle" coords="105,350,18" title="Anterior Right Above Knee" style="cursor: pointer" onclick="javascript:bindmap('Anterior Right Above Knee',coords);" />
+
+
+                      <a class="abody" style=" left: 20%; top: 55%; display:none;color:blue" id="Anterior Left Above Knee">Anterior Left Above Knee</a>
+                      <a class="abodydot" style=" left: 55%; top: 57%; display:none;color:blue;background-color:transparent;" id="Anterior Left Above Knee1"> <img src="dot.png" id="Img15" /></a>
+                      <area shape="circle" coords="150,350,15" title="Anterior Left Above Knee" style="cursor: pointer" onclick="javascript:bindmap('Anterior Left Above Knee',coords);" />
+
+
+                      <a class="abody" style=" left: -6%; top: 5%; display:none;color:blue" id="Anterior Right Face">Anterior Right Face</a>
+                      <a class="abodydot" style=" left: 42%; top: 6%; display:none;color:blue;background-color:transparent;" id="Anterior Right Face1"> <img src="dot.png" id="Img21" /></a>
+                      <area shape="circle" coords="110,50,10" title="Anterior Right Face" style="cursor: pointer" onclick="javascript:bindmap('Anterior Right Face',coords);" />
+
+                      <a class="abody" style=" left: 62%; top: 5%; display:none;color:blue" id="Anterior Left Face">Anterior Left Face</a>
+                      <a class="abodydot" style=" left: 53%; top: 6%; display:none;color:blue;background-color:transparent;" id="Anterior Left Face1"> <img src="dot.png" id="Img22" /></a>
+                      <area shape="circle" coords="145,50,10" title="Anterior Left Face" style="cursor: pointer" onclick="javascript:bindmap('Anterior Left Face',coords);" />
+
+                      <a class="abody" style=" left: -17%; top: 20%; display:none;color:blue" id="Anterior Right Upper Arm">Anterior Right Upper Arm</a>
+                      <a class="abodydot" style=" left: 27%; top: 25%; display:none;color:blue;background-color:transparent;" id="Anterior Right Upper Arm1"> <img src="dot.png" id="Img23" /></a>
+                      <area shape="circle" coords="70,140,15" title="Anterior Right Upper Arm" style="cursor: pointer" onclick="javascript:bindmap('Anterior Right Upper Arm',coords);" />
+
+                      <a class="abody" style=" left: 37%; top: 20%; display:none;color:blue" id="Anterior Left Upper Arm">Anterior Left Upper Arm</a>
+                      <a class="abodydot" style=" left: 67%; top: 25%; display:none;color:blue;background-color:transparent;" id="Anterior Left Upper Arm1"><img src="dot.png" id="Img24" /></a>
+                      <area shape="circle" coords="185,140,15" title="Anterior Left Upper Arm" style="cursor: pointer" onclick="javascript:bindmap('Anterior Left Upper Arm',coords);" />
+
+                      <a class="abody" style=" left: 26%; top: 38%; display:none;color:blue" id="Anterior Right Abdomen">Anterior Right Abdomen</a>
+                      <a class="abodydot" style=" left: 39%; top: 32%; display:none;color:blue;background-color:transparent;" id="Anterior Right Abdomen1"> <img src="dot.png" id="Img26" /></a>
+                      <area shape="circle" coords="105,200,20" title="Anterior Right Abdomen" style="cursor: pointer" onclick="javascript:bindmap('Anterior Right Abdomen',coords);" />
+
+
+                      <a class="abody" style=" left: 26%; top: 38%; display:none;color:blue" id="Anterior Left Abdomen">Anterior Left Abdomen</a>
+                      <a class="abodydot" style=" left: 55%; top: 32%; display:none;color:blue;background-color:transparent;" id="Anterior Left Abdomen1"> <img src="dot.png" id="Img27" /></a>
+                      <area shape="circle" coords="150,200,20" title="Anterior Left Abdomen" style="cursor: pointer" onclick="javascript:bindmap('Anterior Left Abdomen',coords);" />
+
+
+                      <a class="abody" style=" left: -9%; top: 23%; display:none;color:blue" id="Anterior Right Elbow/Forearm">Anterior Right Elbow/Forearm</a>
+                      <a class="abodydot" style=" left: 23%; top: 32%; display:none;color:blue;background-color:transparent;" id="Anterior Right Elbow/Forearm1"> <img src="dot.png" id="Img28" /></a>
+                      <area shape="circle" coords="60,200,25" title="Anterior Right Elbow/Forearm" style="cursor: pointer" onclick="javascript:bindmap('Anterior Right Elbow/Forearm',coords);" />
+
+
+
+                      <a class="abody" style=" left: 82%; top: 28%; display:none;color:blue" id="Anterior Left Elbow/Forearm">Anterior Left Elbow/Forearm</a>
+                      <a class="abodydot" style=" left: 69%; top: 32%; display:none;color:blue;background-color:transparent;" id="Anterior Left Elbow/Forearm1"> <img src="dot.png" id="Img29" /></a>
+                      <area shape="circle" coords="190,200,25" title="Anterior Left Elbow/Forearm" style="cursor: pointer" onclick="javascript:bindmap('Anterior Left Elbow/Forearm',coords);" />
+
+
+                      <a class="abody" style=" left: 5%; top: 35%; display:none;color:blue" id="Anterior Right Wrist/Hand">Anterior Right Wrist/Hand</a>
+                      <a class="abodydot" style=" left: 16%; top: 42%; display:none;color:blue;background-color:transparent;" id="Anterior Right Wrist/Hand1"> <img src="dot.png" id="Img30" /></a>
+                      <area shape="circle" coords="40,253,15" title="Anterior Right Wrist/Hand" style="cursor: pointer" onclick="javascript:bindmap('Anterior Right Wrist/Hand',coords);" />
+
+
+                      <a class="abody" style=" left: 84%; top: 30%; display:none;color:blue" id="Anterior Left Wrist/Hand">Anterior Left Wrist/Hand </a>
+                      <a class="abodydot" style=" left: 74%; top: 42%; display:none;color:blue;background-color:transparent;" id="Anterior Left Wrist/Hand1"> <img src="dot.png" id="Img31" /></a>
+                      <area shape="circle" coords="205,260,15" title="Anterior Left Wrist/Hand" style="cursor: pointer" onclick="javascript:bindmap('Anterior Left Wrist/Hand',coords);" />
+
+
+
+                      <a class="abody" style=" left: 10%; top: 41%; display:none;color:blue" id="Anterior Right Thigh">Anterior Right Thigh</a>
+                      <a class="abodydot" style=" left: 37%; top: 49%; display:none;color:blue;background-color:transparent;" id="Anterior Right Thigh1"> <img src="dot.png" id="Img32" /></a>
+                      <area shape="circle" coords="100,300,30" title="Anterior Right Thigh" style="cursor: pointer" onclick="javascript:bindmap('Anterior Right Thigh',coords);" />
+
+                      <a class="abody" style=" left: 50%; top: 41%; display:none;color:blue" id="Anterior Left Thigh">Anterior Left Thigh</a>
+                      <a class="abodydot" style=" left: 58%; top: 49%; display:none;color:blue;background-color:transparent;" id="Anterior Left Thigh1"> <img src="dot.png" id="Img33" /></a>
+                      <area shape="circle" coords="160,300,30" title="Anterior Left Thigh" style="cursor: pointer" onclick="javascript:bindmap('Anterior Left Thigh',coords);" />
+
+
+                      <a class="abody" style=" left: 11%; top: 29%; display:none;color:blue" id="Anterior Right Hip">Anterior Right Hip</a>
+                      <a class="abodydot" style=" left: 37%; top: 36%; display:none;color:blue;background-color:transparent;" id="Anterior Right Hip1"> <img src="dot.png" id="Img34" /></a>
+                      <area shape="circle" coords="100,225,15" title="Anterior Right Hip" style="cursor: pointer" onclick="javascript:bindmap('Anterior Right Hip',coords);" />
+
+                      <a class="abody" style=" left: 56%; top: 31%; display:none;color:blue" id="Anterior Left Hip">Anterior Left Hip</a>
+                      <a class="abodydot" style=" left: 62%; top: 36%; display:none;color:blue;background-color:transparent;" id="Anterior Left Hip1"> <img src="dot.png" id="Img35" /></a>
+                      <area shape="circle" coords="170,240,15" title="Anterior Left Hip" style="cursor: pointer" onclick="javascript:bindmap('Anterior Left Hip',coords);" />
+
+                      <a class="abody" style=" left: 34%; top: 53%; display:none;color:blue" id="Anterior Left Knee">Anterior Left Knee</a>
+                      <a class="abodydot" style=" left: 55%; top: 63%; display:none;color:blue;background-color:transparent;" id="Anterior Left Knee1"> <img src="dot.png" id="Img39" /></a>
+                      <area shape="circle" coords="150,380,18" title="Anterior Left Knee" style="cursor: pointer" onclick="javascript:bindmap('Anterior Left Knee',coords);" />
+
+                      <a class="abody" style=" left: 34%; top: 53%; display:none;color:blue" id="Anterior Right Knee">Anterior Right Knee</a>
+                      <a class="abodydot" style=" left: 39%; top: 63%; display:none;color:blue;background-color:transparent;" id="Anterior Right Knee1"> <img src="dot.png" id="Img19" /></a>
+                      <area shape="circle" coords="105,380,18" title="Anterior Right Knee" style="cursor: pointer" onclick="javascript:bindmap('Anterior Right Knee',coords);" />
+
+                      <a class="abody" style=" left: 21%; top: 64%; display:none;color:blue" id="Anterior Right Below Knee">Anterior Right Below Knee</a>
+                      <a class="abodydot" style=" left:39%; top: 70%; display:none;color:blue;background-color:transparent;" id="Anterior Right Below Knee1"> <img src="dot.png" id="Img40" /></a>
+                      <area shape="circle" coords="105,420,25" title="Anterior Right Below Knee" style="cursor: pointer" onclick="javascript:bindmap('Anterior Right Below Knee',coords);" />
+
+
+                      <a class="abody" style=" left: 21%; top: 64%; display:none;color:blue" id="Anterior Left Below Knee">Anterior Left Below Knee</a>
+                      <a class="abodydot" style=" left: 55%; top: 70%; display:none;color:blue;background-color:transparent;" id="Anterior Left Below Knee1"> <img src="dot.png" id="Img25" /></a>
+                      <area shape="circle" coords="150,420,25" title="Anterior Left Below Knee" style="cursor: pointer" onclick="javascript:bindmap('Anterior Left Below Knee',coords);" />
+
+                      <a class="abody" style=" left: 69%; top: 78%; display:none;color:blue" id="Left ankle">Left ankle</a>
+                      <a class="abodydot" style=" left: 56%; top: 85%; display:none;color:blue;background-color:transparent;" id="Left ankle1"> <img src="dot.png" id="Img12" /></a>
+                      <area shape="circle" coords="152,510,12" title="Anterior left ankle" style="cursor: pointer" onclick="javascript:bindmap('Left ankle',coords);" />
+
+                      <a class="abody" style=" left: 5%; top: 79%; display:none;color:blue" id="Right ankle">Right ankle</a>
+                      <a class="abodydot" style=" left: 39%; top: 85%; display:none;color:blue;background-color:transparent;" id="Right ankle1"> <img src="dot.png" id="Img13" /></a>
+                      <area shape="circle" coords="105,510,18" title="Anterior right ankle" style="cursor: pointer" onclick="javascript:bindmap('Right ankle',coords);" />
+
+
+                      <a class="abody" style=" left: 53%; top: 85%; display:none;color:blue" id="Anterior Right Foot">Anterior Right Foot</a>
+                      <a class="abodydot" style=" left: 38%; top: 91%; display:none;color:blue;background-color:transparent;" id="Anterior Right Foot1"> <img src="dot.png" id="Img42" /></a>
+                      <area shape="circle" coords="100,550,25" title="Anterior Right Foot" style="cursor: pointer" onclick="javascript:bindmap('Anterior Right Foot',coords);" />
+
+
+                      <a class="abody" style=" left: 52%; top: 85%; display:none;color:blue" id="Anterior Left Foot">Anterior Left Foot</a>
+                      <a class="abodydot" style=" left: 57%; top: 91%; display:none;color:blue;background-color:transparent;" id="Anterior Left Foot1"> <img src="dot.png" id="Img43" /></a>
+                      <area shape="circle" coords="155,550,25" title="Anterior Left Foot" style="cursor: pointer" onclick="javascript:bindmap('Anterior Left Foot',coords);" />
+                  </map>
+				</div>		
+		  </div>
+		   <div class="swiper-slide" style="width:240px">
+		 <div id="backimage" style="display:block;margin-left:0%;">
+            
+		   <img id="back" class="popphoto" src="women_back.jpg" width="250px" align="left" alt="Paris, France" usemap="#backshapes" />
+           <map name="backshapes" id="backshapes">
+
+
+               <area shape="circle" coords="105,23,15" title="Posterior Left Head" style="cursor: pointer" onclick="javascript:bindmap_back('Posterior Left Head',coords);" />
+               <a class="abody" style=" left: 33%; top: 1%; display:none;color:blue" id="Posterior Left Head">Posterior Left Head</a>
+               <a class="abodydot" style=" left: 83%; top: 2%; display:none;color:blue;background-color:transparent;" id="Posterior Left Head1"> <img src="dot.png" id="Img36" /></a>
+
+
+               <area shape="circle" coords="135,23,15" title="Posterior Right Head" style="cursor: pointer" onclick="javascript:bindmap_back('Posterior Right Head',coords);" />
+               <a class="abody" style=" left: 104%; top: 1%; display:none;color:blue" id="Posterior Right Head">Posterior Right Head</a>
+               <a class="abodydot" style=" left: 92%; top: 2%; display:none;color:blue;background-color:transparent;" id="Posterior Right Head1"> <img src="dot.png" id="Img37" /></a>
+
+
+               <area shape="circle" coords="138,75,15" title="Posterior Right Neck" style="cursor: pointer" onclick="javascript:bindmap_back('Posterior Right Neck',coords);" />
+               <a class="abody" style=" left: 105%; top: 1%; display:none;color:blue" id="Posterior Right Neck">Posterior Right Neck</a>
+               <a class="abodydot" style=" left: 96%; top: 12%; display:none;color:blue;background-color:transparent;" id="Posterior Right Neck1"> <img src="dot.png" id="Img38" /></a>
+
+
+               <area shape="circle" coords="109,84,15" title="Posterior Left Neck" style="cursor: pointer" onclick="javascript:bindmap_back('Posterior Left Neck',coords);" />
+               <a class="abody" style=" left: 33%; top: 9%; display:none;color:blue" id="Posterior Left Neck">Posterior Left Neck</a>
+               <a class="abodydot" style=" left: 84%; top: 12%; display:none;color:blue;background-color:transparent;" id="Posterior Left Neck1"> <img src="dot.png" id="Img41" /></a>
+
+
+
+               <area shape="rect" coords="139,247,112,90" title="Posterior Midline" style="cursor: pointer" onclick="javascript:bindmap_back('Posterior Midline',coords);" />
+               <a class="abody" style=" left: 44%; top: 24%; display:none;color:blue" id="Posterior Midline">Posterior Midline</a>
+               <a class="abodydot" style=" left: 89%; top: 24%; display:none;color:blue;background-color:transparent;" id="Posterior Midline1"> <img src="dot.png" id="Img44" /></a>
+
+
+               <a class="abody" style=" left: 22%; top: 10%; display:none;color:blue" id="Posterior Left Shoulder">Posterior Left Shoulder</a>
+               <a class="abodydot" style=" left: 77%; top: 15%; display:none;color:blue;background-color:transparent;" id="Posterior Left Shoulder1"> <img src="dot.png" id="Img45" /></a>
+               <area shape="circle" coords="90,98,20" title="Posterior Left Shoulder" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Left Shoulder',coords);" />
+
+               <a class="abody" style=" left: 108%; top: 2%; display:none;color:blue" id="Posterior Right Shoulder">Posterior Right Shoulder</a>
+               <a class="abodydot" style=" left: 101%; top: 15%; display:none;color:blue;background-color:transparent;" id="Posterior Right Shoulder1"> <img src="dot.png" id="Img46" /></a>
+               <area shape="circle" coords="165,98,20" title="Posterior Right Shoulder" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Right Shoulder',coords);" />
+
+
+               <a class="abody" style=" left: 100%; top: 6%; display:none;color:blue" id="Posterior Right Back">Posterior Right Back</a>
+               <a class="abodydot" style=" left: 98%; top: 21%; display:none;color:blue;background-color:transparent;" id="Posterior Right Back1"> <img src="dot.png" id="Img47" /></a>
+               <area shape="circle" coords="150,135,25" title="Posterior Right Back" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Right Back',coords);" />
+
+
+               <a class="abody" style=" left: 29%; top: 21%; display:none;color:blue" id="Posterior Left Back">Posterior Left Back</a>
+               <a class="abodydot" style=" left: 77%; top: 21%; display:none;color:blue;background-color:transparent;" id="Posterior Left Back1"> <img src="dot.png" id="Img48" /></a>
+               <area shape="circle" coords="90,135,25" title="Posterior Left Back" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Left Back',coords);" />
+
+
+               <a class="abody" style=" left: 19%; top: 27%; display:none;color:blue" id="Posterior Left Arm">Posterior Left Arm</a>
+               <a class="abodydot" style=" left: 67%; top: 27%; display:none;color:blue;background-color:transparent;" id="Posterior Left Arm1"> <img src="dot.png" id="Img49" /></a>
+               <area shape="circle" coords="60,162,20" title="Posterior Left Arm" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Left Arm',coords);" />
+
+               <a class="abody" style=" left: 120%; top: 15%; display:none;color:blue" id="Posterior Right Arm">Posterior Right Arm</a>
+               <a class="abodydot" style=" left: 110%; top: 27%; display:none;color:blue;background-color:transparent;" id="Posterior Right Arm1"> <img src="dot.png" id="Img50" /></a>
+               <area shape="circle" coords="185,162,25" title="Posterior Right Arm" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Right Arm',coords);" />
+
+               <a class="abody" style=" left: 6%; top: 27%; display:none;color:blue" id="Posterior Left Elbow/Forearm">Posterior Left Elbow/Forearm</a>
+               <a class="abodydot" style=" left: 66%; top: 32%; display:none;color:blue;background-color:transparent;" id="Posterior Left Elbow/Forearm1"> <img src="dot.png" id="Img51" /></a>
+               <area shape="circle" coords="60,200,25" title="Posterior Left Elbow/Forearm" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Left Elbow/Forearm',coords);" />
+
+
+               <a class="abody" style=" left: 125%; top: 30%; display:none;color:blue" id="Posterior Right Elbow/Forearm">Posterior Right Elbow/Forearm</a>
+               <a class="abodydot" style=" left: 114%; top: 32%; display:none;color:blue;background-color:transparent;" id="Posterior Right Elbow/Forearm1"> <img src="dot.png" id="Img52" /></a>
+               <area shape="circle" coords="200,210,25" title="Posterior Right Elbow/Forearm" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Right Elbow/Forearm',coords);" />
+
+               <a class="abody" style=" left: 133%; top: 35%; display:none;color:blue" id="Posterior Right Wrist">Posterior Right Wrist</a>
+               <a class="abodydot" style=" left: 122%; top: 44%; display:none;color:blue;background-color:transparent;" id="Posterior Right Wrist1"> <img src="dot.png" id="Img53" /></a>
+               <area shape="circle" coords="218,270,15" title="Posterior Right Wrist" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Right Wrist',coords);" />
+
+               <a class="abody" style=" left: 9%; top: 41%; display:none;color:blue" id="Posterior Left Wrist">Posterior Left Wrist</a>
+               <a class="abodydot" style=" left: 59%; top: 44%; display:none;color:blue;background-color:transparent;" id="Posterior Left Wrist1"> <img src="dot.png" id="Img54" /></a>
+               <area shape="circle" coords="40,270,15" title="Posterior Left Wrist" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Left Wrist',coords);" />
+
+               <a class="abody" style=" left: 10%; top: 44%; display:none;color:blue" id="Posterior Left Hand">Posterior Left Hand</a>
+               <a class="abodydot" style=" left: 61%; top: 41%; display:none;color:blue;background-color:transparent;" id="Posterior Left Hand1"> <img src="dot.png" id="Img55" /></a>
+               <area shape="circle" coords="38,305,25" title="Posterior Left Hand" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Left Hand',coords);" />
+
+               <a class="abody" style=" left: 128%; top: 29%; display:none;color:blue" id="Posterior Right Hand">Posterior Right Hand</a>
+               <a class="abodydot" style=" left: 120%; top: 41%; display:none;color:blue;background-color:transparent;" id="Posterior Right Hand1"> <img src="dot.png" id="Img56" /></a>
+               <area shape="circle" coords="225,299,25" title="Posterior Right Hand" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Right Hand',coords);" />
+
+               <a class="abody" style=" left: 111%; top: 58%; display:none;color:blue" id="Posterior Right Thigh">Posterior Right Thigh</a>
+               <a class="abodydot" style=" left: 97%; top: 59%; display:none;color:blue;background-color:transparent;" id="Posterior Right Thigh1"> <img src="dot.png" id="Img57" /></a>
+               <area shape="circle" coords="150,360,30" title="Posterior Right Thigh" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Right Thigh',coords);" />
+
+
+               <a class="abody" style=" left: 24%; top: 59%; display:none;color:blue" id="Posterior Left Thigh">Posterior Left Thigh</a>
+               <a class="abodydot" style=" left: 78%; top: 59%; display:none;color:blue;background-color:transparent;" id="Posterior Left Thigh1"> <img src="dot.png" id="Img58" /></a>
+               <area shape="circle" coords="95,360,30" title="Posterior Left Thigh" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Left Thigh',coords);" />
+
+               <a class="abody" style=" left: 24%; top: 75%; display:none;color:blue" id="Posterior Right Calf">Posterior Right Calf</a>
+               <a class="abodydot" style=" left: 78%; top: 75%; display:none;color:blue;background-color:transparent;" id="Posterior Right Calf1"> <img src="dot.png" id="Img59" /></a>
+               <area shape="circle" coords="150,448,20" title="Posterior Right Calf" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Right Calf',coords);" />
+
+
+               <a class="abody" style=" left: 109%; top: 75%; display:none;color:blue" id="Posterior Left Calf">Posterior Left Calf</a>
+               <a class="abodydot" style=" left: 98%; top: 75%; display:none;color:blue;background-color:transparent;" id="Posterior Left Calf1"> <img src="dot.png" id="Img60" /></a>
+               <area shape="circle" coords="95,448,20" title="Posterior Left Calf" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Left Calf',coords);" />
+
+               <a class="abody" style=" left: 18%; top: 46%; display:none;color:blue" id="Posterior Left Buttock">Posterior Left Buttock</a>
+               <a class="abodydot" style=" left: 78%; top: 46%; display:none;color:blue;background-color:transparent;" id="Posterior Left Buttock1"> <img src="dot.png" id="Img61" /></a>
+               <area shape="circle" coords="95,280,35" title="Posterior Left Buttock" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Left Buttock',coords);" />
+
+               <a class="abody" style=" left: 18%; top: 46%; display:none;color:blue" id="Posterior Right Buttock">Posterior Right Buttock</a>
+               <a class="abodydot" style=" left: 78%; top: 46%; display:none;color:blue;background-color:transparent;" id="Posterior Right Buttock1"> <img src="dot.png" id="Img62" /></a>
+               <area shape="circle" coords="150,280,35" title="Posterior Right Buttock" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Right Buttock',coords);" />
+
+
+               <a class="abody" style=" left: 113%; top: 46%; display:none;color:blue" id="Posterior Right Buttock">Posterior Right Buttock</a>
+               <a class="abodydot" style=" left: 95%; top: 46%; display:none;color:blue;background-color:transparent;" id="Posterior Right Buttock1"> <img src="dot.png" id="Img63" /></a>
+               <area shape="circle" coords="145,280,25" title="Posterior Right Buttock" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Right Buttock',coords);" />
+
+
+               <a class="abody" style=" left: 28%; top: 66%; display:none;color:blue" id="Posterior Left Knee">Posterior Left Knee</a>
+               <a class="abodydot" style=" left: 79%; top: 66%; display:none;color:blue;background-color:transparent;" id="Posterior Left Knee1"> <img src="dot.png" id="Img64" /></a>
+               <area shape="circle" coords="95,410,20" title="Posterior Left Knee" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Left Knee',coords);" />
+
+               <a class="abody" style=" left: 110%; top: 66%; display:none;color:blue" id="Posterior Right Knee">Posterior Right Knee</a>
+               <a class="abodydot" style=" left: 98%; top: 66%; display:none;color:blue;background-color:transparent;" id="Posterior Right Knee1"> <img src="dot.png" id="Img65" /></a>
+               <area shape="circle" coords="150,410,20" title="Posterior Right Knee" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Right Knee',coords);" />
+
+
+               <a class="abody" style=" left: 11%; top: 90%; display:none;color:blue" id="Posterior Left Ankle/Foot">Posterior Left Ankle/Foot</a>
+               <a class="abodydot" style=" left: 79%; top: 90%; display:none;color:blue;background-color:transparent;" id="Posterior Left Ankle/Foot1"> <img src="dot.png" id="Img66" /></a>
+               <area shape="circle" coords="95,538,18" title="Posterior Left Ankle/Foot" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Left Ankle/Foot',coords);" />
+
+               <a class="abody" style=" left: 11%; top: 90%; display:none;color:blue" id="Posterior Right Ankle/Foot">Posterior Right Ankle/Foot</a>
+               <a class="abodydot" style=" left: 79%; top: 90%; display:none;color:blue;background-color:transparent;" id="Posterior Right Ankle/Foot1"> <img src="dot.png" id="Img67" /></a>
+               <area shape="circle" coords="150,538,12" title="Posterior Right Ankle/Foot" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Right Ankle/Foot',coords);" />
+
+
+               <a class="abody" style="  display:none;color:blue" id="Posterior Left Heel">Posterior Left Heel</a>
+               <a class="abodydot" style=" left: 79%; top: 90%; display:none;color:blue;background-color:transparent;" id="Posterior Left Heel1"> <img src="dot.png" id="Img68" /></a>
+               <area shape="circle" coords="95,560,12" title="Posterior Left Heel" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Left Heel',coords);" />
+
+
+               <a class="abody" style="  display:none;color:blue" id="Posterior Right Heel">Posterior Right Heel</a>
+               <a class="abodydot" style=" left: 79%; top: 90%; display:none;color:blue;background-color:transparent;" id="Posterior Right Heel1"> <img src="dot.png" id="Img69" /></a>
+               <area shape="circle" coords="145,560,12" title="Posterior Right Heel" style="cursor: pointer" onclick="javascript: bindmap_back('Posterior Right Heel',coords);" />
+
+
+
+               <area shape="circle" coords="90,40,15" title="left ear" style="cursor: pointer" onclick="javascript:bindmap_back('left ear',coords);" />
+               <a class="abody" style=" left: 33%; top: 1%; display:none;color:blue" id="left ear">left ear</a>
+               <a class="abodydot" style=" left: 83%; top: 2%; display:none;color:blue;background-color:transparent;" id="left ear1"> <img src="dot.png" id="Img70" /></a>
+
+               <area shape="circle" coords="145,40,15" title="Right ear" style="cursor: pointer" onclick="javascript:bindmap_back('Right ear',coords);" />
+               <a class="abody" style=" left: 33%; top: 1%; display:none;color:blue" id="Right ear">Right ear</a>
+               <a class="abodydot" style=" left: 83%; top: 2%; display:none;color:blue;background-color:transparent;" id="Right ear1"> <img src="dot.png" id="Img71" /></a>
+
+
+
+               <!-- <div class="popup"><span class="popuptext" id="myPopup_back"></span></div>-->
+           </map>
+                 </div>
+           </div>
+         </div>
+            <div class="swiper-button-next" style="height:20px"></div>
+<div class="swiper-button-prev" style="height:20px"></div>
+			</div>
+       <div class="form-group">
+					  <label>Pain Level:</label><span>
+					  <input type="text" class="form-control" id="painlevelvalue" name="painlevelvalue"   disabled="disabled" maxlength="2" size="2" value="0"  style="max-width:40px"/></span>
+					  
+					   <div id="slider"  style="background-image: url(..//pain//slider.png);color:blue; width:100%;background-size:100%;" onClick="javascript:getvalue();">
+					  </div>
+					  
+				  </div>
+        
+    </div>
+     
+    <div class="col-sm-5">
+         <div class="form-group">
+					   <label> Location</label>
+					    <input name="text-basic"  class="form-control" id="text110" value="" type="text" style="width:100%"/>
+					 </div>
+     <!-- <div class="form-group">
+						 <label>Pain Name</label>
+					 <div id="painname_div"></div>
+							 <br><input name="pain_text" class="form-control"  id="text112" value="" type="text"  style="display:none;width:100%;" >
+					 </div>-->
+					
+					 <div class="form-group">
+					 <label>Pain Type</label>
+					  <div id="paintype_div"></div>
+						 <br /><input name="text-basic" class="form-control"  id="text113" value=""  type="text"  style="display:none" />
+					 </div>
+        <div class="form-group">
+            <label>Symptoms</label>
+            <!--  <div id="painsymptoms_div"></div>
+            <br><input name="text-basic" class="form-control"  id="text111" value="" type="text"   style="display:none">-->
+            <ul class="accordion" >
+                <li>
+                    <a style="background-color:#ab47bc; border: 2px solid #ab47bc;" class="toggle" id="Oral" href="javascript:void(0);"><img src="img/oral.png" />  Oral  <i class="fa fa-plus"></i></a>
+
+                    <ul class="inner" style="border: 2px solid #ab47bc; border-top:none">
+                        <li id="Dry mouth" class="15"><img src="icon80/Dry mouth.png" />Dry mouth</li>
+                        <li id="Difficulty swallowing" class="16"><img src="icon80/Difficulty swallowing.png" />Difficulty swallowing</li>
+                        <li id="Mouth/throat sores" class="17"><img src="icon80/Mouth-throat sores.png" />Mouth/throat sores</li>
+                        <li id="Cracking at the corners of the mouth(cheilosis/cheilitis)" class="18"><img src="icon80/cheilosis-cheilitis.png" />Cracking at the corners of the mouth(cheilosis/cheilitis)</li>
+                        <li id="Voice quality changes" class="19"><img src="icon80/Voice quality.png" />Voice quality changes</li>
+                        <li id="Hoarseness" class="20"><img src="icon80/Hoarseness.png" />Hoarseness</li>
+                    </ul>
+                </li>
+
+            <li>
+                <a style="background-color:#BA68C8; border: 2px solid #BA68C8;" class="toggle" id="Cardio/Circulatory" href="javascript:void(0);"><img src="img/cardio.png" />  Cardio/Circulatory  <i class="fa fa-plus"></i></a>
+                <ul class="inner" style="border: 2px solid #BA68C8; border-top:none">
+                    <li id="Swelling" class="21"><img src="icon80/Swelling.png" />Swelling</li>
+                    <li id="Heart palpitations" class="22"><img src="icon80/Heart palpitations.png" />Heart palpitations</li>
+                </ul>
+
+            </li>
+            <li>
+                <a style="background-color:#ce93d8;border: 1.5px solid #ce93d8;" class="toggle" id="Neurological" href="javascript:void(0);"><img src="img/neurologies.png" />  Neurological  <i class="fa fa-plus"></i></a>
+                <ul class="inner" style="border: 2px solid #ce93d8; border-top:none">
+                    <li id="Numbness &amp; tingling" class="23"><img src="icon80/Numbness & tingling.png" />Numbness &amp; tingling</li>
+                    <li id="Dizziness" class="24"><img src="icon80/Dizziness.png" />Dizziness</li>
+
+                </ul>
+
+            </li>
+            <li>
+                <a style="background-color:#3f51b5;border: 1.5px solid #3f51b5;" class="toggle" id="Sleep/Wake" href="javascript:void(0);"><img src="img/sleep_walk.png" />  Sleep/Wake  <i class="fa fa-plus"></i></a>
+                <ul class="inner" style="border: 2px solid #3f51b5; border-top:none">
+                    <li id="Insomnia" class="25"><img src="icon80/Insomnia.png" />Insomnia</li>
+                    <li id="Fatigue" class="26"><img src="icon80/Fatigue.png" />Fatigue</li>
+
+                </ul>
+
+            </li>
+            <li>
+                <a style="background-color:#5c6bc0;border: 1.5px solid #5c6bc0;" class="toggle" id="Sexual" href="javascript:void(0);"><img src="img/sexual.png" />  Sexual  <i class="fa fa-plus"></i></a>
+                <ul class="inner" style="border: 2px solid #5c6bc0; border-top:none">
+                    <li id="Achieve and maintain erection" class="27"><img src="icon80/Achieve and maintain erection.png" />Achieve and maintain erection</li>
+                    <li id="Ejaculation" class="28"><img src="icon80/Ejaculation.png" />Ejaculation</li>
+                    <li id="Decreased libido" class="29"><img src="icon80/Decreased libido.png" />Decreased libido</li>
+                    <li id="Delayed orgasm" class="30"><img src="icon80/Delayed orgasm.png" />Delayed orgasm</li>
+                    <li id="Unable to have orgasm" class="31"><img src="icon80/Unable to have orgasm.png" />Unable to have orgasm</li>
+                    <li id="Pain w/sexual intercourse" class="32"><img src="icon80/Pain w-sexual intercourse.png" />Pain w/sexual intercourse</li>
+
+                </ul>
+
+            </li>
+            <li>
+                <a style="background-color:#7986cb;border: 1.5px solid #7986cb;" id="Gastrointestinal" class="toggle" href="javascript:void(0);"><img src="img/Gastrointestional.png" />  Gastrointestinal  <i class="fa fa-plus"></i></a>
+                <ul class="inner" style="border: 2px solid #7986cb; border-top:none">
+                    <li id="Taste changes" class="33"><img src="icon80/Taste changes.png" />Taste changes</li>
+                    <li id="Decreased appetite" class="34"><img src="icon80/Decreased appetite.png" />Decreased appetite</li>
+                    <li id="Nausea" class="35"><img src="icon80/Nausea.png" />Nausea</li>
+                    <li id="Vomiting" class="36"><img src="icon80/Vomiting.png" />Vomiting</li>
+                    <li id="Heartburn" class="37"><img src="icon80/Heartburn.png" />Heartburn</li>
+                    <li id="Gas" class="38"><img src="icon80/Gas.png" />Gas</li>
+                    <li id="Bloating" class="39"><img src="icon80/Bloating.png" />Bloating</li>
+                    <li id="Hiccups" class="40"><img src="icon80/Hiccups.png" />Hiccups</li>
+                    <li id="Constipation" class="41"><img src="icon80/Constipation.png" />Constipation</li>
+                    <li id="Diarrhea" class="42"><img src="icon80/Diarrhea.png" />Diarrhea</li>
+                    <li id="Abdominal pain" class="43"><img src="icon80/Abdominal pain.png" />Abdominal pain</li>
+                    <li id="Fecal incontinence" class="44"><img src="icon80/Fecal incontinence.png" />Fecal incontinence</li>
+
+                </ul>
+
+            </li>
+            <li>
+                <a style="background-color:#607d8b;border: 1.5px solid #607d8b;" class="toggle" id="Respiratory" href="javascript:void(0);"><img src="img/respiratory.png" />  Respiratory  <i class="fa fa-plus"></i></a>
+                <ul class="inner" style="border: 2px solid #607d8b; border-top:none">
+                    <li id="Shortness of breath" class="45"><img src="icon80/Shortness of breath.png" />Shortness of breath</li>
+                    <li id="Cough" class="46"><img src="icon80/Cough.png" />Cough</li>
+                    <li id="Wheezing" class="47"><img src="icon80/Wheezing.png" />Wheezing</li>
+
+                </ul>
+
+            </li>
+            <li>
+                <a style="background-color:#78909c;border: 1.5px solid #78909c;" class="toggle" id="Cutaneous" href="javascript:void(0);"><img src="img/cutaneous.png" />  Cutaneous  <i class="fa fa-plus"></i></a>
+                <ul class="inner" style="border: 2px solid #78909c; border-top:none">
+                    <li id="Rash" class="48"><img src="icon80/Rash.png" />Rash</li>
+                    <li id="Skin dryness" class="49"><img src="icon80/Skin dryness.png" />Skin dryness</li>
+                    <li id="Acne" class="50"><img src="icon80/Acne.png" />Acne</li>
+                    <li id="Hair loss" class="51"><img src="icon80/Hair loss.png" />Hair loss</li>
+                    <li id="Itching" class="52"><img src="icon80/Itching.png" />Itching</li>
+                    <li id="Hives" class="53"><img src="icon80/Hives.png" />Hives</li>
+                    <li id="Hand-foot syndrome" class="54"><img src="icon80/Hand-foot syndrome.png" />Hand-foot syndrome</li>
+                    <li id="Nail loss" class="55"><img src="icon80/Nail loss.png" />Nail loss</li>
+                    <li id="Nail ridging" class="56"><img src="icon80/Nail ridging.png" />Nail ridging</li>
+                    <li id="Nail discoloration" class="57"><img src="icon80/Nail discoloration.png" />Nail discoloration</li>
+                    <li id="Sensitivity to sunlight" class="58"><img src="icon80/Sensitivity to sunlight.png" />Sensitivity to sunlight</li>
+                    <li id="Bed/pressure sores" class="59"><img src="icon80/Bed-pressure sores.png" />Bed/pressure sores</li>
+                    <li id="Radiation skin reaction" class="60"><img src="icon80/Radiation skin reaction.png" />Radiation skin reaction</li>
+                    <li id="Skin darkening" class="61"><img src="icon80/Skin darkening.png" />Skin darkening</li>
+                    <li id="Stretch marks" class="62"><img src="icon80/Stretch marks.png" />Stretch marks</li>
+
+                </ul>
+
+            </li>
+            <li>
+                <a style="background-color:#90a4ae;border: 1.5px solid #90a4ae;" class="toggle" id="Visual/Perceptual" href="javascript:void(0);"><img src="img/visual.png" />  Visual/Perceptual  <i class="fa fa-plus"></i></a>
+                <ul class="inner" style="border: 2px solid #90a4ae; border-top:none">
+                    <li id="Blurred vision" class="63"><img src="icon80/Blurred vision.png" />Blurred vision</li>
+                    <li id="Flashing lights" class="64"><img src="icon80/Flashing lights.png" />Flashing lights</li>
+                    <li id="Visual floaters" class="65"><img src="icon80/Visual floaters.png" />Visual floaters</li>
+                    <li id="Watery eyes" class="66"><img src="icon80/Watery eyes.png" />Watery eyes</li>
+                    <li id="Ringing in ears" class="67"><img src="icon80/Ringing in ears.png" />Ringing in ears</li>
+
+                </ul>
+
+            </li>
+            <li>
+                <a style="background-color:#7cb342;border: 1.5px solid #7cb342;" class="toggle" id="Attention/Memory" href="javascript:void(0);"><img src="img/attention.png" />  Attention/Memory  <i class="fa fa-plus"></i></a>
+                <ul class="inner" style="border: 2px solid #7cb342; border-top:none">
+                    <li id="Concentration" class="68"><img src="icon80/Concentration.png" />Concentration</li>
+                    <li id="Memory" class="69"><img src="icon80/Memory.png" />Memory</li>
+
+                </ul>
+
+            </li>
+            <li>
+                <a style="background-color:#8bc34a;border: 1.5px solid #8bc34a;" class="toggle" id="Pain" href="javascript:void(0);"><img src="img/pain.png" />  Pain  <i class="fa fa-plus"></i></a>
+                <ul class="inner" style="border: 2px solid #8bc34a; border-top:none">
+                    <li id="General pain" class="70"><img src="icon80/General pain.png" />General pain</li>
+                    <li id="Headache" class="71"><img src="icon80/Headache.png" />Headache</li>
+                    <li id="Muscle pain" class="72"><img src="icon80/Muscle pain.png" />Muscle pain</li>
+                    <li id="Joint pain" class="73"><img src="icon80/Joint pain.png" />Joint pain</li>
+
+                </ul>
+
+            </li>
+            <li>
+                <a style="background-color:#9ccc65;border: 1.5px solid #9ccc65;" id="Mood" class="toggle" href="javascript:void(0);"><img src="img/mood.png" />  Mood  <i class="fa fa-plus"></i></a>
+                <ul class="inner" style="border: 2px solid #9ccc65; border-top:none">
+                    <li id="Anxious" class="74"><img src="icon80/Anxious.png" />Anxious</li>
+                    <li id="Discouraged" class="75"><img src="icon80/Discouraged.png" />Discouraged</li>
+                    <li id="Sad" class="76"><img src="icon80/Sad.png" />Sad</li>
+
+                </ul>
+
+            </li>
+            <li>
+                <a style="background-color:#8d6e63;border: 1.5px solid #8d6e63;" id="Gynecologic/Urinary" class="toggle" href="javascript:void(0);"><img src="img/gynecologies.png" />  Gynecologic/Urinary  <i class="fa fa-plus"></i></a>
+                <ul class="inner" style="border: 2px solid #8d6e63; border-top:none">
+                    <li id="Irregular periods/vaginal bleeding" class="77"><img src="icon80/Irregular periods-vaginal bleeding.png" />Irregular periods/vaginal bleeding</li>
+                    <li id="Missed expected menstrual period" class="78"><img src="icon80/Missed expected menstrual period.png" />Missed expected menstrual period</li>
+                    <li id="Vaginal discharge" class="79"><img src="icon80/Vaginal discharge.png" />Vaginal discharge</li>
+                    <li id="Vaginal dryness" class="80"><img src="icon80/Vaginal dryness.png" />Vaginal dryness</li>
+                    <li id="Painful urination" class="81"><img src="icon80/Painful urination.png" />Painful urination</li>
+                    <li id="Urinary urgency" class="82"><img src="icon80/Urinary urgency.png" />Urinary urgency</li>
+                    <li id="Urinary frequency" class="83"><img src="icon80/Urinary frequency.png" />Urinary frequency</li>
+                    <li id="Change in usual urine color" class="84"><img src="icon80/Change in usual urine color.png" />Change in usual urine color</li>
+                    <li id="Urinary incontinence" class="85"><img src="icon80/Urinary incontinence.png" />Urinary incontinence</li>
+                </ul>
+            </li>
+            <li>
+                <a style="background-color:#a1887f;border: 1.5px solid #a1887f;" id="Miscellaneous" class="toggle" href="javascript:void(0);"><span class="fa fa-paint-brush"></span>  Miscellaneous  <i class="fa fa-plus"></i></a>
+
+                <ul class="inner" style="border: 2px solid #a1887f; border-top:none">
+                    <li id="Breast swelling and tenderness" class="86"><img src="icon80/Breast swelling and tenderness.png" />Breast swelling and tenderness</li>
+                    <li id="Bruising" class="87"><img src="icon80/Bruising.png" />Bruising</li>
+                    <li id="Chills" class="88"><img src="icon80/Chills.png" />Chills</li>
+                    <li id="Increased sweating" class="89"><img src="icon80/Increased sweating.png" />Increased sweating</li>
+                    <li id="Decreased sweating" class="90"><img src="icon80/Decreased sweating.png" />Decreased sweating</li>
+                    <li id="Hot flashes" class="91"><img src="icon80/Hot flashes.png" />Hot flashes</li>
+                    <li id="Nosebleed" class="92"><img src="icon80/Nosebleed.png" />Nosebleed</li>
+                    <li id="Pain and swelling at injection site" class="93"><img src="icon80/Pain and swelling at injection site.png" />Pain and swelling at injection site</li>
+                    <li id="Body odor" class="94"><img src="icon80/Body odor.png" />Body odor</li>
+
+                </ul>
+
+            </li>
+            <li>
+                <a style="background-color: #a8928a; border: 1.5px solid #a1887f; " id="Others" class="toggle" href="javascript:void(0);"><img src="img/others.png" />  Others  </a>
+            </li>
+            </ul>
+        </div>
+					 
+					 
+					 
+           </div>
+      </div>
+	  
+	  <!--<div class="row">
+		      <!--<div class="col-sm-6">
+	           <div class="form-group">
+					  <label>Pain Level:</label><span>
+					  <input type="text" class="form-control" id="painlevelvalue" name="painlevelvalue"   disabled="disabled" maxlength="2" size="2" value="0"  style="max-width:40px"/></span>
+					  
+					   <div id="slider"  style="background-image: url(..//pain//slider.png);color:blue; width:100%;background-size:100%;" onClick="javascript:getvalue();">
+					  </div>
+					  
+				  </div>
+				  </div>-->
+				  <!--<div class="col-sm-6">-->
+				 <!-- <input type="text" class="form-control" id="painlevelvalue" name="painlevelvalue"   disabled="disabled" maxlength="2" size="2"  style="max-width:40px"/>-->
+				  <!--</div>-->
+			 <!--</div>-->
+    <br/>
+			 
+        <div class="form-group">
+				<label>Tell us more about your pain and / or symptoms</label>            
+                    <textarea rows="5" cols="20" name="textarea" class="form-control" name="Description" id="Description" ></textarea>
+			  </div>
+			  
+         <div class="actions text-center">
+					   <button type="button" style="background-color:#5454d0;color:white;" id="cancel" class="btn blue" onClick="setwound();">Clear</button>
+					   <button type="button" style="background-color:#5454d0;color:white;"  id="edit"  class="btn default"  data-ajax="false" data-rel="external">Save</button>
+					    <div style=" height:300px"></div>
+			   </div>
+			  
+     </div>
+	 
+	<div id="dialog-message" title="Sucess">
+	  <p id="sucess" style="display:none;"><span class="ui-icon ui-icon-circle-check" style="float:left; margin:0 7px 50px 0;"></span>
+          Pain details updated successfully, See your pain details in calendar
+	  </p>
+	</div>
+
+	<div id="dialog_message" title="Sucess" style="float:left; margin:0 7px 50px 0;">
+          <div id="pain_warning"style="display:none;"></div>
+		  <p id="painname_validate" style="display:none;">Please select atleast one Pain Name</p>
+		  <p id="paintype_validate" style="display:none;">Please select atleast one Pain Type</p>
+		 <p id="painsymptoms_validate" style="display:none;">Please select atleast one Pain Symptoms</p>
+		 <p id="painlevel_validate" style="display:none;">Please select Pain Level </p>
+         <p id="error" style="display:none;">Please check your internet connection </p>
+		 <p id="painlocations_validate" style="display:none;">Please select or enter Pain Locations.</p>
+	</div>
+ 
+    <!--------------------------------------------------attributes-------------------------------------------------->
+    <!--<!--<!--<!--<!--<!--<!-- <!-- Trigger/Open The Modal -->
+    <button id="myBtn" style="display:none">Open Modal</button>
+
+    <!-- The Modal -->
+    <div id="myModal" class="modal">
+
+        <!-- Modal content -->
+        <div class="modal-content" style="">
+
+            <div class="modal-content" id="popup" style="width: 100%;"></div>
+            <div class="modal-footer">
+                <form style="text-align: center;">
+                    <fieldeset id="buttongroup">
+                        <input type="button" value="submit" id="popsubmit" class="button" name="buttongroup" style="background-color:blue;color:white">
+                        <input id="popcancel" type="button" class="button" value="Cancel" name="buttongroup">
+
+                    </fieldeset>
+                </form>
+            </div>
+        </div>
+        <div style="height:200px;width:100%"></div>
+    </div>
+
+    <!--------------------------------------------------attributes-ends-------------------------------------------------->
+</body>
+     <script src="js/swiper.min.js"></script>
+    <script src="js/accordian.selection.js"></script>
+       <script>
+           var swiper = new Swiper('.swiper-container', {
+               pagination: '.swiper-pagination',
+               paginationClickable: true,
+               nextButton: '.swiper-button-next',
+               prevButton: '.swiper-button-prev',
+               spaceBetween: 30
+           });
+    </script>
+ 
+     <script>
+
+         $('.toggle').click(function (e) {
+
+             e.preventDefault();
+
+             var $this = $(this);
+             window.localStorage.setItem('clickhead', $(this).text());
+
+             $('i').removeClass('.fa fa-minus');
+             $('i').addClass('.fa fa-plus');
+
+             if ($this.next().hasClass('show')) {
+                 $this.next().removeClass('show');
+                 $this.next().slideUp(350);
+                 //    $this.parent().find('.fa-chevron-down').css('transform', 'rotate(0deg)');
+                 // $this.parent().find('.fa-minus').addClass('.fa fa-plus');
+                 $this.parent().find('i').removeClass('.fa fa-minus');
+                 $this.parent().find('i').addClass('.fa fa-plus');
+
+             } else {
+                 $this.parent().parent().find('li .inner').removeClass('show');
+                 $this.parent().parent().find('li .inner').slideUp(350);
+                 $this.next().toggleClass('show');
+                 $this.next().slideToggle(350);
+                 //    $this.parent().find('.fa-chevron-down').css('transform', 'rotate(180deg)');
+                 // $this.parent().find('.fa-plus').addClass('.fa fa-minus');
+                 $this.parent().find('i').removeClass('.fa fa-plus');
+                 $this.parent().find('i').addClass('.fa fa-minus');
+
+             }
+         });
+
+        
+         //var swiper = new Swiper('.swiper-container');
+         var swiper = new Swiper('.swiper-container', {
+             pagination: '.swiper-pagination',
+             paginationClickable: true,
+             nextButton: '.swiper-button-next',
+             prevButton: '.swiper-button-prev',
+             spaceBetween: 30
+         });
+
+         function setansclick(getvalue, question_id, term1, question_type) {
+             // alert("hi :" + question_id + " : " + term1 + ":" + question_type);
+             if (term1 == 1) {
+                 var symptom_term = "S";
+             } else if (term1 == 2) {
+                 var symptom_term = "F";
+             } else if (term1 == 3) {
+                 var symptom_term = "I";
+             } else if (term1 == 4) {
+                 var symptom_term = "P";
+             }
+             // alert(symptom_term);
+             var current_select_sympt = window.localStorage.getItem('current_select_sympt');
+             if (current_select_sympt == "Others") {
+                 var quest_syptoms_id = question_id + "~" + getvalue.value + "~" + "S" + "~" + "95" + ";";
+                 var key = current_select_sympt + "_" + question_id;
+                 var ans = question_id + getvalue.value;
+                 window.localStorage.setItem(question_id, ans);
+                 window.localStorage.setItem(key, quest_syptoms_id);
+                 if (getvalue.value == "Yes") {
+                     window.localStorage.setItem('others_answer', 'Yes');
+                     Others(question_id);
+                 } else if (getvalue.value == "No") {
+                     window.localStorage.setItem('others_answer', 'No');
+                     pophide();
+                 }
+             } else {
+
+                 // var quest = $(getvalue).parent().parent().find('a').attr('class');
+                 // symptom_term = $(getvalue).parent().parent().find('a').attr('id');
+                 var quest_syptoms_id = question_id + "~" + getvalue.value + "~" + symptom_term + "~" + question_type + ";";
+                 var key = current_select_sympt + "_" + question_id;
+                 var ans = question_id + getvalue.value;
+                 window.localStorage.setItem(question_id, ans);
+                 window.localStorage.setItem(key, quest_syptoms_id);
+             }
+         }
+
+    </script>
+     <script type="text/javascript">
+         $('#male_btn').click(function () {
+
+             document.getElementById("back").src = "humanback.gif";
+             document.getElementById("front").src = "humanfrond.gif";
+
+         })
+         $('#female_btn').click(function () {
+
+             document.getElementById("back").src = "women_back.png";
+             document.getElementById("front").src = "women_front.png";
+
+         })
+
+       
+
+
+
+         $('#edit').click(function () {
+             $('#add').attr("disabled", true);
+             //   $(".loader").show();
+             //  var userdata = JSON.parse(localStorage.getItem("LoginInfo"));
+             //$('#lblAgentName').text(window.localStorage.getItem("AgencyName"));
+
+            //  var locationUrl = "http://124.124.120.106:3000";
+             var locationUrl = "https://personclinic.elevationdirect.com";
+            
+            // var kpaininsert = "/api/v1/pain/pain_update";
+             var kpaininsert = "/api/v1/pain/painupdate";
+             var contents = "";
+
+             var chkArray = [];
+             var chkArray1 = [];
+             var chkArray2 = [];
+
+             $("#painname option:selected").each(function () {
+                 chkArray.push($(this).val());
+             });
+                       var painname_str;         
+
+
+             $("#painsymptoms option:selected").each(function () {
+                 chkArray1.push($(this).val());
+             });
+
+             var painsymptoms_str;
+             painsymptoms_str = chkArray1.join('~') + "~";
+
+
+             $("#paintype option:selected").each(function () {
+                 chkArray2.push($(this).val());
+             });
+
+             var paintype_str;
+             paintype_str = chkArray2.join('~') + "~";
+
+             if (!(paintype_str.length > 1)) {
+                // alert("Please select atleast one Pain Type");
+              //   contents = contents + "Please select atleast one Pain Type <br/> ";
+               //  document.getElementById("paintype_validate").style.display = "block";
+             }
+              else
+                {
+             	document.getElementById("paintype_validate").style.display = "none";
+                }
+
+             var userid = window.localStorage.getItem('userid');
+             var access_token = window.localStorage.getItem('access_token');
+             var health_coach = window.localStorage.getItem('health_coach');
+
+             var locations = document.getElementById('text110').value;
+             var pain_level = document.getElementById('painlevelvalue').value;
+
+             if (pain_level == '') {
+                 $(".loader").hide();
+                
+                 //contents = contents + "Please select pain_level <br/> ";
+                 //document.getElementById("painlevel_validate").style.display = "block";
+             }
+             else {
+                 document.getElementById("painlevel_validate").style.display = "none";
+             }
+
+             if (locations == '') {
+                 locations = "No location";
+                 //contents = contents + "Please select or enter Pain Locations. <br/> ";
+                 //document.getElementById("painlocations_validate").style.display = "block";
+             }
+             else {
+                 document.getElementById("painlocations_validate").style.display = "none";
+             }
+             if (contents != '') {
+                 $(".loader").hide();
+                 // alert(contents);
+                 $("#dialog_message").dialog({
+                     modal: true,
+                     buttons: {
+                         Ok: function () {
+                             $(this).dialog("close");
+                             //$(".loader").show();
+                             //$(".loader").fadeOut(10000);
+                         }
+                     }
+                 });
+                 $(".ui-dialog").find(".ui-widget-header").css("background", "#DD3355");
+                 $(".ui-dialog").find(".ui-button").css("background", "#DD3355");
+                 $(".ui-dialog").find(".ui-widget-header").css("color", "#FFFFFF");
+                 $(".ui-dialog").find(".ui-button").css("color", "#FFFFFF");
+                 $(".ui-dialog-titlebar-close").hide();
+                 //$(".ui-dialog").css("top", "85%");
+                 $(".ui-dialog ui-corner-all").css("top", "176%");
+                 $(".ui-dialog ui-corner-all").css("position", "absolute");
+                 //ShowDialogBox('Warning',contents,'Ok','', 'GoToAssetList',null);
+             }
+             else {
+                 var description = document.getElementById('Description').value;          
+                 var current_date = document.getElementById('dates').value;                
+                 var current_time = new Date().toLocaleTimeString();
+                 //Other Symptoms  name 
+                 var other_symptoms = '';
+                 var other_type = '';             
+                 var myElem = document.getElementById('paintype');
+                 if (myElem === null) var paintype = ''; else var paintype = document.getElementById("paintype").value;
+              
+                 if (paintype.includes("Other") == true) {
+                     var other_type = document.getElementById("text113").value;
+                     document.getElementById("text113").style.display = 'block';
+                 }
+
+                 var now = new Date();
+                 var year = now.getFullYear();
+                 var month = now.getMonth() + 1;
+                 var day = now.getDate();
+                 var hour = now.getHours();
+                 var minute = now.getMinutes();
+                 var second = now.getSeconds();
+                 var ampm = now.getHours() >= 12 ? 'PM' : 'AM';
+                 if (month.toString().length == 1) {
+                     var month = '0' + month;
+                 }
+                 if (day.toString().length == 1) {
+                     var day = '0' + day;
+                 }
+                 if (hour.toString().length == 1) {
+                     var hour = '0' + hour;
+                 }
+                 if (minute.toString().length == 1) {
+                     var minute = '0' + minute;
+                 }
+                 if (second.toString().length == 1) {
+                     var second = '0' + second;
+                 }
+                 var dateTime = hour + ':' + minute + ':' + second;
+
+                 var date = year + '-' + month + '-' + day;
+                 // window.localStorage.setItem('health_coach', health_coach);
+                 window.localStorage.setItem('location_key', document.getElementById('location_key').value);
+
+                 var pain_level = document.getElementById('painlevelvalue').value;
+                 var description = document.getElementById('Description').value;
+                 var climate = document.getElementById("climate").value;
+                 var city = document.getElementById("city").value;
+                 var id = document.getElementById("id").value;
+                 var current_date = document.getElementById('dates').value;
+                 var current_time = new Date().toLocaleTimeString();
+                 var userid = window.localStorage.getItem('userid');
+                 var access_token = window.localStorage.getItem('access_token');
+                 var health_coach = window.localStorage.getItem('health_coach');
+                 var location_key = window.localStorage.getItem('location_key');
+                 var lat_long = window.localStorage.getItem('lat_long');
+                 var time = document.getElementById('today_date').value;
+                 var location_key = getUrlParameter('locationkey');
+              
+                 var prv_text = window.localStorage.getItem('select_sympt');
+                 var symp_name = "";
+                 var painsymptoms = prv_text.split("~");
+                 var total_symptom_list = "";
+                 var total_other_symptoms_list = "";
+                 //alert(painsymptoms);
+                 for (var i = 0; i < painsymptoms.length; i++) {
+                     symp_name = painsymptoms[i];
+                    // alert(symp_name);
+
+                     if (symp_name != null && symp_name != "null" && symp_name != "" && symp_name != "Others") {
+                         var get_symt_ques_count = window.localStorage.getItem(symp_name);
+                        
+                         var id_array = localStorage.getItem(symp_name + get_symt_ques_count);
+                         arr = id_array.split(',');
+                         for (var j = 0; j < get_symt_ques_count; j++) {
+                             var key = symp_name + "_" + arr[j];
+                             //  alert("key : "+ key);
+                             var get_symt_ans = window.localStorage.getItem(key);
+                             if (get_symt_ans != null && get_symt_ans != "null" && get_symt_ans != "") {
+                                 total_symptom_list += get_symt_ans;
+                             }
+                         }
+                     }
+                 }
+                 var others_click = window.localStorage.getItem('others_click');
+                 if (others_click == "set") {
+                     var others_answer = window.localStorage.getItem('others_answer');
+                     if (others_answer == "Yes") {
+                         for (var i = 0; i <= 5; i++) {
+                             var oqid = 125 + i;
+                             var key = "Others_" + oqid;
+                             var get_symt_ans = window.localStorage.getItem(key);
+                           //  alert(get_symt_ans);
+                             if (get_symt_ans != null && get_symt_ans != "null" && get_symt_ans != "") {
+                                 total_other_symptoms_list += get_symt_ans;
+                             }
+                         }
+                     } else if (others_answer == "No") {
+                         var oqid = 125;
+                         var key = "Others_" + oqid;
+                         var get_symt_ans = window.localStorage.getItem(key);
+                         //  alert(get_symt_ans);
+                         if (get_symt_ans != null && get_symt_ans != "null" && get_symt_ans != "") {
+                             total_other_symptoms_list += get_symt_ans;
+                         }
+                     }
+
+                 } else {
+                     total_other_symptoms_list = "";
+                 }
+
+                 if (prv_text != "" && prv_text != null) {
+                     painsymptoms_str = prv_text.slice(1);
+                 } else {
+                     painsymptoms_str = "";
+                 }
+                 painname_str = "~";
+                 if (locations == '') {
+                     locations = "No location";
+                 }
+                
+                 $(".loader").hide();
+                 locationUrl = locationUrl.concat(kpaininsert);
+                 var postRequest_data = ({
+                     access_token: access_token, ID: userid, ID: id, symptom_ans: total_symptom_list, other_symptoms_ans: total_other_symptoms_list, name: painname_str,lat_long:lat_long, location: locations, pain_type: paintype_str, pain_symptoms: painsymptoms_str, other_symptoms: other_symptoms, other_type: "", location_key: location_key, climate: climate, city: city, pain_level: pain_level, Status: "active", user_id: userid, healthcoach_indicator: health_coach, scheduling_date: current_date, scheduling_time: time, description: description
+   
+                 });
+
+                 $.ajax({
+                     type: "POST",
+                     url: locationUrl,
+                     Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                     dataType: "html",
+                     data: postRequest_data,
+                     //   ContentType: "text/Application; charset=utf-8",
+                     cache: false,                    // Use cache for better reponse times
+                     error: function (xmlhttprequest, textstatus, errorthrown) {
+                         // contents = "Please check your internet connection";// <br/> ";
+                         document.getElementById("error").style.display = "block";
+                         $("#dialog_message").dialog({
+                             modal: true,
+                             buttons: {
+                                 Ok: function () {
+                                     $(this).dialog("close");
+                                     $(".loader").show();
+                                     $(".loader").fadeOut(10000);
+                                 }
+                             }
+                         });
+                         $(".ui-dialog").find(".ui-widget-header").css("background", "#DD3355");
+                         $(".ui-dialog").find(".ui-button").css("background", "#DD3355");
+                         $(".ui-dialog").find(".ui-widget-header").css("color", "#FFFFFF");
+                         $(".ui-dialog").find(".ui-button").css("color", "#FFFFFF");
+                         $(".ui-dialog-titlebar-close").hide();
+                         // $(".ui-dialog").css("top", "85%");
+                         $(".ui-dialog ui-corner-all").css("top", "176%");
+                         $(".ui-dialog ui-corner-all").css("position", "absolute");
+
+                     },
+                     success: function (data) {
+
+                         document.getElementById("sucess").style.display = "block";
+                         $("#dialog-message").dialog({
+                             modal: true,
+                             buttons: {
+                                 Ok: function () {
+                                     $(this).dialog("close");
+                                     window.localStorage.setItem('select_sympt', '');
+                                     $("li").css('background', '');
+                                     $('i').removeClass('.fa fa-minus');
+                                     $('i').addClass('.fa fa-plus');
+                                     $('.show').slideUp(350);
+                                     $('.show').removeClass('show');
+                                     location.href = "http://clinic.elevationdirect.com/pain/femalepain.html?action=" + window.localStorage.getItem('access_token') + "&gender=Female&id=&userid=" + window.localStorage.getItem('userid') + "&health_coach=" + window.localStorage.getItem('health_coach') + "&locationkey=" + window.localStorage.getItem('location_key') + "&lat_long=" + window.localStorage.getItem('lat_long');
+                                     //location.href = "https://personclinic.elevationdirect.com/apps/PerSoN/pain/femalepain.html?action=" + window.localStorage.getItem('access_token') + "&gender=Female&id=&userid=" + window.localStorage.getItem('userid') + "&health_coach=" + window.localStorage.getItem('health_coach') + "&locationkey=" + window.localStorage.getItem('location_key') + "&lat_long=" + window.localStorage.getItem('lat_long');
+                                     window.localStorage.clear();
+
+                                     //$(".loader").show();
+                                     //$(".loader").fadeOut(5000);
+                                 }
+                             }
+                         });
+                         $(".ui-dialog").find(".ui-widget-header").css("background", "#008000");
+                         $(".ui-dialog").find(".ui-button").css("background", "#008000");
+                         $(".ui-dialog").find(".ui-widget-header").css("color", "#FFFFFF");
+                         $(".ui-dialog").find(".ui-button").css("color", "#FFFFFF");
+                         $(".ui-dialog-titlebar-close").hide();
+                         //dialog box coding end
+                         $(':input').not(':button, :submit, :reset, :hidden, :checkbox, :radio').val('');
+                         $(':checkbox, :radio').prop('checked', false);
+                         document.getElementsByClassName("ui-slider-handle ui-corner-all ui-state-default")[0].style.left = 0;
+                         $('.ui-slider-handle').css('z-index', 'auto');
+                         $(".abodydot").css('display', 'none');
+                         var now = new Date();
+                         var year = now.getFullYear();
+                         var month = now.getMonth() + 1;
+                         var day = now.getDate();
+                         var hour = now.getHours();
+                         var minute = now.getMinutes();
+                         var second = now.getSeconds();
+                         var ampm = now.getHours() >= 12 ? 'PM' : 'AM';
+                         if (month.toString().length == 1) {
+                             var month = '0' + month;
+                         }
+                         if (day.toString().length == 1) {
+                             var day = '0' + day;
+                         }
+                         if (hour.toString().length == 1) {
+                             var hour = '0' + hour;
+                         }
+                         if (minute.toString().length == 1) {
+                             var minute = '0' + minute;
+                         }
+                         if (second.toString().length == 1) {
+                             var second = '0' + second;
+                         }
+                         var dateTime = hour + ':' + minute + ':' + second;
+
+                         var date = year + '-' + month + '-' + day;
+                         // alert(dateTime);
+                         //  $('#today_date').val(dateTime);
+                         //	document.getElementById("today_date").value =dateTime ;
+                         var current_time = new Date().toLocaleTimeString();
+                         document.getElementById("today_date").value = dateTime;
+                         $('#dates').val(date);
+                         //  document.getElementById("text112").style.display = 'none';
+                         document.getElementById("text113").style.display = 'none';
+                         //document.getElementById("text111").style.display = 'none';
+                         //   alert(data);
+                     }
+
+                 });
+
+             }
+
+             function getUrlParameter(name) {
+                 name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+                 var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+                 var results = regex.exec(location.search);
+                 return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+             };
+         });
+
+
+
+
+         $("#cancel").click(function () {
+             // history.back();
+             $(':input').not(':button, :submit, :reset, :hidden, :checkbox, :radio').val('');
+             $(':checkbox, :radio').prop('checked', false);
+             document.getElementsByClassName("ui-slider-handle ui-corner-all ui-state-default")[0].style.left = 0;
+             $('.ui-slider-handle').css('z-index', 'auto');
+             $(".abodydot").css('display', 'none');
+             var now = new Date();
+             var year = now.getFullYear();
+             var month = now.getMonth() + 1;
+             var day = now.getDate();
+             var hour = now.getHours();
+             var minute = now.getMinutes();
+             var second = now.getSeconds();
+             var ampm = now.getHours() >= 12 ? 'PM' : 'AM';
+             if (month.toString().length == 1) {
+                 var month = '0' + month;
+             }
+             if (day.toString().length == 1) {
+                 var day = '0' + day;
+             }
+             if (hour.toString().length == 1) {
+                 var hour = '0' + hour;
+             }
+             if (minute.toString().length == 1) {
+                 var minute = '0' + minute;
+             }
+             if (second.toString().length == 1) {
+                 var second = '0' + second;
+             }
+             var dateTime = hour + ':' + minute + ':' + second;
+
+             var date = year + '-' + month + '-' + day;
+             // alert(dateTime);
+             //  $('#today_date').val(dateTime);
+             //document.getElementById("today_date").value =dateTime ;
+             window.localStorage.setItem('select_sympt', '');
+             $("li").css('background', '');
+             $('i').removeClass('.fa fa-minus');
+             $('i').addClass('.fa fa-plus');
+             $('.show').slideUp(350);
+             $('.show').removeClass('show');
+             location.href = "http://clinic.elevationdirect.com/pain/femalepain.html?action=" + window.localStorage.getItem('access_token') + "&gender=Female&id=&userid=" + window.localStorage.getItem('userid') + "&health_coach=" + window.localStorage.getItem('health_coach') + "&locationkey=" + window.localStorage.getItem('location_key') + "&lat_long=" + window.localStorage.getItem('lat_long');
+           //  location.href = "https://personclinic.elevationdirect.com/apps/PerSoN/pain/femalepain.html?action=" + window.localStorage.getItem('access_token') + "&gender=Female&id=" + document.getElementById("id").value + "&userid=" + window.localStorage.getItem('userid') + "&health_coach=" + window.localStorage.getItem('health_coach') + "&locationkey=" + window.localStorage.getItem('health_coach') + "&lat_long=" + window.localStorage.getItem('lat_long');
+             window.localStorage.clear();
+
+             $(".loader").show();
+             $(".loader").fadeOut(5000);
+             var current_time = new Date().toLocaleTimeString();
+             document.getElementById("today_date").value = dateTime;
+             $('#dates').val(date);
+             //   document.getElementById("text112").style.display = 'none';
+             document.getElementById("text113").style.display = 'none';
+             //   document.getElementById("text111").style.display = 'none';
+         });
+
+
+         function ShowDialogBox(title, content, btn1text, btn2text, functionText, parameterList) {
+             var btn1css;
+             var btn2css;
+
+             if (btn1text == '') {
+                 btn1css = "hidecss";
+             } else {
+                 btn1css = "showcss";
+             }
+
+             if (btn2text == '') {
+                 btn2css = "hidecss";
+             } else {
+                 btn2css = "showcss";
+             }
+             $("#lblMessage").html(content);
+             // $(".ui-dialog").find(".ui-widget-header").css("background", "#5454d0");
+             //$(".ui-dialog").find(".ui-widget-header").css("background", "#5454d0");
+             $("#dialog").dialog({
+                 resizable: false,
+                 title: title,
+                 modal: true,
+                 width: '500px',
+                 height: 'auto',
+                 bgiframe: false,
+                 closeOnEscape: false,
+                 hide: { effect: 'scale', duration: 400 },
+
+                 buttons: [
+                                 {
+                                     text: btn1text,
+                                     "class": btn1css,
+                                     click: function () {
+
+                                         $("#dialog").dialog('close');
+
+                                     }
+                                 },
+                                 {
+                                     text: btn2text,
+                                     "class": btn2css,
+                                     click: function () {
+                                         $("#dialog").dialog('close');
+                                     }
+                                 }
+                 ]
+             });
+             if (title == 'Sucess') {
+                 $(".ui-dialog").find(".ui-widget-header").css("background", "#008000");
+                 $(".ui-dialog").find(".ui-button-text").css("background", "#008000");
+             } else {
+                 $(".ui-dialog").find(".ui-widget-header").css("background", "#DD3355");
+                 $(".ui-dialog").find(".ui-button-text").css("background", "#DD3355");
+             }
+             $(".ui-dialog-titlebar-close").hide();
+         }
+
+         function sliders() {
+             $("#slider").slider({
+                 value: 0,
+                 min: 0,
+                 max: 9,
+                 step: 1
+             })
+     .each(function () {
+
+         //
+         // Add labels to slider whose values 
+         // are specified by min, max and whose
+         // step is set to 1
+         //
+
+         // Get the options for this slider
+         var opt = $(this).data().uiSlider.options;
+
+         // Get the number of possible values
+         var vals = opt.max - opt.min;
+
+         // Space out values
+         for (var i = 0; i <= vals; i++) {
+             var el = $('<label style="padding: 1px;background-color: #5454d0;border: 1px solid #5454d0;color: #ffffff;text-decoration:none;border-radius: 10px;font-weight: bold;">' + (i) + '</label>').css('left', (i / vals * 100) + '%');
+             //var el = $('<label>'+(i)+'</label>').css('left',(i));
+             $("#slider").append(el);
+
+         }
+         //document.getElementsByClassName("ui-slider-handle ui-corner-all ui-state-default")[0].onclick= "getvalue();";
+     });
+             document.getElementsByClassName("ui-slider-handle ui-corner-all ui-state-default")[0].style.left = 0;
+             $('.ui-slider-handle').css('z-index', 'auto');
+             //});
+         }
+
+
+
+         function change_StartTime(val) {
+             var y = 12;
+             var a = document.getElementById("today_date").value;
+             var parts = a.split(':');
+             var fromtime = Number(parts[0]);
+             var frommn = Number(parts[1]);
+             var fromn = parts[1].split(' ');
+             var frommn = fromn[0];
+             if (fromn[1].indexOf("A") && Number(fromtime) != 12) {
+                 fromtime = Number(fromtime) + Number(y);
+             }
+             if (fromn[1].indexOf("P") && Number(fromtime) == 12) {
+                 fromtime = 00;
+             }
+             document.getElementById("today_date").value = fromtime + ":" + frommn;
+         }
+
+         function chck() {
+             //if(document.getElementById("Start_Time").value > document.getElementById("End_Time").value)
+             //	 {
+             //	 bootbox.alert('StartTime is greater than End Time.Please check it');
+             //	 return false;
+             //	 }
+
+             if (document.getElementById("today_date").value == '') {
+                 bootbox.alert('Please select Time or default time 1:00 AM');
+                 return false;
+             }
+
+
+
+
+         }
+
+        </script>
+</html>

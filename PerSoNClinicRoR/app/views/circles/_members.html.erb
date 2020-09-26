@@ -1,0 +1,13 @@
+<br><br>
+<table class="table">
+  <tbody>
+    <% @members.each do |member| %>
+      <tr>
+        <td><b><%=member.user.name%></b></td>
+        <td class="text-right">
+          <input type="checkbox" name="status_<%=member.user.id%>" <%if member.user.is_active? %>checked="checked"<%end%> class="change-status checkToggle" data-itemid="<%=member.user.id%>" data-toggle="toggle" data-style="ios" data-onstyle="success">
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

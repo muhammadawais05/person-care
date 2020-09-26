@@ -1,0 +1,29 @@
+<% if @daily_usages.blank? %>
+<br>
+	<div class="alert alert-norecord" role="alert">
+      <strong>There is no Daily Usage available.</strong>
+  	</div>
+<% else %>
+	<table class="table table-hover">
+		<thead>
+			<tr>
+				<th>Participant_ID</th>
+				<th>Date</th>
+				<th>Daily_cigs_smoked</th>
+				<th>Daily_urge_resist</th>
+				<th>Daily_goal</th>
+			</tr>
+		</thead>
+		<tbody>
+			<% @daily_usages.each do |entry| %>
+			<tr>
+				<td><%= entry.user_id %></td>
+				<td><%= entry.event_date.strftime("%m/%d/%Y") unless entry.event_date.blank? %></td>
+				<td><%= entry.consumption_count %></td>
+				<td><%= entry.restricted_count %></td>
+				<td><%= UserDrugData.get_daily_goal(@goal_setting, entry.event_date) %></td>
+			</tr>
+			<% end %>
+		</tbody>
+	</table>
+<% end %>

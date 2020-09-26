@@ -1,0 +1,101 @@
+<!-- <table class="table">
+  <tbody>
+    <tr>
+      <td class="text-right"><b>Name</b></td>
+      <td><%=@user.name%></td>
+    </tr>
+    <tr>
+      <td class="text-right"><b>Email</b></td>
+      <td><%=@user.email%></td>
+    </tr>
+    <tr>
+      <td class="text-right"><b>Member Type</b></td>
+      <td><%=@user.user_circle_roles.first.role.name%></td>
+    </tr>
+    <tr>
+      <td class="text-right"><b>Age Group</b></td>
+      <td><%=@user.age_group%></td>
+    </tr>
+    <tr>
+      <td class="text-right"><b>Gender</b></td>
+      <td><%=@user.gender%></td>
+    </tr>
+  </tbody>
+</table> -->
+
+<style>
+table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+td, th {
+    padding: 8px;
+}
+
+
+</style>
+
+
+<div class="row">
+  	<div class="col-md-4 patient-img">
+      <span class="<%= @user.avatar_icon_big %>"></span>
+  		<%= image_tag(@user.avatar.url(:small), class: "img-profile", :size=> "150X150")%>
+  	</div>
+  	<div class="col-md-8">
+<table>
+  <tbody>
+    <tr>
+      <td class="text-right"><b>Name</b></td>
+      <td><%=@user.name%></td>
+    </tr>
+   <% if (@user.healthcoach_indicator == 1 || current_user.is_superadmin ==  true )  then %> 
+    <tr>
+      <td class="text-right"><b>Email</b></td>
+      <td><%=@user.email%></td>
+    </tr>
+   <% end %>
+    <tr>
+      <td class="text-right"><b>Member Type</b></td>
+      <td><%=@user.user_circle_roles.first.role.name%></td>
+    </tr>
+    <tr>
+      <td class="text-right"><b>Age Group</b></td>
+      <td><%=@user.age_group%></td>
+    </tr>
+    <tr>
+      <td class="text-right"><b>Gender</b></td>
+      <td><%=@user.gender%></td>
+    </tr>
+    <% if (@user.healthcoach_indicator == 1 )  then %> 
+    <tr>
+      <td class="text-right"><b>Account Revoke/Grant</b></td>
+      <td><a href="#" data-toggle="modal" data-target="#AccountPermissionModal"> <%= image_tag("account_revoke.png",:size => "40x40",:title => "Account Revoke/Grant") %></a></td>
+    </tr>
+     <tr>
+      <td class="text-right"><b>Delete Account</b></td>
+      <td><a href="#" data-toggle="modal" data-target="#DeleteUserModal"> <%= image_tag("delete.png",:size => "30x30",:title => "Delete Account") %></a></td>
+    </tr>
+     <tr>
+      <td class="text-right"><b>Contact</b></td>
+      <td> <%= link_to image_tag("contact.png",:size => "40x40",:title => "Contact").html_safe, new_circle_wall_path(@circle.id, user_id: @user.id), remote: true %></td>
+    </tr>
+    <% end %>
+    <% if (@user.healthcoach_indicator != 1 )  then %>
+       <tr>
+      <td class="text-right"><b>Invite as Healthcoach</b></td>
+      <td><a href="#" data-toggle="modal" data-target="#HealthcoachIndicatorModal"> <%= image_tag("invite.png",:size => "30x30",:title => "Invite as HealthCoach") %></a></td>
+    </tr>
+     <% end %>
+     <tr style="display:none;">
+      <td class="text-right"><b>Edit User</b></td>
+      <td><a href="#" data-toggle="modal" data-target="#userModal"> <%= image_tag("edituser.png",:size => "30x30",:title => "Edit User") %></a></td>
+    </tr>
+
+  </tbody>
+</table>
+
+</div>
+
+

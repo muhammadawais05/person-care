@@ -1,0 +1,10 @@
+<div class="container-fluid">
+<% if @user.blank? %>
+	<div class="text-center">
+		<h2 class="white-text">You are not authorized to access this page</h2>
+	</div>
+<%else%>
+<div style="width: 40%; margin: 200px auto;" class="alert alert-success" role="alert">
+  Your login updated as health coach user successfully! Now log into the PerSoN mobile app.</div>  
+<%end%>
+</div>

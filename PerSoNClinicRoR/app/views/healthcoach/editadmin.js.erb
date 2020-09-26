@@ -1,0 +1,5 @@
+
+$('#edituserModal').remove();
+$(".modal-backdrop" ).remove();
+$("#user_details").html('<%= escape_javascript(render :partial=>"healthcoach/basic_info") %>');
+

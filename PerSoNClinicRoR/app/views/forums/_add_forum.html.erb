@@ -1,0 +1,64 @@
+
+<div class="modal fade" id="ForumModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+<div class="modal-header">
+  <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+  <h4 class="modal-title" id="mymodal">Forum Activity</h4>
+</div>
+<div class="modal-body">
+  <div class="row">
+    <div class="col-md-12">
+      <i class="fa fa-user "></i>
+      <strong><%= @forums.user.name%></strong>
+      <p><%=@forums.content%></p>
+      <% unless @forums.forumattachments.blank? %>
+        <div class="media-container">
+          <% @forums.forumsattachments.each do |attachment| %>            
+              <%=render :partial => 'forums/forum_attachment', locals: {attachment: attachment}%>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <span class="pull-left text-muted"><%=time_ago_in_words(@forums.updated_at)%> ago</span>
+      <span class="pull-right text-muted high_five_<%=@forums.id%>"><%=link_to "#{@like_count} likes", add_high_five_forums_path(@forums), remote:true%></span>
+    </div>
+  </div>
+  <% @comments.each do |comment| %>
+  <hr />
+    <div class="row">
+      <div class="col-md-1"></div>
+      <div class="col-md-11">
+        <i class="fa fa-user "></i>
+        <strong><%= comment.user.name%></strong>
+        <p>
+          <small><%= comment.content.html_safe%></small>
+        </p>
+      </div>
+    </div>
+  <% end %>
+  
+</div>
+
+
+<div class="modal-footer">
+  <%= form_for Forum.new(parent_id: @forums.id), :url => comments_forums_path(@forums.id), :html => {:method => :post, class: "form-inline", remote:true} do |f| %>
+    <div class="form-group col-sm-10">
+      <div class="input-group col-sm-12">
+        <label class="sr-only" for="exampleInputEmail2">Comment</label>
+        <%= f.text_area :content, class: "form-control", placeholder: "Comment"%>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-success">Send</button>
+    <a href="#" class="btn btn-danger" data-dismiss="modal">Cancel</a>
+  <% end %>
+</div>
+</div>
+</div>
+</div>
+

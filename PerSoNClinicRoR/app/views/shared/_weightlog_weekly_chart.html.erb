@@ -1,0 +1,201 @@
+ 
+<% weightlog_level = [] %>
+<% weightlog_date = [] %>
+<% weightlog_time = [] %>
+<% weightlog_times = [] %>
+<% weightlog_date_levels = [] %>
+<% weightlog_measurement = [] %>
+<% end_dates = Time.now.in_time_zone(current_user.time_zone).to_date %>
+<% start_dates = end_dates - 10.days %>
+<% start_dates1= start_dates.strftime("%Y-%m-%d") %>	
+<% end_dates1= end_dates.strftime("%Y-%m-%d") %>	
+
+    
+<% if(current_user.is_superadmin == false) %>
+<% @weeklyweight =  WeightLog.where("user_id= ? AND healthcoach_indicator=? AND  status = ? AND to_char(DATE(weight_entered_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",@user.id,1,'active',start_dates1,end_dates1).order("weight_entered_date ASC,weight_entered_time ASC") %>
+<% @weeklyweight1 =  WeightLog.where("user_id= ? AND healthcoach_indicator=? AND  status = ? AND to_char(DATE(weight_entered_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",@user.id,1,'active',start_dates1,end_dates1).order("weight_entered_date DESC,weight_entered_time DESC") %>
+<% else %>
+
+
+<% @weeklyweight =  WeightLog.where("user_id= ? AND healthcoach_indicator=? AND  status = ? AND to_char(DATE(weight_entered_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",@user.id,1,'active',start_dates1,end_dates1).order("weight_entered_date ASC,weight_entered_time ASC") %>
+<% @weeklyweight1 =  WeightLog.where("user_id= ? AND healthcoach_indicator=? AND  status = ? AND to_char(DATE(weight_entered_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",@user.id,1,'active',start_dates1,end_dates1).order("weight_entered_date DESC,weight_entered_time DESC") %>
+
+
+<% end %>
+
+
+
+
+
+<%  puts start_dates %>
+ 
+<%  if @weeklyweight.blank? %>
+
+<% else %>
+<% @weeklyweight.each do |dep| %>
+    <% dep_date_time =  (dep.weight_entered_date.to_s + "T"+ dep.weight_entered_time.to_s)+ "Z" %> 
+    <% weightlog_date_levels << [dep_date_time,dep.weight.to_f]  %>  
+    <% weightlog_level << dep.weight.to_i %> 
+    <% weightlog_date <<  dep.weight_entered_date.to_s %>
+    <% weightlog_time <<  dep.weight_entered_time.split(",").map { |weightlog_time|weightlog_time.to_s} %>
+    <% weightlog_times << (dep.weight_entered_date.to_s.to_s + " " +dep.weight_entered_time.to_s) %>
+    <% weightlog_measurement << dep.weight_measurement.to_s %>
+<% end %>
+<% end %>
+<%  puts weightlog_date_levels  %>
+
+<div id="container_week" ></div>
+
+<script type="text/javascript">
+
+yourData = <%= weightlog_date_levels.inspect.html_safe %>;
+
+var formattedData = []; // will be an array of arrays
+for(var i = 0; i < yourData.length; i++){
+var date = new Date(yourData[i][0]);
+var year = date.getFullYear();
+var month = date.getMonth();
+var day = date.getDate();
+var hours = date.getHours();
+var minutes = date.getMinutes();
+var seconds = date.getSeconds();
+formattedData.push([ new Date(year, month, day, hours, minutes, seconds).getTime(), parseFloat(yourData[i][1])]);
+if(i == 0)
+{
+var point_start = Date(year, month, day, hours, minutes, seconds);
+}
+}
+
+var i = 0 ;
+$('#container_week').highcharts({
+
+  chart: {
+        type: 'line'
+    },
+    title: {
+        text: '10 days weight Report'
+    },
+    subtitle: {
+            text: '* Weight log Date Vs Weight',
+            floating: true,
+            align: 'right',
+            verticalAlign: 'bottom',
+            y: 15
+        },
+    xAxis: {
+         
+         type: 'datetime',
+            dateTimeLabelFormats: {
+                day: '%e %b',
+                month: '%e. %b',
+                 year: '%b' 
+                 },
+                  
+         startOnTick: true,
+        endOnTick: true
+    },
+    
+  yAxis: {
+            title: {
+                text: 'Weight'
+            },
+            labels: {
+                formatter: function () {
+                    return this.value;
+                }
+            }
+        },  
+
+
+ tooltip: {
+            shared: false,
+            formatter: function() {
+                var serie = this.series;
+                var index = this.series.data.indexOf(this.point);
+                //var s = '<span style="color:' + serie.color + '">Weight log Date</span>: <b>' + this.x + '</b><br>';
+                var s = '';
+                s += '<span style="color:' + serie.color + '">Weight</span>: <b>' + this.y + '</b><br/>';
+                $.each(serie.options.composition, function(name, value) {
+                   s += '<b>' + name + ':</b> ' + value[index] + '<br>';
+                });
+                return s;
+            }
+        },
+
+
+    plotOptions: {
+        line: {
+            dataLabels: {
+                enabled: true
+             
+            },
+            enableMouseTracking: true
+        }
+    },
+    credits: {
+            enabled: false
+        },
+    
+    series: [{
+	name: 'Weight log Date',
+         type: 'line',
+	composition: {
+                 "Date": <%= weightlog_date.inspect.html_safe %>,
+                 "Time": <%= weightlog_time.inspect.html_safe %>,
+                 "Measurement": <%= weightlog_measurement.inspect.html_safe %>
+            },
+               pointStart: point_start,
+               data: formattedData
+        }]
+     
+      
+       
+});
+
+</script>
+
+
+<% if @weeklyweight1.blank? %>
+	<br>
+	<div class="alert alert-norecord" role="alert">
+      <strong>There is no Report available.</strong>
+	</div>
+<% else %>
+
+	<div class="row">
+		<div class="col-md-12">
+			<table class="table table-bordered" id= "test">
+		      <caption><b> Weight Report</b></caption>
+		      <thead>
+		        <tr>
+                          <th>Weight</th>
+		          <th>Weight Measurement</th>
+                          <th>Weight Date</th>
+                          <th>Weight Time</th>		        
+                          <th>City</th> 
+                          <th>Weather</th> 
+                          <th>Min Temp</th>  
+                          <th>Max Temp</th>  
+		        </tr>
+		      </thead>
+		      <tbody>
+                        <% @weeklyweight1.each do |weg| %>
+		        <tr>
+                          <td><%= weg.weight %></td>
+                          <td><%= weg.weight_measurement %></td>
+		          <td><%= weg.weight_entered_date.strftime("%m/%d/%Y") unless weg.weight_entered_date.blank? %></td>
+			  <td><%= weg.weight_entered_time %></td>
+                          <td><%= weg.location_city %></td>
+                          <td><%= weg.weather_name %></td>
+                          <td><%= weg.min_temperature %> &#8457;</td>
+                          <td><%= weg.max_temperature %> &#8457;</td> 
+                        </tr>
+                      <% end %> 
+		      </tbody>
+		    </table>
+		</div>
+	</div>
+
+<% end %>
+
+

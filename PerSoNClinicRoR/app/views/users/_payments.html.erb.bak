@@ -1,0 +1,80 @@
+<div class = "row hide">
+ <div class="col-lg-9"></div>
+ <div class="col-lg-3"><a href="#" data-toggle="modal"  class="btn btn-danger ther_btn" data-target="#therapyModal"> Add</a>
+</div>
+</div>
+<% if @payment.blank? %>
+	<br>
+	<div class="alert alert-norecord" role="alert">
+      <strong>There is no Report available.</strong>
+	</div>
+<% else %>
+<br>
+<div class="row" id="payments">
+	<div class="col-lg-12 scrolls">
+                 <table class="table table-bordered">
+				<thead>
+					<tr>
+                                           <th class="text-left">Doctor</th>
+                                           <th class="text-left">Registred Date</th>
+                                            <th class="text-left">Sub Start - End Date</th>
+					    <th class="text-left">Discount</th>
+                                            <th class="text-left">Total($)</th>
+                                            <th class="text-left">Card Name</th>
+                                            <th class="text-left">Card Type</th>
+                                            <th class="text-left">Card umber</th>
+                                            <th class="text-left">Exp Month/Year</th>
+                                            <th class="text-left">CVV</th>
+                                            <th class="text-left">Action</th>
+					</tr>
+				</thead>
+			
+				<tbody>
+				   <% @payment.each do |pay|%>
+					   <tr id="message-highlight-<%=pay.id%>" class="pagesearch_div">
+                                               <td><div class="left"><%= pay.first_name %> <%= pay.last_name %></div></td>
+					       <td><span class="pagesearch_text left"><%= pay.registered_date.strftime("%m/%d/%y") %></span></td>
+					       <td> <div class="text-center"><%= pay.subs_start_date.strftime("%m/%d/%y") %> - <%= pay.subs_end_date.strftime("%m/%d/%y") %>   </div></td>
+					       <td><span class="pagesearch_text left"><%= pay.discount %></span></td>
+                                               <td><span class="pagesearch_text left"><%= pay.total_amount %></span></td>
+                                               <td><span class="pagesearch_text left"><%= pay.credit_card_name %></span></td>
+                                               <td><span class="pagesearch_text left"><%= pay.credit_card_type %></span></td>
+                                               <td><span class="pagesearch_text left"><%= pay.credit_card_number %></span></td>
+                                               <td><span class="pagesearch_text left"><%= pay.exp_month %>/<%= pay.exp_year %></span></td>
+                                               <td><span class="pagesearch_text left"><%= pay.cvv %></span></td>
+                                               <td><a href="<%=payments_edit_user_path(@user.id)%>" class="btn" data-remote="true">Payments</a></td> 
+                                         </tr>
+				     <% end %>
+				</tbody>
+		          </table>
+
+	  </div>
+</div>
+
+<% end %>
+
+
+
+
+
+
+<script type = "text/javascript">
+
+function hides()
+{
+    
+    if (document.getElementById("forum_content").value != '' )
+     {
+      //$("#ForumModals").modal('hide');
+        //var alterURL = removeParam("coding_id", originalURL);
+       // window.location = alterURL;
+       document.getElementById("fa-spinner").style = 'font-size:50px;color:blue';
+       document.getElementById("fa-spinner").classList.add('fa-spin');
+      }
+    else {return false;}
+}
+
+</script>
+
+
+

@@ -1,0 +1,121 @@
+class SendNotification
+  include ApplicationHelper
+
+  class << self
+    def send_custom_notification(message)
+      users = User.all.order("id ASC")
+
+      users.each do |user|
+        unless message.blank?
+          user.user_device_datas.each do |device|
+            if device.device_type == "android"
+              send_notifications_to_android(device.registration_id, message)
+            else
+              send_notifications_to_ios(device.registration_id, message)
+            end
+          end
+        end
+      end
+      android_app = RailsPushNotifications::GCMApp.find_by_gcm_key(gcm_api_key)
+      android_app.push_notifications
+      ios_app = RailsPushNotifications::APNSApp.first
+      ios_app.push_notifications
+      
+    end
+    handle_asynchronously :send_custom_notification
+
+
+
+    def send_original_notification
+      self.send_notifications_to_all_users
+    end
+    handle_asynchronously :send_original_notification
+
+    def send_notifications_to_users
+      self.send_notifications_to_all_users
+    end
+    handle_asynchronously :send_notifications_to_users
+
+    def email_excel_report
+      MailNotifier.email_excel_report.deliver
+    end
+    handle_asynchronously :email_excel_report
+  end
+
+
+
+
+
+
+
+  def self.my_logger
+    @@my_logger = Logger.new("#{Rails.root}/log/notifications/notification-#{Date.today}.log")
+  end
+  
+
+
+  def self.send_notifications_to_all_users
+  	users = User.all.order("id ASC")
+    my_logger.info("======================================= #{Time.now} ================================================")
+
+  	users.each do |user|
+      my_logger.info("ID : #{user.id} | Email : #{user.email}")
+      notification = user.get_user_notification
+      my_logger.info("Message : #{notification}")
+      unless notification.blank?
+        user.user_device_datas.each do |device|
+          if device.device_type == "android"
+            send_notifications_to_android(device.registration_id, notification)
+          else
+            send_notifications_to_ios(device.registration_id, notification)
+          end
+        end
+      end
+    end
+    android_app = RailsPushNotifications::GCMApp.find_by_gcm_key(gcm_api_key)
+    android_app.push_notifications
+    ios_app = RailsPushNotifications::APNSApp.first
+    ios_app.push_notifications
+  end
+
+  def self.send_notifications_to_android(registration_id, msg)
+    app = create_android_app
+    notification = app.notifications.create(
+      destinations: [registration_id],
+      data: { message: msg }
+    )
+    notification.save
+  end
+
+  def self.send_notifications_to_ios(registration_id, msg)
+    app = create_ios_app
+    notification = app.notifications.create(
+      destinations: [registration_id],
+      data: { aps: { alert: msg, sound: 'true', badge: 0 } }
+    )
+    notification.save
+  end
+
+  def self.create_android_app
+    app = RailsPushNotifications::GCMApp.find_by_gcm_key(gcm_api_key)
+    if app.blank?
+      app = RailsPushNotifications::GCMApp.new
+      app.gcm_key = gcm_api_key
+      app.save
+    end
+    app
+  end
+
+  def self.create_ios_app
+    app = RailsPushNotifications::APNSApp.first
+    if app.blank?
+      app = RailsPushNotifications::APNSApp.new
+      app.apns_dev_cert = File.read('config/apn/DevPemFile.pem')
+      app.apns_prod_cert = File.read('config/apn/ProdPemFile.pem')
+      app.sandbox_mode = false
+      app.save
+    end
+    app
+  end
+
+end

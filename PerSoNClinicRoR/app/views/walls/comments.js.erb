@@ -1,0 +1,8 @@
+<% unless params[:wall][:content].blank? %>
+if($("#inbox-details-<%=@comment.parent_id%>").length > 0){
+	$("#inbox-details-<%=@comment.parent_id%>").html("<%=escape_javascript(render :partial => 'mailbox/inbox_reply_form', locals: {message: Wall.where(id: @comment.parent_id).first})%>")
+}else{
+	$("#wallModal").modal('hide');
+}
+initCloseMessage();  
+<% end %>

@@ -1,0 +1,38 @@
+<%= form_for @library, :multipart => true, html: {class: "form-horizontal"} do |f| %>
+
+  <div class="form-group">
+    <%= f.label "Title *", class: "col-xs-3 control-label" %>
+    <%= f.text_field :title, class: "col-xs-9" %>
+  </div>
+  <div class="form-group">
+    <%= f.label "Author *", class: "col-xs-3 control-label" %>
+    <%= f.text_field :author, class: "col-xs-9" %>
+  </div>
+  <div class="form-group">
+    <%= f.label "Description *", class: "col-xs-3 control-label" %>
+    <%= f.text_area :description, class: "col-xs-9" %>
+  </div>
+  <div class="form-group">
+    <%= f.label :cover, class: "col-xs-3 control-label" %>
+    <%= f.file_field :cover, class: "col-xs-9", accept: "image/*" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :link_url, "Location / URL", class: "col-xs-3 control-label" %>
+    <%= f.text_field :link_url, class: "col-xs-9" %>
+    <h4 class="text-center">Or</h4>
+    <div class="col-xs-offset-5 col-xs-7">
+      <%= f.file_field :item, class: "", accept: ".pdf" %>
+                                                
+    </div>
+  </div>
+  <hr>
+  
+  <div class="form-group">
+    <div class="col-xs-offset-7 col-xs-5 ">
+      <%= link_to "Cancel", libraries_path, class: "btn btn-danger btn-cancel-action" %>
+      <%= f.submit "Save", class: "btn btn-success btn-login-submit" %>
+    </div>
+  </div>
+
+<% end %>

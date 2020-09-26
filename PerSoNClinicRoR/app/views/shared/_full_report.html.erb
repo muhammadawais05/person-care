@@ -1,0 +1,77 @@
+<% if goal_setting.blank? %>
+	<br>
+	<div class="alert alert-norecord" role="alert">
+      <strong>There is no Report available.</strong>
+	</div>
+<% else %>
+
+	<div class="row">
+		<div class="col-md-12">
+			<table class="table table-bordered">
+		      <caption>Goal Details</caption>
+		      <thead>
+		        <tr>
+		          <th>Start Date</th>
+		          <th>End Date</th>
+		          <th>Initial Consumption</th>
+		          <th>Target Consumption</th>
+		          <th>Reduction method</th>
+		        </tr>
+		      </thead>
+		      <tbody>
+		        <tr>
+		          <td><%= goal_setting.goal_start_date %></td>
+		          <td><%= goal_setting.goal_end_date %></td>
+		          <td><%= goal_setting.current_consumption %></td>
+		          <td><%= goal_setting.target_rate %></td>
+		          <td><%= goal_setting.goal_method.name %></td>
+		        </tr>
+		      </tbody>
+		    </table>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-12 pull-right">
+		<div class="btn-group" role="group" aria-label="Large button group">
+		      <button type="button" class="btn btn-success report_btn" id="weeklychart" data-divid="weekly_chart">Weekly Report</button>
+		      <button type="button" class="btn btn-success report_btn" id="monthlychart" data-divid="monthly_chart">Monthly Report</button>
+		    </div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-12">
+			<div id="weekly_chart">
+				<%= render :partial => "shared/weekly_chart", locals: {weekly_report: weekly_report} %>
+			</div>
+			<div id="monthly_chart" class="hide">
+				<%= render :partial => "shared/monthly_chart", locals: {monthly_report: monthly_report} %>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-12">
+			<%  weekly_percentage = weekly_report[:percentage_of_success].round(2)
+				weekly_percentage = 0 if weekly_percentage <= 0
+				weekly_percentage = 100 if weekly_percentage >= 100
+				monthly_percentage = monthly_report[:percentage_of_success].round(2)
+				monthly_percentage = 0 if monthly_percentage <= 0
+				monthly_percentage = 100 if monthly_percentage >= 100
+			%>
+
+		</div>
+	</div>
+<% end %>
+
+<script type = "text/javascript">
+//document.getElementById("weeklychart").style.background = "darkgrey";
+$('#weeklychart').click(function(){
+document.getElementById("weeklychart").style.background = "darkgrey";
+document.getElementById("monthlychart").style.background = "";
+});
+
+$('#monthlychart').click(function(){
+document.getElementById("weeklychart").style.background = "";
+document.getElementById("monthlychart").style.background = "darkgrey";
+});
+
+</script>

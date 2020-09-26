@@ -1,0 +1,4 @@
+<% if @library.errors.blank? %>
+$("#library_list_items").prepend('<%=escape_javascript(render :partial => "libraries/library_item", locals: {library: @library})%>');
+$("#new_library")[0].reset();
+<% end %>

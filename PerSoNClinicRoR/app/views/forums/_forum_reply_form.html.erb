@@ -1,0 +1,40 @@
+
+<% puts message %>
+<% message.comments.each do |comment| %>
+	<hr />
+	<div class="row" id = "forum_reload" class="forum-comment-<%=comment.id%>">
+	  <div class="col-md-12">
+	  <i class="fa fa-user "></i>
+	  <strong><%= comment.user.name%></strong>
+	    <p>
+	      <small><%= comment.content.html_safe%></small>
+               &nbsp;&nbsp;<%= link_to  image_tag("like.png",:size => "18x18").html_safe, addhighfive_comment_forum_path(comment), remote:true %>&nbsp;(<%= comment.like_count %>)</span>&nbsp;&nbsp;
+<%= link_to  image_tag("dislike.png",:size => "18x18").html_safe, add_dislike_comment_forum_path(comment), remote:true %>
+(<%= comment.dislike_count %>)&nbsp;&nbsp;<%= link_to  image_tag("abuse.png",:size => "20x20").html_safe, add_abuse_comment_forum_path(comment), remote:true %>&nbsp;(<%= comment.abuse_count %>)
+	    </p>
+	  </div>
+	</div>
+<% end %>
+<hr />
+<%= form_for Forum.new(parent_id: message.id), :url =>  comments_forum_path(message.id), :html => {:method => :post, class: "", id: "new_forum_#{message.id}", remote:true} do |f| %>
+	<div class="form-group">
+	  <div class="input-group col-sm-12">
+		<label class="sr-only" for="exampleInputEmail2">Comment</label>
+		<%= f.text_area :content, class: "form-control", placeholder: "Comment"%>
+	  </div>
+	</div>
+	<div class="form-group">
+		<button type="submit" class="btn btn-success">Send</button>
+                <a class="btn btn-danger" onclick="javascript:cloe(<%=message.id%>);">Cancel</a>
+               
+	</div>
+<% end %>
+
+<script>
+function cloe(data)
+{
+        var Most_comment = document.getElementById("forum-details-"+data);
+        Most_comment.classList.add("hide");
+        
+}
+</script>

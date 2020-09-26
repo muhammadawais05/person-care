@@ -1,0 +1,37 @@
+<div class="modal fade" id="AccountPermissionModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+        <h4 class="modal-title" id="myModalLabel">Account Permission</h4>
+      </div>
+      <%= form_tag("/users/#{@user.id}/change_status", method: "post", remote: true) do %>
+      <div class="modal-body">
+        <div class="row">
+        <div class="col-md-12">
+          <div class="alert alert-info" role="alert">
+          <strong>Account Status : <%= @user.account_status.name %></strong>
+          </div>
+        </div>
+      </div>
+        <div class="row">
+        	<div class="col-md-6">Account Permission</div>
+        	<div class="col-md-6">
+            <%if user.is_active? %>
+        		  <input type="radio" name="status_<%=user.id%>" checked="checked" data-itemid="<%=user.id%>" data-status="deactive"> Revoke Access
+              <%= hidden_field_tag :status, "deactive" %>
+        		<% else %>
+        		  <input type="radio" name="status_<%=user.id%>" checked="checked" data-itemid="<%=user.id%>" data-status="active"> Grant Access
+              <%= hidden_field_tag :status, "active" %>
+            <% end %>          		
+        	</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-success">Save</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+      </div>
+      <% end %>
+    </div>
+  </div>
+</div>

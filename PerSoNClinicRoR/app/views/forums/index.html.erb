@@ -1,0 +1,385 @@
+<style>
+#notification {
+    position:fixed;
+    top:15%;
+    width:89%;
+    z-index:105;
+    text-align:center;
+    font-weight:normal;
+    font-size:15px;
+    font-weight:bold;
+    color:white;
+    background-color:green;
+    padding:5px;
+    margin-left:10px;
+}
+#notification span.dismiss {
+    border:2px solid #FFF;
+    padding:0 5px;
+    cursor:pointer;
+    float:right;
+    margin-right:10px;
+}
+#notification a {
+    color:white;
+    text-decoration:none;
+    font-weight:bold
+}
+</style>
+
+<div id="notification" style="display: none;">
+  <span class="dismiss"><a title="dismiss this notification">x</a></span>
+</div>
+
+
+<div class="row" >
+	<div class="col-lg-12" id="forum">
+		<div class="content-box">
+			<%= render :partial => "forums/header", :locals=>{active: "forum"}%>
+			
+			
+                    <table class="table" id="forum_all">
+				<thead>
+					<tr>
+						<th width="11%" class="text-center">&nbsp;</th>
+                                                <th width="14%" class="text-left">From</th>
+						<th width="25%" class="text-right">PerSoN Community</th>
+                                                <th width="15%" class="text-center">&nbsp;</th>
+                                                <th width="15%" class="text-center">&nbsp;</th>
+						<th width="20%" class="text-center">Time</th>
+						
+					</tr>
+				</thead>
+                     <tbody>
+			<% @forums.each do |forum|%>
+				
+					<tr id="forum-highlight-<%=forum.id%>" class="pagesearch_div">
+              
+						<td>
+ <div class="col-xs-2 patient-img"><span class="<%= forum.user.avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user.avatar_url_small%>" alt="user" class="img-circle"><div>
+                                                </td>
+                                                <td><strong><%= forum.user.name%></strong><span class="hide pagesearch_text"><%= forum.user.name.downcase %></span></td>
+						<td>
+							<div style="cursor: pointer" class="text-wrapper" id="forum-wrapper-<%=forum.id%>"><%= truncate(forum.topic, length: 50) %><br><%= forum.content %></div>
+							<div class="reply-btn-div hide" id="forum-details-<%=forum.id%>">
+								<%= render :partial => "forums/forum_reply_form", :locals=>{message: forum,type: 'all'}%>
+
+							</div>
+							<span class="hide pagesearch_text"><%= forum.content.downcase %></span> 
+						</td>
+                                                  <% @attachment = Forumattachment.where(forum_id: forum.id).first %>
+                                             <td style="cursor: pointer"><i class="fa fa-reply" aria-hidden="true"></i>&nbsp;&nbsp;Comment(<%= forum.comment_count %>)<% unless @attachment.blank? %>&nbsp;&nbsp;<%= link_to  image_tag("download.png",:size => "30x30").html_safe, @attachment.forums_url_original,target: :_blank %>
+<% end %>
+                                             <td style="cursor: pointer"><span class="high_five_<%=forum.id%>">
+<%= link_to  image_tag("like.png",:size => "18x18").html_safe, addhighfive_forum_path(forum), remote:true %>&nbsp;(<%= forum.like_count %>)</span>&nbsp;&nbsp;
+<%= link_to  image_tag("dislike.png",:size => "18x18").html_safe, add_dislike_forum_path(forum), remote:true %>
+(<%= forum.dislike_count %>)&nbsp;&nbsp;<%= link_to  image_tag("abuse.png",:size => "20x20").html_safe, add_abuse_forum_path(forum), remote:true %>&nbsp;(<%= forum.abuse_count %>) </td>
+						<td><% if forum.user.id == current_user.id %><%= link_to image_tag("delete.png",:size => "25x25").html_safe, deleteforum_mailbox_path(id: forum.id),  remote: true, data: {confirm: "Are You sure want to delete?"}  %>
+<%end%><div class="pull-right"><%= forum.created_at.strftime("%b %d") %></div></td>
+						
+					</tr>
+					<% end %>
+                           </tbody>
+                          <table>
+
+                        <table class="table hide" id="forum_most_favourite">
+				<thead>
+					<tr>
+						<th width="11%" class="text-center">&nbsp;</th>
+                                                <th width="14%" class="text-left">From</th>
+						<th width="25%" class="text-right">PerSoN Community</th>
+                                                <th width="15%" class="text-center">&nbsp;</th>
+                                                <th width="15%" class="text-center">&nbsp;</th>
+						<th width="20%" class="text-center">Time</th>
+						
+					</tr>
+				</thead>
+                         <tbody>
+                             <% @patient_forums_favourite.each do |forum|%>
+				
+					<tr id="forum-highlight1-<%=forum.id%>" class="pagesearch_div">
+						<!-- <th><input type="checkbox"></th> -->
+						<td>
+ <div class="col-xs-2 patient-img"><span class="<%= forum.user.avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user.avatar_url_small%>" alt="user" class="img-circle"><div>
+                                                </td>
+                                                <td><strong><%= forum.user.name%></strong><span class="hide pagesearch_text"><%= forum.user.name.downcase %></span></td>
+						<td>
+							<div class="text-wrapper" id="forum-wrapper-<%=forum.id%>"><%= truncate(forum.topic, length: 50) %><br><%= forum.content %></div>
+							<div class="reply-btn-div hide" id="forum-details-<%=forum.id%>">
+								<%= render :partial => "forums/forum_reply_form", :locals=>{message: forum,type: 'favourite'}%>
+
+							</div>
+							<span class="hide pagesearch_text"><%= forum.content.downcase %></span> 
+						</td>
+                                                   <% @attachment = Forumattachment.where(forum_id: forum.id).first %>
+                                                 <td><i class="fa fa-reply" aria-hidden="true"></i>&nbsp;&nbsp;Comment(<%= forum.comment_count %>)<% unless @attachment.blank? %>&nbsp;&nbsp;<%= link_to  image_tag("download.png",:size => "30x30").html_safe, @attachment.forums_url_original,target: :_blank %>
+<% end %>
+                                             <td><span class="high_five_<%=forum.id%>">
+<%= link_to  image_tag("like.png",:size => "18x18").html_safe, addhighfive_forum_path(forum), remote:true %>&nbsp;(<%= forum.like_count %>)</span>&nbsp;&nbsp;
+<%= link_to  image_tag("dislike.png",:size => "18x18").html_safe, add_dislike_forum_path(forum), remote:true %>
+(<%= forum.dislike_count %>)&nbsp;&nbsp;<%= link_to  image_tag("abuse.png",:size => "20x20").html_safe, add_abuse_forum_path(forum), remote:true %>&nbsp;(<%= forum.abuse_count %>) </td>
+						<td><% if forum.user.id == current_user.id %><%= link_to image_tag("delete.png",:size => "25x25").html_safe, deleteforum_mailbox_path(id: forum.id),  remote: true, data: {confirm: "Are You sure want to delete?"}  %>
+<%end%><div class="pull-right"><%= forum.created_at.strftime("%b %d") %></div></td>
+						
+					</tr>
+					<% end %>
+                            </tbody>
+                        </table>
+
+                       <table class="table hide" id="forum_most_comment">
+				<thead>
+					<tr>
+						<th width="11%" class="text-center">&nbsp;</th>
+                                                <th width="14%" class="text-left">From</th>
+						<th width="25%" class="text-right">PerSoN Community</th>
+                                                <th width="15%" class="text-center">&nbsp;</th>
+                                                <th width="15%" class="text-center">&nbsp;</th>
+						<th width="20%" class="text-center">Time</th>
+						
+					</tr>
+				</thead>
+                         <tbody>
+                                    <% @patient_forums_commented.each do |forum|%>
+				    <tr id="forum-highlight2-<%=forum.id%>" class="pagesearch_div">
+						<!-- <th><input type="checkbox"></th> -->
+						<td>
+ <div class="col-xs-2 patient-img"><span class="<%= forum.user.avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user.avatar_url_small%>" alt="user" class="img-circle"><div>
+                                                </td>
+                                                <td><strong><%= forum.user.name%></strong><span class="hide pagesearch_text"><%= forum.user.name.downcase %></span></td>
+						<td>
+							<div class="text-wrapper" id="forum-wrapper-<%=forum.id%>"><%= truncate(forum.topic, length: 50) %><br><%= forum.content %></div>
+							<div class="reply-btn-div hide" id="forum-details-<%=forum.id%>">
+								<%= render :partial => "forums/forum_reply_form", :locals=>{message: forum,type: 'comment'}%>
+
+							</div>
+							<span class="hide pagesearch_text"><%= forum.content.downcase %></span> 
+						</td>
+                                                  <% @attachment = Forumattachment.where(forum_id: forum.id).first %>
+                                                  <td><i class="fa fa-reply" aria-hidden="true"></i>&nbsp;&nbsp;Comment(<%= forum.comment_count %>)<% unless @attachment.blank? %>&nbsp;&nbsp;<%= link_to  image_tag("download.png",:size => "30x30").html_safe, @attachment.forums_url_original,target: :_blank %>
+<% end %>
+                                             <td><span class="high_five_<%=forum.id%>">
+<%= link_to  image_tag("like.png",:size => "18x18").html_safe, addhighfive_forum_path(forum), remote:true %>&nbsp;(<%= forum.like_count %>)</span>&nbsp;&nbsp;
+<%= link_to  image_tag("dislike.png",:size => "18x18").html_safe, add_dislike_forum_path(forum), remote:true %>
+(<%= forum.dislike_count %>)&nbsp;&nbsp;<%= link_to  image_tag("abuse.png",:size => "20x20").html_safe, add_abuse_forum_path(forum), remote:true %>&nbsp;(<%= forum.abuse_count %>) </td>
+                                                 
+                                                  <!-- <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="high_five_<%=forum.id%>">
+<%= link_to '<i class="fa fa-thumbs-up"></i>'.html_safe, addhighfive_forum_path(forum), remote:true %>(<%= forum.like_count %>)</span>&nbsp;&nbsp;
+<%= link_to '<i class="fa fa-thumbs-down"></i>'.html_safe, add_dislike_forum_path(forum), remote:true %>
+(<%= forum.dislike_count %>)</td> -->
+						<td><% if forum.user.id == current_user.id %><%= link_to image_tag("delete.png",:size => "25x25").html_safe, deleteforum_mailbox_path(id: forum.id),  remote: true, data: {confirm: "Are You sure want to delete?"}  %>
+<%end%><div class="pull-right"><%= forum.created_at.strftime("%b %d") %></div></td>
+						
+					</tr>
+					<% end %>
+
+			       </tbody>
+                        </table>
+
+
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+//$("#notification").fadeIn("slow").append('Forum posted successfully!');
+//setInterval(function() {("#notification").fadeOut("slow");
+    //},1000);
+
+$(".dismiss").click(function(){
+       $("#notification").fadeOut("slow");
+});
+
+	<% unless params[:forum_id].blank? %>
+			$("#message-wrapper-<%=params[:forum_id]%>").addClass("text-wrapper-expand");
+			$("#forum-details-<%=params[:forum_id]%>").removeClass("hide");
+			scrollDiv("", "#forum-highlight-<%=params[:forum_id]%>", 100);
+			highlightDiv("#forum-highlight-<%=params[:forum_id]%>");
+	<% end %>
+
+$(function() {
+    jQuery.fn.center = function () {
+        this.css("position","absolute");
+        this.css("top", Math.max(0, (($(window).height() - $(this).outerHeight()) / 2) + 
+                                        $(window).scrollTop()) + "px");
+        this.css("left", Math.max(0, (($(window).width() - $(this).outerWidth()) / 2) + 
+                                        $(window).scrollLeft()) + "px");
+        return this;
+    }
+    
+    $(".image-type").each(function() {
+        $(this).css("background-image", "url('" + $(this).attr("data-src") + "')"); 
+    });
+    
+    $(".media-thumbnail").on("click", function(e) {
+        var $target = $(e.target);
+        
+        if($target.attr("data-src")) {
+            playMedia($target);
+        } else {
+            alert("There was no associated media not found for this thumbnail");   
+        }
+    });
+});
+
+function playMedia($target) {
+    $(".player").hide();
+    if($target.hasClass("audio-type")) {
+        playAudio($target);
+    } else if($target.hasClass("video-type")) {
+        playVideo($target);
+    } else if($target.hasClass("image-type")) {
+        playImage($target);
+    } else {
+        alert("unsupported media type");   
+    }                
+}
+
+function centralizePlayer() {
+    $("#media-player").center();
+}
+
+function showPlayer(playerType) {
+    var playerId = null;
+    
+    $("#media-player").empty();
+    
+    if(playerType === "audio") {
+        playerId = "audio-player";
+        $player = $("<audio id='" + playerId + "' controls><source/></audio>");                    
+    } else if(playerType === "video") {
+        playerId = "video-player";
+        $player = $("<video id='" + playerId + "' controls><source/></video>");
+    } else if(playerType === "image") {
+        playerId = "image-viewer";
+        $player = $("<div id='" + playerId + "'></div>");
+    }
+    
+    if(playerId) {
+        $("#media-player").css("display", "inline-block").append($player);
+        $player.css("display", "inline-block");
+        centralizePlayer();
+    }
+    
+    $("#media-player")
+        .append("<div class='close-media'>[Close]</div>")
+        .on("click", function() {
+            $(this).empty().hide();
+            
+        });
+    
+}
+
+function playVideo(el) {
+    showPlayer("video");
+    var $player = $("#video-player");
+    
+    $player.css({
+        "height": "240px", 
+        "width":"320px"
+    });
+    
+    $player.attr("src", el.attr("data-src"));
+    
+    $("#video-player").position({
+        my: "center",
+        at: "center",
+        of: "#media-player"
+    }); 
+    centralizePlayer();
+}
+
+function playAudio(el) {
+    showPlayer("audio");
+    var $player = $("#audio-player");
+    
+    $player.attr("src", el.attr("data-src"));
+    
+    $("#audio-player").position({
+        my: "center",
+        at: "center",
+        of: "#media-player"
+    }); 
+    centralizePlayer();
+}
+
+function playImage(el) {
+    showPlayer("image");
+    // create the image element for the viewer
+    var $div = $("#image-viewer");
+    
+    $div.css({
+        "background-image": "url('" + el.attr("data-src") + "')",
+        "background-size": "contain",
+        "background-repeat": "no-repeat",
+        "background-position": "center",
+        "height": "400px", 
+        "width":"400px"
+    });
+    
+    $("#image-viewer").position({
+        my: "center",
+        at: "center",
+        of: "#media-player"
+    }); 
+    centralizePlayer();
+}
+</script>
+
+
+<script type="text/javascript">
+
+//$(document).ready(function() {
+    //$("#my-button").click(function() {
+       // window.location.reload();
+        //$('#forum_all').load("/forums/index");
+       // $("#forum_all").dataTable().fnReloadAjax();
+       // $("#forum_most_favourite").dataTable().fnReloadAjax();
+       // $("#forum_most_comment").dataTable().fnReloadAjax();
+    //});
+//});
+
+function allforum()
+{
+       var all_forum = document.getElementById("forum_all");
+       all_forum.classList.remove("hide");
+        var Most_Favourite = document.getElementById("forum_most_favourite");
+        Most_Favourite.classList.add("hide");
+        var Most_comment = document.getElementById("forum_most_comment");
+        Most_comment.classList.add("hide");
+        // document.getElementById("forum_all").style.display = "block";
+        // document.getElementById("forum_most_favourite").style.display = "none";
+        // document.getElementById("forum_most_comment").style.display = "none";
+        
+}
+
+function Mostfavourite()
+{
+       var all_forum = document.getElementById("forum_all");
+       all_forum.classList.add("hide");
+       var Most_Favourite = document.getElementById("forum_most_favourite");
+        Most_Favourite.classList.remove("hide");
+        var Most_comment = document.getElementById("forum_most_comment");
+        Most_comment.classList.add("hide");
+        // document.getElementById("forum_all").style.display = "none";
+         //document.getElementById("forum_most_favourite").style.display = "block";
+         //document.getElementById("forum_most_comment").style.display = "none";
+}
+
+function Mostcomment()
+{
+      var all_forum = document.getElementById("forum_all");
+       all_forum.classList.add("hide");
+       var Most_Favourite = document.getElementById("forum_most_favourite");
+        Most_Favourite.classList.add("hide");
+        var Most_comment = document.getElementById("forum_most_comment");
+        Most_comment.classList.remove("hide");
+
+         //document.getElementById("forum_all").style.display = "none";
+         //document.getElementById("forum_most_favourite").style.display = "none";
+         //document.getElementById("forum_most_comment").style.display = "block";
+}
+</script>
+
+
+
+

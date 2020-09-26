@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset='utf-8' />
+<style> table, th, td { border: 1px solid black; } </style>
+  </head>
+  <body onload='number_pages'>
+<% if @depressions.blank? %>
+	<br>
+      <strong>There is no Report available.</strong>
+<% else %>
+            <br> <br>
+             <table>
+		      <thead>
+		        <tr>
+		          <th>Depression Date</th>
+                          <th>Depression Time</th>
+                          <th>Depression Level</th>
+		          <th>Description</th>
+		        </tr>
+		      </thead>
+		      <tbody>
+                       <% @depressions.each do |depression| %>
+		        <tr>
+		          <td><%= depression.depression_date.strftime("%m/%d/%Y") unless depression.depression_date.blank? %></td>
+			  <td><%= depression.depression_time %></td>
+		          <td><%= depression.depression_level %></td>
+                          <td><%= depression.description %></td>
+                        </tr>
+                      <% end %> 
+		      </tbody>
+		    </table>
+<% end %>
+   <%= yield %>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+

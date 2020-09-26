@@ -1,0 +1,466 @@
+# Logfile created on 2017-01-25 02:00:04 -0500 by logger.rb/47272
+I, [2017-01-25T02:00:04.199623 #11198]  INFO -- : ======================================= 2017-01-25 02:00:04 -0500 ================================================
+I, [2017-01-25T02:00:04.435516 #11198]  INFO -- : user_id : 123 | message: Your goal is to smoke no more than 4 cigarette(s) today. Good luck!
+I, [2017-01-25T02:00:04.516807 #11198]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T02:00:04.521479 #11198]  INFO -- : user_id : 281 | message: Your goal is to smoke no more than 3 cigarette(s) today. Good luck!
+I, [2017-01-25T02:00:06.668993 #11198]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T05:45:31.352238 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T05:45:31.422042 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T05:45:31.424375 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T05:45:31.480645 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T05:45:31.482948 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T05:45:31.564053 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T05:45:31.572276 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T05:45:33.639296 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T05:45:42.759523 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T05:45:42.815188 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T05:45:42.817398 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T05:45:42.881716 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T05:45:42.883907 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T05:45:42.963367 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T05:45:42.966688 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T05:45:45.027746 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T05:46:14.677208 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T05:46:14.736908 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T05:46:14.739127 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T05:46:14.793080 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T05:46:14.795315 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T05:46:14.848509 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T05:46:14.850685 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T05:46:14.932668 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T05:46:14.934957 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T05:46:15.006830 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T05:46:15.010149 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T05:46:15.111056 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T05:46:15.114595 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T05:46:17.175005 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T05:46:17.177575 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T05:46:19.236901 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T05:46:19.239450 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T05:46:21.297646 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T05:46:27.386760 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T05:46:27.438490 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T05:46:27.440643 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T05:46:27.501081 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T05:46:27.503346 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T05:46:27.562898 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T05:46:27.565190 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T05:46:27.649237 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T05:46:27.651625 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T05:46:27.711983 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T05:46:27.714415 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T05:46:27.791354 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T05:46:27.794799 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T05:46:29.854048 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T05:46:29.856557 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T05:46:32.100290 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T05:46:32.102837 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T05:46:34.422869 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T05:46:59.275364 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on her own post: "please quit nicotine"
+I, [2017-01-25T05:46:59.326861 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T05:46:59.328998 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on her own post: "please quit nicotine"
+I, [2017-01-25T05:46:59.385828 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T05:46:59.387967 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on her own post: "please quit nicotine"
+I, [2017-01-25T05:46:59.440022 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T05:46:59.442218 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on her own post: "please quit nicotine"
+I, [2017-01-25T05:46:59.523656 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T05:46:59.525898 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on her own post: "please quit nicotine"
+I, [2017-01-25T05:46:59.580693 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T05:46:59.582862 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on her own post: "please quit nicotine"
+I, [2017-01-25T05:46:59.639875 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T05:46:59.643090 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on her own post: "please quit nicotine"
+I, [2017-01-25T05:47:01.705181 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T05:47:01.707663 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on her own post: "please quit nicotine"
+I, [2017-01-25T05:47:03.766418 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T05:47:03.768919 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on her own post: "please quit nicotine"
+I, [2017-01-25T05:47:05.830418 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:30:01.079033 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:30:01.138461 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:30:01.140616 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:30:01.205567 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:30:01.207704 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:30:01.262522 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:30:01.264698 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:30:01.355753 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:30:01.359079 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:30:03.471385 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:32:40.661770 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:32:40.731316 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:32:40.733412 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:32:40.783753 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:32:40.785867 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:32:40.849046 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:32:40.851238 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:32:40.915469 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:32:40.917674 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:32:40.976631 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:32:40.978782 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:32:41.041635 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:32:41.043811 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:32:41.112009 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:32:41.114155 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:32:41.196442 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:32:41.198658 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:32:41.259717 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:32:41.263015 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:32:43.351049 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:32:43.353533 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:32:45.410723 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:32:45.413173 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:32:47.474640 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:36:54.201581 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T06:36:54.259534 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:36:54.261878 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T06:36:54.321318 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:36:54.323724 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T06:36:54.384810 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:36:54.387353 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T06:36:54.461945 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:36:54.465594 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T06:36:56.603483 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:38:00.337911 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoking is injureious to health"
+I, [2017-01-25T06:38:00.396803 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:38:00.398957 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoking is injureious to health"
+I, [2017-01-25T06:38:00.451672 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:38:00.453839 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoking is injureious to health"
+I, [2017-01-25T06:38:00.507418 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:38:00.509723 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoking is injureious to health"
+I, [2017-01-25T06:38:00.586805 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:38:00.589008 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoking is injureious to health"
+I, [2017-01-25T06:38:00.652000 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:38:00.654247 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoking is injureious to health"
+I, [2017-01-25T06:38:00.709957 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:38:00.712237 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoking is injureious to health"
+I, [2017-01-25T06:38:00.771480 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:38:00.773725 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoking is injureious to health"
+I, [2017-01-25T06:38:00.836060 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:38:00.838281 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoking is injureious to health"
+I, [2017-01-25T06:38:00.921830 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:38:00.925168 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoking is injureious to health"
+I, [2017-01-25T06:38:03.174874 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:38:03.177475 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoking is injureious to health"
+I, [2017-01-25T06:38:05.425551 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:38:05.428176 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoking is injureious to health"
+I, [2017-01-25T06:38:07.676483 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:39:27.100133 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:39:27.160611 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:39:27.162944 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:39:27.218462 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:39:27.220766 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:39:27.282517 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:39:27.284789 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:39:27.375040 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:39:27.378371 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:39:29.493033 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:39:52.648316 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T06:39:52.707269 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:39:52.709455 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T06:39:52.773419 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:39:52.775629 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T06:39:52.839976 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:39:52.842199 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T06:39:52.917101 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:39:52.920252 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T06:39:55.025074 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:40:28.828867 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "quit"
+I, [2017-01-25T06:40:28.889799 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:40:28.892037 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "quit"
+I, [2017-01-25T06:40:28.951027 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:40:28.953221 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "quit"
+I, [2017-01-25T06:40:29.013835 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:40:29.015999 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "quit"
+I, [2017-01-25T06:40:29.093052 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:40:29.096328 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "quit"
+I, [2017-01-25T06:40:31.240271 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:40:47.974594 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "please quit"
+I, [2017-01-25T06:40:48.043350 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:40:48.045465 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "please quit"
+I, [2017-01-25T06:40:48.102604 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:40:48.104767 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "please quit"
+I, [2017-01-25T06:40:48.157120 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:40:48.159327 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "please quit"
+I, [2017-01-25T06:40:48.256778 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:40:48.259992 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "please quit"
+I, [2017-01-25T06:40:50.318872 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:40:58.909502 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "dont smoke"
+I, [2017-01-25T06:40:58.959581 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:40:58.961692 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "dont smoke"
+I, [2017-01-25T06:40:59.017187 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:40:59.019351 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "dont smoke"
+I, [2017-01-25T06:40:59.075418 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:40:59.077643 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "dont smoke"
+I, [2017-01-25T06:40:59.151585 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:40:59.154940 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "dont smoke"
+I, [2017-01-25T06:41:01.220043 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:41:24.431554 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "please follow some smoking quotes"
+I, [2017-01-25T06:41:24.491211 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:41:24.493336 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "please follow some smoking quotes"
+I, [2017-01-25T06:41:24.551494 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:41:24.553698 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "please follow some smoking quotes"
+I, [2017-01-25T06:41:24.613316 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:41:24.615547 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "please follow some smoking quotes"
+I, [2017-01-25T06:41:24.704263 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:41:24.707545 #25500]  INFO -- : user_id : 7 | message: John Mercy commented on his own post: "please follow some smoking quotes"
+I, [2017-01-25T06:41:26.767409 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:41:52.686893 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:41:52.753361 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:41:52.755574 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:41:52.800909 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:41:52.803115 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:41:52.858575 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:41:52.860757 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:41:52.948456 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:41:52.950744 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:41:53.018625 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:41:53.020836 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:41:53.081757 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:41:53.084074 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:41:53.147521 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:41:53.149867 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:41:53.250844 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:41:53.253158 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:41:53.324839 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:41:53.328232 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:41:55.464753 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:41:55.467294 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:41:57.526280 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:41:57.528701 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked your post
+I, [2017-01-25T06:41:59.587592 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:42:22.481971 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoke is bad habits"
+I, [2017-01-25T06:42:22.547842 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:42:22.550135 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoke is bad habits"
+I, [2017-01-25T06:42:22.604014 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:42:22.606222 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoke is bad habits"
+I, [2017-01-25T06:42:22.664505 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:42:22.666675 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoke is bad habits"
+I, [2017-01-25T06:42:22.750206 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:42:22.752417 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoke is bad habits"
+I, [2017-01-25T06:42:22.807709 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:42:22.809926 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoke is bad habits"
+I, [2017-01-25T06:42:22.866593 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:42:22.868827 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoke is bad habits"
+I, [2017-01-25T06:42:22.924076 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:42:22.933235 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoke is bad habits"
+I, [2017-01-25T06:42:22.992511 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:42:22.994718 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoke is bad habits"
+I, [2017-01-25T06:42:23.065135 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:42:23.068343 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoke is bad habits"
+I, [2017-01-25T06:42:25.303558 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:42:25.306102 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoke is bad habits"
+I, [2017-01-25T06:42:27.552769 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:42:27.555360 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy commented on your post: "smoke is bad habits"
+I, [2017-01-25T06:42:29.821233 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:43:22.646074 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:43:22.703674 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:43:22.705810 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:43:22.763355 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:43:22.765660 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:43:22.820555 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:43:22.822768 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:43:22.900341 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:43:22.902561 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:43:22.955680 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:43:22.957858 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:43:23.013055 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:43:23.015248 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:43:23.069625 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:43:23.071749 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:43:23.159845 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:43:23.161986 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:43:23.237882 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:43:23.241026 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:43:25.301428 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:43:25.303890 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:43:27.361556 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:43:27.364093 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:43:29.424189 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:44:33.166693 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:44:33.228275 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:44:33.230549 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:44:33.285300 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:44:33.287638 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:44:33.338861 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:44:33.341111 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:44:33.411863 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:44:33.414239 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:44:33.476336 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:44:33.478778 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:44:33.531177 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:44:33.533536 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:44:33.588728 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:44:33.591023 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:44:33.696413 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:44:33.698781 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:44:33.787464 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:44:33.790940 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:44:35.903460 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:44:35.906099 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:44:38.009495 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:44:38.011981 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:44:40.117594 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:44:40.460304 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:44:40.520482 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:44:40.522814 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:44:40.587704 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:44:40.589983 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:44:40.656746 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:44:40.659160 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:44:40.725917 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:44:40.729080 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:44:42.837968 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:44:49.333599 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T06:44:49.387818 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:44:49.390010 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T06:44:49.448130 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:44:49.450304 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T06:44:49.507467 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:44:49.509704 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T06:44:49.577235 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:44:49.580386 #25500]  INFO -- : user_id : 7 | message: John Mercy liked his own post
+I, [2017-01-25T06:44:51.684581 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:45:19.099826 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:45:19.166350 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:45:19.168580 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:45:19.239814 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:45:19.242018 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:45:19.297786 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:45:19.299920 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:45:19.359360 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:45:19.362655 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:45:21.421664 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:45:45.761294 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:45:45.820240 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:45:45.822481 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:45:45.879140 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:45:45.881398 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:45:45.942399 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:45:45.944637 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:45:46.010739 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:45:46.012881 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:45:46.066557 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:45:46.068715 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:45:46.126343 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:45:46.128498 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:45:46.188802 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:45:46.190993 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:45:46.269561 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:45:46.271707 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:45:46.347123 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:45:46.350364 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:45:48.414614 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:45:48.417024 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:45:50.478778 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:45:50.481210 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy shared a new post
+I, [2017-01-25T06:45:52.542804 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:45:58.446268 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T06:45:58.503950 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:45:58.506114 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T06:45:58.564371 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:45:58.566606 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T06:45:58.623394 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:45:58.625576 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T06:45:58.714643 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:45:58.716747 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T06:45:58.775047 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:45:58.777211 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T06:45:58.826254 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:45:58.828370 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T06:45:58.886959 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:45:58.889087 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T06:45:58.948552 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:45:58.950863 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T06:45:59.042396 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:45:59.045821 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T06:46:01.294023 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:46:01.296475 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T06:46:03.537417 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:46:03.539941 #25500]  INFO -- : user_id : 6 | message: Lexy Mercy liked her own post
+I, [2017-01-25T06:46:05.782079 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:47:23.447749 #25500]  INFO -- : user_id : 7 | message: John Mercy liked your post
+I, [2017-01-25T06:47:23.511471 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:47:23.513757 #25500]  INFO -- : user_id : 7 | message: John Mercy liked your post
+I, [2017-01-25T06:47:23.573103 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:47:23.575336 #25500]  INFO -- : user_id : 7 | message: John Mercy liked your post
+I, [2017-01-25T06:47:23.636058 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:47:23.638225 #25500]  INFO -- : user_id : 7 | message: John Mercy liked your post
+I, [2017-01-25T06:47:23.727513 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:47:23.730678 #25500]  INFO -- : user_id : 7 | message: John Mercy liked your post
+I, [2017-01-25T06:47:25.987316 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:48:10.246396 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:48:10.306081 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:48:10.308196 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:48:10.363019 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:48:10.365129 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:48:10.419897 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:48:10.422001 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:48:10.498443 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:48:10.501730 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:48:12.748768 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T06:48:25.340346 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:48:25.391630 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:48:25.393752 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:48:25.448421 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:48:25.450619 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:48:25.502462 #25500]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T06:48:25.504587 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:48:25.574622 #25500]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T06:48:25.577807 #25500]  INFO -- : user_id : 7 | message: John Mercy shared a new post
+I, [2017-01-25T06:48:27.685128 #25500]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T08:00:05.938323 #11198]  INFO -- : ======================================= 2017-01-25 08:00:05 -0500 ================================================
+I, [2017-01-25T08:00:06.196934 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 18 cigarette(s) today. Good luck!
+I, [2017-01-25T08:00:06.259393 #11198]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T08:00:06.262874 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 18 cigarette(s) today. Good luck!
+I, [2017-01-25T08:00:06.321213 #11198]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T08:00:06.324733 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 18 cigarette(s) today. Good luck!
+I, [2017-01-25T08:00:06.386350 #11198]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T08:00:06.389878 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 18 cigarette(s) today. Good luck!
+I, [2017-01-25T08:00:06.469139 #11198]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T08:00:06.481385 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 18 cigarette(s) today. Good luck!
+I, [2017-01-25T08:00:06.549080 #11198]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T08:00:06.552623 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 18 cigarette(s) today. Good luck!
+I, [2017-01-25T08:00:06.619247 #11198]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T08:00:06.622800 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 18 cigarette(s) today. Good luck!
+I, [2017-01-25T08:00:06.678840 #11198]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T08:00:06.682427 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 18 cigarette(s) today. Good luck!
+I, [2017-01-25T08:00:06.755999 #11198]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T08:00:06.759640 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 18 cigarette(s) today. Good luck!
+I, [2017-01-25T08:00:06.836768 #11198]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T08:00:06.840495 #11198]  INFO -- : user_id : 123 | message: Your goal is to smoke no more than 4 cigarette(s) today. Good luck!
+I, [2017-01-25T08:00:06.921701 #11198]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T08:00:06.926757 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 18 cigarette(s) today. Good luck!
+I, [2017-01-25T08:00:08.998243 #11198]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T08:00:09.002060 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 18 cigarette(s) today. Good luck!
+I, [2017-01-25T08:00:11.077537 #11198]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T08:00:11.089588 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 18 cigarette(s) today. Good luck!
+I, [2017-01-25T08:00:13.154989 #11198]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T08:00:13.158792 #11198]  INFO -- : user_id : 281 | message: Your goal is to smoke no more than 3 cigarette(s) today. Good luck!
+I, [2017-01-25T08:00:15.220809 #11198]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T16:00:06.778453 #11198]  INFO -- : ======================================= 2017-01-25 16:00:06 -0500 ================================================
+I, [2017-01-25T16:00:07.039169 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 17 cigarette(s) today. Good luck!
+I, [2017-01-25T16:00:07.102220 #11198]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T16:00:07.105703 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 17 cigarette(s) today. Good luck!
+I, [2017-01-25T16:00:07.162683 #11198]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T16:00:07.166026 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 17 cigarette(s) today. Good luck!
+I, [2017-01-25T16:00:07.221986 #11198]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T16:00:07.225422 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 17 cigarette(s) today. Good luck!
+I, [2017-01-25T16:00:07.297592 #11198]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T16:00:07.300990 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 17 cigarette(s) today. Good luck!
+I, [2017-01-25T16:00:07.361432 #11198]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T16:00:07.374031 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 17 cigarette(s) today. Good luck!
+I, [2017-01-25T16:00:07.435688 #11198]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T16:00:07.439131 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 17 cigarette(s) today. Good luck!
+I, [2017-01-25T16:00:07.500176 #11198]  INFO -- : Notification successfully pushed through! Results 0 succeded, 1 failed
+I, [2017-01-25T16:00:07.503661 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 17 cigarette(s) today. Good luck!
+I, [2017-01-25T16:00:07.586238 #11198]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T16:00:07.597923 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 17 cigarette(s) today. Good luck!
+I, [2017-01-25T16:00:07.673918 #11198]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T16:00:07.677235 #11198]  INFO -- : user_id : 123 | message: Your goal is to smoke no more than 4 cigarette(s) today. Good luck!
+I, [2017-01-25T16:00:07.746354 #11198]  INFO -- : Notification successfully pushed through! Results 1 succeded, 0 failed
+I, [2017-01-25T16:00:07.750960 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 17 cigarette(s) today. Good luck!
+I, [2017-01-25T16:00:09.863368 #11198]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T16:00:09.867159 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 17 cigarette(s) today. Good luck!
+I, [2017-01-25T16:00:12.058678 #11198]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T16:00:12.062703 #11198]  INFO -- : user_id : 6 | message: Your goals are starting today. Your goal is to smoke no more than 17 cigarette(s) today. Good luck!
+I, [2017-01-25T16:00:14.174967 #11198]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed
+I, [2017-01-25T16:00:14.178662 #11198]  INFO -- : user_id : 281 | message: Your goal is to smoke no more than 2 cigarette(s) today. Good luck!
+I, [2017-01-25T16:00:16.298838 #11198]  INFO -- : Notification successfully pushed through!. Results 1 succeded, 0 failed

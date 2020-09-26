@@ -1,0 +1,25 @@
+responsetext:
+  1:
+    keyword: Good
+    response: "Glad to hear you are feeling good! Keep up that positive attitude and keep staying strong."
+  2:
+    keyword: Ok
+    response: "Hang in there! It could be worse, right? No one said it would be easy but they do say it's worth it!"
+  3:
+    keyword: Bad
+    response: "We know quitting is tough but hang in there! We all have bad days - you will get through this. Do something to boost your mood - just don't smoke."
+  4:
+    keyword: Hi
+    response: "Wait it out. Even the strongest cravings will go away after a few minutes. Focus on something else and remind yourself why you are smokefree."
+  5:
+    keyword: Med
+    response: "We know the feeling. Think about what you are gaining and why you want to leave cigarettes behind. Stay focused - it will get easier."
+  6:
+    keyword: Low
+    response: "We are glad you're not missing those nasty cigarettes. Keep staying strong and smokefree. You are on your way to a healthier new life!"
+  7:
+    keyword: Yes
+    response: "Awesome! Keep staying strong & smokefree. We know it's not easy but it's totally worth it."
+  8:
+    keyword: No
+    response: "We know quitting is tough and sometimes takes a few tries. Want to continue or start over and set a new quit date?Reply: {ACTION_WORD} <STAY>or<NEW>"

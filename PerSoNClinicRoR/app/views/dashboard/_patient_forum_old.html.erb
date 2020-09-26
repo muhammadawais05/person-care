@@ -1,0 +1,128 @@
+<style>
+.forum-list {
+    height: 675px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    font-family: 'Roboto', sans-serif;
+}
+.forum-list .row {
+    border-left: 3px solid #FF721A;
+    border-bottom: 1px solid #c1c1c1;
+    margin: 0 10px;
+    padding: 10px;
+}
+.forum-list .desc {} .inbox-list .from {
+    color: #159ce9;
+}
+</style>
+<div class="content-box-4">
+    <div class="row">
+        <div class="col-xs-2"><h4>Forum</h4></div>
+        
+        <div class="col-xs-10">
+            <div class="btn-group btn-group-sm pull-right" role="group" >
+              <button type="button" class="btn btn-default forum_btn" data-filter="all" onclick="javascript:all_forum();">All</button>
+              <button type="button" class="btn btn-success forum_btn" data-filter="Most_favourite" onclick="javascript:Most_favourite();">Most Favourite</button>
+              <button type="button" class="btn btn-warning forum_btn" data-filter="Most_comment" onclick="javascript:Most_comment();">Most Commented</button>
+            <div class="input-group stylish-input-group">
+                <input type="text" style="height:30px;" class="form-control pagesearchfourm" placeholder="Search" results="5" data-searchdiv="forum_list">
+                <span class="input-group-addon"><button  style="height:14px;"type="submit"><span class="glyphicon glyphicon-search"></span></button>
+                </span>
+              </div> <!-- -->
+
+            </div>
+        </div> 
+    </div>
+      
+       <div class="forum-list" style="height: 310px !important;" >
+       <div id = "all" class="">
+         <% @patient_forums.each do |forum| %>
+        <div class = "row pagesearchfourm_div" id = "forum_list">
+            <div class="col-xs-2 patient-img"><span class="<%= forum.user.avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user.avatar_url_small%>" alt="user" class="img-circle"></div>
+          <div class="col-xs-4 patient-desc pagesearchfourm_text">
+                <p class="margin-none"><%= truncate(forum.topic, length: 50) %></p>
+                <p class="margin-none"><%= truncate(forum.content, length: 50) %></p>
+                <%= link_to "<span class='label label-default'>View</span>".html_safe, forums_path(forum_id: forum.id), class: "patient_list_row pull-left"%>&nbsp;<i class="fa fa-reply" aria-hidden="true"></i>&nbsp;<b>Command(<%= forum.comment_count %>)</b>
+
+            </div>
+               <div class="col-xs-4 patient-name"><span  style="color:#149CE8;"><%= forum.user.name%></span><br><span style="font-size:15px;">
+<%= link_to  image_tag("dislike.png",:size => "15x15").html_safe, add_dislike_forum_path(forum), remote:true %>(<%= forum.dislike_count %>)&nbsp;<%= link_to  image_tag("like.png",:size => "15x15").html_safe, addhighfive_forum_path(forum), remote:true %>(<%= forum.like_count %>)&nbsp;<%= link_to  image_tag("abuse.png",:size => "15x15").html_safe, add_abuse_forum_path(forum), remote:true %>(<%= forum.abuse_count %>)</span></div>
+            <div class="col-xs-2 date"><%= forum.created_at.strftime("%m/%d/%y") %></div>
+        </div>
+          <% end %>
+       </div>
+
+      <div id = "Most_Favourite" class="hide">
+        <% @patient_forums_favourite.each do |forum| %>
+         <div class = "row pagesearchfourm_div" id = "forum_list">
+            <div class="col-xs-2 patient-img"><span class="<%= forum.user.avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user.avatar_url_small%>" alt="user" class="img-circle"></div>
+             <div class="col-xs-4 patient-desc pagesearchfourm_text">
+                <p class="margin-none"><%= truncate(forum.topic, length: 50) %></p>
+                <p class="margin-none"><%= truncate(forum.content, length: 50) %></p>
+                <%= link_to "<span class='label label-default'>View</span>".html_safe, forums_path(forum_id: forum.id), class: "patient_list_row pull-left"%>&nbsp;<i class="fa fa-reply" aria-hidden="true"></i>&nbsp;<b>Command(<%= forum.comment_count %>)</b>
+
+            </div>
+               <div class="col-xs-4 patient-name"><span  style="color:#149CE8;"><%= forum.user.name%></span><br><span style="font-size:15px;">
+<%= link_to  image_tag("dislike.png",:size => "15x15").html_safe, add_dislike_forum_path(forum), remote:true %>(<%= forum.dislike_count %>)&nbsp;<%= link_to  image_tag("like.png",:size => "15x15").html_safe, addhighfive_forum_path(forum), remote:true %>(<%= forum.like_count %>)&nbsp;<%= link_to  image_tag("abuse.png",:size => "15x15").html_safe, add_abuse_forum_path(forum), remote:true %>(<%= forum.abuse_count %>)</span></div>
+            <div class="col-xs-2 date"><%= forum.created_at.strftime("%m/%d/%y") %></div>
+        </div>
+           <% end %>
+        </div>
+
+        <div id = "Most_comment" class="hide">
+         <% @patient_forums_commented.each do |forum| %>
+          <div class = "row pagesearchfourm_div" id = "forum_list">
+            <div class="col-xs-2 patient-img"><span class="<%= forum.user.avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user.avatar_url_small%>" alt="user" class="img-circle"></div>
+              <div class="col-xs-4 patient-desc pagesearchfourm_text">
+                <p class="margin-none"><%= truncate(forum.topic, length: 50) %></p>
+                <p class="margin-none"><%= truncate(forum.content, length: 50) %></p>
+                <%= link_to "<span class='label label-default'>View</span>".html_safe, forums_path(forum_id: forum.id), class: "patient_list_row pull-left"%>&nbsp;<i class="fa fa-reply" aria-hidden="true"></i>&nbsp;<b>Command(<%= forum.comment_count %>)</b>
+
+            </div>
+               <div class="col-xs-4 patient-name"><span  style="color:#149CE8;"><%= forum.user.name%></span><br><span style="font-size:15px;">
+<%= link_to  image_tag("dislike.png",:size => "15x15").html_safe, add_dislike_forum_path(forum), remote:true %>(<%= forum.dislike_count %>)&nbsp;<%= link_to  image_tag("like.png",:size => "15x15").html_safe, addhighfive_forum_path(forum), remote:true %>(<%= forum.like_count %>)&nbsp;<%= link_to  image_tag("abuse.png",:size => "15x15").html_safe, add_abuse_forum_path(forum), remote:true %>(<%= forum.abuse_count %>)</span></div>
+            <!-- <div class="col-xs-4 patient-name"><%= forum.user.name%><br><i class="fa fa-thumbs-up" aria-hidden="true"></i>
+(<%= forum.like_count %>)<i class="fa fa-thumbs-down" aria-hidden="true"></i>
+(<%= forum.dislike_count %>)</div> -->
+           
+            <div class="col-xs-2 date"><%= forum.created_at.strftime("%m/%d/%y") %></div>
+        </div>
+        <% end %>
+      </div>
+      </div>
+</div>
+
+
+<script type="text/javascript">
+function all_forum()
+{
+       var Most_Favourite = document.getElementById("Most_Favourite");
+        Most_Favourite.classList.add("hide");
+        var Most_comment = document.getElementById("Most_comment");
+        Most_comment.classList.add("hide");
+        var all_forum = document.getElementById("all");
+         all_forum.classList.remove("hide");
+       
+}
+
+function Most_favourite()
+{
+        var Most_Favourite = document.getElementById("Most_Favourite");
+        Most_Favourite.classList.remove("hide");
+        var Most_comment = document.getElementById("Most_comment");
+        Most_comment.classList.add("hide");
+        var all = document.getElementById("all");
+        all.classList.add("hide");
+}
+
+function Most_comment()
+{
+        var Most_Favourite = document.getElementById("Most_Favourite");
+        Most_Favourite.classList.add("hide");
+        var Most_comment = document.getElementById("Most_comment");
+        Most_comment.classList.remove("hide");
+        var all = document.getElementById("all");
+        all.classList.add("hide");
+}
+</script>
+

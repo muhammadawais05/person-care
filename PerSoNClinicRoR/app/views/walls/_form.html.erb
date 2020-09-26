@@ -1,0 +1,45 @@
+<%= form_for(@wall) do |f| %>
+  <% if @wall.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@wall.errors.count, "error") %> prohibited this wall from being saved:</h2>
+
+      <ul>
+      <% @wall.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :parent_id %><br>
+    <%= f.number_field :parent_id %>
+  </div>
+  <div class="field">
+    <%= f.label :from_user_id %><br>
+    <%= f.number_field :from_user_id %>
+  </div>
+  <div class="field">
+    <%= f.label :circle_id %><br>
+    <%= f.number_field :circle_id %>
+  </div>
+  <div class="field">
+    <%= f.label :content %><br>
+    <%= f.text_area :content %>
+  </div>
+  <div class="field">
+    <%= f.label :location %><br>
+    <%= f.text_field :location %>
+  </div>
+  <div class="field">
+    <%= f.label :shared_with %><br>
+    <%= f.text_field :shared_with %>
+  </div>
+  <div class="field">
+    <%= f.label :threat_id %><br>
+    <%= f.number_field :threat_id %>
+  </div>
+  <div class="actions">
+    <%= f.submit %>
+  </div>
+<% end %>

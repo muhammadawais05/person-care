@@ -1,0 +1,118 @@
+<% if @user.blank? %>
+	<div class="text-center">
+		<h2>You are not authorized to access this page</h2>
+	</div>
+<%else%>
+	<div class="row">
+		<div class="col-md-2">
+			<%#= render :partial => "users/invitation_send_by", :locals=>{user: @user} %>
+			
+		</div>
+		<div class="col-md-8">
+			<div class="content-box">
+				<h2>Edit profile</h2>
+				<br><br>
+
+				<%= form_for @user, :url => user_path(current_user.id), :html => {class: "form-horizontal", :multipart => true } do |f| %>
+					
+					<div class="row">
+						<div class="col-sm-6">
+							<%= image_tag(@user.avatar.url(:small), class: "img-profile", :size=> "150X150")%>
+						</div>
+						<div class="col-sm-6"><%= f.file_field :avatar %></div>
+					</div>
+					<br><br>
+					<div class="form-group">
+						<%= f.label "Name", class: "col-sm-2 control-label" %>
+						<div class="col-sm-10">
+							<%= f.text_field :screen_name, class: "form-control"%>
+						</div>
+					</div>
+					<div class="form-group">
+						<%= f.label :gender, class: "col-sm-2 control-label" %>
+						<div class="col-sm-10">
+							<%= f.select :gender, User::GENDER, {}, {class: "form-control"} %>
+						</div>
+					</div>
+					<div class="form-group">
+						<%= f.label :age_group, class: "col-sm-2 control-label" %>
+						<div class="col-sm-10">
+							<%= f.select :age_group, User::AGE_GROUP, {}, {class: "form-control"} %>
+						</div>
+					</div>
+
+					
+
+					<%= f.fields_for :user_circle_roles do |builder| %>
+
+
+						<div class="form-group">
+							<%= builder.label :relationship_type_id, class: "col-sm-2 control-label" %>
+							<div class="col-sm-10">
+								<%= builder.collection_select :relationship_type_id, RelationshipType.all, :id, :name, {prompt: "Select a relationship"}, {class: "form-control"} %>
+								<%= builder.hidden_field :circle_id %>
+								<%= builder.hidden_field :role_id %>
+							</div>
+						</div>
+					<% end %>
+
+
+					<div class="form-group">
+						<%= f.label :email, class: "col-sm-2 control-label" %>
+						<div class="col-sm-10">
+							<%= f.email_field :email, class: "form-control", disabled: true %>
+						</div>
+					</div>
+					<div class="form-group">
+						<%= f.label :phone, class: "col-sm-2 control-label" %>
+						<div class="col-sm-10">
+							<%= f.text_field :phone, class: "form-control"%>
+						</div>
+					</div>
+					<div class="form-group">
+						<%= f.label :preferred, class: "col-sm-2 control-label" %>
+						<div class="col-sm-10">
+							<%= f.select :preferred, User::PREFERRED, {}, {class: "form-control"} %>
+						</div>
+					</div>
+					<div class="form-group">
+						<%= f.label :location, class: "col-sm-2 control-label" %>
+						<div class="col-sm-10">
+							<%= f.text_field :location, class: "form-control"%>
+						</div>
+					</div>
+                                        <div class="form-group">
+                                                <%= f.label :Password, class: "col-sm-2 control-label" %>
+                                            <div class="col-sm-10">
+                                                 <%= f.password_field :encrypted_password, class: "form-control"%>
+                                             </div>
+                                        </div>
+                                  <% if current_user.is_superadmin != true %>
+                                     <div class="form-group">
+                                         <%= f.label "Service Provided for", class: "col-sm-2 control-label" %>
+                                          <div class="col-sm-10">
+                                             <%= f.select :healthcoach_type, User::HEALTHCOACH_TYPE, {}, {class: "form-control", disabled: true} %>
+                                        </div>
+                                      <div id="healthcoach_type_error" class="error_div left_20"></div>
+                                 </div>
+
+                                <div class="form-group">
+                                  <%= f.label "Brief Description about your service", class: "col-sm-2 control-label" %>
+                                     <div class="col-sm-10">
+                                       <%= f.text_area :description, class: "form-control" ,:maxlength =>500 %>
+                                     </div>
+                                    <div id="description_error" class="error_div left_20"></div>
+                                 </div>
+                                <% end %>
+					<div class="form-group">
+						<div class="col-sm-offset-2 col-sm-10">
+							<%= f.submit "Save", class: "btn btn-lg btn-success" %>
+						</div>
+					</div>
+
+				<% end %>
+			</div>
+		</div>
+	</div>
+
+<% end %>

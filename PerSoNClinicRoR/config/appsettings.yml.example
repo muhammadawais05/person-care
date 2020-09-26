@@ -1,0 +1,8 @@
+development:
+  sendmail_email: <YOUR_EMAIL>
+  sendmail_password: <XXXXX>
+  gcm_api_key: <gcm_api_key>
+production:
+  sendmail_email: <YOUR_EMAIL>
+  sendmail_password: <XXXXX>
+  gcm_api_key: <gcm_api_key>

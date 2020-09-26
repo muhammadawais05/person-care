@@ -1,0 +1,17 @@
+
+<div class="row">
+	<div class="col-md-4">
+		<div class="content-box">
+			<%= render :partial => "healthcoach/user_list" %>
+		</div>
+	</div>
+	<div class="col-md-8" id="adminuser_info">
+            <% if cookies[:message] == 'success' %>
+                <br>
+                <div class="alert alert-success">User created successfully!<a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a></div>
+            <% end %>
+             <% cookies[:message] = nil %>
+	</div>
+</div>
+
+

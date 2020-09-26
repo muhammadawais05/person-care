@@ -1,0 +1,11 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  journal_id: 1
+  journal_question_id: 1
+  answer: MyString
+
+two:
+  journal_id: 1
+  journal_question_id: 1
+  answer: MyString

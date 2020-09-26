@@ -1,0 +1,46 @@
+<br>
+
+<style>
+
+.modal-backdrop {
+  position: fixed;
+  bottom: 0;
+  height: auto !important;
+}
+
+</style>
+
+<% if @walls.blank? %>
+  <div class="alert alert-norecord" role="alert">
+      <strong>There is no recent Wall Activity available.</strong>
+  </div>
+<% else %>
+  <div class="user-activity-wrapper" id="wall-activity-wrapper">
+    <% @walls.each do |wall| %>
+      <div class="row" id="wall-highlight-<%=wall.id%>">
+        <div class="col-md-12">
+          <p>
+            <%= wall.content %>
+            <a class="label label-default" href="<%=circle_wall_path(wall.circle_id, wall.id)%>" data-toggle="modal" data-target="#wallModal">View</a>
+          </p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <span class="pull-left text-muted"><%=time_ago_in_words(wall.updated_at)%> ago</span>
+          <span class="pull-right text-muted high_five_<%=wall.id%>"><%= HighFive.where(wall_id: wall.id).count%> likes</span>
+        </div>
+      </div>
+      <br>
+    <% end %>
+
+  </div>
+
+  <div class="modal fade" id="wallModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+      </div>
+    </div>
+  </div>
+<% end %>
+

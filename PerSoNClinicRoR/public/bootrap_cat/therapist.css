@@ -1,0 +1,35 @@
+.dont_show {display: none;}
+
+ 
+
+.header_settings{
+
+color: #ff7220;
+
+ text-transform: uppercase;
+
+font-size: 15px;
+
+font-weight: bold;
+
+}
+
+
+
+.date_coxer
+
+{
+
+color: #0042ff;
+
+}
+
+.reader_coxer
+
+{
+
+color: #0042ff;
+
+cursor: pointer;
+
+}

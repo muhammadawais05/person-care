@@ -1,0 +1,2 @@
+module HealthcoachHelper
+end

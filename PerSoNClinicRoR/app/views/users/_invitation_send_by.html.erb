@@ -1,0 +1,11 @@
+<div class="jumbotron">
+	<div class="row">
+		<div class="col-md-12 text-center">
+			<%= image_tag(User.where(id: user.invited_by).first.avatar.url(:small), class: "img-profile", :size=> "150X150")%>
+			<br><br>
+			<p><b><%= User.where(id: user.invited_by).first.name%></b></p>
+			<p>(Invitation Sender)</p>
+		</div>
+
+	</div>
+</div>

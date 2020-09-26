@@ -1,0 +1,30 @@
+<div class="content-box-4">
+    <h5>Search Member</h5>
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="input-group stylish-input-group">
+                <input type="text" class="form-control pagesearch" placeholder="Search" results="5" data-searchdiv="user_member_list">
+                <span class="input-group-addon">
+                <button type="submit">
+                <span class="glyphicon glyphicon-search"></span>
+                </button>
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="patient-list dashboard" id="user_member_list">
+        <% @members.each do |member|%>
+            <div class="row pagesearch_div">
+                <div class="col-xs-2 patient-img">
+                <span class="<%= member.avatar_icon %>"></span>
+                <img class="patient-profile-pic" src="<%=member.avatar_url_small%>" alt="user" class="img-circle"></div>
+                <div class="col-xs-10 patient-name pagesearch_text">
+                    <%= link_to member.name, users_path(basic_info: member.id), class: "patient_list_row"%>
+                    <span class="hide"><%=member.email.downcase%></span>
+                    <span class="hide"><%=member.name.downcase%></span>
+                </div>
+                
+            </div>
+        <% end %>
+    </div>
+</div>

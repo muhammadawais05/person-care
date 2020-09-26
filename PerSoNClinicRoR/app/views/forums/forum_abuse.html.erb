@@ -1,0 +1,205 @@
+<div id="media-player"></div>
+<div class="row">
+	<div class="col-lg-12" id="mailbox">
+		<div class="content-box">
+			<%= render :partial => "forums/header", :locals=>{active: "abuse"}%>
+
+			<table class="table" id="table">
+				<thead>
+					<tr>
+						<!-- <th width="10%" class="text-center"></th> -->
+						<th width="10%" class="text-center">From</th>
+						<th width="10%" class="text-center">Against</th>
+						<th width="12%" class="text-center">Time</th>
+						<th width="38%" class="text-center">Message</th>
+						<th width="20%" class="text-center"></th>
+					</tr>
+				</thead>
+				<tbody id="mail_box">
+					<% @abuse.each do |abuse|%>
+					<% unless abuse.wall.blank? %>
+					<tr id="message-highlight-<%=abuse.wall.id%>" class="pagesearch_div">
+						<td>
+							<%= abuse.user.name %>
+							<span class="hide pagesearch_text"><%= abuse.user.full_name.downcase %></span>
+						</td>
+						<td><%= abuse.wall.user.name %></td>
+						<td><%= abuse.created_at.strftime("%H:%M %d-%b-%Y") %></td>
+						<td>
+							<div class="text-wrapper" id="message-wrapper-<%=abuse.wall.id%>"><%= abuse.wall.content %>
+							</div>
+							<% unless abuse.wall.wallattachments.blank? %>
+								<div class="media-container reply-btn-div hide">
+								  <% abuse.wall.wallattachments.each do |attachment| %>            
+								      <%=render :partial => 'walls/wall_attachment', locals: {attachment: attachment}%>
+								  <% end %>
+								</div>
+							<% end %>
+
+							
+							<span class="hide pagesearch_text"><%= abuse.wall.content.downcase %></span>
+						</td>
+						<td class="wall_<%=abuse.wall.id%>">
+							<% if abuse.wall.is_abuse_action_taken %>
+								<%= abuse.wall.abuse_action %>
+							<% else %>
+								<div class="pull-right">
+								<%= link_to "Approve", abuse_action_mailbox_path(wall_id: abuse.wall.id, abuse_action: "Approved"), class: "btn btn-small btn-success", remote: true %>
+								<%= link_to "Decline", abuse_action_mailbox_path(wall_id: abuse.wall.id, abuse_action: "Declined"), class: "btn btn-small btn-danger", remote: true %>
+								</div>
+							<% end %>
+						</td>
+					</tr>
+					<% end %>
+					<% end %>
+				</tbody>
+			</table>
+
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+	<% unless params[:report_abuse].blank? %>
+			$("#message-wrapper-<%=params[:report_abuse]%>").addClass("text-wrapper-expand");
+			
+	<% end %>
+</script>
+<script type="text/javascript">
+	<% unless params[:report_abuse].blank? %>
+			$("#message-wrapper-<%=params[:report_abuse]%>").addClass("text-wrapper-expand");
+			
+			scrollDiv("", "#message-highlight-<%=params[:report_abuse]%>", 100);
+			highlightDiv("#message-highlight-<%=params[:report_abuse]%>");
+	<% end %>
+
+
+
+	$(function() {
+    jQuery.fn.center = function () {
+        this.css("position","absolute");
+        this.css("top", Math.max(0, (($(window).height() - $(this).outerHeight()) / 2) + 
+                                        $(window).scrollTop()) + "px");
+        this.css("left", Math.max(0, (($(window).width() - $(this).outerWidth()) / 2) + 
+                                        $(window).scrollLeft()) + "px");
+        return this;
+    }
+    
+    $(".image-type").each(function() {
+        $(this).css("background-image", "url('" + $(this).attr("data-src") + "')"); 
+    });
+    
+    $(".media-thumbnail").on("click", function(e) {
+        var $target = $(e.target);
+        
+        if($target.attr("data-src")) {
+            playMedia($target);
+        } else {
+            alert("There was no associated media not found for this thumbnail");   
+        }
+    });
+});
+
+function playMedia($target) {
+    $(".player").hide();
+    if($target.hasClass("audio-type")) {
+        playAudio($target);
+    } else if($target.hasClass("video-type")) {
+        playVideo($target);
+    } else if($target.hasClass("image-type")) {
+        playImage($target);
+    } else {
+        alert("unsupported media type");   
+    }                
+}
+
+function centralizePlayer() {
+    $("#media-player").center();
+}
+
+function showPlayer(playerType) {
+    var playerId = null;
+    
+    $("#media-player").empty();
+    
+    if(playerType === "audio") {
+        playerId = "audio-player";
+        $player = $("<audio id='" + playerId + "' controls><source/></audio>");                    
+    } else if(playerType === "video") {
+        playerId = "video-player";
+        $player = $("<video id='" + playerId + "' controls><source/></video>");
+    } else if(playerType === "image") {
+        playerId = "image-viewer";
+        $player = $("<div id='" + playerId + "'></div>");
+    }
+    
+    if(playerId) {
+        $("#media-player").css("display", "inline-block").append($player);
+        $player.css("display", "inline-block");
+        centralizePlayer();
+    }
+    
+    $("#media-player")
+        .append("<div class='close-media'>[Close]</div>")
+        .on("click", function() {
+            $(this).empty().hide();
+            
+        });
+    
+}
+
+function playVideo(el) {
+    showPlayer("video");
+    var $player = $("#video-player");
+    
+    $player.css({
+        "height": "240px", 
+        "width":"320px"
+    });
+    
+    $player.attr("src", el.attr("data-src"));
+    
+    $("#video-player").position({
+        my: "center",
+        at: "center",
+        of: "#media-player"
+    }); 
+    centralizePlayer();
+}
+
+function playAudio(el) {
+    showPlayer("audio");
+    var $player = $("#audio-player");
+    
+    $player.attr("src", el.attr("data-src"));
+    
+    $("#audio-player").position({
+        my: "center",
+        at: "center",
+        of: "#media-player"
+    }); 
+    centralizePlayer();
+}
+
+function playImage(el) {
+    showPlayer("image");
+    // create the image element for the viewer
+    var $div = $("#image-viewer");
+    
+    $div.css({
+        "background-image": "url('" + el.attr("data-src") + "')",
+        "background-size": "contain",
+        "background-repeat": "no-repeat",
+        "background-position": "center",
+        "height": "400px", 
+        "width":"400px"
+    });
+    
+    $("#image-viewer").position({
+        my: "center",
+        at: "center",
+        of: "#media-player"
+    }); 
+    centralizePlayer();
+}
+</script>

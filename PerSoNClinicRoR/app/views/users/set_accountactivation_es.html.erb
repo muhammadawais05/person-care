@@ -1,0 +1,40 @@
+<body style="background-color:white">
+ <div class="container-fluid" style="color:black;background-color:white;">
+ <div class="">
+ <div class="" align="center">
+ <div class="" style="text-align:right"></div>
+ <div class="" style="text-align:right">
+ <% if @user.blank? %>
+    <div class="text-center">
+        <h2 class="white-text">No tiene permisos para acceder a esta página</h2>
+    </div>
+ <%else%>
+     
+     <div class="" align="center" style="width:100%">
+     <h1 style="font-size:185%" ><b>Bienvenida a...<img width="35px" src="https://person-clinic.com/apps/PerSoN/smile2.png" alt=""> </b> <img width="280px" style=" margin-left:0px;" src="https://person-clinic.com/apps/PerSoN/person_logo2.png" alt=""></h1>
+     <h2 ><b>Dear <%=@user.screen_name %>, Gracias por registrarte <img width="30px" src="https://person-clinic.com/apps/PerSoN/smile2.png" alt=""></b></h2>
+               <p >Su cuenta se ha activado correctamente!</p>
+        <p >Su ID de inicio de sesión es: <%=@user.email %></p>
+<p >Estamos absolutamente encantados de que haya decidido probar PerSoN.</p>
+<p >Por favor mira nuestra <a style="color:orange;text-decoration: underline;-webkit-text-decoration-color: orange;text-decoration-color: orange;" href="https://www.youtube.com/watch?v=Ve1H9XoENo4" target="_blank">video</a> para aprender más sobre las características de PerSoN.</p>
+<p >Nosotras estamos aquí para ayudar!</p>
+<p >Si tiene algún problema o tiene alguna sugerencia para nosotros, contáctenos en</p>
+<a style="color:darkblue; text-decoration: underline;-webkit-text-decoration-color: darkblue;text-decoration-color: darkblue;" href="mailto:Hello@personclinic.net" ><b>Hello@personclinic.net</b></a> <br/><br/><br/>
+<p >Cuídate.</p>
+<p >Atentamente</p>
+<p >Equipo PerSoN.</p>
+              <img width="80%" src="https://person-clinic.com/apps/PerSoN/planes.png" alt="">  
+      </div>
+  <%end%>
+ <div class="col-md-2" style="text-align:left"></div>
+</div>  
+</div>
+
+<footer></footer>
+</body>
+<style>
+p{
+font-size:150%
+}
+
+</style>

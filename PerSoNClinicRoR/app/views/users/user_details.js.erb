@@ -1,0 +1,3 @@
+$(".list-group-item").removeClass("active");
+$("a[data-itemid='<%=@user.id%>']").addClass("active");
+$("#user_info").html('<%= escape_javascript(render :partial=>"users/user_details") %>')

@@ -1,0 +1,12 @@
+$(".subnav").removeClass("active");
+$("#subnav_walls").addClass("active");
+$("#user_details").html('<%= escape_javascript(render :partial=>"walls/index") %>');
+
+$('body').on('hidden.bs.modal', '.modal', function () {
+  $(this).removeData('bs.modal');
+});
+
+<% unless params[:wall_id].blank? %>
+	highlightDiv("#wall-highlight-<%=params[:wall_id]%>");
+	scrollDiv("#wall-activity-wrapper", "#wall-highlight-<%=params[:wall_id]%>", 440);
+<% end %>

@@ -1,0 +1,5 @@
+$(".subnav").removeClass("active");
+$("#subnav_therapists").addClass("active");
+$("#report_details").html('<%= escape_javascript(render :partial=>"reports/therapists") %>');
+$(".modal-backdrop" ).remove();
+

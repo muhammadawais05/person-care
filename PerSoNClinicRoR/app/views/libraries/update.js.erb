@@ -1,0 +1,6 @@
+<% if @library.errors.blank? %>
+	$("#library_item_<%=@library.id%>").replaceWith('<%=escape_javascript(render :partial => "libraries/library_item", locals: {library: @library})%>');
+	$("#edit_modal").modal("hide");
+	// $("#edit_modal_div").empty();
+<% else %>
+<%end %>

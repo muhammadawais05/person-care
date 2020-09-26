@@ -1,0 +1,22 @@
+
+
+wb = xlsx_package.workbook
+wb.styles do |s|
+	blue_cell =  s.add_style  :bg_color => "D3E3ED", :fg_color => "000000", :sz => 13, :alignment => { :horizontal=> :center }, :border => Axlsx::STYLE_THIN_BORDER, :b => true
+
+
+
+        wb.add_worksheet(name: "Depressions data") do |sheet|
+		sheet.add_row ["Date", "Time", "Level", "Description"], :style => [blue_cell, blue_cell, blue_cell, blue_cell]
+		@depressions.each do |depression|
+			sheet.add_row [
+				depression.depression_date.blank? ? nil : report_date_format(depression.depression_date),
+                                depression.depression_time.blank? ? nil : depression.depression_time,
+ 				depression.depression_level.blank? ? nil : depression.depression_level,
+				depression.description.blank? ? nil : depression.description
+			]
+		end
+	end
+
+
+end

@@ -1,0 +1,10 @@
+
+<% unless params[:therapist][:content].blank? %>
+bootbox.alert("Theraphist added successfully!");
+$(".subnav").removeClass("active");
+$("#subnav_therapists").addClass("active");
+$(".modal-backdrop" ).remove();
+$("#report_details").html('<%= escape_javascript(render :partial=>"reports/therapists") %>');
+<% else %>
+ alert("Please enter any comments");
+<% end %>

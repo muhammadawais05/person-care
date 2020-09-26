@@ -1,0 +1,32 @@
+<h2>Members</h2>
+<%= render :partial => "reports/download_report" %>
+<div class="input-group stylish-input-group">
+	<input type="text" class="form-control pagesearch" placeholder="Search" results="5" data-searchdiv="user_member_list">
+	<span class="input-group-addon">
+	<button type="submit">
+	<span class="glyphicon glyphicon-search"></span>
+	</button>
+	</span>
+</div>
+<div class="patient-list" id="user_member_list">
+	<%@members.each do |user|%>
+		<div class="row pagesearch_div" id="user-highlights-<%=user.id%>" onclick="highlight_patient('<%=user.id%>');">
+			<div class="col-xs-2 patient-img"><span class="<%= user.avatar_icon %>"></span><img class="patient-profile-pic" src="<%=user.avatar_url_small%>" alt="user" class="img-circle"></div>
+			<div class="col-xs-10 patient-name pagesearch_text">
+				<a href="<%=goal_report_path(user.id)%>" class="patient_list_row" data-remote="true" data-itemid="<%=user.id%>">
+					<%=user.name%>
+				</a>
+				<span class="hide"><%=user.email.downcase%></span>
+                <span class="hide"><%=user.name.downcase%></span>
+			</div>
+		</div>
+	<%end%>
+</div>
+
+<script type="text/javascript">
+ function highlight_patient(id){
+      // highlightDiv("#user-highlights-"+id);
+       $(".pagesearch_div").css('background-color','#fff');
+       $("#user-highlights-"+id).css('background-color','#ffff00');
+}
+</script>

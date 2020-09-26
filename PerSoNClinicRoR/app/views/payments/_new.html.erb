@@ -1,0 +1,10 @@
+# app/views/payments/new
+= form_for @payment, :url => payments_url do |f|
+  = f.text_field :amount
+  = fields_for :creditcard, @creditcard do |cc|
+    = cc.text_field :name
+    = cc.text_field :number
+    = cc.select :month, Date::ABBR_MONTHNAMES.compact.each_with_index.collect{|m, i| [m, i+1]}, {:prompt => 'Select'}
+    = cc.select :year, Array.new(15){|i| Date.current.year+i}, {:prompt => 'Select'}
+    = cc.text_field :verification_value
+  = f.submit 'Pay'

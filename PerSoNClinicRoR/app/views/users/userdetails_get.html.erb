@@ -1,0 +1,755 @@
+
+<html>
+<head>
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+ <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link href="/bootrap_cat/style.css" rel="stylesheet">
+  <script src="/bootrap_cat/jquery.min.js"></script>
+  <script src="/bootrap_cat/bootstrap.min.js"></script>
+<%= csrf_meta_tags %> 
+</head>
+
+<body>
+
+
+<style>
+#myModal24
+{
+padding:unset !important;
+}
+
+@media only screen and (min-width: 601px) {
+  .btn-default {
+
+font-size: 30px;
+
+}
+  .fontter {
+    font-size: 24px !important;
+  }
+  .header_font
+  {
+    font-size: 24px  !important;
+  }
+  .big_screen{
+   width: 21px;
+  height: 30px;
+	
+  }
+  .div_check
+  {  
+   margin-right:12px;
+	
+   }
+   .top_marg_but {
+
+
+
+
+	
+     margin-top: 50px;
+
+
+
+    }
+  h4{
+    font-size: 31px;
+  }
+     p {
+
+
+
+
+	
+
+	font-size: 26px;
+
+
+
+   }
+    .nav-tabs>li {
+
+
+
+
+
+	
+	font-size: 29px;
+
+
+
+    }
+
+
+}  
+
+@media only screen and (max-width: 500px) {
+  .fontter {
+    font-size: 13px  !important;
+  }
+  .header_font
+  {
+    font-size: 14px  !important;
+  }
+}
+
+</style>
+
+
+
+
+
+
+
+
+
+<!-- Include the above in your HEAD tag -->
+
+<section class="row-section">
+	<div class="row">
+	
+
+
+		<ul class="nav nav-tabs" style="background:white">
+		<li <% if (@health_coach_type == "Smoking Addiction" || @health_coach_type == "" ) %> class="active" <% end %> ><a data-toggle="tab" href="#smoke">Smoking Addiction</a></li>
+		<li <% if (@health_coach_type == "Chronic Condition") %> class="active" <% end %> ><a data-toggle="tab" href="#chronic">Chronic Condition</a></li>
+		<li <% if (@health_coach_type == "Depression") %> class="active" <% end %> ><a data-toggle="tab" href="#depression">Depression</a></li>
+	
+		</ul>
+
+
+	
+	</div>
+
+<div class="tab-content">
+	<!-- smoke_tab -->
+	 <div id="smoke" class="tab-pane fade <% if (@health_coach_type == "Smoking Addiction" || @health_coach_type == "" ) %> in active <% end %> ">
+	<%@healthcoah_smoke.each do |user|%>
+	    <div id="smoke_row_<%=user.id%>" class="col-md-12 col-sm-12  col-ld-12 col-xs-12  offset-md-1 row-block">
+	        <ul id="sortable">
+	            <li>
+				        <div class="media row">
+				            <div class=" align-self-center col-sm-3 col-md-3 col-ld-3 col-xs-3">
+				                <img class="img-circle" src="<%=user.avatar_url_small%>">
+				            </div>
+				            <div class="col-sm-7 col-md-7 col-ld-7 col-xs-7">
+				                <h4><%=user.name%></h4>
+						<% if  user.description.chars.count > 120 %>
+
+				                <p><%=user.description.slice(0,120) %><span id="dots_<%=user.id %>">...</span><span
+class="dont_show" id="more_<%=user.id %>"><%= user.description.slice(121,1000000) %></span>.<button class="read_more_button" onclick="myFunction(<%=user.id %>)" id="myBtn_<%=user.id %>">Read more</button></p>
+						<% else %>
+							 <p><%=user.description %></p>
+						<% end %>
+										
+
+				            </div>
+				            <div class="align-self-center col-sm-2 col-md-2 col-ld-2 col-xs-2">
+				            	<div class="top_marg_but" >
+				                <a  <% if(@health_coach_id == user.id )%> style="display:none" <% end %> id="invite_but_<%=user.id%>" href="#" onclick="re_submission(<%=user.id%>,'Smoking Addiction');" class="btn btn-default">Invite</a>
+				            	
+						
+						<span <% if(@health_coach_id == user.id )%> style="display:inline" <% else %>style="display:none" <% end %> id="ok_<%=user.id%>" class="glyphicon glyphicon-ok"></span>	
+											
+						</div>
+						
+						
+				            </div>
+				        </div>
+	    		</li>
+	           
+	        
+	            
+	        
+	        </ul>
+	    </div>
+	
+	 <%end%>
+
+	<% if(@healthcoah_smoke.empty? == true) %>
+	<div class="col-md-12 col-sm-12  col-ld-12 col-xs-12  offset-md-1  row-block">	
+		<br>
+		<br>		
+		<div> <h4 style="color:white;text-align:center">No healthcoach found in this category</h4> </div>
+	</div>
+	<%end%>
+	</div>  
+
+	<!-- chronic -->
+	 <div id="chronic" class="tab-pane fade <% if (@health_coach_type == "Chronic Condition") %> in active <% end %>">
+	    <%@healthcoah_chronic.each do |user|%>
+	    <div id="chronic_row_<%=user.id%>" class="col-md-12 col-sm-12  col-ld-12 col-xs-12  offset-md-1 row-block">
+	        <ul id="sortable">
+	            <li> 
+
+				       <div class="media row">
+				            <div class=" align-self-center col-sm-3 col-md-3 col-ld-3 col-xs-3">
+				                <img class="img-circle" src="<%=user.avatar_url_small%>">
+				            </div>
+				            <div class="col-sm-7 col-md-7 col-ld-7 col-xs-7">
+				                <h4><%=user.name%></h4>
+						<% if  user.description.chars.count > 120 %>
+
+				                <p><%=user.description.slice(0,120) %><span id="dots_<%=user.id %>">...</span><span
+class="dont_show" id="more_<%=user.id %>"><%= user.description.slice(121,1000000) %></span>.<button class="read_more_button" onclick="myFunction(<%=user.id %>)" id="myBtn_<%=user.id %>">Read more</button></p>
+						<% else %>
+							 <p><%=user.description %></p>
+						<% end %>
+										
+
+				            </div>
+				            <div class="align-self-center col-sm-2 col-md-2 col-ld-2 col-xs-2">
+				            	<div class="top_marg_but" >
+				                <a  <% if(@health_coach_id == user.id )%> style="display:none" <% end %>  id="invite_but_<%=user.id%>" href="#" onclick="re_submission(<%=user.id%>,'Chronic Condition');" class="btn btn-default">Invite</a>
+				            	
+						
+						<span  <% if(@health_coach_id == user.id )%> style="display:inline" <% else %>style="display:none" <% end %>   id="ok_<%=user.id%>" class="glyphicon glyphicon-ok"></span>	
+											
+						</div>
+						
+				            </div>
+				        </div>
+	    		</li>
+	           
+	        
+	            
+	        
+	        </ul>
+	    </div>
+	
+	 <%end%>
+	<% if(@healthcoah_chronic.empty? == true) %>
+		 <div class="col-md-12 col-sm-12  col-ld-12 col-xs-12  offset-md-1  row-block">	
+		<br>
+		<br>
+		
+		<div> <h4 style="color:white;text-align:center">No healthcoach found in this category</h4> </div>
+	</div>
+	<%end%>	
+	</div>  
+
+
+	<!-- depression -->
+
+
+
+
+
+	 <div id="depression" class="tab-pane fade <% if (@health_coach_type == "Depression") %> in active <% end %>" >
+	   <%@healthcoah_depression.each do |user|%>
+	    <div id="depression_row_<%=user.id%>" class="col-md-12 col-sm-12  col-ld-12 col-xs-12  offset-md-1  row-block">
+	        <ul id="sortable">
+	            <li>
+				           <div class="media row">
+				            <div class=" align-self-center col-sm-3 col-md-3 col-ld-3 col-xs-3">
+				                <img class="img-circle" src="<%=user.avatar_url_small%>">
+				            </div>
+				            <div class="col-sm-7 col-md-7 col-ld-7 col-xs-7">
+				                <h4><%=user.name%></h4>
+						<% if  user.description.chars.count > 120 %>
+
+				                <p><%=user.description.slice(0,120) %><span id="dots_<%=user.id %>">...</span><span
+class="dont_show" id="more_<%=user.id %>"><%= user.description.slice(121,1000000) %></span>.<button class="read_more_button" onclick="myFunction(<%=user.id %>)" id="myBtn_<%=user.id %>">Read more</button></p>
+						<% else %>
+							 <p><%=user.description %></p>
+						<% end %>
+										
+
+				            </div>
+				            <div class="align-self-center col-sm-2 col-md-2 col-ld-2 col-xs-2">
+				            	<div class="top_marg_but" >
+				                <a  <% if(@health_coach_id == user.id )%> style="display:none" <% end %>  id="invite_but_<%=user.id%>" href="#" onclick="re_submission(<%=user.id%>,'Depression')" class="btn btn-default">Invite</a>
+				            	
+						
+						<span <% if(@health_coach_id == user.id )%> style="display:inline" <% else %>style="display:none" <% end %>  id="ok_<%=user.id%>" class="glyphicon glyphicon-ok"></span>	
+											
+						</div>
+						
+				            </div>
+				        </div>
+	    		</li>
+	           
+	        
+	            
+	        
+	        </ul>
+	    </div>
+	
+	 <%end%>
+	<% if(@healthcoah_depression.empty? == true) %>
+	 <div class="col-md-12 col-sm-12  col-ld-12 col-xs-12  offset-md-1  row-block">	
+			<br>
+			<br>		
+			<div> <h4 style="color:white;text-align:center">No healthcoach found in this category</h4> </div>
+	</div>	
+	<%end%>		
+	</div>  
+
+
+
+ <!-- Modal -->
+  <div class="modal fade" id="myModal" role="dialog" data-backdrop="static">
+    <div class="modal-dialog">
+    
+      <!-- Modal content-->
+      <div class="modal-content">
+        
+        <div class="modal-body">
+		<div id="spinners"> 
+         		 <p><i class="fa fa-circle-o-notch fa-spin" style="font-size:24px"></i><h4>Please wait..</h4></p>
+		</div>
+		<div id="moadalss_data" style="display:none">
+				<h4>Healthcoach invited successfully.<h4>		
+		</div>	
+	
+		
+        </div>
+       
+      </div>
+      
+    </div>
+  </div>
+
+
+ <!-- Modal2 -->
+  <div class="modal fade" id="myModal2" role="dialog" data-backdrop="static">
+    <div class="modal-dialog">
+    
+      <!-- Modal content-->
+      <div class="modal-content">
+        
+        <div class="modal-body">
+		<div id=""> 
+			<div id="content_modal_2">
+         		<h4>Already a health coach is added to  your profile.</h4><h4>Would you like to remove and invite new health coach?</h4>	
+	</div>
+		<div id="spinners2" style="display:none"> 
+         		 <p><i class="fa fa-circle-o-notch fa-spin" style="font-size:24px"></i><h4>Please wait..</h4></p>
+		</div>
+		<div id="moadalss_data2" style="display:none">
+				<h4>Healthcoach invited successfully.<h4>		
+		</div>	
+		</div>	
+	
+		
+        </div>
+       	 <div class="modal-footer" id="button_box">
+          <button type="button" class="btn btn-default red" data-dismiss="modal" style="background: red;">Cancel</button>
+	  <button onclick="agreement_modal();" type="button" class="btn btn-default green"style="background: green;" >&nbsp;&nbsp;&nbsp;&nbsp;Yes&nbsp;&nbsp;&nbsp;&nbsp;</button>	
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+
+ <!-- Modal3 -->
+  <div class="modal fade" id="myModal24" role="dialog" data-backdrop="static" style="padding: unset !important;">
+    <div class="modal-dialog" style="margin: unset;top: 0%;width: 100%;">
+    
+      <!-- Modal content-->
+      <div class="modal-content">
+        
+        <div class="modal-body">
+		<div id=""> 
+			<h4   class="header_font">Terms & conditions</h4>
+                                  <br>
+		<div class="fontter" style="height: 70%;overflow-y: scroll;text-align: start;">
+			
+			<span style="color:red">PerSoN Clinic Free Online Health Coaching Service Disclaimer & Waiver</span>
+			<br>
+			<span>All coaching services and communication, through PerSoN Clinic or otherwise, delivered by PerSoN Clinic Coaches, (your “Health Coach”), as well as information set forth on this PerSoN Clinic app are meant as a <b>free community service. However, PerSoN Clinic health coaching is not and will not substitute <u> professional mental health care or medical care</u>.</b><br>
+
+By inviting PerSoN Clinic Health Coaches to your private wall for one-one communication, you confirm that you have read and agree to each statement and that you wish to proceed: </span>
+
+			
+
+			<ul style="padding-left: 18px;">
+				<li> I understand that the coaching services I will be receiving from my Health Coach are not offered as a substitute for professional mental health care or medical care and are not intended to diagnose, treat or cure any mental health or medical conditions. I also understand that my Coach is not acting as a mental health counselor or a medical professional.</li>
+
+<li>I understand and agree that I am fully responsible for my well-being during my health coaching communication, and subsequently, including my choices and decisions.</li>
+
+ <li>I understand that health coaching is not a substitute for counseling, medical Professional, psychotherapy, psychoanalysis, mental health care or substance abuse treatment.</li>
+
+<li>I will NOT use PerSoN Clinic health coaches in place of any form of therapy and/or medical diagnosis.</li>
+
+<li>I understand that all comments, ideas and feedback offered by PerSoN Health Coaches are solely for the purpose of aiding me in achieving my defined goals. I have the ability to give my informed consent, and hereby give such consent to my coach to assist me in achieving such goals.</li>
+
+<li>I understand that by inviting my Health Coach to my private wall, I give consent to he/she to view and access all my entries and communication within PerSoN Clinic to ensure better support. This communication is absolutely private.</li>
+
+<li>I understand that the PerSoN Clinic health coach communication is a free community service and therefore there is NO guarantee timely respond to my questions and/or communications.</li>
+
+<li>I understand that my Health Coach will protect my information as confidential unless I state otherwise in writing.</li>
+
+<li>I understand that the use of technology is not always secure, and I accept the risks of confidentiality in the use of PerSoN Clinic technology.</li>
+
+<li>I hereby release, waive, acquit and forever discharge PerSoN Clinic and my Health Coaches, any agents, successors, assigns, personal representatives, executors, heirs and employees from every claim, suit action, demand or right to compensation for damages I may claim to have or that I may have arising out of acts or omissions by myself or by my Health Coaches as a result of the advice given by my Health Coach or otherwise resulting from the PerSoN Clinic Health Coaching relationship contemplated by this agreement. I further declare and represent that no promise, inducement or agreement not expressed in this agreement has been made to me to sign this agreement. This agreement shall bind my heirs, executors, personal representatives, successors, assigns, and agents.</li>
+
+			</ul>
+			
+		</div>
+			<label class="header_font"><div class="div_check" style="width: 20px;float: left;margin-top: -2px;"><input class="big_screen" type="checkbox" id="agree_check" value="yes"></div>I agree to terms & conditions.</label>
+         	</div>	
+		
+        </div>
+       	 <div class="modal-footer" id="button_box">
+          <button type="button" class="btn btn-default red" data-dismiss="modal" style="background: red;margin-right:5px;">Cancel</button>
+	  <button onclick="agree()" type="button" class="btn btn-default green"style="background: green;margin-right: 5px;" >&nbsp;&nbsp;&nbsp;&nbsp;Yes&nbsp;&nbsp;&nbsp;&nbsp;</button>	
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+ <!-- Modal4 -->
+  <div class="modal fade" id="myModal234" role="dialog" data-backdrop="static">
+    <div class="modal-dialog">
+    
+      <!-- Modal content-->
+      <div class="modal-content">
+        
+        <div class="modal-body">
+		<div id=""> 
+			<h4><label class="checkbox-inline">Please agree to terms & condition.</label></h4>
+         	</div>	
+		
+        </div>
+       	 <div class="modal-footer" id="button_box">
+          
+	  <button onclick="$('#myModal24').modal('show');" type="button" class="btn btn-default green"style="background: green;" data-dismiss="modal">Ok</button>	
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+</div>	    
+
+</section>
+
+
+</body>
+
+
+<script>
+	
+var previd="<%= @health_coach_id %>";
+var choosen_id="";
+
+$( document ).ready(function() {
+    move_to_top("<%= @health_coach_id %>");
+});
+
+var choosen_type="<%= @health_coach_type %>";
+
+
+
+
+var passing_data="";
+
+var passing_type="";
+
+//////start time session tracking
+var date = new Date();
+
+var start_time_stamp= new Date();
+
+var year = date.getFullYear();
+var month = date.getMonth() + 1;
+var day = date.getDate();
+var hours = date.getHours();
+var minutes = date.getMinutes();
+var seconds = date.getSeconds();
+
+var start_time=year + "-" + month + "-" + day + " " + hours + ":" + minutes + ":" + seconds;
+
+
+
+
+
+
+
+
+
+
+
+
+function re_submission(data,choosen_types)
+{
+	passing_data=data;
+	passing_type=choosen_types;
+	
+     if(previd == "")
+       {
+		agreement_modal();
+       }
+	else
+	{
+		 $('#myModal2').modal('show'); 
+	}
+		
+      
+
+	
+
+
+}
+
+
+function agreement_modal()
+{
+	
+	$('#myModal24').modal('show');
+             
+	
+	 $('#myModal2').modal('hide'); 
+	document.getElementById('agree_check').checked=false;
+}
+
+
+
+
+
+
+function agree()
+{
+	if(document.getElementById('agree_check').checked)
+	{	
+			$('#myModal24').modal('hide');
+			if(previd != "")
+       			{
+			$('#myModal2').modal('show'); 
+			}				
+			invite_doctor(passing_data,passing_type);		
+	}
+	else
+	{
+		$('#myModal24').modal('hide'); 
+		$('#myModal234').modal('show'); 
+	}
+
+}
+
+
+
+
+
+
+function invite_doctor(data,choosen_types)
+{	
+	choosen_id=data;
+	choosen_type=choosen_types;
+	if(previd == "")
+	{
+	
+			id="<%= params[:id] %>";
+			var healthcoach_user_id=data;
+	
+			$('#myModal').modal('show'); 
+
+			//////End time session tracking
+			var date = new Date();
+			var end_time_stamp=new Date();
+			var year = date.getFullYear();
+			var month = date.getMonth() + 1;
+			var day = date.getDate();
+			var hours = date.getHours();
+			var minutes = date.getMinutes();
+			var seconds = date.getSeconds();
+
+			var end_time=year + "-" + month + "-" + day + " " + hours + ":" + minutes + ":" + seconds;
+
+			//var minutes=( end_time_stamp - start_time_stamp);
+                        var diffMins =(end_time_stamp.getTime() - start_time_stamp.getTime()) / 1000;
+                         if(diffMins == 0)
+                         {
+                                diffMins=1;     
+                         }     
+			 $.ajax({
+				url: "/users/"+id+"/userdetails_insert", 
+		
+				method: 'POST',
+				data:{id:id,healthcoach_user_id:healthcoach_user_id,start_time:start_time,end_time:end_time,minutes:diffMins},
+				success: function(result){
+					document.getElementById("invite_but_"+data).style.display="none";
+					document.getElementById("ok_"+data).style.display="inline";
+					document.getElementById("spinners").style.display="none";
+					document.getElementById("moadalss_data").style.display="inline";
+				    	move_to_top(choosen_id);
+		 		 }
+		
+			});
+		   	start_time=end_time;
+		   	start_time_stamp=end_time_stamp;
+			if(previd != "")
+			{
+				document.getElementById("invite_but_"+previd).style.display="inline";
+				document.getElementById("ok_"+previd).style.display="none";
+			}
+			previd=data;
+
+			setTimeout(function()
+		    	{
+				$('#myModal').modal('hide'); 	
+			}, 6000);
+	
+	}
+	else
+	{
+		resubmit();
+	}
+
+
+}	
+
+
+
+function resubmit()
+{
+	if(previd != "")
+	{
+
+			
+			document.getElementById("content_modal_2").style.display="none";
+			document.getElementById("spinners2").style.display="block";
+			
+			document.getElementById("button_box").style.display="none";
+	
+			id="<%= params[:id] %>";
+			var healthcoach_user_id=choosen_id;
+	
+			//////End time session tracking
+			var date = new Date();
+			var end_time_stamp=new Date();
+			var year = date.getFullYear();
+			var month = date.getMonth() + 1;
+			var day = date.getDate();
+			var hours = date.getHours();
+			var minutes = date.getMinutes();
+			var seconds = date.getSeconds();
+
+			var end_time=year + "-" + month + "-" + day + " " + hours + ":" + minutes + ":" + seconds;
+			//var minutes=( end_time_stamp - start_time_stamp);
+                         var diffMins =(end_time_stamp.getTime() - start_time_stamp.getTime()) / 1000;
+                         if(diffMins == 0)
+                         {
+                                diffMins=1;     
+                         } 
+			 $.ajax({
+				url: "/users/"+id+"/userdetails_insert", 
+		
+				method: 'POST',
+				data:{id:id,healthcoach_user_id:healthcoach_user_id,start_time:start_time,end_time:end_time,minutes:diffMins},
+				success: function(result){
+					document.getElementById("invite_but_"+choosen_id).style.display="none";
+					document.getElementById("ok_"+choosen_id).style.display="block";
+					document.getElementById("spinners2").style.display="none";
+					document.getElementById("moadalss_data2").style.display="block";
+				    	 move_to_top(choosen_id);
+		 		 }
+		
+			});
+		   start_time=end_time;
+		   start_time_stamp=end_time_stamp;
+			if(previd != "")
+			{
+				document.getElementById("invite_but_"+previd).style.display="inline";
+				document.getElementById("ok_"+previd).style.display="none";
+			}
+			previd=choosen_id;
+
+			setTimeout(function()
+		    	{
+				
+				$('#myModal2').modal('hide'); 	
+				document.getElementById("content_modal_2").style.display="block";
+				document.getElementById("spinners2").style.display="none";
+				document.getElementById("moadalss_data2").style.display="none";
+				document.getElementById("button_box").style.display="block";
+			}, 6000);
+	
+	}
+
+}
+
+
+function myFunction(id) {
+  var dots = document.getElementById("dots_"+id);
+  var moreText = document.getElementById("more_"+id);
+  var btnText = document.getElementById("myBtn_"+id);
+
+  if (dots.style.display === "none") {
+    dots.style.display = "inline";
+    btnText.innerHTML = "Read more"; 
+    moreText.style.display = "none";
+  } else {
+    dots.style.display = "none";
+    btnText.innerHTML = "Read less"; 
+    moreText.style.display = "inline";
+  }
+}
+
+
+function move_to_top(data){
+
+   if(choosen_type == "Smoking Addiction")
+   {
+	if ($("#smoke_row_"+data).length){
+        $("#smoke").prepend($("#smoke_row_"+data))
+        }
+   }
+   else if(choosen_type == "Chronic Condition")
+   {
+     if ($("#chronic_row_"+data).length){
+        $("#chronic").prepend($("#chronic_row_"+data))
+     }
+   }	
+   else if(choosen_type == "Depression")
+   {
+	if ($("#depression_row_"+data).length){
+        $("#depression").prepend($("#depression_row_"+data))
+    	}
+   }		 
+
+
+
+						    
+    
+};
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,9 @@
+<% file_url = Rails.application.routes.default_url_options[:host]+attachment.forumupload.url %>
+<% puts file_url %>
+<% if attachment.is_image? %>
+	<div class="media-thumbnail image-type" data-src="<%=file_url%>"></div>
+<% elsif attachment.is_audio? %>
+	<div class="media-thumbnail audio-type" data-src="<%=file_url%>" data-type="audio/mp3"></div>
+<% elsif attachment.is_video? %>
+	<div class="media-thumbnail video-type" data-src="<%=file_url%>" data-type="video/mp4"></div>
+<% end %>

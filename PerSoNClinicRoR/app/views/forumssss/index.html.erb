@@ -1,0 +1,9 @@
+<% unless params[:forum][:content].blank? %>
+if($("#forum-details-<%=@comment.parent_id%>").length > 0){
+	$("#forum-details-<%=@comment.parent_id%>").html("<%=escape_javascript(render :partial => 'forums/forum_reply_form', locals: {message: Forum.where(id: @comment.parent_id).first})%>")
+}
+else{
+	$("#ForumModal").modal('hide');
+}
+initCloseMessage();  
+<% end %>

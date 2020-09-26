@@ -1,0 +1,44 @@
+<div class="container-fluid">
+<% if @user.blank? %>
+	<div class="text-center">
+		<h2 class="white-text">You are not authorized to access this page</h2>
+	</div>
+<%else%>
+	<div class="row" id="terms">
+		<div class="col col-md-4">
+			<%= render :partial => "users/invitation_send_by", :locals=>{user: @user} %>
+		</div>
+		<div class="col col-md-8">
+			<div class="text-center">
+				<h2>Terms & Conditions</h2>
+				
+			</div>
+			<div class="agreement_wrapper">
+				<textarea class="agreement" readonly disabled>
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. In ut venenatis est, ac pharetra dolor. Etiam hendrerit massa eget velit pellentesque imperdiet. Suspendisse consectetur et augue eget pulvinar. Nullam vel nulla id dolor tempus sollicitudin. Etiam nec tortor dictum, molestie augue vel, pulvinar nulla. Ut vel arcu nulla. Nam sollicitudin turpis at metus commodo, gravida vulputate urna lobortis.
+
+Suspendisse dui turpis, euismod ut sodales non, sagittis non urna. Maecenas ac erat quis turpis commodo euismod vel eget mi. Fusce venenatis maximus sem, eu volutpat nulla interdum vitae. Maecenas condimentum varius ligula, non tempor tellus pretium ac. Nulla facilisi. Maecenas at ligula eleifend, finibus lorem eget, posuere mi. Nam varius ac metus non mollis. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae;
+
+Praesent in orci ut risus ultrices vehicula et sit amet ligula. Ut in vulputate enim. Nam in porttitor sem. Nullam volutpat nulla non nisi sodales consectetur. In ante arcu, dapibus at mauris nec, semper pellentesque turpis. Nulla dignissim elit eget neque eleifend, eget finibus eros auctor. Proin consequat massa a vehicula posuere.
+
+Fusce mollis pulvinar nulla non fringilla. Pellentesque ornare mi diam. Sed suscipit augue a hendrerit ultrices. Vestibulum lacinia erat vitae tortor elementum, mollis gravida leo vestibulum. Vivamus rutrum laoreet purus et varius. Duis condimentum, ante in fringilla dignissim, sem leo fringilla leo, ac convallis quam nisl in tellus. In ac imperdiet nunc. Mauris volutpat, tortor at molestie feugiat, ex odio consectetur lacus, id accumsan lorem erat tristique diam. Aenean aliquet urna urna, quis dictum est tempor quis.
+
+Aliquam et elit quis odio laoreet vehicula. Vivamus fringilla libero bibendum lectus commodo egestas. Praesent purus dui, rhoncus ac risus vitae, accumsan posuere velit. Duis feugiat urna ut dolor egestas gravida. Fusce vel rutrum leo. In vehicula dolor lorem, non ullamcorper nibh auctor ut. Pellentesque ut purus vitae ligula lobortis bibendum in non dui. Aliquam rhoncus ex nunc, vitae porta diam consectetur quis. Maecenas risus mauris, ultricies vel tellus sit amet, fringilla blandit tortor. Curabitur elit leo, finibus in elit nec, rutrum dignissim eros. Nam et congue libero.
+
+
+				</textarea>	
+			</div>
+			
+			<div class="row">
+				<div class="col-md-5"></div>
+				<div class="col-md-7" style="padding-bottom: 20px;">
+					<%=link_to "Agree", edit_profile_users_path(:token => @user.invitation_token, :accept => "true"), class:"btn btn-success" %>
+					<%=link_to "Disagree", "#", class:"btn btn-danger", :onclick => 'alert("You have to agree to the Terms & Conditions.")' %>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	
+<%end%>
+</div>

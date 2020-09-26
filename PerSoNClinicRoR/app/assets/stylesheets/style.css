@@ -1,0 +1,232 @@
+
+#content {
+        left: 0;
+   }
+   header {
+    z-index: 101;
+       height: 50px;
+       background: #353535;
+       position: fixed;
+        width: 100%;
+        z-index: 102;
+  }
+
+img.book-thumb {
+width: 100%;
+height: auto;
+padding-bottom: 10px
+}
+.content-box h3{ padding-top: 0px}
+.right_nav_menu{
+    color: #fff;
+}
+
+.right_nav_menu img.user_img{width:30px; border-radius:100px; margin:0 5px;}
+
+.right_nav_menu li a{padding: 0 10px ; display: inline-block; color: #bebebe; line-height: 50px }
+.right_nav_menu li a:hover{ text-decoration: none; color: #fff}
+.right_nav_menu li {
+    height: 50px; 
+
+    float: left;
+    list-style: none;
+}
+
+
+.navbar-collapse.in {
+    overflow-x: visible;
+}
+.navbar {
+    max-width: 120px;
+    margin-right: 0;
+    margin-left: 0;
+}
+.navbar-nav, .navbar-nav > li, .navbar-left, .navbar-right, .navbar-header {
+    float: none !important;
+}
+.navbar-right .dropdown-menu {
+    left: 0;
+    right: auto;
+}
+.navbar-collapse .navbar-nav .navbar-right :last-child {
+    margin-right: 0;
+
+}
+#login {
+    padding-top: 50px;
+    background: image-url("login-bg.png") no-repeat center center fixed;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    font-family: 'Roboto', sans-serif;
+}
+#login .form-wrap {
+    margin: 0 auto;
+}
+#login h1 {
+    color: #1fa67b;
+    font-size: 60px;
+    text-align: center;
+    font-weight: bold;
+    padding-bottom: 50px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 100;
+    color: #636363;
+}
+#login .form-group {
+    margin-bottom: 25px;
+}
+#login .checkbox {
+    margin-bottom: 20px;
+    position: relative;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    -o-user-select: none;
+    user-select: none;
+}
+#login .checkbox.show:before {
+    content: '\e013';
+    color: #1fa67b;
+    font-size: 17px;
+    margin: 1px 0 0 3px;
+    position: absolute;
+    pointer-events: none;
+    font-family: 'Glyphicons Halflings';
+}
+#login .checkbox .character-checkbox {
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    border-radius: 3px;
+    border: 1px solid #ccc;
+    vertical-align: middle;
+    display: inline-block;
+}
+#login .checkbox .label {
+    color: #6d6d6d;
+    font-size: 13px;
+    font-weight: normal;
+}
+#login .btn.btn-custom {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+#login .forget {
+    color: #fff;
+    font-size: 13px;
+    text-align: center;
+    display: block;
+}
+/*    --------------------------------------------------
+  :: Inputs & Buttons
+  -------------------------------------------------- */
+
+#login .form-control {
+    color: #FFFFFF;
+    border: 0;
+    background: rgba(0, 0, 0, 0.34);
+}
+.btn-custom {
+    color: #fff;
+    background-color: #619a2a;
+    border-radius: 0px;
+}
+.btn-custom:hover, .btn-custom:focus {
+    color: #fff;
+}
+#login footer {
+    position: fixed;
+    bottom: 0px;
+    width: 100%;
+    z-index: -1;
+}
+#login footer img {
+    display: block;
+    margin: 0 auto;
+}
+
+
+.nav-pills > li.active > a, .nav-pills > li.active > a:hover, .nav-pills > li.active > a:focus{
+    background: transparent;
+color: #2a2a2a;
+font-weight: bold;
+}
+
+.nav > li > a{
+    color: #C2C2C2;
+}
+
+.spinner {
+    position: fixed !important;
+    left: 50%;
+    top: 50%;
+    margin-left: -32px; /* -1 * image width / 2 */
+    margin-top: -32px;  /* -1 * image height / 2 */
+    z-index: 99999999;
+  }
+a:link {
+    text-decoration: none;
+}
+
+a:visited {
+    text-decoration: none;
+}
+
+.margin-none{
+    margin: 0px !important;
+}
+.scrolls{
+   height: 400px;overflow-y: auto;overflow-x: auto;
+}
+
+.error_div{color: red;}
+    /*.main_error_div{color: red; text-align: center; padding-bottom: 10px;}*/
+    .active_error{background-color: #f2dede; border-color: #ebccd1; padding: 5px;}
+
+
+
+
+
+
+
+
+
+
+
+.dont_show {display: none;}
+
+ 
+
+.header_settings{
+
+color: #ff7220;
+
+ text-transform: uppercase;
+
+font-size: 15px;
+
+font-weight: bold;
+
+}
+
+
+
+.date_coxer
+
+{
+
+color: #0042ff;
+
+}
+
+.reader_coxer
+
+{
+
+color: #0042ff;
+
+cursor: pointer;
+
+}

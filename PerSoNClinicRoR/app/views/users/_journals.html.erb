@@ -1,0 +1,26 @@
+<br>
+<% if @journals.blank? %>
+  <div class="alert alert-norecord" role="alert">
+      <strong>There is no recently created Journal.</strong>
+  </div>
+<% else %>
+  <% @journals.each do |journal| %>
+    <div class="row">
+      <div class="col-md-12">
+        <p>
+          <%= journal.title %>
+        </p>
+        <p>
+          <%= journal.content %>
+        </p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <span class="pull-left text-muted"><%=journal.updated_at.strftime("%b-%d, %Y")%></span>
+        <span class="pull-right text-muted"><%=journal.updated_at.strftime("%l:%M %p")%></span>
+      </div>
+    </div>
+    <br>
+  <% end %>
+<% end %>

@@ -1,0 +1,42 @@
+<% unless @message != "Forum posted successfully &nbsp;" %>
+$("#notification").fadeIn("slow").append('Forum posted successfully!');
+//setInterval(function() {("#notification").fadeOut("slow");
+    //},1000);
+$(".dismiss").click(function(){
+       $("#notification").fadeOut("slow");
+});
+document.getElementById("forum_content").value = '';
+document.getElementById("forum_topic").value = '';
+document.getElementById("upload_datafile").value = '';
+document.getElementById("upload_audiofile").value = '';
+document.getElementById("upload_videofile").value = '';
+var originalURL = window.location.href;
+var alterURL = removeParam("popup", originalURL);
+window.location = alterURL;
+
+//$.ajax({
+  //url: window.location.reload(), //"http://124.124.120.106:3000/forums?forum_id=110",
+  //success: function() {
+  // }
+//});
+
+function removeParam(key, sourceURL) {
+    var rtn = sourceURL.split("?")[0],
+        param,
+        params_arr = [],
+        queryString = (sourceURL.indexOf("?") !== -1) ? sourceURL.split("?")[1] : "";
+    if (queryString !== "") {
+        params_arr = queryString.split("&");
+        for (var i = params_arr.length - 1; i >= 0; i -= 1) {
+            param = params_arr[i].split("=")[0];
+            if (param === key) {
+                params_arr.splice(i, 1);
+            }
+        }
+        rtn = rtn + "?" + params_arr.join("&");
+    }
+    return rtn;
+}
+<% end %>
+
+

@@ -1,0 +1,142 @@
+<% depression_description = [] %>
+<% depression_level = [] %>
+<% depression_date = [] %>
+<% depression_time = [] %>
+
+<% end_dates = Time.now.in_time_zone(current_user.time_zone).to_date %>
+<% start_dates = end_dates - 30.days %>
+<% start_dates1= start_dates.strftime("%Y-%m-%d") %>	
+<% end_dates1= end_dates.strftime("%Y-%m-%d") %>	
+<% @monthlydepressions =  DepressionWidget.where("user_id= ? AND healthcoach_user_id=? AND status = ?  AND to_char(DATE(depression_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",@user.id,current_user.id,'active',start_dates1,end_dates1).order("depression_date ASC,depression_time ASC") %>
+<% @monthly_depresults = DepressionResult.where("user_id= ? AND healthcoach_user_id=?  AND to_char(DATE(depression_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",@user.id,current_user.id,start_dates1,end_dates1).order("depression_date ASC,depression_time ASC") %>
+
+<%  puts start_dates %>
+<%  if @monthlydepressions.blank? %>
+
+<% else %>
+<% @monthlydepressions.each do |dep| %>
+    <% depression_level << dep.depression_level.to_i %> 
+    <% depression_date <<  dep.depression_date.to_s %>
+    <% depression_time <<  dep.depression_time.split(",").map { |depression_time| depression_time.to_s} %>
+    <% depression_description <<  dep.description.gsub("~",",").to_s %>
+<% end %>
+<% end %>
+
+
+<div id="container_month" ></div>
+
+<script type="text/javascript">
+var i = 0 ;
+$('#container_month').highcharts({
+
+  chart: {
+        type: 'line'
+    },
+    title: {
+        text: 'Depression Report'
+    },
+    subtitle: {
+            text: '* Depression Date Vs DepressionLevel',
+            floating: true,
+            align: 'right',
+            verticalAlign: 'bottom',
+            y: 15
+        },
+    xAxis: {
+        categories: <%= depression_date.inspect.html_safe %>
+    },
+    
+  yAxis: {
+            title: {
+                text: 'Depression Levels'
+            },
+            labels: {
+                formatter: function () {
+                    return this.value;
+                }
+            }
+        },  
+
+
+ tooltip: {
+            shared: false,
+            formatter: function() {
+                var serie = this.series;
+                var index = this.series.data.indexOf(this.point);
+                var s = '<span style="color:' + serie.color + '">Depression Date</span>: <b>' + this.x + '</b><br>';
+                s += '<span style="color:' + serie.color + '">Depression Level</span>: <b>' + this.y + '</b><br/>';
+                $.each(serie.options.composition, function(name, value) {
+                   s += '<b>' + name + ':</b> ' + value[index] + '<br>';
+                });
+                return s;
+            }
+        },
+
+
+    plotOptions: {
+        line: {
+            dataLabels: {
+                enabled: true
+            },
+            enableMouseTracking: true
+        }
+    },
+    credits: {
+            enabled: false
+        },
+    
+    series: [{
+	name: 'Depression Date',
+	composition: {
+                "Time": <%= depression_time.inspect.html_safe %>
+            },
+            data: <%= depression_level.inspect.html_safe %>
+        }]
+     
+      
+       
+});
+
+</script>
+
+<% if @monthly_depresults.blank? %>
+	<br>
+	<div class="alert alert-norecord" role="alert">
+      <strong>There is no Report available.</strong>
+	</div>
+<% else %>
+
+	<div class="row">
+		<div class="col-md-12">
+			<table class="table table-bordered" id= "test">
+		      <caption>Depression Details</caption>
+		      <thead>
+		        <tr>
+                          <th>Diagnosis Test Type</th>
+		          <th>Depression Date</th>
+                          <th>Depression Time</th>
+                          <th>Score</th>
+		          <th>Severity</th>
+		        </tr>
+		      </thead>
+		      <tbody>
+                        <% @monthly_depresults.each do |depression| %>
+		        <tr>
+                          <td><%= depression.diagnostic_test_type %></td>
+		          <td><%= depression.depression_date.strftime("%m/%d/%Y") unless depression.depression_date.blank? %></td>
+			  <td><%= depression.depression_time %></td>
+		          <td><%= depression.score %></td>
+                          <td><%= depression.severity %></td>
+                        </tr>
+                      <% end %> 
+		      </tbody>
+		    </table>
+		</div>
+	</div>
+
+<% end %>
+
+
+
+
+

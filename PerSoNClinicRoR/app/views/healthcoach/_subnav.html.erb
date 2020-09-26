@@ -1,0 +1,4 @@
+<ul class="nav nav-pills">
+  <li id="subnav_basic_info" class="<%if active == 'basic_info'%>active<%end%> subnav"><a href="<%=basic_info_healthcoach_path(@user.id)%>" data-remote="true">Basic Info</a></li>
+<li id="subnav_members" class="<%if active == 'members'%>active<%end%> subnav"><a href="<%=members_healthcoach_path(@user.id)%>" data-remote="true">Members</a></li>
+</ul>

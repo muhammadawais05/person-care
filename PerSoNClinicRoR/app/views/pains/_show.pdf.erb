@@ -1,0 +1,269 @@
+<!doctype html>
+<html>
+  <head>
+    <%= wicked_pdf_stylesheet_link_tag "pdf" -%>  
+    <%= wicked_pdf_javascript_include_tag "number_pages" %> 
+    <script src="https://code.jquery.com/jquery-2.2.2.min.js" integrity="sha256-36cp2Co+/62rEAAYHLmRCPIych47CvdM+uTBJwSzWjI=" crossorigin="anonymous"></script>
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/heatmap.js"></script> 
+  <meta charset='utf-8' />
+<style> 
+/*@media print {
+    .element-that-contains-table {
+        overflow: visible !important;
+    }
+}*/
+
+table{ border-collapse: collapse;}
+th, td { border: 1px solid black; }  
+tr {page-break-inside: avoid !important;padding-top:2px;}
+thead { display: table-header-group; }
+tfoot { display: table-row-group; }
+</style>
+  
+</head>
+  <body onload='number_pages'>
+<% pain_name = [] %>
+<% pain_time = [] %>
+<% pain_level = [] %>
+<% scheduling_date = [] %>
+<% scheduling_time = [] %>
+<% pain_locations = [] %>
+<% pain_date_levels = [] %>
+<%  if @daypains.blank? %>
+<% else %>
+<br><br>
+<div id="container" style="width: 1000px; height: 500px;"></div>
+
+<% @day_pains.each do |pain| %>
+    <% pain_date_time =  (pain.scheduling_date.to_s + "T"+ pain.scheduling_time.to_s) + "Z" %> 
+    <% pain_date_levels << [pain_date_time,pain.pain_level.to_i,pain.location]  %>  
+    <% pain_level << pain.pain_level.to_i %> 
+    <% scheduling_date <<  pain.scheduling_date.to_s %>
+    <% scheduling_time <<  pain.scheduling_time.split(",").map { |scheduling_time| scheduling_time.to_s} %>
+    <% pain_locations <<  pain.location.to_s%>
+<% end %>
+<% end %>
+
+
+
+<script type="text/javascript">
+
+yourData = <%= pain_date_levels.inspect.html_safe %>;
+
+
+var myJSON = JSON.stringify(yourData);
+var formattedData = []; 
+var series = [];
+var series_data = '';
+var arr = [];
+var name_array = [];
+var x_array = [];
+var y_array = [];
+var arra = [];
+var result = [];
+
+
+for(var i = 0; i < yourData.length; i++){
+var date = new Date(yourData[i][0]);
+var year = date.getFullYear();
+var month = date.getMonth();
+var day = date.getDate();
+var hours = date.getHours();
+var minutes = date.getMinutes();
+var seconds = date.getSeconds();
+formattedData.push([ new Date(year, month, day, hours, minutes, seconds).getTime(), parseInt(yourData[i][1])]);
+x= new Date(year, month, day, hours, minutes, seconds).getTime();
+y = parseInt(yourData[i][1]);
+name = yourData[i][2];
+name_array.push(name);
+x_array.push(x);
+y_array.push(y);
+arr.push({name:name, data:[{x:x, y:y}]});
+ }
+
+var i, j, n;
+var x,y,z;
+var result1 = [];
+var final_data = '';
+n = name_array.length;
+for (i=0; i < n  ; i++) {                       
+         name  = name_array[i];
+		 x    = x_array[i];
+		 y    = y_array[i];
+         data1 =  '['+ x +','+ y +']';
+		 var data = '';
+		 var k = 0;
+		for (j=i+1; j < n ; j++) { 
+                     if (name_array[i] == name_array[j])
+			 {
+			 name  = name_array[i];
+			 x    =  x_array[j];
+			 y    =  y_array[j];
+			 k = k + 1;
+			 if (data == '')  { data = data1 +',['+ x +','+ y +']'; }
+			else      {  data =  data+','+ '['+ x +','+ y +']'; }
+                        }
+		 }	
+		 if (data == '')
+		 {
+		 name  =  name_array[i];
+		 data = data1;
+		 }
+		 else{i = i + k;}
+		 if ( i == n- 1)
+		 {data ='{ "name": "' + name + '" , "data": ['+data+']}'; }else { data ='{ "name": "' + name + '" , "data": ['+data+']},';}
+		final_data +=  data ;
+		}
+	var final_datas = '[ ' + final_data + ' ]';
+
+
+var i = 0 ;
+
+$('#container').highcharts({
+   chart: {
+        type: 'scatter'
+        
+    },
+
+   title: {
+        text: 'Pain Report'
+    },
+   subtitle: {
+            text: '* Pain Date Vs PainLevel',
+            align: 'right',
+            verticalAlign: 'bottom',
+            y: 15
+        },
+    xAxis: {
+
+          type: 'datetime',
+            dateTimeLabelFormats: {
+                day: '%e %b',
+                month: '%e. %b',
+                 year: '%b' 
+                 },
+                  
+         startOnTick: true,
+        endOnTick: true
+    },
+    
+  yAxis: {
+            title: {
+                text: 'Pain Levels'
+            },
+            labels: {
+                formatter: function () {
+                    return this.value;
+                }
+            }
+        },  
+
+
+ tooltip: {
+            shared: false,
+            formatter: function() {
+                var serie = this.series;
+                var index = this.series.data.indexOf(this.point);
+                var s = '<span style="color:' + serie.color + '">Pain Date</span>: <b>' + (new Date(this.x)).toUTCString().slice(0,16)
+ + '</b><br>';
+		 s += '<span style="color:' + serie.color + '">Pain Time</span>: <b>' + (new Date(this.x)).toUTCString().slice(17,25) + '</b><br/>';
+
+                s += '<span style="color:' + serie.color + '">Pain Level</span>: <b>' + this.y + '</b><br/>';
+                s += '<span style="color:' + serie.color + '">Pain Location</span>: <b>' + serie.name + '</b><br/>';
+return s;
+            }
+        },
+
+plotOptions: {
+  series: {
+    enableMouseTracking: false,
+    shadow: false, 
+    animation: false
+  }
+},
+    credits: {
+            enabled: false
+        },
+   
+   series: JSON.parse(final_datas),
+   chart: {
+            "type": "scatter"
+             
+        }
+     
+       
+
+       
+});
+
+</script>
+
+ <br><br><br><br><br>
+
+<% if @daypains.blank? %>
+	<br>
+	<div class="alert alert-norecord" role="alert">
+      <strong>There is no Report available.</strong>
+	</div>
+<% else %>
+      <br> 
+	 <table>
+			<thead><br><br><br>
+			  <th><br>Pain Date</th>
+                          <th><br>Pain Time</th>
+		          <th width="20%"><br>Pain Type</th>
+                          <th><br>Pain Level</th>
+			  <th><br>Pain Location</th>
+			  <th><br>Symptoms</th>
+                          <th><br>Description</th>  
+			</thead>
+
+		      <tbody >
+		       <% @daypains.each do |pain| %>
+			  <% @answerlists = PainsymptomQuestion.joins(:painsymptom_answers).select("painsymptom_answers.id, painsymptom_answers.painsymptom_question_id, painsymptom_answers.pains_id, painsymptom_answers.answer, painsymptom_answers.painsymptom_id,painsymptom_questions.question,painsymptom_questions.question_type,painsymptom_questions.symptom_term").where("painsymptom_answers.painsymptom_id = painsymptom_questions.question_type AND painsymptom_answers.painsymptom_question_id = painsymptom_questions.id AND  painsymptom_answers.status = 'active' AND painsymptom_answers.pains_id = ?",pain.id)  %>
+		         <tr>
+                          <td><%= pain.scheduling_date.strftime("%m/%d/%Y") unless pain.scheduling_date.blank? %></td>
+                          <td><%= pain.scheduling_time  %></td>
+		          <td><%= pain.pain_type.gsub("~",", ").to_s unless pain.pain_type.blank? %></td>
+                          <td><%= pain.pain_level %></td>
+                          <td><%= pain.location unless pain.location.blank? %></td>
+		          <td><%= pain.pain_symptoms.gsub("~",", ").to_s unless pain.pain_symptoms.blank? %></td>
+                          <td><%= pain.description unless pain.description.blank?  %></td>
+			</tr>
+                          <% sym_id = '' %>
+                         <% @answerlists.each do |ans| %>  
+                             <% if sym_id != ans.painsymptom_id %>
+                             <% sym = PainsSymptom.where("id  = ?",ans.painsymptom_id).first  %>
+                             <tr   rowspan="2" class="symptoms_<%= pain.id %>"><td><b>Symptoms:</b></td> <td colspan ="7"><b><%= sym.symptoms.to_s %></b></td></tr>
+                             <% end %> 
+                            <tr rowspan="2" class="question_<%= pain.id %>"><td colspan="7"><b>Ques:&nbsp;&nbsp;</b><%= ans.question.to_s %><br><b>Ans&nbsp;:&nbsp;&nbsp;</b><%= ans.answer.to_s %></td></tr>
+                               <!-- <tr rowspan="2"  class="answer_<%= pain.id %>" ><td><b>Answer:</b> </td> <td colspan ="7"><%= ans.answer.to_s %></td></tr> -->
+                           <% sym_id = ans.painsymptom_id %>
+			  <% end %>
+                          <% @other_sym =  PainsymptomAnswer.where("pains_id = ? AND other_symptoms is not null",pain.id) %> 
+                          <% @other_sym.each do |oth_sym| %>  
+                             <tr   rowspan="2" class="symptoms_<%= pain.id %>"><td><b>Symptoms:</b></td> <td colspan ="7"><b><%= oth_sym.other_symptoms.to_s %></b></td></tr>
+                            <tr rowspan="2" class="question_<%= pain.id %>" ><td colspan="7"><b>Ques:&nbsp;&nbsp;</b>what was the SEVERITY of this symptom at its WORST?<br><b>Ans&nbsp;:&nbsp;&nbsp;</b><%= oth_sym.answer.to_s %></td></tr>
+                           <% end %> 
+
+                     <% end %> 
+		     </tbody>
+                  
+	</table>
+
+<% end %>
+<%= yield %>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+

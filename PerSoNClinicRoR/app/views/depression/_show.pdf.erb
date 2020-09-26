@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+ <meta charset='utf-8' />
+  <head>
+<style> 
+/*@media print {
+    .element-that-contains-table {
+        overflow: visible !important;
+    }
+}*/
+
+table{ border-collapse: collapse;}
+th, td { border: 1px solid black; }  
+tr {page-break-inside: avoid !important;padding-top:2px;}
+thead { display: table-header-group; }
+tfoot { display: table-row-group; }
+</style>
+  </head>
+  <body>
+    
+    <div id="content">
+<% if @depresdata.blank? %>
+	<br>
+      <strong>There is no Report available.</strong>
+<% else %>
+            <table>
+		      <caption>Self-Diagnositic Test Results </caption>
+		      <thead>
+			<tr>
+                          <th>Diagnostic Test Type</th>
+			  <th>Depression Date</th>
+		          <th>Depression Time</th>
+			  <th>Score</th>
+		          <th>Severity</th>
+			</tr>
+		      </thead>
+		      <tbody>
+		       <% @depresdata.each do |dep| %>
+			<tr>
+                          <td><%= dep.diagnostic_test_type.to_s %></td>
+			  <td><%= dep.depression_date.strftime("%m/%d/%Y") unless dep.depression_date.blank? %></td>
+			  <td><%= dep.depression_time.to_s %></td>
+                          <td><%= dep.score.to_i %></td>		        
+			  <td><%= dep.severity.to_s %></td>			 
+			  </tr>
+		      <% end %> 
+		      </tbody>
+	</table>
+
+<% end %>
+
+      <%= yield %>
+    </div>
+  </body>
+</html>
+
+
+
+
+

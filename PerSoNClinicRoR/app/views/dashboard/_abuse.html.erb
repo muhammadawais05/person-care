@@ -1,0 +1,17 @@
+<div class="content-box-4">
+    <h4>Abuse Messages</h4>
+    <div class="expert-list">
+        <% @abuse_messages.each do |abuse| %>
+        <% unless abuse.wall.blank? %>
+            <div class="row">
+                <div class="col-xs-7 desc">
+                    <p class="margin-none"><%= truncate(abuse.wall.content, length: 50) %></p>
+                    <%= link_to "<span class='label label-default'>View</span>".html_safe, abuse_mailbox_path(report_abuse: abuse.wall.id), class: "pull-left" %>
+                </div>
+                <div class="col-xs-3 from"><%= abuse.wall.user.name unless abuse.wall.blank? %></div>
+                <div class="col-xs-2 date"><%= abuse.created_at.strftime("%m/%d/%y") %></div>
+            </div>
+        <% end %>
+        <% end %>
+    </div>
+</div>

@@ -1,0 +1,133 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Open Sans',sans-serif;
+    font-weight: 300;
+}
+
+#paintype {
+    background-color: #4B4E61;
+    color: white;
+}
+
+.abody {
+    background: #fff none repeat scroll 0 0;
+    opacity: 0.8;
+    padding: 2px 3px 3px;
+    position: absolute;
+    color: black;
+    /* border: 2px solid blue; */
+    box-shadow: 1px 1px 11px #fa993f;
+}
+
+#add {
+    background-color:#4B4E61;
+    color: white;
+}
+
+#cancel, #popcancel {
+    background-color: #fff;
+    color: #4B4E61;
+    border: 1px solid;
+}
+#popsubmit, #edit{
+    background-color:#4B4E61;
+    color: white;
+}
+
+label {
+display: inline-block;
+margin-bottom: .5rem;
+color: #4B4E61;
+font-size: large;
+font-weight: 600;
+}
+
+.area {
+    background-color:#4B4E61;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+p {
+    font-size:1.1em;
+    margin: 1em 0;
+}
+
+.description {
+  margin: 1em auto 2.25em;
+}
+
+
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-weight: 400;
+    font-size: 2.5em;
+}
+
+        ul {
+            list-style: none;
+            padding: 0;
+            /*width:110%;*/
+
+        }
+
+
+        .inner {
+            /*padding-left: 0.3em;*/
+            /*overflow: hidden;*/
+            display: none;
+            border-bottom-left-radius: 0.3em;
+           border-bottom-right-radius: 0.3em;
+           margin-top: -2.8%;
+/*           border: 2px solid #f47322; border-top:none*/
+            
+        }
+
+        .inner  li {
+            margin: .5em 0;
+              /*background-color:#ededed;*/
+              background-color:#bbb;
+              padding-left: 0.3em;
+        }
+
+a i {
+    margin-top:1.5%;
+}
+
+        li {
+            margin: .2em 0;
+              background-color:#fff;
+              
+        }
+        a.toggle {
+            border-radius: 0.3em;
+    color: #ffffff;
+    display: block;
+    font-size: 110%;
+    padding: 0.75em;
+    transition: background 0.3s ease 0s;
+    width: 100%;
+    box-shadow: 1px 1px 4px #888888;
+/*    background-color: #f47322;*/
+    background: linear-gradient(to bottom, #fdaa4c 0%, #f47322 100%);
+/*    border: 2px solid #f47322;*/
+        }
+ i.fa-chevron-down{
+   float: right;
+}
+  i.fa-plus{
+   float: right;
+}
+  i.fa-minus{
+   float: right;
+}
+ /*.accordion li.show i.fa-chevron-down {
+	-webkit-transform: rotate(180deg);
+	-ms-transform: rotate(180deg);
+	-o-transform: rotate(180deg);
+	transform: rotate(180deg);
+}*/

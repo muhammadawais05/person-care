@@ -1,0 +1,102 @@
+<style>
+table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+td, th {
+    padding: 8px;
+}
+
+
+</style>
+
+
+<div class="row">
+  	<div class="col-md-4 patient-img">
+      
+  		<%= image_tag(@user.avatar.url(:small), class: "img-profile", :size=> "150X150")%>
+  	</div>
+  	<div class="col-md-8">
+<table>
+  <tbody>
+    <tr>
+      <td class="text-right"><b>Name</b></td>
+      <td><%=@user.name%></td>
+    </tr>
+    <tr>
+      <td class="text-right"><b>Email</b></td>
+      <td><%=@user.email%></td>
+    </tr>
+    <tr>
+      <td class="text-right"><b>Member Type</b></td>
+      <td>Health coach</td>
+    </tr>
+    <tr>
+      <td class="text-right"><b>Age Group</b></td>
+      <td><% unless @user.age_group.nil? %><% unless @user.age_group.include?"--"  %><%=@user.age_group%><% end %><% end %></td>
+    </tr>
+    <tr>
+      <td class="text-right"><b>Gender</b></td>
+      <td><% unless @user.gender.nil? %><%unless @user.gender.include?"--"  %><%=@user.gender%><% end %><% end %></td>
+    </tr>
+   <tr>
+      <td class="text-right"><b>Service</b></td>
+      <td><% unless @user.healthcoach_type.include?"--"  %><%=@user.healthcoach_type%><% end %></td>
+    </tr>
+   <tr>
+      <td class="text-right"><b>Brief Description about your service</b></td>
+      <td><%=@user.description%><% if  @user.description.chars.count > 80 %>
+                 <%=@user.description.slice(0,80) %><span id="dots_<%=@user.id %>">...</span>
+               <span class="dont_show" id="more_<%=@user.id %>"><%= @user.description.slice(80,1000000) %></span>.
+               <u class="reader_coxer"><span class="read_more_button " onclick="myFunction(<%=@user.id %>)" id="myBtn_<%=@user.id %>">Read more</span></u>
+	<% else %><%=@user.description %><% end %></td>
+    </tr>
+    <tr>
+      <td class="text-right"><b>Account Revoke/Grant</b></td>
+      <td><a href="#" data-toggle="modal" data-target="#AccountPermissionModal"> <%= image_tag("account_revoke.png",:size => "40x40",:title => "Account Revoke/Grant") %></a></td>
+    </tr>
+    <tr>
+      <td class="text-right"><b>Delete Account</b></td>
+      <td><a href="#" data-toggle="modal" data-target="#DeleteadminModal"> <%= image_tag("delete.png",:size => "30x30",:title => "Delete Account") %></a></td>
+    </tr>
+    <tr>
+      <td class="text-right"><b>Edit User</b></td>
+      <td><a href="#" data-toggle="modal" data-target="#edituserModal" onclick="refresh_modal();"> <%= image_tag("edituser.png",:size => "30x30",:title => "Edit User") %></a></td>
+    </tr>
+
+   </tbody>
+</table>
+
+</div>
+<script>
+function refresh_modal()
+{
+//alert("refresh_modal");
+$("#user_screen_name").val('<%= @user.screen_name %>');
+$("#user_gender").val('<%= @user.gender %>');
+$("#user_age_group").val('<%= @user.age_group %>');
+$("#user_phone").val('<%= @user.phone %>');
+$("#user_encrypted_passwordd").val('');
+$("#user_healthcoach_type").val('<%= @user.healthcoach_type %>');
+$("#user_description").val('<%= @user.description %>');
+}
+function myFunction(id) {
+  var dots = document.getElementById("dots_"+id);
+  var moreText = document.getElementById("more_"+id);
+  var btnText = document.getElementById("myBtn_"+id);
+
+  if (dots.style.display === "none") {
+    dots.style.display = "inline";
+    btnText.innerHTML = "Read more"; 
+    moreText.style.display = "none";
+  } else {
+    dots.style.display = "none";
+    btnText.innerHTML = "Read less"; 
+    moreText.style.display = "inline";
+  }
+}
+
+</script>
+

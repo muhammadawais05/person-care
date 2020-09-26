@@ -1,0 +1,5 @@
+$(".list-group-item").removeClass("active");
+$("a[data-itemid='<%=@user.id%>']").addClass("active");
+$("#report_main").html('<%= escape_javascript(render :partial=>"reports/report_details") %>')
+
+initReportDownload();

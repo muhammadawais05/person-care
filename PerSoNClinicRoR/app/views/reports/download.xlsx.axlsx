@@ -1,0 +1,234 @@
+
+
+wb = xlsx_package.workbook
+wb.styles do |s|
+	blue_cell =  s.add_style  :bg_color => "D3E3ED", :fg_color => "000000", :sz => 13, :alignment => { :horizontal=> :center }, :border => Axlsx::STYLE_THIN_BORDER, :b => true
+
+	wb.add_worksheet(name: "Participant info") do |sheet|
+		sheet.add_row ["Participant_ID", "Type_of_User","Relationship", "family_specific", "Friend_years", "Register_date","Pain & Symptoms Module",
+"Depression Module","Smoking Module"], :style => [blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell]
+		@users.each do |user|
+			sheet.add_row [user.id, user.user_role_name.blank? ? "" : user.user_role_name == "Support" ? "Supporter" : "Patient", user.user_relationship, user.user_family_specific, "", report_date_format(user.created_at),
+                          user.pain_module == 1 ? "Yes" : "No", user.depression_module == 1 ? "Yes" : "No", user.smoking_module == 1 ? "Yes" : "No"], :types => [:integer, :string, :string, :string, :integer, :string]
+		end
+	end
+if current_user.is_superadmin == false 
+	wb.add_worksheet(name: "Goal Setting") do |sheet|
+		sheet.add_row ["Participant_ID", "Goalset_date","Goalset_time","current_cig_a_day", "buys", "price", "price_per_cigarette", "goal_cig_a_day", "method", "goaldate", "startdate", "Latitude", "Longitude"], :style => [blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell]
+		@goal_settings.each do |setting|
+			location = setting.location.blank? ? [] : setting.location.split(",")
+			sheet.add_row [setting.user_id, 
+				report_date_format(setting.created_at), 
+				report_time_format(setting.created_at), 
+				setting.current_consumption, 
+				setting.user_drug_pack.blank? ? "" : setting.user_drug_pack.pack_name == "loosies" ? "cigarette" : setting.user_drug_pack.pack_name, 
+				setting.user_drug_pack.blank? ? "" : setting.user_drug_pack.pack_cost.round(2), 
+				setting.user_drug_pack.blank? ? "" : setting.user_drug_pack.cost_per_unit.round(2), 
+				setting.target_rate, 
+				setting.goal_method.blank? ? "" : setting.goal_method.excel_name, 
+				setting.goal_end_date.blank? ? "" : report_date_format(setting.goal_end_date), 
+				setting.goal_start_date.blank? ? "" : report_date_format(setting.goal_start_date), 
+				location[0], 
+				location[1]], 
+			:types => [:integer, :string, :string, :integer, :string, :float, :float, :integer, :string, :string, :string]
+		end
+	end
+
+	wb.add_worksheet(name: "Cig Counter") do |sheet|
+		sheet.add_row ["Participant_ID", "Date", "time_entered", "cigs_smoked","urge_resist", "daily_goal"], :style => [blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell]
+		@user_drug_datas.each do |user_drug_data|
+			unless user_drug_data.event_date.blank?
+				unless user_drug_data.user.blank?
+					sheet.add_row [user_drug_data.user_id, 
+						report_date_format(user_drug_data.event_date),
+						report_time_format(user_drug_data.updated_at),
+						user_drug_data.consumption_count, 
+						user_drug_data.restricted_count, 
+						UserDrugData.get_daily_goal_for_report(user_drug_data.user.goal_setting, user_drug_data.event_date)],
+						 :types => [:integer, :string, :string, :integer, :integer, :integer]
+				end
+			end
+		end
+	end
+
+	wb.add_worksheet(name: "Daily Cig Data") do |sheet|
+		sheet.add_row ["Participant_ID", "Date" , "Time", "For_Date", "Cig_entered", "daily_cigs_smoked", "daily_urge_resist", "Where_Entered", "Latitude", "Longitude"], :style => [blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell]
+		@entries.each do |entry|
+			unless entry.event_date.blank?
+				location = entry.location.blank? ? [] : entry.location.split(",")
+				sheet.add_row [entry.user_id, 
+					entry.created_at.blank? ? nil : report_date_format(entry.created_at), 
+					entry.created_at.blank? ? nil : report_time_format(entry.created_at),
+					entry.event_date.blank? ? "" : report_date_format(entry.event_date), 
+					(entry.activity == "smoke" || entry.activity == "SMOKED") ? entry.entry_count : nil, 
+					entry.consumption_count,
+					entry.activity == "resist" ? entry.entry_count : nil,
+					entry.entry_table == "Widget" ? "widgetCounter" : entry.entry_table == "Edit" ? "Progressreport" : "Text",
+					location[0], 
+					location[1]
+					], :types => [:integer, :string, :string, :string, :integer, :string, :string, :string, :string, :string]
+			end
+		end unless @entries.blank?
+	end
+
+	wb.add_worksheet(name: "Library") do |sheet|
+		sheet.add_row ["Library_ID", "Participant_ID", "Date", "Time_enter_library", "Library_link", "time_click", "Time_nextclick"], :style => [blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell]
+		@libraries.each do |library|
+			sheet.add_row [
+			library.library_id,
+			library.user_id, 
+			report_date_format(library.enter_library_time),
+			report_time_format(library.enter_library_time), 
+			library.library_link, 
+			report_time_format(library.library_link_click_time),
+			report_time_format(library.time_nextclick)]
+		end
+	end
+
+	
+
+	wb.add_worksheet(name: "Progress Report") do |sheet|
+		sheet.add_row ["Participant_ID", "Date", "Time", "time_entered", "Click", "Time_nextclick"], :style => [blue_cell, blue_cell, blue_cell,blue_cell, blue_cell, blue_cell]
+
+		@progress_report.each do |pr|
+			sheet.add_row [
+				pr.user_id,
+				report_date_format(pr.start_time),
+				report_time_format(pr.parent_start_time),
+				report_time_format(pr.start_time),
+				pr.module_name,
+				report_time_format(pr.end_time)
+			]
+		end
+	end
+
+
+	wb.add_worksheet(name: "Summary Usage data") do |sheet|
+		sheet.add_row ["Participant_ID", "Date_in", "time_in", "Date_out", "time_out", "module_used"], :style => [blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell]
+		@user_activities.each do |user_activity|
+			sheet.add_row [
+				user_activity.user_id,
+				report_date_format(user_activity.start_time),
+				report_time_format(user_activity.start_time),
+				report_date_format(user_activity.end_time),
+				report_time_format(user_activity.end_time),
+				user_activity.module_name
+			]
+		end
+	end
+
+
+
+         wb.add_worksheet(name: "Pain data") do |sheet|
+		sheet.add_row ["Participant_ID","Date","Time", "Pain_Type", "Pain_Locations", "Pain_Symptoms","Questions","Answers","Description","City","Weather","Min_Temperature","Max_Temperature","Humidity","Pressure","Latitude", "Longitude" ], :style => [blue_cell,blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell,blue_cell, blue_cell, blue_cell, blue_cell,blue_cell,blue_cell, blue_cell, blue_cell, blue_cell]
+		@pains.each do |pain|
+                         latlong = pain.lat_long.blank? ? [] : pain.lat_long.split(",")
+			sheet.add_row [
+                                pain.user_id.blank? ? nil : pain.user_id,
+				pain.scheduling_date.blank? ? nil : report_date_format(pain.scheduling_date),
+                                pain.scheduling_time.blank? ? nil : pain.scheduling_time,
+                                pain.pain_type.blank? ? nil : pain.pain_type.gsub("~",",").to_s, 				 
+				pain.location.blank? ? nil : pain.location,
+				pain.symptoms.blank? ? nil : pain.symptoms.to_s,
+                                pain.question.blank? ? nil : pain.question.to_s,
+                                pain.answer.blank? ? nil : pain.answer.to_s,
+                                pain.description.blank? ? nil : pain.description,
+                                pain.city.blank? ? nil : pain.city,
+                                pain.climate_name.blank? ? nil : pain.climate_name,
+                                pain.min_temperature.blank? ? nil : pain.min_temperature,
+                                pain.max_temperature.blank? ? nil : pain.max_temperature,
+                                pain.humidity.blank? ? nil : pain.humidity,
+                                pain.pressure_imperial.blank? ? nil : pain.pressure_imperial,
+                      		latlong[0],
+                                latlong[1]	
+			]
+		end
+	end
+
+
+        wb.add_worksheet(name: "Mood data") do |sheet|
+		sheet.add_row ["Participant_ID","Date", "Time", "Level", "Description","City","Weather","Min_Temperature","Max_Temperature","Humidity","Pressure","Latitude", "Longitude"], :style => [blue_cell,blue_cell,blue_cell,blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell,blue_cell, blue_cell, blue_cell, blue_cell]
+		@depressions.each do |depression|
+                latlong = depression.lat_long.blank? ? [] : depression.lat_long.split(",")
+			sheet.add_row [
+                                depression.user_id.blank? ? nil : depression.user_id,
+				depression.depression_date.blank? ? nil : report_date_format(depression.depression_date),
+                                depression.depression_time.blank? ? nil : depression.depression_time,
+ 				depression.depression_level.blank? ? nil : depression.depression_level,
+				depression.description.blank? ? nil : depression.description,
+                                depression.location_city.blank? ? nil : depression.location_city,
+                                depression.weather_name.blank? ? nil : depression.weather_name,
+                                depression.min_temperature.blank? ? nil : depression.min_temperature, 
+                                depression.max_temperature.blank? ? nil : depression.max_temperature, 
+                                depression.humidity.blank? ? nil : depression.humidity,
+                                depression.pressure_imperial.blank? ? nil : depression.pressure_imperial,   
+                                latlong[0],
+                                latlong[1]
+			]
+		end
+	end
+    
+      wb.add_worksheet(name: "SelfDiagnosticsTest") do |sheet|
+        sheet.add_row ["Diagnostic Type", "Participant_ID", "Questions", "Answers", "Severity","Date", "Time","City","weather","Min_Temperature","Max_Temperature","Humidity","Pressure","Latitude", "Longitude"], :style => [blue_cell,blue_cell,blue_cell,blue_cell,blue_cell, blue_cell,blue_cell, blue_cell, blue_cell, blue_cell,blue_cell,blue_cell,blue_cell,blue_cell,blue_cell]
+        @depression_answers.each do |dep|
+                  location = dep.lat_long.blank? ? [] : dep.lat_long.split(",")
+            sheet.add_row [
+                                dep.diagnostic_test_type.blank? ? nil : dep.diagnostic_test_type,
+                                dep.user_id.blank? ? nil : dep.user_id,
+                                dep.questions.blank? ? nil : dep.questions,
+                                dep.answer_text.blank? ? nil : dep.answer_text,
+                                dep.results_severity.blank? ? nil : dep.results_severity,  
+                                dep.depression_date.blank? ? nil : report_date_format(dep.depression_date),
+                                dep.depression_time.blank? ? nil : dep.depression_time,  
+                                dep.location_city.blank? ? nil : dep.location_city,
+                                dep.weather_name.blank? ? nil : dep.weather_name,
+                                dep.min_temperature.blank? ? nil : dep.min_temperature,
+                                dep.max_temperature.blank? ? nil : dep.max_temperature,
+                                dep.humidity.blank? ? nil : dep.humidity,
+                                dep.pressure_imperial.blank? ? nil : dep.pressure_imperial,  
+                                location[0],
+                                location[1]
+                                
+            ]
+        end
+    end
+
+wb.add_worksheet(name: "WeightLog") do |sheet|
+		sheet.add_row ["Participant_ID","Date", "Time", "Weight", "Measurement","City","Weather","Min_Temperature","Max_Temperature","Humidity","Pressure","Latitude", "Longitude"], :style => [blue_cell,blue_cell,blue_cell,blue_cell, blue_cell, blue_cell, blue_cell, blue_cell, blue_cell,blue_cell, blue_cell, blue_cell, blue_cell]
+		@weightlogs.each do |weightlogs|
+                latlong = weightlogs.lat_long.blank? ? [] : weightlogs.lat_long.split(",")
+			sheet.add_row [
+                                weightlogs.user_id.blank? ? nil : weightlogs.user_id,
+				weightlogs.weight_entered_date.blank? ? nil : report_date_format(weightlogs.weight_entered_date),
+                                weightlogs.weight_entered_time.blank? ? nil : weightlogs.weight_entered_time,
+ 				weightlogs.weight.blank? ? nil : weightlogs.weight,
+				weightlogs.weight_measurement.blank? ? nil : weightlogs.weight_measurement,
+                                weightlogs.location_city.blank? ? nil : weightlogs.location_city,
+                                weightlogs.weather_name.blank? ? nil : weightlogs.weather_name,
+                                weightlogs.min_temperature.blank? ? nil : weightlogs.min_temperature, 
+                                weightlogs.max_temperature.blank? ? nil : weightlogs.max_temperature, 
+                                weightlogs.humidity.blank? ? nil : weightlogs.humidity,
+                                weightlogs.pressure_imperial.blank? ? nil : weightlogs.pressure_imperial,   
+                                latlong[0],
+                                latlong[1]
+			]
+		end
+	end
+
+wb.add_worksheet(name: "Session Track") do |sheet|
+        sheet.add_row ["User Id","Module","Location", "Actions", "Start Time", "End Time","Spend time(sec)"], :style => [blue_cell,blue_cell,blue_cell,blue_cell,blue_cell, blue_cell, blue_cell]
+        @audits.each do |audit|
+            sheet.add_row [
+                                audit.user_id.blank? ? nil : audit.user_id,
+                audit.module_name.blank? ? nil : audit.module_name,
+                                audit.location.blank? ? nil : audit.location,
+                                audit.actions.blank? ? nil : audit.actions,
+                 audit.start_time.blank? ? nil : audit.start_time.strftime('%F %T'),
+                audit.end_time.blank? ? nil : audit.end_time.strftime('%F %T'),
+                                audit.spent_minutes.blank? ? nil : audit.spent_minutes
+                                 ]
+         end
+    end
+
+ end
+end

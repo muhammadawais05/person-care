@@ -1,0 +1,4 @@
+$(".subnav").removeClass("active");
+$("#subnav_weightlogs").addClass("active");
+$("#user_details").html('<%= escape_javascript(render :partial=>"users/weight_logs") %>')
+

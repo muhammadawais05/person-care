@@ -1,0 +1,15 @@
+<header id="header">
+	<button id="open_menu">
+       <i class="fa fa-bars"></i>
+   </button>
+   
+   		<ul class="right_nav_menu pull-right">
+   			<li>
+   				<%= link_to "#{image_tag(current_user.avatar.url(:small), class: "nav-img-profile", :size=> "30X30")} #{current_user.name}".html_safe, edit_user_path(current_user)%>
+   			</li>
+
+   			<li><%= link_to "Sign Out", destroy_session_path(current_user), :method => :delete%></li>
+   		</ul>		
+   
+
+</header>

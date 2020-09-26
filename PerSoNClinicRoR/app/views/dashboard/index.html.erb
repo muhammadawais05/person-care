@@ -1,0 +1,126 @@
+<style>
+#notification {
+    /*position:fixed;*/
+    top:15%;
+     /*width:42%; */
+    text-align:center;
+    font-weight:normal;
+    font-size:15px;
+    font-weight:bold;
+    color:white;
+    background-color:green;
+    padding:5px;
+    margin-left:10px;
+    margin-top:1%;
+    margin-bottom:0.5%;
+}
+#notification span.dismiss {
+    border:2px solid #FFF;
+    padding:0 5px;
+    cursor:pointer;
+    float:right;
+    margin-right:10px;
+}
+#notification a {
+    color:white;
+    text-decoration:none;
+    font-weight:bold
+}
+
+
+@media only screen and (max-width: 600px) {
+
+.patient-list .patient-name {
+    text-align: left;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 300;
+    font-size: 17px;
+}
+
+div.btn-group.btn-group-sm.pull-right
+
+{
+    margin-left: 12%;
+    margin-right: 3%;
+}
+
+
+.user-type-patient {
+    position: absolute;
+    top: 30px;
+    right: 0;
+    left: 24px;
+}
+
+.user-type-supporter {
+    position: absolute;
+    top: 30px;
+    right: 0;
+    left: 24px;
+}
+
+ 
+#forum_list .patient-img img.patient-profile-pic {
+    width: 60px;
+    border-radius: 100px;
+    height: 60px;
+    float: left;
+    margin-left: -168%;
+}
+
+.patient-activity .patient-img img.patient-profile-pic {
+    width: 60px;
+    border-radius: 100px;
+    height: 60px;
+    float: left;
+    margin-left: -38%;
+}
+
+.user-type-patient {
+    position: absolute;
+    top: 30px;
+    right: 0;
+    left: 21px;
+}
+
+.patient-activity .patient-name {
+    text-align: center;
+    padding-top: 7px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    word-wrap: break-word;
+}
+
+
+.content-box-4 {
+    border: 1px solid #e0e0e0;
+    margin: 16px;
+    height: 410px;
+    background: #fff !important;
+    padding: 10px;
+}
+
+}
+</style>
+<div id="notification" style="display: none;">
+  <span class="dismiss"><a title="dismiss this notification">x</a></span>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <%= render :partial => "dashboard/member_list" %>
+    </div>
+    <div class="col-md-6">
+       <%= render :partial => "dashboard/patient_forum" %>
+    </div>
+</div>
+ <div class="row" <% if current_user.is_superadmin == true %> style="min-height:200px" <% end %>>
+   <% if current_user.is_superadmin != true %>
+    <div class="col-md-6">
+        <%= render :partial => "dashboard/patient_wall" %>
+    </div>
+    <div class="col-md-6">
+        <%= render :partial => "dashboard/inbox" %>
+    </div>
+   <% end %>
+</div>

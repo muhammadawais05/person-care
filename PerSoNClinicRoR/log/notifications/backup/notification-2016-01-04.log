@@ -1,0 +1,582 @@
+# Logfile created on 2016-01-04 13:00:01 +0000 by logger.rb/47272
+I, [2016-01-04T13:00:01.707130 #17153]  INFO -- : ======================================= 2016-01-04 13:00:01 +0000 ================================================
+I, [2016-01-04T13:00:01.721468 #17153]  INFO -- : ID : 1 | Email : admin@example.com
+I, [2016-01-04T13:00:01.722273 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.722337 #17153]  INFO -- : ID : 2 | Email : suvrajit.banerjee@gmail.com
+I, [2016-01-04T13:00:01.722852 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.722915 #17153]  INFO -- : ID : 3 | Email : personpatient@gmail.com
+I, [2016-01-04T13:00:01.723630 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.723692 #17153]  INFO -- : ID : 4 | Email : suvrajit.banerjee+1@gmail.com
+I, [2016-01-04T13:00:01.724363 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.724445 #17153]  INFO -- : ID : 5 | Email : suvrajit.banerjee+2@gmail.com
+I, [2016-01-04T13:00:01.725109 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.725172 #17153]  INFO -- : ID : 7 | Email : andersondavid347@gmail.com
+I, [2016-01-04T13:00:01.725726 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.725789 #17153]  INFO -- : ID : 8 | Email : bgolak@gmail.com
+I, [2016-01-04T13:00:01.726440 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.726502 #17153]  INFO -- : ID : 12 | Email : suvrajit.banerjee+5@gmail.com
+I, [2016-01-04T13:00:01.727169 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.727233 #17153]  INFO -- : ID : 13 | Email : suvra_jit@yahoo.com
+I, [2016-01-04T13:00:01.727895 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.727958 #17153]  INFO -- : ID : 14 | Email : jrakol@gmail.com
+I, [2016-01-04T13:00:01.728512 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.728576 #17153]  INFO -- : ID : 15 | Email : debangana.gupta+3@gmail.com
+I, [2016-01-04T13:00:01.729225 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.729287 #17153]  INFO -- : ID : 17 | Email : asitp@interrait.com
+I, [2016-01-04T13:00:01.729946 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.730008 #17153]  INFO -- : ID : 18 | Email : madhurimar@interrait.com
+I, [2016-01-04T13:00:01.730640 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.730731 #17153]  INFO -- : ID : 19 | Email : madhu1patient@gmail.com
+I, [2016-01-04T13:00:01.731255 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.731319 #17153]  INFO -- : ID : 20 | Email : kaushik.ghosh@interrait.com
+I, [2016-01-04T13:00:01.731850 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.731913 #17153]  INFO -- : ID : 21 | Email : asitpstient1@gmail.com
+I, [2016-01-04T13:00:01.732448 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.732529 #17153]  INFO -- : ID : 22 | Email : kaushikgh@interrait.com
+I, [2016-01-04T13:00:01.733067 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.733129 #17153]  INFO -- : ID : 23 | Email : ab.sarfaraj@gmail.com
+I, [2016-01-04T13:00:01.733654 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.733716 #17153]  INFO -- : ID : 24 | Email : abcd@gmail.com
+I, [2016-01-04T13:00:01.734219 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.734308 #17153]  INFO -- : ID : 25 | Email : a@gmail.com
+I, [2016-01-04T13:00:01.734811 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.734874 #17153]  INFO -- : ID : 26 | Email : b@gmail.com
+I, [2016-01-04T13:00:01.735422 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.735484 #17153]  INFO -- : ID : 31 | Email : asitpatient1@gmail.com
+I, [2016-01-04T13:00:01.736124 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.736187 #17153]  INFO -- : ID : 34 | Email : i@gmail.com
+I, [2016-01-04T13:00:01.736759 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.736823 #17153]  INFO -- : ID : 39 | Email : m@gmail.com
+I, [2016-01-04T13:00:01.737358 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.737421 #17153]  INFO -- : ID : 40 | Email : n@gmail.com
+I, [2016-01-04T13:00:01.737958 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.738020 #17153]  INFO -- : ID : 41 | Email : saugatan@interrait.com
+I, [2016-01-04T13:00:01.738668 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.738742 #17153]  INFO -- : ID : 42 | Email : chanchaln@interrait.com
+I, [2016-01-04T13:00:01.739406 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.739469 #17153]  INFO -- : ID : 43 | Email : sanjuneogi@gmail.com
+I, [2016-01-04T13:00:01.740021 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.740084 #17153]  INFO -- : ID : 44 | Email : chanpatient1@gmail.com
+I, [2016-01-04T13:00:01.740595 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.740657 #17153]  INFO -- : ID : 45 | Email : kaupatient1@gmail.com
+I, [2016-01-04T13:00:01.741300 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.741363 #17153]  INFO -- : ID : 53 | Email : kinpatient1@gmail.com
+I, [2016-01-04T13:00:01.742696 #17153]  INFO -- : Message : Your goal is to smoke no more than 8 cigarette(s) today. Good luck!
+I, [2016-01-04T13:00:01.802442 #17153]  INFO -- : ID : 54 | Email : kinsukd@interrait.com
+I, [2016-01-04T13:00:01.803298 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.803363 #17153]  INFO -- : ID : 55 | Email : salimk@interrait.com
+I, [2016-01-04T13:00:01.804028 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.804121 #17153]  INFO -- : ID : 56 | Email : salimktest@gmail.com
+I, [2016-01-04T13:00:01.804661 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.804727 #17153]  INFO -- : ID : 57 | Email : madhupatient1@gmail.com
+I, [2016-01-04T13:00:01.805256 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.805319 #17153]  INFO -- : ID : 58 | Email : soumenpatient1@gmail.com
+I, [2016-01-04T13:00:01.805850 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.805915 #17153]  INFO -- : ID : 59 | Email : soupatient1@gmail.com
+I, [2016-01-04T13:00:01.806444 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.806509 #17153]  INFO -- : ID : 62 | Email : y@gmail.com
+I, [2016-01-04T13:00:01.807052 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.807117 #17153]  INFO -- : ID : 65 | Email : sumantras@interrait.com
+I, [2016-01-04T13:00:01.807763 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.807826 #17153]  INFO -- : ID : 66 | Email : rajarshir@interrait.com
+I, [2016-01-04T13:00:01.808380 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.808463 #17153]  INFO -- : ID : 71 | Email : salim@gmail.com
+I, [2016-01-04T13:00:01.808999 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.809064 #17153]  INFO -- : ID : 72 | Email : suvrajit.banerjee+6@gmail.com
+I, [2016-01-04T13:00:01.809702 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.809764 #17153]  INFO -- : ID : 73 | Email : support@gmail.com
+I, [2016-01-04T13:00:01.810311 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.810375 #17153]  INFO -- : ID : 81 | Email : samita@interrait.com
+I, [2016-01-04T13:00:01.811024 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.811086 #17153]  INFO -- : ID : 82 | Email : rajarshir@gmail.com
+I, [2016-01-04T13:00:01.811632 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.811696 #17153]  INFO -- : ID : 92 | Email : ab.safaraj@gmail.com
+I, [2016-01-04T13:00:01.812224 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.812288 #17153]  INFO -- : ID : 94 | Email : ab.sa@gmail.com
+I, [2016-01-04T13:00:01.812845 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.812909 #17153]  INFO -- : ID : 95 | Email : testerininterrait@gmail.com
+I, [2016-01-04T13:00:01.813441 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.813504 #17153]  INFO -- : ID : 96 | Email : samit125@gmail.com
+I, [2016-01-04T13:00:01.814036 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.814099 #17153]  INFO -- : ID : 97 | Email : animeshp@interrait.com
+I, [2016-01-04T13:00:01.814627 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.814690 #17153]  INFO -- : ID : 104 | Email : interratester@gmail.com
+I, [2016-01-04T13:00:01.815323 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.815386 #17153]  INFO -- : ID : 105 | Email : interrasmarttester123456789007@gmail.com
+I, [2016-01-04T13:00:01.815935 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.815998 #17153]  INFO -- : ID : 106 | Email : avisaha.saha3@gmail.com
+I, [2016-01-04T13:00:01.816543 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.816608 #17153]  INFO -- : ID : 107 | Email : testttt@gmail.com
+I, [2016-01-04T13:00:01.817139 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.817203 #17153]  INFO -- : ID : 108 | Email : usertest@gmail.com
+I, [2016-01-04T13:00:01.817706 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.817793 #17153]  INFO -- : ID : 109 | Email : debangana.gupta+6@gmail.com
+I, [2016-01-04T13:00:01.818299 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.818362 #17153]  INFO -- : ID : 110 | Email : abc@gmail.com
+I, [2016-01-04T13:00:01.818893 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.818956 #17153]  INFO -- : ID : 113 | Email : amritashan+patient@gmail.com
+I, [2016-01-04T13:00:01.819598 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.819662 #17153]  INFO -- : ID : 118 | Email : ytr@gh.bb
+I, [2016-01-04T13:00:01.820212 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.820276 #17153]  INFO -- : ID : 119 | Email : testinterra@gmail.com
+I, [2016-01-04T13:00:01.820817 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.820901 #17153]  INFO -- : ID : 121 | Email : samitaich@interrait.com
+I, [2016-01-04T13:00:01.821431 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.821493 #17153]  INFO -- : ID : 122 | Email : samitaich@intrrait.com
+I, [2016-01-04T13:00:01.822018 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.822081 #17153]  INFO -- : ID : 123 | Email : samitch@interrait.com
+I, [2016-01-04T13:00:01.822612 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.822675 #17153]  INFO -- : ID : 124 | Email : samitaichg@interrait.com
+I, [2016-01-04T13:00:01.823204 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.823269 #17153]  INFO -- : ID : 125 | Email : samitaichh@gmail.com
+I, [2016-01-04T13:00:01.823775 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.823863 #17153]  INFO -- : ID : 126 | Email : bill.kowalczyk@nih.gov
+I, [2016-01-04T13:00:01.824532 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.824597 #17153]  INFO -- : ID : 127 | Email : landhing.moran@nih.gov
+I, [2016-01-04T13:00:01.825120 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.825183 #17153]  INFO -- : ID : 128 | Email : jeremiah.bertz@nih.gov
+I, [2016-01-04T13:00:01.825709 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.825772 #17153]  INFO -- : ID : 130 | Email : asitpatient148@yahoo.com
+I, [2016-01-04T13:00:01.826418 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.826481 #17153]  INFO -- : ID : 133 | Email : aichsamitkumar@gmail.com
+I, [2016-01-04T13:00:01.827163 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.827228 #17153]  INFO -- : ID : 135 | Email : aichamitkumar@gmail.com
+I, [2016-01-04T13:00:01.827880 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.827942 #17153]  INFO -- : ID : 136 | Email : demo@intra.nida.nih.gov
+I, [2016-01-04T13:00:01.828501 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.828569 #17153]  INFO -- : ID : 141 | Email : aichayankumar@gmail.com
+I, [2016-01-04T13:00:01.829099 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.829162 #17153]  INFO -- : ID : 142 | Email : a@intra.nida.nih.gov
+I, [2016-01-04T13:00:01.829686 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.829748 #17153]  INFO -- : ID : 153 | Email : kallols@interrait.com
+I, [2016-01-04T13:00:01.830265 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.830349 #17153]  INFO -- : ID : 155 | Email : vfugf@fg.jj.in
+I, [2016-01-04T13:00:01.830874 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.830937 #17153]  INFO -- : ID : 162 | Email : kaushik22@gmail.com
+I, [2016-01-04T13:00:01.831465 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.831529 #17153]  INFO -- : ID : 163 | Email : kaushik22.g@gmail.com
+I, [2016-01-04T13:00:01.832054 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.832118 #17153]  INFO -- : ID : 164 | Email : madhu@gmail.com
+I, [2016-01-04T13:00:01.832622 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.832715 #17153]  INFO -- : ID : 165 | Email : aichanupkumar@gmail.com
+I, [2016-01-04T13:00:01.833364 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.833427 #17153]  INFO -- : ID : 166 | Email : aichamitkumar01@gmail.com
+I, [2016-01-04T13:00:01.833945 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.834037 #17153]  INFO -- : ID : 167 | Email : tirthankark@interrait.com
+I, [2016-01-04T13:00:01.834538 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.834601 #17153]  INFO -- : ID : 168 | Email : kaupatient5@gmail.com
+I, [2016-01-04T13:00:01.835242 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.835325 #17153]  INFO -- : ID : 170 | Email : kaupatient6@gmail.com
+I, [2016-01-04T13:00:01.835872 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.835935 #17153]  INFO -- : ID : 175 | Email : kaupatient7@gmail.com
+I, [2016-01-04T13:00:01.836480 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.836545 #17153]  INFO -- : ID : 176 | Email : kaupatient8@gmail.com
+I, [2016-01-04T13:00:01.837075 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.837139 #17153]  INFO -- : ID : 179 | Email : test1245@intra.nida.nih.gov
+I, [2016-01-04T13:00:01.837666 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.837730 #17153]  INFO -- : ID : 180 | Email : ghfhff@intra.nida.nih.gov
+I, [2016-01-04T13:00:01.838256 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.838319 #17153]  INFO -- : ID : 183 | Email : kaupatient9@gmail.com
+I, [2016-01-04T13:00:01.838850 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.838914 #17153]  INFO -- : ID : 184 | Email : kaupatient10@gmail.com
+I, [2016-01-04T13:00:01.839440 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.839503 #17153]  INFO -- : ID : 189 | Email : monangik+p1@gmail.com
+I, [2016-01-04T13:00:01.840141 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.840205 #17153]  INFO -- : ID : 190 | Email : monangik@gmail.com
+I, [2016-01-04T13:00:01.840809 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.840874 #17153]  INFO -- : ID : 191 | Email : lllwaytogo@gmail.com
+I, [2016-01-04T13:00:01.841519 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.841583 #17153]  INFO -- : ID : 192 | Email : lllwaytogo+1@gmail.com
+I, [2016-01-04T13:00:01.842144 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.842209 #17153]  INFO -- : ID : 193 | Email : lllwaytogo+2@gmail.com
+I, [2016-01-04T13:00:01.842734 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.842797 #17153]  INFO -- : ID : 198 | Email : anuvabg@interrait.com
+I, [2016-01-04T13:00:01.843434 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.843497 #17153]  INFO -- : ID : 200 | Email : testscreen@gmail.com
+I, [2016-01-04T13:00:01.844046 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.844109 #17153]  INFO -- : ID : 204 | Email : arindamc@interrait.com
+I, [2016-01-04T13:00:01.844756 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.844820 #17153]  INFO -- : ID : 205 | Email : aric1@gmail.com
+I, [2016-01-04T13:00:01.845370 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.845432 #17153]  INFO -- : ID : 206 | Email : aric2@gmail.com
+I, [2016-01-04T13:00:01.845960 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.846024 #17153]  INFO -- : ID : 207 | Email : sujban@gmail.com
+I, [2016-01-04T13:00:01.846528 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.846617 #17153]  INFO -- : ID : 208 | Email : sujban2@gmail.com
+I, [2016-01-04T13:00:01.847128 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.847192 #17153]  INFO -- : ID : 209 | Email : aichchayankumar@gmail.com
+I, [2016-01-04T13:00:01.847828 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.847920 #17153]  INFO -- : ID : 210 | Email : test01@gmail.com
+I, [2016-01-04T13:00:01.848440 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.848524 #17153]  INFO -- : ID : 224 | Email : suvrajit.banerjee+7@gmail.com
+I, [2016-01-04T13:00:01.849057 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.849121 #17153]  INFO -- : ID : 226 | Email : mousumip@interrait.com
+I, [2016-01-04T13:00:01.849660 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.849724 #17153]  INFO -- : ID : 227 | Email : suvrajit.banerjee+8@gmail.com
+I, [2016-01-04T13:00:01.850266 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.850330 #17153]  INFO -- : ID : 228 | Email : kallos@interrait.com
+I, [2016-01-04T13:00:01.850861 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.850924 #17153]  INFO -- : ID : 231 | Email : testdata@gmail.con
+I, [2016-01-04T13:00:01.851459 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.851522 #17153]  INFO -- : ID : 234 | Email : bsujay@gmail.com
+I, [2016-01-04T13:00:01.852167 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.852231 #17153]  INFO -- : ID : 236 | Email : suniti@gmail.com
+I, [2016-01-04T13:00:01.852864 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.852930 #17153]  INFO -- : ID : 237 | Email : sujy@gmail.com
+I, [2016-01-04T13:00:01.853464 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.853528 #17153]  INFO -- : ID : 249 | Email : abc@gmaail.comm
+I, [2016-01-04T13:00:01.854049 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.854112 #17153]  INFO -- : ID : 251 | Email : amrits@gmail.com
+I, [2016-01-04T13:00:01.854639 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.854702 #17153]  INFO -- : ID : 254 | Email : myself@tyre.gov.in
+I, [2016-01-04T13:00:01.855204 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.855295 #17153]  INFO -- : ID : 260 | Email : amittest@gmail.com
+I, [2016-01-04T13:00:01.855799 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.855862 #17153]  INFO -- : ID : 266 | Email : sohamuser@gmail.com
+I, [2016-01-04T13:00:01.856391 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.856472 #17153]  INFO -- : ID : 267 | Email : test@gmail.comg
+I, [2016-01-04T13:00:01.856998 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.857062 #17153]  INFO -- : ID : 268 | Email : lllwaytogo+3@gmail.com
+I, [2016-01-04T13:00:01.857668 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.857731 #17153]  INFO -- : ID : 269 | Email : lllwaytogo+4@gmail.com
+I, [2016-01-04T13:00:01.858266 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.858329 #17153]  INFO -- : ID : 272 | Email : samit1278@gmail.com
+I, [2016-01-04T13:00:01.858860 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.858923 #17153]  INFO -- : ID : 279 | Email : sujayda@dujiangyan.com
+I, [2016-01-04T13:00:01.859454 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.859516 #17153]  INFO -- : ID : 280 | Email : test@testttty.com
+I, [2016-01-04T13:00:01.860040 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.860103 #17153]  INFO -- : ID : 282 | Email : testing@if.com
+I, [2016-01-04T13:00:01.860637 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.860702 #17153]  INFO -- : ID : 284 | Email : sujay@gmail.com
+I, [2016-01-04T13:00:01.861228 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.861292 #17153]  INFO -- : ID : 285 | Email : kinsupporter@gmail.com
+I, [2016-01-04T13:00:01.861796 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.861886 #17153]  INFO -- : ID : 286 | Email : test27@rtying.vom
+I, [2016-01-04T13:00:01.862391 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.862477 #17153]  INFO -- : ID : 287 | Email : dff@bob.in
+I, [2016-01-04T13:00:01.862980 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.863043 #17153]  INFO -- : ID : 289 | Email : monangik+p2@gmail.com
+I, [2016-01-04T13:00:01.863572 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.863635 #17153]  INFO -- : ID : 290 | Email : kumarchayanaich@gmail.com
+I, [2016-01-04T13:00:01.864958 #17153]  INFO -- : Message : Your goal is to smoke no more than 16 cigarette(s) today. Good luck!
+I, [2016-01-04T13:00:01.865669 #17153]  INFO -- : ID : 292 | Email : tred@gmail.com
+I, [2016-01-04T13:00:01.866248 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.866313 #17153]  INFO -- : ID : 297 | Email : monangik+4@gmail.com
+I, [2016-01-04T13:00:01.866840 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.866904 #17153]  INFO -- : ID : 309 | Email : kaushikgh@gmail.com
+I, [2016-01-04T13:00:01.867427 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.867505 #17153]  INFO -- : ID : 310 | Email : kddd@gmail.com
+I, [2016-01-04T13:00:01.868061 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.868125 #17153]  INFO -- : ID : 311 | Email : gff@gmail.com
+I, [2016-01-04T13:00:01.868672 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.868736 #17153]  INFO -- : ID : 312 | Email : asddgmaol@gmail.com
+I, [2016-01-04T13:00:01.869240 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.869331 #17153]  INFO -- : ID : 313 | Email : samit@gmail.com
+I, [2016-01-04T13:00:01.869836 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.869900 #17153]  INFO -- : ID : 314 | Email : abc_123@gmail.com
+I, [2016-01-04T13:00:01.870433 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.870496 #17153]  INFO -- : ID : 321 | Email : rajarshiratownship@rediffmail.com
+I, [2016-01-04T13:00:01.871027 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.871091 #17153]  INFO -- : ID : 322 | Email : rajarshiraytownship@rediffmail.com
+I, [2016-01-04T13:00:01.871621 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.871684 #17153]  INFO -- : ID : 323 | Email : pittusumantrasanyal001@gmail.com
+I, [2016-01-04T13:00:01.872212 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.872275 #17153]  INFO -- : ID : 324 | Email : aaa@fhfh.gjjg.fhh.ghgj.gov
+I, [2016-01-04T13:00:01.872829 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.872894 #17153]  INFO -- : ID : 329 | Email : abcd@cv.com
+I, [2016-01-04T13:00:01.873426 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.873490 #17153]  INFO -- : ID : 330 | Email : abcd@nov.com
+I, [2016-01-04T13:00:01.874022 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.874084 #17153]  INFO -- : ID : 333 | Email : vdudh@hdbd.com
+I, [2016-01-04T13:00:01.874610 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.874675 #17153]  INFO -- : ID : 334 | Email : ccsupporter14@gmail.com
+I, [2016-01-04T13:00:01.875178 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.875263 #17153]  INFO -- : ID : 335 | Email : sujayb@interrait.com
+I, [2016-01-04T13:00:01.875930 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.875996 #17153]  INFO -- : ID : 336 | Email : customercare@dewa.gov.ae
+I, [2016-01-04T13:00:01.876526 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.876615 #17153]  INFO -- : ID : 337 | Email : debangana.gupta+11@gmail.com
+I, [2016-01-04T13:00:01.877817 #17153]  INFO -- : Message : Your goal is to smoke no more than 19 cigarette(s) today. Good luck!
+I, [2016-01-04T13:00:01.885414 #17153]  INFO -- : ID : 339 | Email : customercare@dewa.gov.jn
+I, [2016-01-04T13:00:01.886162 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.886228 #17153]  INFO -- : ID : 341 | Email : customercarebbb@dewa.gov.ae
+I, [2016-01-04T13:00:01.886763 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.886827 #17153]  INFO -- : ID : 344 | Email : customercarexfffffff@dewa.gov.ae
+I, [2016-01-04T13:00:01.887355 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.887418 #17153]  INFO -- : ID : 346 | Email : kinpatien@gmail.com
+I, [2016-01-04T13:00:01.887955 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.888018 #17153]  INFO -- : ID : 347 | Email : kinpa@gmail.com
+I, [2016-01-04T13:00:01.888549 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.888613 #17153]  INFO -- : ID : 349 | Email : test2@gmail.com
+I, [2016-01-04T13:00:01.889143 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.889207 #17153]  INFO -- : ID : 350 | Email : test3@gmail.com
+I, [2016-01-04T13:00:01.889734 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.889797 #17153]  INFO -- : ID : 351 | Email : test1@gmail.com
+I, [2016-01-04T13:00:01.890330 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.890392 #17153]  INFO -- : ID : 352 | Email : test5@gmail.com
+I, [2016-01-04T13:00:01.890895 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.890984 #17153]  INFO -- : ID : 353 | Email : debangana.gupta+14@gmail.com
+I, [2016-01-04T13:00:01.891639 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.891727 #17153]  INFO -- : ID : 355 | Email : swaruph@interrait.com
+I, [2016-01-04T13:00:01.892410 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:01.892485 #17153]  INFO -- : ID : 356 | Email : debangana.gupta+15@gmail.com
+I, [2016-01-04T13:00:01.893711 #17153]  INFO -- : Message : Your goal is to smoke no more than 4 cigarette(s) today. Good luck!
+I, [2016-01-04T13:00:02.036228 #17153]  INFO -- : ID : 358 | Email : customercareffff@dewa.gov.ae
+I, [2016-01-04T13:00:02.036930 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.036997 #17153]  INFO -- : ID : 362 | Email : customercaredghjjjjjjjjjj@dewa.gov.ae
+I, [2016-01-04T13:00:02.037533 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.037597 #17153]  INFO -- : ID : 363 | Email : customercareasdfghkl@dewa.gov.ae
+I, [2016-01-04T13:00:02.038101 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.038192 #17153]  INFO -- : ID : 364 | Email : bsjj@hsuj.com
+I, [2016-01-04T13:00:02.038701 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.038764 #17153]  INFO -- : ID : 365 | Email : subanerjee@objectsol.in
+I, [2016-01-04T13:00:02.039292 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.039355 #17153]  INFO -- : ID : 366 | Email : ctvj.gh@fgh.bjj
+I, [2016-01-04T13:00:02.039888 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.039950 #17153]  INFO -- : ID : 367 | Email : acchhh@ghh.vhb
+I, [2016-01-04T13:00:02.040478 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.040543 #17153]  INFO -- : ID : 368 | Email : fghh@fgh.vvb
+I, [2016-01-04T13:00:02.041077 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.041140 #17153]  INFO -- : ID : 369 | Email : hdutta@objectsol.in
+I, [2016-01-04T13:00:02.041665 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.041730 #17153]  INFO -- : ID : 370 | Email : dfvh.ffheww@jmkkmlb.hjj
+I, [2016-01-04T13:00:02.042261 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.042325 #17153]  INFO -- : ID : 371 | Email : h@f.mk
+I, [2016-01-04T13:00:02.042859 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.042923 #17153]  INFO -- : ID : 372 | Email : shwetagupta190719@gmail.com
+I, [2016-01-04T13:00:02.043449 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.043512 #17153]  INFO -- : ID : 373 | Email : yoyojazzy7@gmail.com
+I, [2016-01-04T13:00:02.044044 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.044106 #17153]  INFO -- : ID : 374 | Email : disney19@gmail.com
+I, [2016-01-04T13:00:02.044633 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.044697 #17153]  INFO -- : ID : 375 | Email : rupakchoudhury8@gmail.com
+I, [2016-01-04T13:00:02.045198 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.045262 #17153]  INFO -- : ID : 376 | Email : a@g.c
+I, [2016-01-04T13:00:02.045788 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.045850 #17153]  INFO -- : ID : 377 | Email : c@m.bm
+I, [2016-01-04T13:00:02.046376 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.046440 #17153]  INFO -- : ID : 378 | Email : demo@gmail.com
+I, [2016-01-04T13:00:02.046963 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.047026 #17153]  INFO -- : ID : 379 | Email : debangana.gupta@gmail.com
+I, [2016-01-04T13:00:02.047548 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.047611 #17153]  INFO -- : ID : 380 | Email : jenna@aboutastro.com
+I, [2016-01-04T13:00:02.048144 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.048206 #17153]  INFO -- : ID : 381 | Email : piya.ds@gmail.com
+I, [2016-01-04T13:00:02.048757 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.048821 #17153]  INFO -- : ID : 382 | Email : a@a.b
+I, [2016-01-04T13:00:02.049349 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.049413 #17153]  INFO -- : ID : 383 | Email : a@a.v
+I, [2016-01-04T13:00:02.049944 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.050008 #17153]  INFO -- : ID : 384 | Email : a.a@g.n
+I, [2016-01-04T13:00:02.050527 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.050589 #17153]  INFO -- : ID : 385 | Email : a.a@g.m
+I, [2016-01-04T13:00:02.051119 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.051183 #17153]  INFO -- : ID : 386 | Email : a@z.k
+I, [2016-01-04T13:00:02.051711 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.051774 #17153]  INFO -- : ID : 387 | Email : a@z.c
+I, [2016-01-04T13:00:02.052301 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.052364 #17153]  INFO -- : ID : 388 | Email : a@z.v
+I, [2016-01-04T13:00:02.052909 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.052972 #17153]  INFO -- : ID : 389 | Email : d@h.v
+I, [2016-01-04T13:00:02.053497 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.053561 #17153]  INFO -- : ID : 390 | Email : a@x.g
+I, [2016-01-04T13:00:02.054085 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.054148 #17153]  INFO -- : ID : 391 | Email : a@c.z
+I, [2016-01-04T13:00:02.054670 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.054734 #17153]  INFO -- : ID : 392 | Email : a@d.j
+I, [2016-01-04T13:00:02.055234 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.055321 #17153]  INFO -- : ID : 393 | Email : a@a.a
+I, [2016-01-04T13:00:02.055843 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.055905 #17153]  INFO -- : ID : 394 | Email : a@g.n
+I, [2016-01-04T13:00:02.056444 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.056511 #17153]  INFO -- : ID : 395 | Email : a@a.c
+I, [2016-01-04T13:00:02.057051 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.057115 #17153]  INFO -- : ID : 396 | Email : a@a.com
+I, [2016-01-04T13:00:02.057669 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.057794 #17153]  INFO -- : ID : 397 | Email : a@z.b
+I, [2016-01-04T13:00:02.058316 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.058403 #17153]  INFO -- : ID : 398 | Email : a@c.n
+I, [2016-01-04T13:00:02.058910 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.058973 #17153]  INFO -- : ID : 399 | Email : a@a.q
+I, [2016-01-04T13:00:02.059496 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.059559 #17153]  INFO -- : ID : 400 | Email : a@a.x
+I, [2016-01-04T13:00:02.060093 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.060182 #17153]  INFO -- : ID : 401 | Email : debangana.gupta+21@gmail.com
+I, [2016-01-04T13:00:02.060970 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.061035 #17153]  INFO -- : ID : 402 | Email : debasmitaguptabhaya@gmail.com
+I, [2016-01-04T13:00:02.061566 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.061651 #17153]  INFO -- : ID : 403 | Email : debangana.gupta+25@gmail.com
+I, [2016-01-04T13:00:02.062296 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.062359 #17153]  INFO -- : ID : 404 | Email : asish.guptabhaya@gmail.com
+I, [2016-01-04T13:00:02.062903 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.062967 #17153]  INFO -- : ID : 405 | Email : customercare@dewa.gov.al
+I, [2016-01-04T13:00:02.063493 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.063557 #17153]  INFO -- : ID : 406 | Email : debangana.gupta+27@gmail.com
+I, [2016-01-04T13:00:02.064095 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.064157 #17153]  INFO -- : ID : 407 | Email : debangana.gupta+30@gmail.com
+I, [2016-01-04T13:00:02.064705 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.064769 #17153]  INFO -- : ID : 408 | Email : debangana.gupta+18@gmail.com
+I, [2016-01-04T13:00:02.065295 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.065359 #17153]  INFO -- : ID : 409 | Email : gugj@hkj.gjk
+I, [2016-01-04T13:00:02.065892 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.065955 #17153]  INFO -- : ID : 410 | Email : dfhg@hjkl.vjjk
+I, [2016-01-04T13:00:02.066487 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.066551 #17153]  INFO -- : ID : 411 | Email : hxgkxglxxkg@hfztjzjkt.tsiskxlg
+I, [2016-01-04T13:00:02.067073 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.067135 #17153]  INFO -- : ID : 412 | Email : saa@s.com
+I, [2016-01-04T13:00:02.067672 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.067735 #17153]  INFO -- : ID : 413 | Email : saa@d.com
+I, [2016-01-04T13:00:02.068260 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.068341 #17153]  INFO -- : ID : 414 | Email : kevinnoesner@gmail.com
+I, [2016-01-04T13:00:02.068881 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.068945 #17153]  INFO -- : ID : 415 | Email : john_vignogna@yahoo.com
+I, [2016-01-04T13:00:02.069487 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.069550 #17153]  INFO -- : ID : 416 | Email : reply+009dc546d113570fa0f408f59356cc180302c8771ad3a61a92cf0000000110b9245d92a169ce03295a84@reply.github.com
+I, [2016-01-04T13:00:02.070083 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.070147 #17153]  INFO -- : ID : 417 | Email : debamitac@interrait.com
+I, [2016-01-04T13:00:02.071426 #17153]  INFO -- : Message : Your goal is to smoke no more than 9 cigarette(s) today. Good luck!
+I, [2016-01-04T13:00:02.082671 #17153]  INFO -- : ID : 418 | Email : sarah@technologydigest.net
+I, [2016-01-04T13:00:02.084056 #17153]  INFO -- : Message : Your goal is to smoke no more than 7 cigarette(s) today. Good luck!
+I, [2016-01-04T13:00:02.103796 #17153]  INFO -- : ID : 419 | Email : sarahkia@yahoo.com
+I, [2016-01-04T13:00:02.105200 #17153]  INFO -- : Message : Your goal is to smoke no more than 8 cigarette(s) today. Good luck!
+I, [2016-01-04T13:00:02.118472 #17153]  INFO -- : ID : 420 | Email : lllwaytogo+5@gmail.com
+I, [2016-01-04T13:00:02.119250 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.119314 #17153]  INFO -- : ID : 421 | Email : lllwaytogo+7@gmail.com
+I, [2016-01-04T13:00:02.119874 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.119938 #17153]  INFO -- : ID : 422 | Email : lllwayto+8@gmail.com
+I, [2016-01-04T13:00:02.120472 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.120551 #17153]  INFO -- : ID : 423 | Email : lllwaytogo+8@gmail.com
+I, [2016-01-04T13:00:02.121083 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.121147 #17153]  INFO -- : ID : 424 | Email : suvrajit.banerjee+20@gmail.com
+I, [2016-01-04T13:00:02.121795 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.121857 #17153]  INFO -- : ID : 425 | Email : anuvab.ghosh@gmail.com
+I, [2016-01-04T13:00:02.122528 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.122592 #17153]  INFO -- : ID : 426 | Email : kinsuk@interrait.com
+I, [2016-01-04T13:00:02.123130 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.123193 #17153]  INFO -- : ID : 427 | Email : sarahkia@gmail.com
+I, [2016-01-04T13:00:02.123722 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.123786 #17153]  INFO -- : ID : 428 | Email : iiiwaytogo+8@gmail.com
+I, [2016-01-04T13:00:02.124320 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.124399 #17153]  INFO -- : ID : 429 | Email : kinpatient14560@gmail.com
+I, [2016-01-04T13:00:02.124947 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.125010 #17153]  INFO -- : ID : 430 | Email : admin3456@example.com
+I, [2016-01-04T13:00:02.125536 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.125599 #17153]  INFO -- : ID : 431 | Email : madmin@example.com
+I, [2016-01-04T13:00:02.126129 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.126192 #17153]  INFO -- : ID : 432 | Email : kinadmin@example.com
+I, [2016-01-04T13:00:02.126714 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.126778 #17153]  INFO -- : ID : 433 | Email : kinsuk@yahoo.com
+I, [2016-01-04T13:00:02.127319 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.127382 #17153]  INFO -- : ID : 434 | Email : mytestadmin@example.com
+I, [2016-01-04T13:00:02.127902 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.127981 #17153]  INFO -- : ID : 435 | Email : debangana.guptabhaya@gmail.com
+I, [2016-01-04T13:00:02.128507 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.128571 #17153]  INFO -- : ID : 436 | Email : robinpersonpatient@gmail.com
+I, [2016-01-04T13:00:02.129225 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.129289 #17153]  INFO -- : ID : 437 | Email : testtest@gmail.com
+I, [2016-01-04T13:00:02.129834 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.129896 #17153]  INFO -- : ID : 438 | Email : suvrajit.banerjee+21@gmail.com
+I, [2016-01-04T13:00:02.130550 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.130613 #17153]  INFO -- : ID : 439 | Email : debangana.guptabhaya+1@gmail.com
+I, [2016-01-04T13:00:02.131166 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.131229 #17153]  INFO -- : ID : 440 | Email : abc@hjaj.fjkd
+I, [2016-01-04T13:00:02.131757 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.131835 #17153]  INFO -- : ID : 441 | Email : debangana.guptabhaya+2@gmail.com
+I, [2016-01-04T13:00:02.132363 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.132446 #17153]  INFO -- : ID : 442 | Email : debangana.guptabhaya+3@gmail.com
+I, [2016-01-04T13:00:02.133094 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.133173 #17153]  INFO -- : ID : 443 | Email : debangana.guptabhaya+4@gmail.com
+I, [2016-01-04T13:00:02.133706 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.133771 #17153]  INFO -- : ID : 444 | Email : debangana.guptabhaya+6@gmail.com
+I, [2016-01-04T13:00:02.134421 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.134500 #17153]  INFO -- : ID : 445 | Email : debangana.guptabhaya+7@gmail.com
+I, [2016-01-04T13:00:02.135158 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.135221 #17153]  INFO -- : ID : 446 | Email : kinsuk456@gmail.com
+I, [2016-01-04T13:00:02.135768 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.135833 #17153]  INFO -- : ID : 447 | Email : mytest7890p@gmail.com
+I, [2016-01-04T13:00:02.136515 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.136578 #17153]  INFO -- : ID : 448 | Email : kinsuk457@gmail.com
+I, [2016-01-04T13:00:02.137132 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.137195 #17153]  INFO -- : ID : 449 | Email : testtestdata@gmail.com
+I, [2016-01-04T13:00:02.137714 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.137777 #17153]  INFO -- : ID : 450 | Email : monangik+s2@gmail.com
+I, [2016-01-04T13:00:02.138316 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.138378 #17153]  INFO -- : ID : 451 | Email : amarr@interrait.com
+I, [2016-01-04T13:00:02.139624 #17153]  INFO -- : Message : Your goal is to smoke no more than 26 cigarette(s) today. Good luck!
+I, [2016-01-04T13:00:02.146809 #17153]  INFO -- : ID : 452 | Email : amarkray@yahoo.com
+I, [2016-01-04T13:00:02.147429 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.147495 #17153]  INFO -- : ID : 453 | Email : robinsu0097@gmail.com
+I, [2016-01-04T13:00:02.148171 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.148257 #17153]  INFO -- : ID : 454 | Email : jimsuppoerter2000@gmail.com
+I, [2016-01-04T13:00:02.148830 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.148896 #17153]  INFO -- : ID : 455 | Email : debangana.gupta+33@gmail.com
+I, [2016-01-04T13:00:02.149552 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.149615 #17153]  INFO -- : ID : 456 | Email : abc@ttt.com
+I, [2016-01-04T13:00:02.150150 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.150225 #17153]  INFO -- : ID : 457 | Email : debangana.gupta+36@gmail.com
+I, [2016-01-04T13:00:02.150872 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.150946 #17153]  INFO -- : ID : 458 | Email : dfgh@ghhj.com
+I, [2016-01-04T13:00:02.151486 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.151565 #17153]  INFO -- : ID : 459 | Email : debangana.gupta+39@gmail.com
+I, [2016-01-04T13:00:02.152196 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.152276 #17153]  INFO -- : ID : 460 | Email : 100005055048421@facebook.com
+I, [2016-01-04T13:00:02.152829 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.152893 #17153]  INFO -- : ID : 461 | Email : debangana.gupta+42@gmail.com
+I, [2016-01-04T13:00:02.153542 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.153621 #17153]  INFO -- : ID : 462 | Email : cjf@fjg.com
+I, [2016-01-04T13:00:02.154160 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.154226 #17153]  INFO -- : ID : 463 | Email : joseph2016@gmail.com
+I, [2016-01-04T13:00:02.154758 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.154822 #17153]  INFO -- : ID : 464 | Email : jackylara@gmail.com
+I, [2016-01-04T13:00:02.155351 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.155415 #17153]  INFO -- : ID : 465 | Email : johnson_2025@gmail.com
+I, [2016-01-04T13:00:02.155947 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.156027 #17153]  INFO -- : ID : 466 | Email : jacob_peter@yahoo.com
+I, [2016-01-04T13:00:02.156549 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.156631 #17153]  INFO -- : ID : 467 | Email : jha.ela13@gmail.com
+I, [2016-01-04T13:00:02.157144 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.157208 #17153]  INFO -- : ID : 468 | Email : testperson1313@gmail.com
+I, [2016-01-04T13:00:02.158453 #17153]  INFO -- : Message : Your goals are starting today. Your goal is to smoke no more than 10 cigarette(s) today. Good luck!
+I, [2016-01-04T13:00:02.171396 #17153]  INFO -- : ID : 469 | Email : elam@interrait.com
+I, [2016-01-04T13:00:02.172169 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.172234 #17153]  INFO -- : ID : 470 | Email : ela_jha@yahoo.com
+I, [2016-01-04T13:00:02.172821 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.172887 #17153]  INFO -- : ID : 471 | Email : souvanik@interrait.com
+I, [2016-01-04T13:00:02.173540 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.173603 #17153]  INFO -- : ID : 472 | Email : test@test.com
+I, [2016-01-04T13:00:02.174155 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.174218 #17153]  INFO -- : ID : 473 | Email : roygoel123@gmail.com
+I, [2016-01-04T13:00:02.174869 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.174932 #17153]  INFO -- : ID : 474 | Email : test@gmail.com
+I, [2016-01-04T13:00:02.175479 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.175543 #17153]  INFO -- : ID : 475 | Email : testtest77709@gmail.com
+I, [2016-01-04T13:00:02.176074 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.176137 #17153]  INFO -- : ID : 476 | Email : robinee@interrait.com
+I, [2016-01-04T13:00:02.176682 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.176759 #17153]  INFO -- : ID : 477 | Email : kinpsupporter@gmail.com
+I, [2016-01-04T13:00:02.177274 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.177337 #17153]  INFO -- : ID : 478 | Email : testsupporter@gmail.com
+I, [2016-01-04T13:00:02.177874 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.177936 #17153]  INFO -- : ID : 479 | Email : rodrik900@gmail.com
+I, [2016-01-04T13:00:02.179177 #17153]  INFO -- : Message : Your goal is to smoke no more than 2 cigarette(s) today. Good luck!
+I, [2016-01-04T13:00:02.179848 #17153]  INFO -- : ID : 480 | Email : testsup@gmail.com
+I, [2016-01-04T13:00:02.180415 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.180499 #17153]  INFO -- : ID : 481 | Email : testdocsupporter@gmail.com
+I, [2016-01-04T13:00:02.181027 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.181106 #17153]  INFO -- : ID : 482 | Email : testdoc2@gmail.com
+I, [2016-01-04T13:00:02.181628 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.181690 #17153]  INFO -- : ID : 483 | Email : testdoc26@gmail.com
+I, [2016-01-04T13:00:02.182212 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.182286 #17153]  INFO -- : ID : 484 | Email : lllwaytogo+9@gmail.com
+I, [2016-01-04T13:00:02.183537 #17153]  INFO -- : Message : Your goal is to smoke no more than 4 cigarette(s) today. Good luck!
+I, [2016-01-04T13:00:02.190681 #17153]  INFO -- : ID : 485 | Email : lllwaytogo+11@gmail.com
+I, [2016-01-04T13:00:02.191317 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.191383 #17153]  INFO -- : ID : 486 | Email : kpreston@nih.gov
+I, [2016-01-04T13:00:02.192675 #17153]  INFO -- : Message : Your goal is to smoke no more than 5 cigarette(s) today. Good luck!
+I, [2016-01-04T13:00:02.193338 #17153]  INFO -- : ID : 487 | Email : debangana.gupta+22@gmail.com
+I, [2016-01-04T13:00:02.194632 #17153]  INFO -- : Message : Your goal is to smoke no more than 19 cigarette(s) today. Good luck!
+I, [2016-01-04T13:00:02.208285 #17153]  INFO -- : ID : 488 | Email : abc@g.cn
+I, [2016-01-04T13:00:02.208954 #17153]  INFO -- : Message : 
+I, [2016-01-04T13:00:02.209019 #17153]  INFO -- : ID : 489 | Email : gg@b.nm
+I, [2016-01-04T13:00:02.209563 #17153]  INFO -- : Message : 

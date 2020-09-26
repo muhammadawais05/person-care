@@ -1,0 +1,205 @@
+<div class="content-box">
+  <h1><%=@user.name%></h1>
+
+
+  <%= render :partial => "healthcoach/subnav", :locals=>{active: "basic_info"} %>
+  <div id="user_details">
+  	<br><br>
+  	<%= render :partial => "healthcoach/basic_info" %>
+  </div>
+
+</div>
+<%= render :partial => "healthcoach/account_permission", locals: { user: @user } %>
+<%= render :partial => "users/account_permission", locals: { user: @user } %>
+<%= render :partial => "users/delete_user", locals: { user: @user } %>
+<div id="new_wall_div"></div>
+
+<div class="modal fade" id="HealthcoachIndicatorModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+        <h4 class="modal-title" id="myModalLabel">HealthCoach Confirmation</h4>
+      </div>
+ <%= form_tag("/users/#{@user.id}/healthcoach_status", method: "post", remote: true) do %>
+  <div class="modal-body">
+    <p>Are you sure, Do you wish to invite this user as health coach user?</p>
+  </div>
+  <div class="modal-footer">
+    <button type="submit" class="btn btn-success">Yes</button>
+    <button type="button" class="btn btn-danger" data-dismiss="modal">No</button>
+  </div>
+  <% end %>
+    </div>
+  </div>
+</div>
+
+
+<style>
+  .left_20
+   {    
+     margin-left: 20%;
+    }
+</style>
+
+<div class="modal fade" id="edituserModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+          <h3 class="modal-title" style="text-align: center;font-weight: bold" id="myModalLabel">Edit user</h3>
+      </div>
+           <%= form_for @user, :id => "edit_user", :url => "/healthcoach/#{@user.id}/editadmin",remote: true, method: "post", 
+               :html => {class: "form-horizontal", :multipart => true } do |f| %>
+                                    <%=f.hidden_field :healthcoach_indicator, :id => "healthcoach_indicator", :value => '1' %>
+                    <div class="row hide">
+                        <div class="col-sm-6">
+                            <%= image_tag(@user.avatar.url(:small), class: "img-profile", :size=> "150X150")%>
+                        </div>
+                                                 <br>
+                        <div class="col-sm-6"><%= f.file_field :avatar %></div>
+                    </div>
+                    <br><br>
+                    <div class="form-group">
+                        <%= f.label "Name", class: "col-sm-2 control-label" %>
+                        <div class="col-sm-10">
+                            <%= f.text_field :screen_name, class: "form-control"%>
+                        </div>
+                                               <div id="screen_name_error" class="error_div left_20"></div>
+                    </div>
+                                        
+                    <div class="form-group">
+                        <%= f.label :gender, class: "col-sm-2 control-label" %>
+                        <div class="col-sm-10">
+                            <%= f.select :gender, User::GENDER, {}, {class: "form-control"} %>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <%= f.label :age_group, class: "col-sm-2 control-label" %>
+                        <div class="col-sm-10">
+                            <%= f.select :age_group, User::AGE_GROUP, {}, {class: "form-control"} %>
+                        </div>
+                    </div>
+
+                        <div class="form-group">
+                        <%= f.label :email, class: "col-sm-2 control-label" %>
+                        <div class="col-sm-10">
+                            <%= f.email_field :email, class: "form-control", disabled: true %>
+                        </div>
+                                               <div id="email_error" class="error_div left_20"></div>
+                    </div>
+                    <div class="form-group">
+                        <%= f.label :phone, class: "col-sm-2 control-label" %>
+                        <div class="col-sm-10">
+                            <%= f.text_field :phone, class: "form-control"%>
+                        </div>
+                                                <div id="phone_error" class="error_div left_20"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <%= f.label :Password, class: "col-sm-2 control-label" %>
+                        <div class="col-sm-10">
+                            <%= f.password_field :encrypted_password, class: "form-control"%>
+                        </div>
+                         <div id="password_error" class="error_div left_20"></div>
+                    </div>
+
+                  <div class="form-group">
+                        <%= f.label "Service Provided for", class: "col-sm-2 control-label" %>
+                        <div class="col-sm-10">
+                            <%= f.select :healthcoach_type, User::HEALTHCOACH_TYPE, {}, {class: "form-control"} %>
+                           <!--  <%= f.select :id, @healthcoach.map{ |c| [c.healthcoach_type,c.user_id]}, {class: "form-control"} %> -->
+                        </div>
+                          <div id="healthcoach_type_error" class="error_div left_20"></div>
+                    </div>
+
+                     <div class="form-group">
+                        <%= f.label "Brief Description about your service", class: "col-sm-2 control-label" %>
+                        <div class="col-sm-10">
+                            <%= f.text_area :description, class: "form-control" ,:maxlength =>8000 %>
+                        </div>
+                         <div id="description_error" class="error_div left_20"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-sm-offset-2 col-sm-10">
+                         <%= f.submit "Save",  id: "update_admin_submit_btn", class: "btn btn-lg btn-success" %>
+                        </div>
+                    </div>
+
+                <% end %>
+
+        
+    </div>
+  </div>
+</div>
+ 
+<script type="text/javascript">
+ 
+    $(document).ready(function() {
+      $('#update_admin_submit_btn').click(function() {
+        var valid = true;
+        var regex = /^[a-zA-Z ]*$/;
+        var email_regex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        $(".error_div").addClass('hide')
+        $(".form-group").removeClass('active_error')
+        
+          if($.trim($("#user_screen_name").val()).length == 0){
+          $("#screen_name_error").html("Screen name can't be blank.<br />");
+          $("#screen_name_error").removeClass('hide');
+          $("#screen_name_error").closest('.form-group').addClass('active_error');
+          valid = false;
+          }
+
+         if($.trim($("#user_email").val()).length == 0){
+          $("#email_error").html("Email can't be blank.");
+          $("#email_error").removeClass('hide');
+          $("#email_error").closest('.form-group').addClass('active_error');
+          valid = false;
+        }else{
+          if(!$("#user_email").val().match(email_regex)){
+            $("#email_error").html("Wrong email format.");
+            $("#email_error").removeClass('hide');
+            $("#email_error").closest('.form-group').addClass('active_error');
+            valid = false;
+          }
+        }
+
+       // if($.trim($("#user_phone").val()).length == 0){
+       //   $("#phone_error").html("Phone numbercan't be blank.<br />");
+       //   $("#phone_error").removeClass('hide');
+       //   $("#phone_error").closest('.form-group').addClass('active_error');
+        //  valid = false;
+         // }
+
+      //  if($.trim($("#user_encrypted_password").val()).length == 0){
+        //  $("#password_error").html("Password can't be blank.");
+       //   $("#password_error").removeClass('hide');
+        //  $("#password_error").closest('.form-group').addClass('active_error');
+       //   valid = false;
+       // }else{
+       //   if($.trim($("#user_encrypted_password").val()).length < 8){
+        //    $("#password_error").html("Password is too short (minimum is 8 characters)");
+       //     $("#password_error").removeClass('hide');
+       //     $("#password_error").closest('.form-group').addClass('active_error');
+       //     valid = false;
+       //   }
+       // }
+
+        if(!$("#user_screen_name").val().match(regex)){
+          $("#screen_name_error").html("Only characters are allowed.");
+          $("#screen_name_error").removeClass('hide');
+          $("#screen_name_error").closest('.form-group').addClass('active_error');
+          valid = false;
+        }
+         if(valid){
+            $("#edit_user").submit();
+        }else{
+          return valid;
+        }
+      });     
+    });
+    
+</script>
+
+ 

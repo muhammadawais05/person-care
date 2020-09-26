@@ -1,0 +1,12 @@
+<div class="container-fluid">
+<% if @user.blank? %>
+	<div class="text-center">
+		<h2 class="white-text">You are not authorized to access this page</h2>
+	</div>
+<%else%>
+<div style="width: 40%; margin: 200px auto;" class="alert alert-success" role="alert">
+   Hi  <%= @user.first_name %>,
+   Your Subscription details updated successfully!.
+</div>  
+<%end%>
+</div>

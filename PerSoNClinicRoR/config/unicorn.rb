@@ -1,0 +1,1 @@
+worker_processes 8 # this should be >= nr_cpus

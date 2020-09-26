@@ -1,0 +1,76 @@
+<% categories = [] %>
+<% consumption = [] %>
+<% goal = [] %>
+<% monthly_report[:weekly_data].each do |k, v|%>
+    <% categories << k %>
+    <% consumption << v[:consumption_count].to_i %>
+    <% goal << v[:target_count].to_i %>
+    
+<% end %>
+<div id="goal_monthly"></div>
+
+<script type="text/javascript" charset="utf-8">
+$('#goal_monthly').highcharts({
+
+	chart: {
+            type: 'area',
+            spacingBottom: 30
+        },
+        title: {
+            text: 'Monthly Report'
+        },
+        subtitle: {
+            text: '* Cig Consumption Vs Goal',
+            floating: true,
+            align: 'right',
+            verticalAlign: 'bottom',
+            y: 15
+        },
+        legend: {
+            layout: 'vertical',
+            align: 'left',
+            verticalAlign: 'top',
+            x: 150,
+            y: 100,
+            floating: true,
+            borderWidth: 1,
+            backgroundColor: (Highcharts.theme && Highcharts.theme.legendBackgroundColor) || '#FFFFFF'
+        },
+        xAxis: {
+            categories: <%= categories.inspect.html_safe %>
+        },
+        yAxis: {
+            title: {
+                text: 'Y-Axis'
+            },
+            labels: {
+                formatter: function () {
+                    return this.value;
+                }
+            }
+        },
+        tooltip: {
+            formatter: function () {
+                return '<b>' + this.series.name + '</b><br/>' +
+                    this.x + ': ' + this.y;
+            }
+        },
+        plotOptions: {
+            area: {
+                fillOpacity: 0.5
+            }
+        },
+        credits: {
+            enabled: false
+        },
+        series: [{
+            name: 'Consumption',
+            data: <%= consumption.inspect.html_safe %>
+        }, {
+            name: 'Goal',
+            data: <%= goal.inspect.html_safe %>
+        }]
+
+
+    });
+</script>

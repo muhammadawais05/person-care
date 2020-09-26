@@ -1,0 +1,8 @@
+<% if @user.blank? %>
+	<div class="text-center">
+		<h2 class="white-text">We are sorry, your account could not be created. Please try again.</h2>
+	</div>
+<%else%>
+<div style="width: 40%; margin: 200px auto;" class="alert alert-success" role="alert">Registration successful! You will shortly receive an email on <%= @user.email %> with instructions to log into the PerSoN mobile app.</div>
+	
+<% end %>

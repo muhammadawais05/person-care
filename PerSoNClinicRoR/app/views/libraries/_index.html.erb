@@ -1,0 +1,9 @@
+<div class="content-box">
+  <h2>Library List</h2>
+  <hr>
+  <div id="library_list_items">
+    <% @libraries.each do |library| %>
+      <%= render :partial => "libraries/library_item", locals: {library: library}%>
+    <% end %>
+  </div>
+</div>

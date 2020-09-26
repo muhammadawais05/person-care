@@ -1,0 +1,36 @@
+<% if @journals.blank? %>
+<br>
+	<div class="alert alert-norecord" role="alert">
+      <strong>There is no recently created Journal.</strong>
+  	</div>
+<% else %>
+
+	<table class="table table-hover">
+		<thead>
+			<tr>
+				<th>Participant_ID</th>
+				<th>Journal_ID</th>
+				<th>Date</th>
+				<th>Time</th>
+				<th>Journal_text</th>
+				<th>Question_1</th>
+				<th>Question_2</th>
+				<th>Question_3</th>
+			</tr>
+		</thead>
+		<tbody>
+			<% @journals.each do |journal| %>
+			<tr>
+				<td><%= journal.user_id %></td>
+				<td><%= journal.id %></td>
+				<td><%= journal.created_at.strftime("%m/%d/%Y") %></td>
+				<td><%= journal.created_at.strftime("%H:%M") %></td>
+				<td><%= journal.content %></td>
+				<td><%= journal.first_journal_answer %></td>
+				<td><%= journal.second_journal_answer %></td>
+				<td><%= journal.third_journal_answer %></td>
+			</tr>
+			<% end %>
+		</tbody>
+	</table>
+<% end %>

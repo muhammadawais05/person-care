@@ -1,0 +1,121 @@
+<style>
+tbody{
+    
+    overflow-x:auto;
+    overflow-y:auto;
+    height:250px;
+}
+
+</style>
+<div class= "content-box">
+<div class="input-group stylish-input-group">
+	<input type="text" id="myInput" class="form-control pagesearchfourm" placeholder="Search" results="5" data-searchdiv="forum_list">
+	<span class="input-group-addon">
+	<button type="submit">
+	<span class="glyphicon glyphicon-search"></span>
+	</button>
+	</span>
+</div>
+
+<div class="patient-list"  id="memberlist">
+	<%@mem.each do |user|%>
+                <% end_dates = Time.now.in_time_zone(current_user.time_zone).to_date  %>
+		<% start_dates = end_dates - 10.days  %>
+	 	<% @audit_mem = Audit.where("user_id = ? AND to_char(DATE(created_at), 'YYYY-MM-DD')  BETWEEN ? AND ? ", user.id ,start_dates,end_dates).order('created_at DESC')  %>
+      <div  id="healthuser_list">
+       <span>
+	  <div class="row pagesearchfourm_div">
+		<div class="col-xs-2 patient-img"><span class="<%= user.avatar_icon %>"></span><img class="patient-profile-pic" src="<%=user.avatar_url_small%>" alt="user" class="img-circle"></div>
+		<div class="col-xs-10 patient-name pagesearchfourm_text">
+			<%=user.name%> &nbsp;&nbsp;&nbsp;<% if @audit_mem.length  > 0 %> <i class="fa fa-arrow-down arrowcheck"  onclick="open_audits(<%= user.id %>);" id="audits_log_<%= user.id  %>"  aria-hidden="true"></i><% end %>
+			 <span class="hide"><%=user.email.downcase%></span>
+                     <span class="hide"><%=user.name.downcase%></span>
+		</div>
+	 </div>
+       </span> 
+      </div>
+        
+
+         <div class = "audits_<%= user.id %> audit scrolls"  style="display:none;">
+            <table class="table table-borded" id= "auditslog">
+		      <caption style="text-align:center;font-weight:bold;display:none;">Audit Details</caption>
+		      <thead>
+			  <tr>
+			   <th style="text-align:center;">Module</th>
+			   <th style="text-align:center;">Location</th>   
+			   <th style="text-align:center;">Actions</th>    
+			   <th style="text-align:center;">Start Time</th> 
+			   <th style="text-align:center;">End Time</th>                      		         
+			   <th style="text-align:center;">Spend time(sec)</th>
+			  </tr>
+		      </thead>
+		      <tbody>
+	                 <% @audit_mem.each do |mem| %>  
+			    <tr>
+				 <td style="text-align:center;"><%= mem.module_name.to_s %></td>
+				 <td style="text-align:center;"><%= mem.location.to_s %></td>
+	 			 <td style="text-align:center;"><%= mem.actions.to_s %></td>
+				 <td style="text-align:center;"><%= mem.start_time.strftime('%F %T') %></td>
+				 <td style="text-align:center;"><%= mem.end_time.strftime('%F %T') %></td>
+				 <td style="text-align:center;"><%= (mem.spent_minutes).to_i %></td>
+			    </tr>
+			 <% end %>
+                    </tbody>
+             </table>
+          </div>
+	<%end%>
+</div>
+
+<script>
+$(document).ready(function(){
+  $("#myInput").on("keyup", function() {
+    var value = $(this).val().toLowerCase();
+    $("#healthuser_list span").filter(function() {
+      $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+    });
+  });
+});
+</script> 
+
+<script type="text/javascript">
+function open_audits(data)
+{
+    //alert($( ".audits_"+data).hasClass( "audit"));
+    if( $(".audits_"+data).css('display') == 'none')
+    {      
+	   document.getElementById("audits_log_"+data).classList.remove('fa-arrow-down');
+	   document.getElementById("audits_log_"+data).classList.add('fa-arrow-up');
+           $(".audit").css("display", "none");
+	   $(".audits_"+data).css("display", "block");
+	 
+    }
+   else
+    {
+	document.getElementById("audits_log_"+data).classList.remove('fa-arrow-up');
+	document.getElementById("audits_log_"+data).classList.add('fa-arrow-down');
+        $(".audits_"+data).css("display", "none");
+    }
+}
+
+
+function highlight_patient_old(id){
+      // highlightDiv("#user-highlight-"+id);
+       $(".pagesearchfourm_div").css('background-color','#fff');
+       $("#user-highlight-"+id).css('background-color','#ffff00');
+}
+	<% unless params[:basic_info].blank? %>
+		scrollDiv("#forum_list", "#user-highlight-<%=params[:basic_info]%>", 184);
+		highlightDiv("#user-highlight-<%=params[:basic_info]%>");
+		<% unless params[:wall_id].blank? %>
+			var old_link = $("#user-list-link-<%=params[:basic_info]%>").attr('href');
+			var new_link = old_link + "?wall_id=<%=params[:wall_id]%>"
+			$("#user-list-link-<%=params[:basic_info]%>").attr('href', new_link);
+			$("#user-list-link-<%=params[:basic_info]%>").click();
+			$("#user-list-link-<%=params[:basic_info]%>").attr('href', old_link);
+			
+		<% else %>
+			$("#user-list-link-<%=params[:basic_info]%>").click();
+		<% end %>
+	<% end %>
+</script>
+</div>

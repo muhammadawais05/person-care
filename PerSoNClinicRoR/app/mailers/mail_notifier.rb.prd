@@ -1,0 +1,47 @@
+class MailNotifier < ActionMailer::Base
+  default from: "noreply-PRD@stage.person-clinic.com"
+
+  def send_support_member_instraction(user, code)
+  	@user = user
+    @code = code
+    mail( :to => @user.email, :subject => 'Set your profile')
+  end
+
+  def send_account_status_details(user)
+  	@user = user
+  	mail( :to => @user.email, :subject => 'Account status changed')
+  end
+
+  def send_verification_code_to_user(email, code)
+  	@code = code
+  	mail( :to => email, :subject => 'Registration code')
+  end
+
+  def email_excel_report
+      @users = User.where(:is_admin => false)
+      @goal_settings = GoalSetting.all
+      @user_drug_datas = UserDrugData.all.order("event_date DESC")
+      widget_entries = WidgetEntry.where("event_date IS NOT NULL").order("created_at DESC").select("widget_entries.user_id AS user_id, widget_entries.event_date AS event_date, widget_entries.activity AS activity, widget_entries.entry_count AS entry_count, widget_entries.location AS location, 'Widget' AS entry_table, widget_entries.created_at AS created_at, widget_entries.consumption_count AS consumption_count")
+      edit_entries = EditEntry.where("event_date IS NOT NULL").order("created_at DESC").select("edit_entries.user_id AS user_id, edit_entries.event_date AS event_date, edit_entries.activity AS activity, edit_entries.entry_count AS entry_count, edit_entries.location AS location, 'Edit' AS entry_table, edit_entries.created_at AS created_at, edit_entries.consumption_count AS consumption_count")
+      sms_entries = SmsEntry.where("event_date IS NOT NULL").order("created_at DESC").select("sms_entries.user_id AS user_id, sms_entries.event_date AS event_date, sms_entries.activity AS activity, sms_entries.entry_count AS entry_count, '' AS location, 'SMS' AS entry_table, sms_entries.created_at AS created_at, sms_entries.consumption_count AS consumption_count")
+      @entries = widget_entries + edit_entries + sms_entries
+      @libraries = LibraryReport.all.order("created_at DESC")
+
+      @journals = JournalReport.all.order("created_at DESC")
+      @walls = UserActivity.where(module_name: "Wall").order("updated_at DESC")
+      @progress_report = UserActivity.where(module_name: ["Save Money Jar", "Edit Week Data", "Patient Progress Report"]).order("created_at DESC")
+      @user_activities = UserActivity.all.order("created_at DESC")
+
+    to=["sarah@technologydigest.net", "Bhoopendra@InterraIT.COM", "ElaM@InterraIT.COM", "HarshR@InterraIT.COM", "NeetuD@InterraIT.COM", "PankajK@InterraIT.COM", "satishk@interrait.com", "SaugataP@InterraIT.COM", "Souvanik@InterraIT.COM"]
+    content_type = "multipart/alternative"
+    xlsx = render_to_string handlers: [:axlsx], template: "reports/download.xlsx.axlsx"
+    filename = "PerSoN Report-" + Time.now.utc.strftime("%Y-%m-%d-%H%M UTC") + ".xlsx"
+    #attachments["report.xlsx"] = {mime_type: Mime::XLSX, content: xlsx}
+    attachments[filename] = {mime_type: Mime::XLSX, content: xlsx}
+    subject="PerSoN Excel Report for " + Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC")
+    mail(:to=>to,:subject=>subject) do |format|
+      format.text { render :text => "The PerSoN User Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer PERSON@InterraIT.COM in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
+    end
+    
+  end
+end

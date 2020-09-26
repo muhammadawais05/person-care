@@ -1,0 +1,187 @@
+
+<% pain_name = [] %>
+<% pain_time = [] %>
+<% pain_level = [] %>
+<% scheduling_date = [] %>
+<% scheduling_time = [] %>
+<% pain_date_levels = [] %>
+<% location = [] %>
+
+<% enddate = Time.now.in_time_zone(current_user.time_zone).to_date %>
+<% startdate = enddate - 30.days %>
+<% startdate1= startdate.strftime("%Y-%m-%d") %>	
+<% enddate1= enddate.strftime("%Y-%m-%d") %>	
+<% @monthlypains =  Pain.where("user_id = ? AND healthcoach_user_id = ? AND  status = ? AND to_char(DATE(scheduling_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",@user.id,current_user.id,'active',startdate1,enddate1).order("scheduling_date ASC,scheduling_time ASC") %>
+
+
+<%  puts @monthlypains %>
+
+
+<%  if @monthlypains.blank? %>
+<% else %>
+<% @monthlypains.each do |pain| %>
+    <% pain_date_time =  (pain.scheduling_date.to_s + " "+ pain.scheduling_time.to_s) %> 
+    <% pain_date_levels << [pain_date_time,pain.pain_level.to_i]  %>  
+    <% pain_level << pain.pain_level.to_i %> 
+    <% scheduling_date <<  pain.scheduling_date.to_s %>
+    <% scheduling_time <<  pain.scheduling_time.split(",").map { |scheduling_time| scheduling_time.to_s} %>
+    <% pain_name <<  pain.name.gsub("~",",").to_s  %>
+    <% location << pain.location.to_s %>
+<% end %>
+
+<% end %>
+
+<div id="container_month" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
+
+<script type="text/javascript">
+
+yourData = <%= pain_date_levels.inspect.html_safe %>;
+
+var formattedData = []; // will be an array of arrays
+for(var i = 0; i < yourData.length; i++){
+var date = new Date(yourData[i][0]);
+var year = date.getFullYear();
+var month = date.getMonth();
+var day = date.getDate();
+var hours = date.getHours();
+var minutes = date.getMinutes();
+var seconds = date.getSeconds();
+formattedData.push([ new Date(Date.UTC(year, month, day, hours, minutes, seconds)).getTime(), parseInt(yourData[i][1])]);
+if(i == 0)
+{
+var point_start = Date.UTC(year, month, day, hours, minutes, seconds);
+}
+}
+
+var i = 0 ;
+//Highcharts.chart('container', {
+$('#container_month').highcharts({
+
+    chart: {
+        type: 'line'
+    },
+    title: {
+        text: 'Pain Report'
+    },
+    subtitle: {
+            text: '* Pain Date Vs PainLevel',
+            //floating: true,
+            align: 'right',
+            verticalAlign: 'bottom',
+            y: 10
+        },
+    xAxis: {
+       // categories: <%= scheduling_date.inspect.html_safe %>
+          type: 'datetime',
+            dateTimeLabelFormats: {
+                day: '%e %b',
+                month: '%e. %b',
+                 year: '%b' 
+                 },
+                  
+         startOnTick: true,
+        endOnTick: true
+    },
+    
+  yAxis: {
+            title: {
+                text: 'Pain Levels'
+            },
+            labels: {
+                formatter: function () {
+                    return this.value;
+                }
+            }
+        },      
+
+ tooltip: {
+            shared: false,
+            formatter: function() {
+                var serie = this.series;
+                var index = this.series.data.indexOf(this.point);
+                //var s = '<span style="color:' + serie.color + '">Pain Date</span>: <b>' + this.x + '</b><br>';
+                var s = '';
+                s += '<span style="color:' + serie.color + '">Pain value</span>: <b>' + this.y + '</b><br/>';
+                $.each(serie.options.composition, function(name, value) {
+                   s += '<b>' + name + ':</b> ' + value[index] + '<br>';
+                });
+               return s;
+            }
+        },
+
+
+    plotOptions: {
+        line: {
+            dataLabels: {
+                enabled: true
+            },
+            enableMouseTracking: true
+        }
+    },
+    credits: {
+            enabled: false
+        },
+    
+    series: [{
+	name: 'Pain Date',
+        type: 'scatter',
+	composition: {
+                 "Pain Location": <%= location.inspect.html_safe %>,
+                 "Date": <%= scheduling_date.inspect.html_safe %>,
+                 "Time": <%= scheduling_time.inspect.html_safe %>
+            },
+               pointStart: point_start,
+               data: formattedData
+
+	 }]
+     
+       
+
+       
+});
+
+</script>
+
+<% if @monthlypains.blank? %>
+	<br>
+	<div class="alert alert-norecord" role="alert">
+      <strong>There is no Report available.</strong>
+	</div>
+<% else %>
+
+	<div class="row" style="height: 500px; overflow: auto;">
+		<div class="col-md-12">
+			<table class="table table-bordered" id= "test">
+		      <caption>Pain Details</caption>
+		      <thead>
+		        <tr>
+		          <th>Pain Date</th>
+                          <th>Pain Time</th>
+                          <th>Pain Level</th>
+                          <th>Pain Type</th>		           
+		          <th>Pain Location</th>
+		          <th>Symptoms</th>
+		        </tr>
+		      </thead>
+		      <tbody>
+                       <% @monthlypains.first(30).each do |pain| %>
+		        <tr>
+		           <td><%= pain.scheduling_date.strftime("%m/%d/%Y") unless pain.scheduling_date.blank? %></td>
+                          <td><%= pain.scheduling_time  %></td>
+                           <td><%= pain.pain_level.to_s %></td> 
+		          <td><%= pain.pain_type.gsub("~",",").to_s unless pain.pain_type.blank? %></td>                           
+		          <td><%= pain.location %></td>
+		          <td><%= pain.pain_symptoms.gsub("~",",").to_s unless pain.pain_symptoms.blank? %></td>
+		        </tr>
+                      <% end %> 
+		      </tbody>
+		    </table>
+		</div>
+	</div>
+
+<% end %>
+
+
+
+
+

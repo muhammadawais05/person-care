@@ -1,0 +1,322 @@
+<style>
+.forum-list {
+    height: 675px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    font-family: 'Roboto', sans-serif;
+}
+.forum-list .row {
+    border-left: 3px solid #FF721A;
+    border-bottom: 1px solid #c1c1c1;
+    margin: 0 10px;
+    padding: 10px;
+}
+.forum-list .desc {} .inbox-list .from {
+    color: #159ce9;
+}
+</style>
+
+
+
+
+
+
+
+<div class="content-box-4">
+    <div class="row">
+        <div class="col-xs-2"><h5>PerSoN Community</h5></div>
+        
+        <div class="col-xs-10">
+            <div class="btn-group btn-group-sm pull-right" role="group" >
+              <button type="button" class="btn btn-default forum_btn" data-filter="all" onclick="javascript:all_forum();">All</button>
+              <button type="button" class="btn btn-success forum_btn" data-filter="Most_favourite" onclick="javascript:Most_favourite();">Most Favourite</button>
+              <button type="button" class="btn btn-warning forum_btn" data-filter="Most_comment" onclick="javascript:Most_comment();">Most Commented</button>
+             <!--<a href="#" data-toggle="modal"  class="btn btn-danger forum_btn" data-target="#ForumModals"> Add</a> -->
+             <a  href="" onclick = "javascript:locate_url();"   class="btn btn-danger forum_btn" > Add</a>
+            </div>
+
+            <div class="input-group stylish-input-group">
+                <input type="text" style="height:30px;" class="form-control pagesearchfourm" placeholder="Search" results="5" data-searchdiv="forum_list">
+                <span class="input-group-addon"><button  style="height:14px;"type="submit"><span class="glyphicon glyphicon-search"></span></button>
+                </span>
+              </div>
+
+        </div> 
+    </div>
+      
+       <div class="forum-list" style="height: 300px !important;" >
+       <div id = "all" class="">
+         <% @patient_forums.each do |forum| %>
+        <div class = "row pagesearchfourm_div" id = "forum_list">
+            <div class="col-xs-2 patient-img"><span class="<%= forum.user.avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user.avatar_url_small%>" alt="user" class="img-circle"></div>
+          <div class="col-xs-4 patient-desc pagesearchfourm_text">
+                <p class="margin-none"><%= truncate(forum.topic, length: 50) %></p>
+                <p class="margin-none"><%= truncate(forum.content, length: 50) %></p>
+                <%= link_to "<span class='label label-default'>View</span>".html_safe, forums_path(forum_id: forum.id), class: "patient_list_row pull-left"%>&nbsp;<i class="fa fa-reply" aria-hidden="true"></i>&nbsp;<b>Comment(<%= forum.comment_count %>)</b>
+
+            </div>
+               <div class="col-xs-4 patient-name"><span  style="color:#149CE8;"><%= forum.user.name%></span><br><span style="font-size:15px;">
+<%= link_to  image_tag("like.png",:size => "15x15").html_safe, addhighfive_forum_path(forum), remote:true %>(<%= forum.like_count %>)&nbsp;<%= link_to  image_tag("dislike.png",:size => "15x15").html_safe, add_dislike_forum_path(forum), remote:true %>(<%= forum.dislike_count %>)&nbsp;<%= link_to  image_tag("abuse.png",:size => "15x15").html_safe, add_abuse_forum_path(forum), remote:true %>(<%= forum.abuse_count %>)</span></div>
+            <div class="col-xs-2 date"><%= forum.created_at.strftime("%m/%d/%y") %></div>
+        </div>
+          <% end %>
+       </div>
+
+      <div id = "Most_Favourite" class="hide">
+        <% @patient_forums_favourite.each do |forum| %>
+         <div class = "row pagesearchfourm_div" id = "forum_list">
+            <div class="col-xs-2 patient-img"><span class="<%= forum.user.avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user.avatar_url_small%>" alt="user" class="img-circle"></div>
+             <div class="col-xs-4 patient-desc pagesearchfourm_text">
+                <p class="margin-none"><%= truncate(forum.topic, length: 50) %></p>
+                <p class="margin-none"><%= truncate(forum.content, length: 50) %></p>
+                <%= link_to "<span class='label label-default'>View</span>".html_safe, forums_path(forum_id: forum.id), class: "patient_list_row pull-left"%>&nbsp;<i class="fa fa-reply" aria-hidden="true"></i>&nbsp;<b>Comment(<%= forum.comment_count %>)</b>
+
+            </div>
+               <div class="col-xs-4 patient-name"><span  style="color:#149CE8;"><%= forum.user.name%></span><br><span style="font-size:15px;">
+<%= link_to  image_tag("like.png",:size => "15x15").html_safe, addhighfive_forum_path(forum), remote:true %>(<%= forum.like_count %>)&nbsp;<%= link_to  image_tag("dislike.png",:size => "15x15").html_safe, add_dislike_forum_path(forum), remote:true %>(<%= forum.dislike_count %>)&nbsp;<%= link_to  image_tag("abuse.png",:size => "15x15").html_safe, add_abuse_forum_path(forum), remote:true %>(<%= forum.abuse_count %>)</span></div>
+            <div class="col-xs-2 date"><%= forum.created_at.strftime("%m/%d/%y") %></div>
+        </div>
+           <% end %>
+        </div>
+
+        <div id = "Most_comment" class="hide">
+         <% @patient_forums_commented.each do |forum| %>
+          <div class = "row pagesearchfourm_div" id = "forum_list">
+            <div class="col-xs-2 patient-img"><span class="<%= forum.user.avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user.avatar_url_small%>" alt="user" class="img-circle"></div>
+              <div class="col-xs-4 patient-desc pagesearchfourm_text">
+                <p class="margin-none"><%= truncate(forum.topic, length: 50) %></p>
+                <p class="margin-none"><%= truncate(forum.content, length: 50) %></p>
+                <%= link_to "<span class='label label-default'>View</span>".html_safe, forums_path(forum_id: forum.id), class: "patient_list_row pull-left"%>&nbsp;<i class="fa fa-reply" aria-hidden="true"></i>&nbsp;<b>Comment(<%= forum.comment_count %>)</b>
+
+            </div>
+               <div class="col-xs-4 patient-name"><span  style="color:#149CE8;"><%= forum.user.name%></span><br><span style="font-size:15px;">
+<%= link_to  image_tag("like.png",:size => "15x15").html_safe, addhighfive_forum_path(forum), remote:true %>(<%= forum.like_count %>)&nbsp;<%= link_to  image_tag("dislike.png",:size => "15x15").html_safe, add_dislike_forum_path(forum), remote:true %>(<%= forum.dislike_count %>)&nbsp;<%= link_to  image_tag("abuse.png",:size => "15x15").html_safe, add_abuse_forum_path(forum), remote:true %>(<%= forum.abuse_count %>)</span></div>
+            <!-- <div class="col-xs-4 patient-name"><%= forum.user.name%><br><i class="fa fa-thumbs-up" aria-hidden="true"></i>
+(<%= forum.like_count %>)<i class="fa fa-thumbs-down" aria-hidden="true"></i>
+(<%= forum.dislike_count %>)</div> -->
+           
+            <div class="col-xs-2 date"><%= forum.created_at.strftime("%m/%d/%y") %></div>
+        </div>
+        <% end %>
+      </div>
+      </div>
+</div>
+
+
+<script type="text/javascript">
+function all_forum()
+{
+       var Most_Favourite = document.getElementById("Most_Favourite");
+        Most_Favourite.classList.add("hide");
+        var Most_comment = document.getElementById("Most_comment");
+        Most_comment.classList.add("hide");
+        var all_forum = document.getElementById("all");
+         all_forum.classList.remove("hide");
+       
+}
+
+function Most_favourite()
+{
+        var Most_Favourite = document.getElementById("Most_Favourite");
+        Most_Favourite.classList.remove("hide");
+        var Most_comment = document.getElementById("Most_comment");
+        Most_comment.classList.add("hide");
+        var all = document.getElementById("all");
+        all.classList.add("hide");
+}
+
+function Most_comment()
+{
+        var Most_Favourite = document.getElementById("Most_Favourite");
+        Most_Favourite.classList.add("hide");
+        var Most_comment = document.getElementById("Most_comment");
+        Most_comment.classList.remove("hide");
+        var all = document.getElementById("all");
+        all.classList.add("hide");
+}
+</script>
+
+
+   
+
+
+<div class="modal fade" id="ForumModals" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+<div class="modal-header">
+  <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+  <h4 class="modal-title" id="mymodal"><i class="fa fa-file-text-o" aria-hidden="true"></i> PerSoN Community</h4>
+</div>
+<div class="modal-body">
+
+<%= form_for Forum.new(parent_id: 0), :url =>  createforum_forum_path(0), :multipart => true, :html => {:method => :post, class: "", id: "new_forum_#{0}", remote:true} do |f| %>
+
+   <div class="row">
+    <div class="col-md-1"></div>
+    <div class="col-md-6">
+         <div class="form-group">
+		<%= f.label "Topic", class: "col-md-2 control-label" %>
+		<div class="col-md-4">
+			<%= f.text_field :topic, class: "form-control-lg" ,size: "22"%>
+			<div id="topic_error" class="error_div"></div>
+		</div>
+	</div>
+     </div>
+  </div>
+     <br>
+
+  <div class="row">
+      <div class="col-md-1"></div>
+    <div class="form-group col-md-11">
+      <div class="input-group col-md-11">
+        <label class="sr-only" for="exampleInputEmail2">Description</label>
+        <%= f.text_area :content, class: "form-control", placeholder: "Description", rows:"7"%>
+      </div>
+    </div>
+   </div>
+        <span class="image-upload" style="padding-right:45%">
+         <label for="upload_datafile" id ="image"> <%= image_tag("images.png",:size => "40px") %></label>
+         <%= file_field 'upload', 'datafile', accept: "image/*" %><input type="text" id="images" value="">&nbsp;&nbsp;&nbsp;&nbsp;
+         <label for="upload_audiofile" id ="audio" > <%= image_tag("audios.png",:size => "40px") %></label>
+         <%= file_field 'upload', 'audiofile', accept: "audio/*" %><input type="text" id="audios" value="">&nbsp;&nbsp;&nbsp;&nbsp;
+          <label for="upload_videofile" id ="video"> <%= image_tag("videos.png",:size => "40px") %></label>
+         <%= file_field 'upload', 'videofile', accept: "video/*" %><input type="text" id="videos" value="">
+    </span>
+               <i class="fa fa-spinner" id = "fa-spinner" style="display:none;"></i>
+         <!-- <p><b>Image file Upload:</b><%= file_field 'upload', 'datafile', accept: "image/*" %></p>
+           <p><b>Audio file Upload:</b><%= file_field 'upload', 'audiofile', accept: "audio/*" %></p> 
+         <p><b>Video file Upload:</b><%= file_field 'upload', 'videofile', accept: "video/*" %></p> -->
+</div>
+    <div class="modal-footer">
+      
+     <a href="#" class="btn btn-danger" data-dismiss="modal">Cancel</a>
+     <button type="submit" class="btn btn-success" onclick="javascript:hides();">Post</button>
+    </div>
+ <% end %>
+
+</div>
+</div>
+</div>
+
+<style>
+.image-upload > input
+{
+    display: none;
+}
+
+.image-upload img
+{
+    width: 40px;
+    cursor: pointer;
+}
+</style>
+
+<script type="text/javascript">
+
+$('#upload_datafile').change(function() {
+     file_size = upload_datafile.files[0].size/1024/1024 ;
+   //alert('This file size is: ' + upload_datafile.files[0].size + "MB");
+    var fileName = document.getElementById('upload_datafile').value;
+    var ext = fileName.substring(fileName.lastIndexOf('.') + 1); 
+
+    if(ext != 'png' && ext != 'jpg' && ext != 'jpeg' && ext != 'gif')
+     {
+       alert("Please select correct Image file");document.getElementById('upload_datafile').value = '';return false;
+     }
+    else if (file_size > 30)
+     {
+       alert("Image File exceeds 30 MB");document.getElementById('upload_datafile').value = '';return false;
+     }
+    else
+     {
+        document.getElementById("upload_audiofile").disabled = true;
+        document.getElementById("upload_videofile").disabled = true;
+     }
+
+              
+});
+
+$('#upload_audiofile').change(function() {
+     file_size = upload_audiofile.files[0].size/1024/1024;
+    var fileName = document.getElementById('upload_audiofile').value;
+    var ext = fileName.substring(fileName.lastIndexOf('.') + 1); 
+
+    if(ext != 'mp3' && ext != 'wav' && ext != 'wv' && ext != 'm4a' && ext != 'm4b' && ext != 'mpc' && ext != '3gp'&& ext != 'aiff' && ext != 'pcm')
+     {
+       alert("Please select correct Audio file");document.getElementById('upload_audiofile').value = '';return false;
+     }
+     else if (file_size > 30)
+     {
+       alert("Audio File exceeds 30 MB");document.getElementById('upload_audiofile').value = '';return false;
+     }
+     else
+     {
+        document.getElementById("upload_datafile").disabled = true;
+        document.getElementById("upload_videofile").disabled = true;
+     }
+              
+});
+
+$('#upload_videofile').change(function() {
+     file_size = upload_videofile.files[0].size/1024/1024;
+    var fileName = document.getElementById('upload_videofile').value;
+    var ext = fileName.substring(fileName.lastIndexOf('.') + 1); 
+
+    if(ext != 'avi' && ext != 'flv' && ext != 'wmv' && ext != 'mov' && ext != 'mp4' && ext != 'asf' && ext != 'avchd' && ext != 'swf' && ext != 'mpg' && ext != '264' && ext != 'divx')
+     {
+       alert("Please select correct Video File");
+       document.getElementById('upload_videofile').value = '';
+       return false;
+       
+     }
+     else if (file_size > 30)
+     {
+       alert("Video File exceeds 30 MB");document.getElementById('upload_videofile').value = '';return false;
+     }
+    else
+     {
+        document.getElementById("upload_audiofile").disabled = true;
+        document.getElementById("upload_datafile").disabled = true;
+     }
+              
+});
+
+
+var str = window.location;
+if (String(str).includes("popup")  == true )
+{
+$("#ForumModals").modal('show');
+}
+
+
+function locate_url()
+{
+window.location = window.location+"?popup=yes";
+}
+
+
+function hides()
+{
+    
+    if (document.getElementById("forum_content").value != '' && document.getElementById("forum_topic").value != '')
+     {
+      //$("#ForumModals").modal('hide');
+       document.getElementById("fa-spinner").style = 'font-size:50px;color:blue';
+       document.getElementById("fa-spinner").classList.add('fa-spin');
+      }
+    else {return false;}
+}
+
+
+function hides_old()
+{
+    if (document.getElementById("forum_content").value != '' &&  document.getElementById("forum_topic").value != '')
+     {
+      $("#ForumModals").modal('hide');
+      }
+     else {//alert("Please neter Description");
+return false;}
+}
+
+</script>

@@ -1,0 +1,39 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Title:</strong>
+  <%= @library.title %>
+</p>
+
+<p>
+  <strong>Author:</strong>
+  <%= @library.author %>
+</p>
+
+<p>
+  <strong>Description:</strong>
+  <%= @library.description %>
+</p>
+
+<p>
+  <strong>Cover:</strong>
+  <%= @library.cover %>
+</p>
+
+<p>
+  <strong>Item:</strong>
+  <%= @library.item %>
+</p>
+
+<p>
+  <strong>Link url:</strong>
+  <%= @library.link_url %>
+</p>
+
+<p>
+  <strong>Uploaded by:</strong>
+  <%= @library.uploaded_by %>
+</p>
+
+<%= link_to 'Edit', edit_library_path(@library) %> |
+<%= link_to 'Back', libraries_path %>

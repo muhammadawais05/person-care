@@ -1,0 +1,3 @@
+$('.dropdown').removeClass('open');
+$("#edit_modal_div").html("<%=escape_javascript(render :partial => 'libraries/edit', locals: {library: @library})%>");
+$('#edit_modal').modal("show")

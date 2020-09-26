@@ -1,0 +1,5 @@
+<% if @already_liked %>
+	alert("This post was liked already.")
+<% else %>
+	$(".high_five_<%=params[:id]%>").text("<%=@like_count%> likes")
+<% end %>

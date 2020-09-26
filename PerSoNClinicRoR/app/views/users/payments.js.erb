@@ -1,0 +1,4 @@
+$(".subnav").removeClass("active");
+$("#subnav_payments").addClass("active");
+$("#user_details").html('<%= escape_javascript(render :partial=>"users/payments") %>');
+$(".modal-backdrop" ).remove();

@@ -1,0 +1,12 @@
+<p>Hello there test,</p>
+<p>You will need to download the PerSoN app from the links given below for the platform of your choice.</p>
+<p><a href="https://stage.person-clinic.com/apps/PerSoN/PerSoNApp.html">Download PerSoN App</a></p>
+
+<p>Once you have downloaded the app, use the following information for sign up.</p>
+
+<p>Your Username: <%= @user.email %></p>
+
+<p>Your Registration code is <%=@code%></p>
+
+<p>Regards,</p>
+<p>PerSoN Team.</p>

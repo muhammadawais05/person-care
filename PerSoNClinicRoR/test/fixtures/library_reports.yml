@@ -1,0 +1,17 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyText
+  library_id: 1
+  user_id: 1
+  enter_library_time: 2015-10-29 21:37:30
+  library_link: MyString
+  library_link_click_time: 2015-10-29 21:37:30
+
+two:
+  name: MyText
+  library_id: 1
+  user_id: 1
+  enter_library_time: 2015-10-29 21:37:30
+  library_link: MyString
+  library_link_click_time: 2015-10-29 21:37:30

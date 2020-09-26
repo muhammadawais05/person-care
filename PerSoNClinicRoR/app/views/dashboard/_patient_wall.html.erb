@@ -1,0 +1,27 @@
+<div class="content-box-4">
+    <div class="row">
+        <div class="col-xs-6"><h5>Patient Wall Activity</h5></div>
+        <div class="col-xs-6">
+            <div class="btn-group btn-group-sm pull-right" role="group" >
+              <button type="button" class="btn btn-default wall-filter" data-filter="all">All</button>
+              <button type="button" class="btn btn-success wall-filter" data-filter="high_threat">High</button>
+              <button type="button" class="btn btn-warning wall-filter" data-filter="medium_threat">Medium</button>
+              <button type="button" class="btn btn-danger wall-filter" data-filter="low_threat">Low</button>
+            </div>
+        </div>
+    </div>
+    <div class="patient-activity">
+        <% @patient_wall.each do |wall| %>
+        <div class="row wall-item <%= wall.threat_class %>">
+            <div class="col-xs-2 patient-img"><span class="<%= wall.user.avatar_icon %>"></span><img class="patient-profile-pic" src="<%=wall.user.avatar_url_small%>" alt="user" class="img-circle"></div>
+            <div class="col-xs-3 patient-name"><%= wall.user.name%></div>
+            <div class="col-xs-4 patient-desc">
+                <p class="margin-none"><%= truncate(wall.content, length: 50) %></p>
+                <%= link_to "<span class='label label-default'>View</span>".html_safe, users_path(basic_info: wall.from_user_id, wall_id: wall.id), class: "patient_list_row pull-left"%>
+            </div>
+            <div class="col-xs-3 date"><%= wall.created_at.strftime("%m/%d/%y") %></div>
+        </div>
+        <% end %>
+        
+    </div>
+</div>

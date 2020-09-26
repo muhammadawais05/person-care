@@ -1,0 +1,20 @@
+development: &DEFAULTS
+  adapter: postgresql
+  encoding: utf8
+  reconnect: false
+  database: person2020
+  host: localhost
+  username: persondb
+  password: p3r$0n2017
+  min_messages: WARNING
+  template: template0
+  port: 5432
+
+test:
+  <<: *DEFAULTS
+  database: person2020
+
+
+production:
+  <<: *DEFAULTS
+  database: person2020

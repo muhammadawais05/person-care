@@ -1,0 +1,19 @@
+ <p>Hello!</p>
+<p> 
+  <%= User.find(@user.invited_by_id).name%> has invited you to use the PerSoN app.
+</p>
+<p>
+  Your Username: <%= @user.email %>
+</p>
+
+<p>Simply click on the below link to download app and register </p>
+
+<p><a href="https://stage.person-clinic.com/apps/PerSoN/PerSoNApp.html">Download PerSoN App</a></p>
+<p>
+If you are not interested in accepting this invitation, please ignore this email. An account will not be 
+created for you unless you use the link above to access the app PerSoN  and register yourself.
+</p>
+
+
+<p>Sincerely Yours,</p>
+<p>The PerSoN Team.</p>

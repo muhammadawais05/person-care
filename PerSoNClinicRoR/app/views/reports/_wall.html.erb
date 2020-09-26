@@ -1,0 +1,37 @@
+<% if @walls.blank? %>
+<br>
+	<div class="alert alert-norecord" role="alert">
+      <strong>There is no recent Wall Activity available.</strong>
+  	</div>
+<% else %>
+	<table class="table table-hover">
+		<thead>
+			<tr>
+				<th>Participant_ID</th>
+				<th>Wall_ID</th>
+				<th>Date</th>
+				<th>Time</th>
+				<th>Post_text</th>
+				<th>Type_of_post</th>
+				<th>Response_to_post</th>
+				<th>Alert_level</th>
+				<th>Location</th>
+			</tr>
+		</thead>
+		<tbody>
+			<% @walls.each do |wall| %>
+			<tr>
+				<td><%= wall.from_user_id %></td>
+				<td><%= wall.id %></td>
+				<td><%= wall.updated_at.strftime("%m/%d/%Y") %></td>
+				<td><%= wall.updated_at.strftime("%H:%M:%S") %></td>
+				<td><%= wall.content %></td>
+				<td><%= wall.parent_id.blank? ? "Initial" : "Response"%></td>
+				<td><%= wall.parent_id.blank? ? "N/A" : wall.parent_id %></td>
+				<td><%= wall.threat_level_id %></td>
+				<td><%= wall.location %></td>
+			</tr>
+			<% end %>
+		</tbody>
+	</table>
+<% end %>
