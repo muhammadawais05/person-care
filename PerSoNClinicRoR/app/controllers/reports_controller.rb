@@ -3,19 +3,16 @@ class ReportsController < ApplicationController
 	before_action :find_user, except: [:index]
         #@users = User.where("is_admin = ?", 'false')
 	def index
-		#@members = User.where(:is_admin => false).order('screen_name asc')
-                # @members = User.where(:is_admin => false,:healthcoach_user_id => current_user.id,:healthcoach_indicator => 1).order('screen_name asc')
-              @users = User.where("is_admin = ?", 'false')
-                if current_user.is_superadmin == true
-                  @members = User.where("is_admin = ?", 'false').order('screen_name asc')
-                else
-                  @members = User.where("is_admin = ? AND  healthcoach_user_id = ?  and healthcoach_indicator = ?", 'false', current_user.id,1).order('screen_name asc')
-                end
-                 # @members = User.where(:is_admin => false,:healthcoach_user_id => current_user.id).order('screen_name asc')
-               session[:user_id] =  nil
-               cookies[:module_name] = "report" 
-               cookies[:start_time] = nil
-               cookies[:location] = nil
+    cond = (" is_admin = false")
+    cond += " and ( healthcoach_user_id = #{current_user.id} AND  healthcoach_indicator = 1 )" if current_user.is_superadmin == false
+    @members = User.get_users_with_pagination current_user, params[:page], cond
+    all_members = User.get_users_with_pagination current_user, params[:page], cond, 0, false
+    @options = []
+    all_members.each_with_index { |user, index| @options << {"_id": user.id, "_name": user.full_name, "_email": user.email } }
+    session[:user_id] =  nil
+    cookies[:module_name] = "report" 
+    cookies[:start_time] = nil
+    cookies[:location] = nil
 	end
 
 	def goal

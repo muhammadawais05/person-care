@@ -8,5 +8,8 @@
 		<div class="content-box">
 			<%= render :partial => "devise/invitations/existing_user" %>
 		</div>
+    <div class="apple_pagination">
+      <%= will_paginate @existing_users %>
+    </div>
 	</div>
 </div>

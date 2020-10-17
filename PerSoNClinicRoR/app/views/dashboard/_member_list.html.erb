@@ -16,10 +16,10 @@
         <% @members.each do |member|%>
             <div class="row pagesearch_div">
                 <div class="col-xs-2 patient-img">
-                <span class="<%= member.avatar_icon %>"></span>
-                <img class="patient-profile-pic" src="<%=member.avatar_url_small%>" alt="user" class="img-circle"></div>
+                <span class="<%= member.user_avatar_icon %>"></span>
+                <img class="patient-profile-pic" src="<%=member.user_avatar%>" alt="user" class="img-circle"></div>
                 <div class="col-xs-10 patient-name pagesearch_text">
-                    <%= link_to member.name, users_path(basic_info: member.id), class: "patient_list_row"%>
+                    <%= link_to member.full_name, users_path(basic_info: member.id), class: "patient_list_row"%>
                     <span class="hide"><%=member.email.downcase%></span>
                     <span class="hide"><%=member.name.downcase%></span>
                 </div>

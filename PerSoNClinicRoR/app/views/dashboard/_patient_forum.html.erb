@@ -1,3 +1,35 @@
+Skip to content
+Search or jump to…
+
+Pull requests
+Issues
+Marketplace
+Explore
+ 
+@rabendra-person 
+PerSoNClinic
+/
+PerSoNClinic-RoR-2020
+Private
+0
+00
+Code
+Issues
+Pull requests
+Actions
+Projects
+Security
+Insights
+PerSoNClinic-RoR-2020/PerSoNClinicRoR/app/views/dashboard/_patient_forum.html.erb
+@vivek2007
+vivek2007 #Code optimized for following pages
+…
+Latest commit 23e2f84 1 hour ago
+ History
+ 2 contributors
+@leaddev-person@vivek2007
+319 lines (265 sloc)  14 KB
+ 
 <style>
 .forum-list {
     height: 675px;
@@ -15,8 +47,6 @@
     color: #159ce9;
 }
 </style>
-
-
 
 
 
@@ -48,15 +78,14 @@
        <div id = "all" class="">
          <% @patient_forums.each do |forum| %>
         <div class = "row pagesearchfourm_div" id = "forum_list">
-            <div class="col-xs-2 patient-img"><span class="<%= forum.user.avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user.avatar_url_small%>" alt="user" class="img-circle"></div>
+            <div class="col-xs-2 patient-img"><span class="<%= forum.user_avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user_avatar%>" alt="user" class="img-circle"></div>
           <div class="col-xs-4 patient-desc pagesearchfourm_text">
                 <p class="margin-none"><%= truncate(forum.topic, length: 50) %></p>
                 <p class="margin-none"><%= truncate(forum.content, length: 50) %></p>
                 <%= link_to "<span class='label label-default'>View</span>".html_safe, forums_path(forum_id: forum.id), class: "patient_list_row pull-left"%>&nbsp;<i class="fa fa-reply" aria-hidden="true"></i>&nbsp;<b>Comment(<%= forum.comment_count %>)</b>
-
             </div>
-               <div class="col-xs-4 patient-name"><span  style="color:#149CE8;"><%= forum.user.name%></span><br><span style="font-size:15px;">
-<%= link_to  image_tag("like.png",:size => "15x15").html_safe, addhighfive_forum_path(forum), remote:true %>(<%= forum.like_count %>)&nbsp;<%= link_to  image_tag("dislike.png",:size => "15x15").html_safe, add_dislike_forum_path(forum), remote:true %>(<%= forum.dislike_count %>)&nbsp;<%= link_to  image_tag("abuse.png",:size => "15x15").html_safe, add_abuse_forum_path(forum), remote:true %>(<%= forum.abuse_count %>)</span></div>
+              <div class="col-xs-4 patient-name"><span  style="color:#149CE8;"><%= forum.full_name%></span><br><span style="font-size:15px;">
+              <%= link_to  image_tag("like.png",:size => "15x15").html_safe, addhighfive_forum_path(forum.id), remote:true %>(<%= forum.like_count %>)&nbsp;<%= link_to  image_tag("dislike.png",:size => "15x15").html_safe, add_dislike_forum_path(forum), remote:true %>(<%= forum.dislike_count %>)&nbsp;<%= link_to  image_tag("abuse.png",:size => "15x15").html_safe, add_abuse_forum_path(forum), remote:true %>(<%= forum.abuse_count %>)</span></div>
             <div class="col-xs-2 date"><%= forum.created_at.strftime("%m/%d/%y") %></div>
         </div>
           <% end %>
@@ -65,15 +94,15 @@
       <div id = "Most_Favourite" class="hide">
         <% @patient_forums_favourite.each do |forum| %>
          <div class = "row pagesearchfourm_div" id = "forum_list">
-            <div class="col-xs-2 patient-img"><span class="<%= forum.user.avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user.avatar_url_small%>" alt="user" class="img-circle"></div>
+            <div class="col-xs-2 patient-img"><span class="<%= forum.user_avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user_avatar%>" alt="user" class="img-circle"></div>
              <div class="col-xs-4 patient-desc pagesearchfourm_text">
                 <p class="margin-none"><%= truncate(forum.topic, length: 50) %></p>
                 <p class="margin-none"><%= truncate(forum.content, length: 50) %></p>
                 <%= link_to "<span class='label label-default'>View</span>".html_safe, forums_path(forum_id: forum.id), class: "patient_list_row pull-left"%>&nbsp;<i class="fa fa-reply" aria-hidden="true"></i>&nbsp;<b>Comment(<%= forum.comment_count %>)</b>
 
             </div>
-               <div class="col-xs-4 patient-name"><span  style="color:#149CE8;"><%= forum.user.name%></span><br><span style="font-size:15px;">
-<%= link_to  image_tag("like.png",:size => "15x15").html_safe, addhighfive_forum_path(forum), remote:true %>(<%= forum.like_count %>)&nbsp;<%= link_to  image_tag("dislike.png",:size => "15x15").html_safe, add_dislike_forum_path(forum), remote:true %>(<%= forum.dislike_count %>)&nbsp;<%= link_to  image_tag("abuse.png",:size => "15x15").html_safe, add_abuse_forum_path(forum), remote:true %>(<%= forum.abuse_count %>)</span></div>
+               <div class="col-xs-4 patient-name"><span  style="color:#149CE8;"><%= forum.full_name%></span><br><span style="font-size:15px;">
+<%= link_to  image_tag("like.png",:size => "15x15").html_safe, addhighfive_forum_path(forum.id), remote:true %>(<%= forum.like_count %>)&nbsp;<%= link_to  image_tag("dislike.png",:size => "15x15").html_safe, add_dislike_forum_path(forum.id), remote:true %>(<%= forum.dislike_count %>)&nbsp;<%= link_to  image_tag("abuse.png",:size => "15x15").html_safe, add_abuse_forum_path(forum.id), remote:true %>(<%= forum.abuse_count %>)</span></div>
             <div class="col-xs-2 date"><%= forum.created_at.strftime("%m/%d/%y") %></div>
         </div>
            <% end %>
@@ -82,16 +111,16 @@
         <div id = "Most_comment" class="hide">
          <% @patient_forums_commented.each do |forum| %>
           <div class = "row pagesearchfourm_div" id = "forum_list">
-            <div class="col-xs-2 patient-img"><span class="<%= forum.user.avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user.avatar_url_small%>" alt="user" class="img-circle"></div>
+            <div class="col-xs-2 patient-img"><span class="<%= forum.user_avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user_avatar%>" alt="user" class="img-circle"></div>
               <div class="col-xs-4 patient-desc pagesearchfourm_text">
                 <p class="margin-none"><%= truncate(forum.topic, length: 50) %></p>
                 <p class="margin-none"><%= truncate(forum.content, length: 50) %></p>
                 <%= link_to "<span class='label label-default'>View</span>".html_safe, forums_path(forum_id: forum.id), class: "patient_list_row pull-left"%>&nbsp;<i class="fa fa-reply" aria-hidden="true"></i>&nbsp;<b>Comment(<%= forum.comment_count %>)</b>
 
             </div>
-               <div class="col-xs-4 patient-name"><span  style="color:#149CE8;"><%= forum.user.name%></span><br><span style="font-size:15px;">
-<%= link_to  image_tag("like.png",:size => "15x15").html_safe, addhighfive_forum_path(forum), remote:true %>(<%= forum.like_count %>)&nbsp;<%= link_to  image_tag("dislike.png",:size => "15x15").html_safe, add_dislike_forum_path(forum), remote:true %>(<%= forum.dislike_count %>)&nbsp;<%= link_to  image_tag("abuse.png",:size => "15x15").html_safe, add_abuse_forum_path(forum), remote:true %>(<%= forum.abuse_count %>)</span></div>
-            <!-- <div class="col-xs-4 patient-name"><%= forum.user.name%><br><i class="fa fa-thumbs-up" aria-hidden="true"></i>
+               <div class="col-xs-4 patient-name"><span  style="color:#149CE8;"><%= forum.full_name%></span><br><span style="font-size:15px;">
+<%= link_to  image_tag("like.png",:size => "15x15").html_safe, addhighfive_forum_path(forum.id), remote:true %>(<%= forum.like_count %>)&nbsp;<%= link_to  image_tag("dislike.png",:size => "15x15").html_safe, add_dislike_forum_path(forum), remote:true %>(<%= forum.dislike_count %>)&nbsp;<%= link_to  image_tag("abuse.png",:size => "15x15").html_safe, add_abuse_forum_path(forum.id), remote:true %>(<%= forum.abuse_count %>)</span></div>
+            <!-- <div class="col-xs-4 patient-name"><%= forum.full_name%><br><i class="fa fa-thumbs-up" aria-hidden="true"></i>
 (<%= forum.like_count %>)<i class="fa fa-thumbs-down" aria-hidden="true"></i>
 (<%= forum.dislike_count %>)</div> -->
            
@@ -156,12 +185,12 @@ function Most_comment()
     <div class="col-md-1"></div>
     <div class="col-md-6">
          <div class="form-group">
-		<%= f.label "Topic", class: "col-md-2 control-label" %>
-		<div class="col-md-4">
-			<%= f.text_field :topic, class: "form-control-lg" ,size: "22"%>
-			<div id="topic_error" class="error_div"></div>
-		</div>
-	</div>
+    <%= f.label "Topic", class: "col-md-2 control-label" %>
+    <div class="col-md-4">
+      <%= f.text_field :topic, class: "form-control-lg" ,size: "22"%>
+      <div id="topic_error" class="error_div"></div>
+    </div>
+  </div>
      </div>
   </div>
      <br>
@@ -320,3 +349,15 @@ return false;}
 }
 
 </script>
+© 2020 GitHub, Inc.
+Terms
+Privacy
+Security
+Status
+Help
+Contact GitHub
+Pricing
+API
+Training
+Blog
+About

@@ -1,29 +1,28 @@
 <h2>Existing Users</h2>
 <div class="input-group stylish-input-group">
-	<input type="text" class="form-control pagesearch" placeholder="Search" results="5" data-searchdiv="user_member_list">
-	<span class="input-group-addon">
-		<button type="submit">
-			<span class="glyphicon glyphicon-search"></span>
-		</button>
-	</span>
+  <input type="text" class="form-control pagesearch" placeholder="Search" results="5" data-searchdiv="user_member_list">
+  <span class="input-group-addon">
+    <button type="submit">
+      <span class="glyphicon glyphicon-search"></span>
+    </button>
+  </span>
 </div>
-<%existing_users = User.where(:is_admin => false).order('screen_name asc')%>
 <div class="patient-list" id="user_member_list">
-	<%existing_users.each do |user|%>
-	<div class="row pagesearch_div">
+  <%@existing_users.each do |user|%>
+  <div class="row pagesearch_div">
 
-		<div class="col-xs-2 patient-img">
-			<span class="<%= user.avatar_icon %>"></span>
-			<img class="patient-profile-pic" src="<%=user.avatar_url_small%>" alt="user" class="img-circle">
-		</div>
-		<div class="col-xs-7 patient-name pagesearch_text">
-			<%=user.name%>
-			<span class="hide"><%=user.email.downcase%></span>
-            <span class="hide"><%=user.name.downcase%></span>
-		</div>
-		<div class="col-xs-3 patient-toggle">
-			<input type="checkbox" name="status_<%=user.id%>" <%if user.is_active? %>checked="checked"<%end%> class="change-status checkToggle" data-itemid="<%=user.id%>" data-toggle="toggle" data-style="ios" data-onstyle="success">
-		</div>
-	</div>
-	<%end%>
+    <div class="col-xs-2 patient-img">
+      <span class="<%= user.user_avatar_icon %>"></span>
+      <img class="patient-profile-pic" src="<%=user.user_avatar%>" alt="user" class="img-circle">
+    </div>
+    <div class="col-xs-7 patient-name pagesearch_text">
+      <%=user.full_name%>
+      <span class="hide"><%=user.email.downcase%></span>
+            <span class="hide"><%=user.full_name.downcase%></span>
+    </div>
+    <div class="col-xs-3 patient-toggle">
+      <input type="checkbox" name="status_<%=user.id%>" <%if user.is_active %>checked="checked"<%end%> class="change-status checkToggle" data-itemid="<%=user.id%>" data-toggle="toggle" data-style="ios" data-onstyle="success">
+    </div>
+  </div>
+  <%end%>
 </div>

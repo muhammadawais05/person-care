@@ -1,12 +1,13 @@
 class HealthcoachController < ApplicationController
 require 'bcrypt'
-	 def index
-               @members = User.where("is_admin = ? AND id != ?", 'true',1).order('screen_name asc')
-               session[:user_id] =  nil
-               cookies[:module_name] = "user" 
-               cookies[:start_time] = nil
-               cookies[:location] = nil
-        end
+  def index
+    cond = " is_admin = true AND id != 1"
+    @members = User.get_users_with_pagination current_user, params[:page], cond
+    session[:user_id] =  nil
+    cookies[:module_name] = "user" 
+    cookies[:start_time] = nil
+    cookies[:location] = nil
+  end
 
         def members
                  @mem = User.where("is_admin = ? AND healthcoach_user_id = ? ", 'false', params[:id]).order('screen_name asc')

@@ -35,7 +35,7 @@ class Library < ActiveRecord::Base
   def web_link_url
     if self.link_url.blank?
       if self.item.exists?
-        Rails.application.routes.default_url_options[:host]+self.item.url
+        Rails.application.routes.default_url_options[:host].to_s+self.item.url
       else
         ""
       end

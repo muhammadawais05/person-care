@@ -7,7 +7,7 @@
                     <p class="margin-none"><%= truncate(message.content, length: 50) %></p>
                     <%= link_to "<span class='label label-default'>View</span>".html_safe, inbox_mailbox_path(inbox_message: message.id), class: "pull-left"%>
                 </div>
-                <div class="col-xs-3 from"><%= message.user.name%></div>
+                <div class="col-xs-3 from"><%= message.full_name%></div>
                 <div class="col-xs-2 date"><%= message.created_at.strftime("%m/%d/%y") %></div>
             </div>
         <% end %>
