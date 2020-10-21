@@ -1,7 +1,12 @@
 class Users::InvitationsController < Devise::InvitationsController
   def new
     cond = (" is_admin = false")
-    @existing_users = User.get_users_with_pagination current_user, params[:page], cond, 7
+    cond += " and CASE WHEN users.screen_name is null THEN email ELSE screen_name END ilike '%#{params[:search]}%'" if params[:search].present?
+    @existing_users = User.get_users_with_pagination current_user, params[:page], cond
+    respond_to do |format|
+      format.js
+      format.html
+    end
   end
 	def create	
 		super

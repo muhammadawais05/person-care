@@ -1,0 +1,2 @@
+$(".pagesearch").val("<%= params[:search].to_s %>")
+$("#user_member_list").html("<%= escape_javascript(render(:partial => 'healthcoach/user_list')) %>")

@@ -107,7 +107,20 @@
 <div class="row">
 	<div class="col-md-4">
 		<div class="content-box">
-			<%= render :partial => "users/user_list" %>
+      <h2>Members</h2>
+      <%= form_tag request.path, :method => 'get', remote: true do %>
+        <div class="input-group stylish-input-group">
+          <input type="text" name= "search" value = "<%= params[:search].to_s %>" class="form-control pagesearch" placeholder="Search" results="5" data-searchdiv="">
+          <span class="input-group-addon">
+          <button type="submit">
+          <span class="glyphicon glyphicon-search"></span>
+          </button>
+          </span>
+        </div>
+      <% end %>
+      <div class="patient-list" id="user_member_list">  
+			  <%= render :partial => "users/user_list" %>
+      </div>
 		</div>
 	</div>
 	<div class="col-md-8" id="user_info">

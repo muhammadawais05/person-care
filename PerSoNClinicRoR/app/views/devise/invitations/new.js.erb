@@ -1,0 +1,3 @@
+$(".pagesearch").val("<%= params[:search].to_s %>")
+debugger
+$("#user_member_list").html("<%= escape_javascript(render(:partial => 'devise/invitations/existing_user')) %>")
