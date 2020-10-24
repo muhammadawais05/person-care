@@ -1,7 +1,7 @@
 class HealthcoachController < ApplicationController
 require 'bcrypt'
   def index
-    cond = " is_admin = true AND id != 1"
+    cond = " is_admin = true AND users.id != 1"
     cond += " and CASE WHEN users.screen_name is null THEN email ELSE screen_name END ilike '%#{params[:search]}%'" if params[:search].present?
     @members = User.get_users_with_pagination current_user, params[:page], cond
     session[:user_id] =  nil

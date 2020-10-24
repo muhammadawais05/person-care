@@ -14,25 +14,3 @@
 <div class="apple_pagination">
   <%= will_paginate @members %>
 </div>
-
-<script type="text/javascript">
- function highlight_patient(id){
-      // highlightDiv("#user-highlight-"+id);
-       $(".pagesearch_div").css('background-color','#fff');
-       $("#user-highlight-"+id).css('background-color','#ffff00');
-}
-  <% unless params[:basic_info].blank? %>
-    scrollDiv("#user_member_list", "#user-highlight-<%=params[:basic_info]%>", 184);
-    highlightDiv("#user-highlight-<%=params[:basic_info]%>");
-    <% unless params[:wall_id].blank? %>
-      var old_link = $("#user-list-link-<%=params[:basic_info]%>").attr('href');
-      var new_link = old_link + "?wall_id=<%=params[:wall_id]%>"
-      $("#user-list-link-<%=params[:basic_info]%>").attr('href', new_link);
-      $("#user-list-link-<%=params[:basic_info]%>").click();
-      $("#user-list-link-<%=params[:basic_info]%>").attr('href', old_link);
-      
-    <% else %>
-      $("#user-list-link-<%=params[:basic_info]%>").click();
-    <% end %>
-  <% end %>
-</script>

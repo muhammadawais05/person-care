@@ -1,6 +1,6 @@
 <%@members.each do |user|%>
   <div class="row pagesearch_div" id="user-highlight-<%=user.id%>" onclick="highlight_patient('<%=user.id%>');">
-    <div class="col-xs-2 patient-img"><span class="<%= user.user_avatar_icon %>"></span><img class="patient-profile-pic" src="<%=user.user_avatar%>" alt="user" class="img-circle"></div>
+    <div class="col-xs-2 patient-img"><span class="<%= user.user_avatar_icon.to_s %>"></span><img class="patient-profile-pic" src="<%=user.user_avatar%>" alt="user" class="img-circle"></div>
     <div class="col-xs-10 patient-name pagesearch_text">
       <a class="patient_list_row" id="user-list-link-<%=user.id%>" href="<%=basic_info_healthcoach_path(user.id)%>" data-remote="true" data-itemid="<%=user.id%>">
       <%=user.full_name%>
