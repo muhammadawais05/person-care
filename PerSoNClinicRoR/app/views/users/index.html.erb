@@ -134,7 +134,6 @@
        $("#user-highlight-"+id).css('background-color','#ffff00');
 }
   <% unless params[:basic_info].blank? %>
-  debugger
     highlightDiv("#user-highlight-<%=params[:basic_info]%>");
     <% unless params[:wall_id].blank? %>
       var old_link = $("#user-list-link-<%=params[:basic_info]%>").attr('href');
@@ -146,11 +145,5 @@
     <% else %>
       $("#user-list-link-<%=params[:basic_info]%>").click();
     <% end %>
-  <% end %>
-  <% if params[:basic_info].present? %>
-    $.ajax({
-      type: 'get',
-      url: "/users/<%= params[:basic_info] %>/basic_info"
-    });
   <% end %>
 </script>

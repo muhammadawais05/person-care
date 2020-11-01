@@ -10,7 +10,7 @@ class UsersController < ApplicationController
     cond = (" is_admin = false")
     cond += " and ( healthcoach_user_id = #{current_user.id} OR  healthcoach_user_id = 0 )" if current_user.is_superadmin == false
     cond += " and CASE WHEN users.screen_name is null THEN email ELSE screen_name END ilike '%#{params[:search]}%'" if params[:search].present?
-    @members = User.get_users_with_pagination current_user, params[:page], cond
+    @members = User.get_users_with_pagination current_user, params[:page], cond, User::PER_PAGE, true, params[:basic_info]
     session[:user_id] =  nil
     cookies[:module_name] = "user" 
     cookies[:start_time] = nil
