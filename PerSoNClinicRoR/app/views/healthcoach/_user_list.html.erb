@@ -1,17 +1,4 @@
-<%= link_to "Create Health coach", new_admin_path, class: "btn btn-info btn-small", style:"float:right;"  %><br>
-  
-<h2>Health coach</h2>
-<div class="input-group stylish-input-group">
-  <input type="text" class="form-control pagesearch" placeholder="Search" results="5" data-searchdiv="user_member_list">
-  <span class="input-group-addon">
-  <button type="submit">
-  <span class="glyphicon glyphicon-search"></span>
-  </button>
-  </span>
-</div>
-
-<div class="patient-list" id="user_member_list">
-  <%@members.each do |user|%>
+<%@members.each do |user|%>
   <div class="row pagesearch_div" id="user-highlight-<%=user.id%>" onclick="highlight_patient('<%=user.id%>');">
     <div class="col-xs-2 patient-img"><span class="<%= user.user_avatar_icon %>"></span><img class="patient-profile-pic" src="<%=user.user_avatar%>" alt="user" class="img-circle"></div>
     <div class="col-xs-10 patient-name pagesearch_text">
@@ -22,10 +9,9 @@
             <span class="hide"><%=user.full_name.downcase%></span>
     </div>
   </div>
-  <%end%>
-  <div class="apple_pagination">
-    <%= will_paginate @members %>
-  </div>
+<%end%>
+<div class="apple_pagination">
+  <%= will_paginate @members %>
 </div>
 <script>
  function highlight_patient(id){
