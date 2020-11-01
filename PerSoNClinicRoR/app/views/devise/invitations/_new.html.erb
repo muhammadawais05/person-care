@@ -1,6 +1,6 @@
 <h2>Create New Patient</h2>
 <!-- <div id="main_error_div" class="main_error_div"></div> -->
-
+<% resource = User.new unless resource %>
 <%= form_for resource,  :as => resource_name, :url => invitation_path(resource_name), :html => {:method => :post, class: "form-horizontal"} do |f| %>
          <% if cookies[:message] == 'success' %>
              <div class="alert alert-success">User created sucessfully!<a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a></div>

@@ -1,5 +1,8 @@
 class Users::InvitationsController < Devise::InvitationsController
-
+  def new
+    cond = (" is_admin = false")
+    @existing_users = User.get_users_with_pagination current_user, params[:page], cond, 7
+  end
 	def create	
 		super
 	end

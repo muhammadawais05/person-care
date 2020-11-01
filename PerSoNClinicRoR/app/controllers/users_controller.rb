@@ -6,19 +6,15 @@ class UsersController < ApplicationController
 :set_activationadmin, :set_accountactivation,:userdetails_get,:userdetails_insert]
 
 
-	def index
-	 	#@members = User.where(:is_admin => false,:healthcoach_user_id => current_user.id).order('screen_name asc')
-                if current_user.is_superadmin == true
-                  @members = User.where("is_admin = ?", 'false').order('screen_name asc')
-                else
-                  @members = User.where("is_admin = ? AND ( healthcoach_user_id = ?  OR  healthcoach_user_id = ? )", 'false', current_user.id,0).order('screen_name asc')
-             #     @members1 = User.select(:screen_name,:id,:email).where("is_admin = ? AND ( healthcoach_user_id = ?  OR  healthcoach_user_id = ? )", 'false', current_user.id,0).order('screen_name asc').offset(5)
-                end
-               session[:user_id] =  nil
-               cookies[:module_name] = "user" 
-               cookies[:start_time] = nil
-               cookies[:location] = nil
-        end
+  def index
+    cond = (" is_admin = false")
+    cond += " and ( healthcoach_user_id = #{current_user.id} OR  healthcoach_user_id = 0 )" if current_user.is_superadmin == false
+    @members = User.get_users_with_pagination current_user, params[:page], cond
+    session[:user_id] =  nil
+    cookies[:module_name] = "user" 
+    cookies[:start_time] = nil
+    cookies[:location] = nil
+  end
 
       def show
                unless  (cookies[:start_time].blank?  and current_user.id = 1) then

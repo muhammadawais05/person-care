@@ -2,7 +2,7 @@ class User < ActiveRecord::Base
 	devise :invitable, :database_authenticatable, :registerable,
 		 :recoverable, :rememberable, :trackable, :validatable, :invitable, :async
 
-
+  PER_PAGE = 10
 	AGE_GROUP = ["--select anyone age group--","10-20","21-30","31-40", "41-50", "51-60", "61-70"]
 	GENDER = ["--select  gender--","Male", "Female"]
 	PREFERRED = ["Email", "Phone"]
@@ -266,4 +266,13 @@ class User < ActiveRecord::Base
             DepressionWidget.where(:user_id => self.id).destroy_all
             DepressionResult.where(:user_id => self.id).destroy_all
         end
+  def self.get_users_with_pagination current_user, page, cond = "", per_page = PER_PAGE, is_pagination = true
+    active_id = AccountStatus.active_id
+    select_query = "id, screen_name, CASE WHEN users.account_status_id = #{active_id} THEN true ELSE false END as is_active, email, concat(users.first_name,' ',users.last_name) as full_name, CASE WHEN avatar_file_name is null THEN '/default_profile_pic.jpg' ELSE concat('/system/avatars/', users.id, '/small/', avatar_file_name) END as user_avatar, (CASE WHEN (select name from roles where roles.id = (select role_id from user_circle_roles where user_circle_roles.user_id = users.id LIMIT 1)) = 'Patient' THEN 'user-type-patient' ELSE 'user-type-supporter' END) as user_avatar_icon"
+    if is_pagination
+      User.where(cond).paginate(:page => page, :per_page => per_page).order('screen_name ASC').select(select_query)
+    else
+      User.where(cond).order('screen_name ASC').select(select_query)
+    end
+  end
 end
