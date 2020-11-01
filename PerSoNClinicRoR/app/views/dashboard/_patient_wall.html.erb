@@ -14,7 +14,7 @@
         <% @patient_wall.each do |wall| %>
         <div class="row wall-item <%= wall.description.downcase.gsub(" ", "_") unless wall.description.blank? %>">
             <div class="col-xs-2 patient-img"><span class="<%= wall.user_avatar_icon %>"></span><img class="patient-profile-pic" src="<%=wall.user_avatar%>" alt="user" class="img-circle"></div>
-            <div class="col-xs-3 patient-name"><%= wall.full_name%></div>
+            <div class="col-xs-3 patient-name"><%= wall.user_name%></div>
             <div class="col-xs-4 patient-desc">
                 <p class="margin-none"><%= truncate(wall.content, length: 50) %></p>
                 <%= link_to "<span class='label label-default'>View</span>".html_safe, users_path(basic_info: wall.from_user_id, wall_id: wall.id), class: "patient_list_row pull-left"%>
