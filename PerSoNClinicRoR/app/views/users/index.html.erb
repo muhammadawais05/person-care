@@ -110,7 +110,7 @@
       <h2>Members</h2>
       <%= form_tag request.path, :method => 'get', remote: true do %>
         <div class="input-group stylish-input-group">
-          <input type="text" name= "search" value = "<%= params[:search].to_s %>" class="form-control pagesearch" placeholder="Search" results="5" data-searchdiv="">
+          <input type="text" name= "search" value = "<%= params[:search].to_s %>" class="form-control pagesearch" placeholder="Search" results="5" data-searchdiv="" id= "member-search" onkeyup="searchFnc('member-search')">
           <span class="input-group-addon">
           <button type="submit">
           <span class="glyphicon glyphicon-search"></span>

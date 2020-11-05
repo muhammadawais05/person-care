@@ -64,4 +64,14 @@
     color: black; }
     .apple_pagination a:hover, .apple_pagination a:focus {
       text-decoration: underline; }
-</style> 
+</style>
+<script type="text/javascript">
+  function searchFnc(id){
+    input = document.getElementById(id);
+    url = "<%= request.path %>?search="+input.value
+    $.ajax({url: url,
+      type: 'get',
+      dataType: 'script'
+    });
+  }
+</script> 
