@@ -66,9 +66,21 @@
       text-decoration: underline; }
 </style>
 <script type="text/javascript">
-  function searchFnc(id){
+  var timer;
+  function searchFnc(e, id){
     input = document.getElementById(id);
-    url = "<%= request.path %>?search="+input.value
+    clearTimeout(timer);
+    if (e.keyCode == 13){
+      search(input.value);}
+    else{
+      timer = setTimeout(function() {
+          search(input.value);
+        }, 500);
+      }
+  }
+
+  function search(input_val) {
+    url = "<%= request.path %>?search="+input_val
     $.ajax({url: url,
       type: 'get',
       dataType: 'script'
