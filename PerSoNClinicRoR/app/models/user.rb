@@ -40,11 +40,11 @@ class User < ActiveRecord::Base
 
 
 	has_attached_file :avatar, :styles => { :thumb => "50X50", :small => "200x200>" },
-  		:url => "/system/:attachment/:id/:style/:basename.:extension",
+  		:url => "/system/:attachment/:id/:style/:filename",
   		:path => ":rails_root/public/system/:attachment/:id/:style/:basename.:extension",
   		:default_url => "/default_profile_pic.jpg"
   	has_attached_file :background_image,
-  		:url => "/system/:attachment/:id/:style/:basename.:extension",
+  		:url => "/system/:attachment/:id/:style/:filename",
   		:path => ":rails_root/public/system/:attachment/:id/:style/:basename.:extension",
   		:default_url => "/missing.png"
 
@@ -266,12 +266,16 @@ class User < ActiveRecord::Base
             DepressionWidget.where(:user_id => self.id).destroy_all
             DepressionResult.where(:user_id => self.id).destroy_all
         end
-  def self.get_users_with_pagination current_user, page, cond = "", per_page = PER_PAGE, is_pagination = true
+  def self.get_users_with_pagination current_user, page, cond = "", per_page = PER_PAGE, is_pagination = true, basic_info = nil
     active_id = AccountStatus.active_id
-    #select_query = "id, screen_name, CASE WHEN users.account_status_id = #{active_id} THEN true ELSE false END as is_active, email, CASE WHEN users.screen_name is null THEN email ELSE screen_name END as user_name, CASE WHEN avatar_file_name is null THEN '/default_profile_pic.jpg' ELSE concat('/system/avatars/', users.id, '/small/', avatar_file_name) END as user_avatar, (CASE WHEN (select name from roles where roles.id = (select role_id from user_circle_roles where user_circle_roles.user_id = users.id LIMIT 1)) != 'Patient' THEN 'user-type-supporter' ELSE 'user-type-patient' END) as user_avatar_icon"
     select_query = "users.id, screen_name, CASE WHEN users.account_status_id = #{active_id} THEN true ELSE false END as is_active, email, CASE WHEN users.screen_name is null THEN email ELSE screen_name END as user_name, CASE WHEN avatar_file_name is null THEN '/default_profile_pic.jpg' ELSE concat('/system/avatars/', users.id, '/small/', avatar_file_name) END as user_avatar, (CASE WHEN user_circle_roles.id is not null Then (CASE WHEN (select name from roles where roles.id = user_circle_roles.role_id) = 'Patient' THEN 'user-type-patient' ELSE 'user-type-supporter' END) ELSE '' END) as user_avatar_icon"
     if is_pagination
-      User.joins("LEFT JOIN user_circle_roles on users.id = user_circle_roles.user_id").where(cond).paginate(:page => page, :per_page => per_page).order('screen_name ASC').select(select_query)
+      users = User.joins("LEFT JOIN user_circle_roles on users.id = user_circle_roles.user_id").where(cond).order('screen_name ASC')
+      if basic_info.present? && page.blank?
+        member_position = users.index{|u| u.id == basic_info.to_i}
+        page = ((member_position + 1)/per_page) + ((member_position + 1)%per_page > 0 ? 1 : 0)
+      end
+      users.paginate(:page => page, :per_page => per_page).select(select_query)
     else
       User.joins("LEFT JOIN user_circle_roles on users.id = user_circle_roles.user_id").where(cond).order('screen_name ASC').select(select_query)
     end
