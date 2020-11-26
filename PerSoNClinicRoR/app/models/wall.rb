@@ -15,7 +15,7 @@ class Wall < ActiveRecord::Base
 	# validates :content, presence: true
 	validates :from_user_id, presence: true
 	validates :circle_id, presence: true
-	validates :shared_with, presence: true, if: 'parent_id.blank?'
+	validates :shared_with, presence: true, if: -> { 'parent_id.blank?' }
 
 
 	def self.get_posts(circle_id, user_id)

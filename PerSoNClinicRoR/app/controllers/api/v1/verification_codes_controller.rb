@@ -1,5 +1,5 @@
 class Api::V1::VerificationCodesController < ApplicationController
-	skip_before_filter :verify_authenticity_token, :authenticate_user!, :check_admin_user
+	skip_before_action :verify_authenticity_token, :authenticate_user!, :check_admin_user
 	def create
 		message = check_client_id_and_secret
 		message = "email cann't be blank" if params[:email].blank?

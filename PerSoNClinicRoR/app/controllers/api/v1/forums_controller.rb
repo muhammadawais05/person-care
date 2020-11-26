@@ -1,5 +1,5 @@
 class Api::V1::ForumsController < Api::V1::BaseController
-	before_filter lambda{ can_manage_circle(params[:circle_id]) }
+	before_action lambda{ can_manage_circle(params[:circle_id]) }
 
 	def index
 		user_forum_ids = UserForum.where("user_id = ?",  current_user.id).pluck(:forum_id)
