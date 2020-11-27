@@ -1,8 +1,8 @@
 class UsersController < ApplicationController
   require 'bcrypt'
-	skip_before_filter :authenticate_user!, only: [:set_profile, :edit_profile, :update_profile, :show_profile, :set_healthcoach, :set_activationadmin, 
+	skip_before_action :authenticate_user!, only: [:set_profile, :edit_profile, :update_profile, :show_profile, :set_healthcoach, :set_activationadmin, 
 :set_accountactivation,:userdetails_get,:userdetails_insert]
-	skip_before_filter :check_admin_user, only: [:set_profile, :edit_profile, :update_profile, :show_profile, :set_healthcoach, 
+	skip_before_action :check_admin_user, only: [:set_profile, :edit_profile, :update_profile, :show_profile, :set_healthcoach, 
 :set_activationadmin, :set_accountactivation,:userdetails_get,:userdetails_insert]
 
 

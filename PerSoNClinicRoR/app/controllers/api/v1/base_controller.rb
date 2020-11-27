@@ -1,7 +1,8 @@
 class Api::V1::BaseController < ApplicationController
-	skip_before_filter :verify_authenticity_token, :authenticate_user!, :check_admin_user
-	before_filter :current_user, :is_active_user?
-	doorkeeper_for :all
+	skip_before_action :verify_authenticity_token, :authenticate_user!, :check_admin_user
+	before_action :current_user, :is_active_user?
+	# doorkeeper_for :all
+  before_action :doorkeeper_authorize!
 
 
 	private

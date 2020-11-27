@@ -1,5 +1,5 @@
 class Api::V1::WallsController < Api::V1::BaseController
-	before_filter lambda{ can_manage_circle(params[:circle_id]) }
+	before_action lambda{ can_manage_circle(params[:circle_id]) }
 
 	def index
 		user_wall_ids = UserWall.where("circle_id = ? AND user_id = ?", params[:circle_id], current_user.id).pluck(:wall_id)

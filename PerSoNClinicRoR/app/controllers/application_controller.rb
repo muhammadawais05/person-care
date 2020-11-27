@@ -3,7 +3,7 @@ class ApplicationController < ActionController::Base
 	# For APIs, you may want to use :null_session instead.
         #before_filter :update_activity_time, if: :devise_controller?
         #before_filter :session_expiry, if: :devise_controller?
-        before_filter :update_activity_time, if: :devise_controller?
+        before_action :update_activity_time, if: :devise_controller?
 	#protect_from_forgery with: :exception
         protect_from_forgery with: :null_session
 	before_action :configure_permitted_parameters, if: :devise_controller?
@@ -45,10 +45,10 @@ class ApplicationController < ActionController::Base
 	protected
 
 	def configure_permitted_parameters
-		devise_parameter_sanitizer.for(:sign_up) { |u| u.permit(:email, :password, :screen_name, :is_admin, :account_status_id, :password_confirmation) }
-		devise_parameter_sanitizer.for(:accept_invitation) { |u| u.permit(:email, :password, :password_confirmation, :invitation_token) }
-                devise_parameter_sanitizer.for(:accept_invitation_healthcoach) { |u| u.permit(:email, :password, :password_confirmation, :invitation_token) }
-		devise_parameter_sanitizer.for(:invite) { |u| u.permit(:email, :screen_name, :first_name, :last_name, :gender, :age_group, :city, :state, :location, :account_status_id,:healthcoach_indicator,:healthcoach_user_id) }
+    devise_parameter_sanitizer.permit(:sign_up, keys: [:email, :password, :screen_name, :is_admin, :account_status_id, :password_confirmation])
+    devise_parameter_sanitizer.permit(:accept_invitation, keys: [:email, :password, :password_confirmation, :invitation_token])
+    devise_parameter_sanitizer.permit(:accept_invitation_healthcoach, keys: [:email, :password, :password_confirmation, :invitation_token])
+    devise_parameter_sanitizer.permit(:invite, keys: [:email, :screen_name, :first_name, :last_name, :gender, :age_group, :city, :state, :location, :account_status_id,:healthcoach_indicator,:healthcoach_user_id])
 	end
 
 	def check_admin_user

@@ -1,7 +1,7 @@
 include Api::V1::CirclesHelper
 class Api::V1::CirclesController < Api::V1::BaseController
-	before_filter lambda{ can_manage_circle(params[:id]) }, except: [:index, :activate_deactivate_member]
-		before_filter lambda{ can_manage_circle(params[:circle_id]) }, only: [:activate_deactivate_member]
+	before_action lambda{ can_manage_circle(params[:id]) }, except: [:index, :activate_deactivate_member]
+		before_action lambda{ can_manage_circle(params[:circle_id]) }, only: [:activate_deactivate_member]
 
 	def index
 		circles = current_user.user_circle_roles
