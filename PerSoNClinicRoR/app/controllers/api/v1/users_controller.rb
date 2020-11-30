@@ -9,7 +9,15 @@ class Api::V1::UsersController < Api::V1::BaseController
 			success_array_response("Record found", nil, circles, UserCircleRoleSerializer)
 		end
 	end
-
+  
+  def healthcoaches_list
+    result = User.joins("INNER JOIN user_healthcoaches on user_healthcoaches.user_id = users.id").select("users.*,user_healthcoaches.healthcoach_type").order("users.screen_name ASC")
+    if result.blank?
+      failure_response("No records found")
+    else
+      success_array_response("Success", nil, result, HealthCoahesListSerializer)
+    end
+  end
 
 	def update_profile
 		user = current_user
@@ -284,6 +292,4 @@ class Api::V1::UsersController < Api::V1::BaseController
 
                 render :json => {status: "success", code: 200,  message: "healthcoach_state", meta: nil, data: @health_coach_state}
        end
-
-
 end
