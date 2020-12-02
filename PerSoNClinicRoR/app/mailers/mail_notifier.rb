@@ -69,6 +69,14 @@ class MailNotifier < ActionMailer::Base
       end
     end
 
+  def send_subscribe_mail patient, healthcoach, type
+    subject = "You have been #{type}d"
+    content = " Hi " +healthcoach.screen_name+ " \n\n    " +patient.screen_name + " has #{type}d you."+"\n\n" + "Best regards \nPerSoN team "
+    mail(:to=>healthcoach.email,:subject=>subject) do |format|
+      format.text { render :text =>  content +"\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
+    end
+  end
+
    def  send_email_to_disablehealth(id,user_id)   
      @id = id
      @admin = User.where("id = ?",id).first

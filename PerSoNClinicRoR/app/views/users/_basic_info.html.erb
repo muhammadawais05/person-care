@@ -88,6 +88,12 @@ td, th {
       <td><a href="#" data-toggle="modal" data-target="#HealthcoachIndicatorModal"> <%= image_tag("invite.png",:size => "30x30",:title => "Invite as HealthCoach") %></a></td>
     </tr>
      <% end %>
+     <% if @user.healthcoach_indicator == 1 && !current_user.is_superadmin && current_user.is_admin %>
+        <tr>
+          <td class="text-right"><b>Unsubscribe</b></td>
+          <td><a href="users/unsubscribe?id=<%= @user.id %>" data-remote="true"> <%= image_tag("unsubscribe.png",:size => "30x30",:title => "Unsubscribe") %></a></td>
+        </tr>
+     <% end %>
      <tr style="display:none;">
       <td class="text-right"><b>Edit User</b></td>
       <td><a href="#" data-toggle="modal" data-target="#userModal"> <%= image_tag("edituser.png",:size => "30x30",:title => "Edit User") %></a></td>

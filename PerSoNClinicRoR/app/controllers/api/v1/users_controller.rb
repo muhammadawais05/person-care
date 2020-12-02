@@ -292,4 +292,27 @@ class Api::V1::UsersController < Api::V1::BaseController
 
                 render :json => {status: "success", code: 200,  message: "healthcoach_state", meta: nil, data: @health_coach_state}
        end
+  def subscribe
+    error_message = "Unprocessable entity" if params[:type].blank?
+    error_message = "Need to pass healthcoach id" if params[:healthcoach_user_id].blank?
+    return failure_response(error_message) if error_message.present?
+    if params[:type] == "subscribe"
+      healthcoach_indicator = 1
+      healthcoach_user_id = params[:healthcoach_user_id]
+    else
+      healthcoach_indicator = 0
+      healthcoach_user_id = 0
+    end
+    healthcoach_indicator = params[:type] == "subscribe" ? 1 : 0
+    current_user.update(healthcoach_user_id: healthcoach_user_id, healthcoach_indicator: healthcoach_indicator)
+    current_user.subscribe_mail params, current_user
+    render :json => {status: "success", code: 200,  message: "#{params[:type].to_s.capitalize} successfull", meta: nil, data: nil}
+  end
+
+  def get_subscribed_healthcoach
+    user = User.find(current_user.healthcoach_user_id) if current_user.healthcoach_user_id != 0
+    data = {}
+    data = {"healthcoach_id" => user.id, "healthcoach_name" => user.full_name, "healthcoach_image" => user.avatar.url(:thumb)} if user.present?
+    render :json => {status: "success", code: 200,  message: "subscribed_healthcoach", meta: nil, data: user||={}}
+  end
 end

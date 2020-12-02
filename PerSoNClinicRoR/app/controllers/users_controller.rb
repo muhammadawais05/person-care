@@ -436,7 +436,12 @@ healthcoach_user_id: params[:healthcoach_user_id],spent_minutes: params[:minutes
                   
         end  
         end
-
+  def unsubscribe
+    user = User.find(params[:id])
+    user.update(healthcoach_user_id: 0, healthcoach_indicator: 0)
+    basic_info
+  end
+  
 	private
 
 	def user_params_old
