@@ -28,7 +28,7 @@ class Wall < ActiveRecord::Base
 			posts << Wall.where("parent_id is null AND circle_id = ? AND from_user_id = ?", circle_id, user_id)
 			posts << Wall.where(:id => UserWall.where("circle_id = ? AND user_id = ?", circle_id, user_id).pluck(:wall_id), :parent_id => nil)
 		end
-		posts.flatten.uniq
+		[posts].flatten.uniq
 	end
 
 	def valid_user_wall_data(user_ids)
