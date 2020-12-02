@@ -305,7 +305,7 @@ class Api::V1::UsersController < Api::V1::BaseController
     end
     healthcoach_indicator = params[:type] == "subscribe" ? 1 : 0
     current_user.update(healthcoach_user_id: healthcoach_user_id, healthcoach_indicator: healthcoach_indicator)
-    current_user.subscribe_mail params, current_user
+    current_user.send_subscription_mail params, current_user
     render :json => {status: "success", code: 200,  message: "#{params[:type].to_s.capitalize} successfull", meta: nil, data: nil}
   end
 

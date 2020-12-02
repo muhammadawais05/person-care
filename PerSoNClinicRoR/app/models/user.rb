@@ -55,7 +55,7 @@ class User < ActiveRecord::Base
 
 	# validates :screen_name, presence: true
 
-  def send_subscribe_mail params, patient
+  def send_subscription_mail params, patient
     if patient.healthcoach_user_id_changed? && patient.healthcoach_indicator_changed?
       type = params[:type]
       healthcoach = User.find(params[:healthcoach_user_id])
