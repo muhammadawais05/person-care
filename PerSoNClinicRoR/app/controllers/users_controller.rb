@@ -66,6 +66,7 @@ healthcoach_user_id: current_user.id,spent_minutes: minutes,actions: 'monitor')
 
 	def basic_info
                 @user = User.where(id: params[:id]).first
+                @user.update(healthcoach_user_id: 0, healthcoach_indicator: 0) if params[:type].to_s == "unsubscribe"
                 @circle = @user.user_circle_roles.first.circle
                 respond_to do |format|
 			format.js
@@ -436,11 +437,6 @@ healthcoach_user_id: params[:healthcoach_user_id],spent_minutes: params[:minutes
                   
         end  
         end
-  def unsubscribe
-    user = User.find(params[:id])
-    user.update(healthcoach_user_id: 0, healthcoach_indicator: 0)
-    basic_info
-  end
   
 	private
 

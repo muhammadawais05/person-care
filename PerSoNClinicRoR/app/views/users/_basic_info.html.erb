@@ -91,7 +91,7 @@ td, th {
      <% if @user.healthcoach_indicator == 1 && !current_user.is_superadmin && current_user.is_admin %>
         <tr>
           <td class="text-right"><b>Unsubscribe</b></td>
-          <td><a href="users/unsubscribe?id=<%= @user.id %>" data-remote="true"> <%= image_tag("unsubscribe.png",:size => "30x30",:title => "Unsubscribe") %></a></td>
+          <td><a href="/users/<%= @user.id%>/basic_info?type=unsubscribe" data-remote="true"> <%= image_tag("unsubscribe.png",:size => "30x30",:title => "Unsubscribe") %></a></td>
         </tr>
      <% end %>
      <tr style="display:none;">

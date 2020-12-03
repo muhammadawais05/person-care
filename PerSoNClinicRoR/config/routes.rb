@@ -187,7 +187,6 @@ Rails.application.routes.draw do
     get :creditcard, :on => :member
     post :creditupdate, :on => :member
     post :payments_edit, :on => :member
-    get :unsubscribe, :on => :collection
   end
 resources :healthcoach do
   	put :set_status, :on => :member
