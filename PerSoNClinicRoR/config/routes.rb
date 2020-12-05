@@ -117,6 +117,8 @@ Rails.application.routes.draw do
               
           resources :users do
             get :basic_info, :on => :collection
+            get :subscribe, :on => :collection
+            get :get_subscribed_healthcoach, :on => :collection
             get :circle_feeds, :on => :member
             post :update_profile, :on => :collection
             post :user_update, :on => :collection
@@ -128,7 +130,7 @@ Rails.application.routes.draw do
             post :change_healthcoach, :on => :collection
             post :healthcoach_update, :on => :collection
             post :forum_countreset, :on => :collection
-            post :healthcoaches_list, :on => :collection 
+            get :healthcoaches_list, :on => :collection 
             resources :goal_settings
             resources :selfreports do
               post :update_report, :on => :collection
