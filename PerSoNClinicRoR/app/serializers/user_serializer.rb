@@ -20,7 +20,7 @@ class UserSerializer < ActiveModel::Serializer
 	end
 
 	def account_status
-		object.account_status.name
+		object.account_status.try(:name)
 	end
 
 end

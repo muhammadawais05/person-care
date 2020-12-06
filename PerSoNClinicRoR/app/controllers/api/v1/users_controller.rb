@@ -11,7 +11,6 @@ class Api::V1::UsersController < Api::V1::BaseController
 	end
   
   def healthcoaches_list
-    binding.pry
     result = User.joins("INNER JOIN user_healthcoaches on user_healthcoaches.user_id = users.id").select("users.*,user_healthcoaches.healthcoach_type").order("users.screen_name ASC")
     if result.blank?
       failure_response("No records found")
