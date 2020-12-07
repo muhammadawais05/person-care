@@ -43,7 +43,7 @@ class Api::V1::BaseController < ApplicationController
 	end
 
 	def success_array_response(message, meta, data, serializer)
-    	formated_response("success", 200, message, meta, ActiveModel::Serializer::CollectionSerializer.new(data, each_serializer: serializer, :root => false, :scope => current_user, :scope_name => :current_user))
+    	formated_response("success", 200, message, meta, ActiveModel::ArraySerializer.new(data, each_serializer: serializer, :root => false, :scope => current_user, :scope_name => :current_user))
     end
 
 	def success_response(message, meta, data, serializer)

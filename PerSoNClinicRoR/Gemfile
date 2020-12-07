@@ -19,7 +19,7 @@ gem "devise-async"
 gem 'doorkeeper'
 gem 'delayed_job_active_record'
 gem 'daemons'
-gem 'active_model_serializers'#, '~> 0.8.3'
+gem 'active_model_serializers', '~> 0.8.3'
 gem "paperclip"#, "~> 4.2"
 gem 'kaminari'
 gem 'font-awesome-sass'
