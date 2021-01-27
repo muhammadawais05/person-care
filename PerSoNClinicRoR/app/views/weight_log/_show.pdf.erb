@@ -28,12 +28,12 @@ tfoot { display: table-row-group; }
 <% weightlog_measurement = [] %> 
 
 
-<%  if @weight.blank? %>
+<%  if weight.blank? %>
 <% else %>
  <br> <br>
 <div id="container" style="width: 1000px; height: 500px;"></div>
 
-<% @weight.each do |dep| %>
+<% weight.each do |dep| %>
     <% dep_date_time =  (dep.weight_entered_date.to_s + "T"+ dep.weight_entered_time.to_s)+ "Z" %>     
     <% weightlog_date_levels << [dep_date_time,dep.weight.to_f]  %>  
     <% weightlog_level << dep.weight.to_f %> 
@@ -168,7 +168,7 @@ plotOptions: {
 
 <br><br><br><br> 
 
-<% if @weight.blank? %>
+<% if weight.blank? %>
 	<br>
       <strong>There is no Report available.</strong>
 <% else %>
@@ -181,7 +181,7 @@ plotOptions: {
                           <th><br>Weight Measurement</th>                          
 		        </thead>
 		      <tbody>
-                       <% @weight.each do |weg| %>
+                       <% weight.each do |weg| %>
 		        <tr>
 		          <td><%= weg.weight_entered_date.strftime("%m/%d/%Y") unless weg.weight_entered_date.blank? %></td>
 			  <td><%= weg.weight_entered_time %></td>

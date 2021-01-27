@@ -3,14 +3,14 @@ class DashboardController < ApplicationController
   def index
     admin_ids = User.find_by_sql("select id from users where is_admin = true").map(&:id)
     member_cond = " is_admin = false"
-    msg_cond = " shared_with = 'admin'"
+    msg_cond = " shared_with = 'specific users' or shared_with = 'admin'"
     patient_cond = " parent_id is null"
     unless current_user.is_superadmin
       member_cond += " AND healthcoach_user_id = #{current_user.id} and healthcoach_indicator = 1"
-      msg_cond += " AND healthcoach_indicator = 1 and healthcoach_user_id = #{current_user.id}"
+      msg_cond += " AND users.healthcoach_indicator = 1 and walls.healthcoach_user_id = #{current_user.id}"
       patient_cond += " AND walls.from_user_id NOT IN (select id from users where is_admin = true) AND walls.healthcoach_indicator = 1 and walls.healthcoach_user_id = #{current_user.id}"
-      @messages = Wall.find_by_sql("select content, id, created_at, (select CASE WHEN users.screen_name is null THEN email ELSE screen_name END from users where users.id = walls.from_user_id) as user_name from walls where #{msg_cond} order by walls.created_at desc")
-      @patient_wall =  Wall.find_by_sql("select walls.content, walls.from_user_id, walls.id, walls.created_at, threat_levels.description, CASE WHEN users.screen_name is null THEN users.email ELSE users.screen_name END as user_name, CASE WHEN users.avatar_file_name is null THEN '/default_profile_pic.jpg' ELSE concat('/system/avatars/', users.id, '/small/', users.avatar_file_name) END as user_avatar, (CASE WHEN circle_roles.id is not null Then (CASE WHEN (select name from roles where roles.id = circle_roles.role_id) = 'Patient' THEN 'user-type-patient' ELSE 'user-type-supporter' END) ELSE '' END) as user_avatar_icon from walls left outer join users on walls.from_user_id = users.id left outer join threat_levels on walls.threat_level_id = threat_levels.id left outer join user_circle_roles circle_roles on users.id = circle_roles.user_id where #{patient_cond.to_s}  order by walls.created_at desc")
+      @messages = Wall.find_by_sql("select walls.content, walls.id, walls.created_at, (select CASE WHEN users.screen_name is null THEN email ELSE screen_name END from users where users.id = walls.from_user_id) as user_name from walls inner join users on walls.from_user_id = users.id where #{msg_cond} order by walls.created_at desc")
+      @patient_wall =  Wall.find_by_sql("select walls.content, walls.from_user_id, walls.id, walls.created_at, threat_levels.description, CASE WHEN users.screen_name is null THEN users.email ELSE users.screen_name END as user_name, CASE WHEN users.avatar_file_name is null THEN '/default_profile_pic.jpg' ELSE concat('/system/avatars/', users.id, '/small/', users.avatar_file_name) END as user_avatar, (CASE WHEN circle_roles.id is not null Then (CASE WHEN (select name from roles where roles.id = circle_roles.role_id) = 'Patient' THEN 'user-type-patient' ELSE 'user-type-supporter' END) ELSE '' END) as user_avatar_icon from walls inner join users on walls.from_user_id = users.id and users.healthcoach_indicator = 1 left outer join threat_levels on walls.threat_level_id = threat_levels.id left outer join user_circle_roles circle_roles on users.id = circle_roles.user_id where #{patient_cond.to_s}  order by walls.created_at desc")
     end
     @members = User.get_users_with_pagination current_user, params[:page], member_cond, 0, false
     @abuse_messages = @abuse = Abuse.find_by_sql("select abuses.created_at, walls.content as content, walls.id as wall_id, (select CASE WHEN users.screen_name is null THEN email ELSE screen_name END as user_name from users where users.id = walls.from_user_id) as full_name from abuses inner join walls on abuses.wall_id = walls.id ")

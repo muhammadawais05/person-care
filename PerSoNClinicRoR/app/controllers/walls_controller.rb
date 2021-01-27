@@ -48,7 +48,8 @@ class WallsController < ApplicationController
 
   def create
     @wall = Wall.new(wall_params)
-
+    @wall.healthcoach_indicator = 1
+    @wall.healthcoach_user_id = current_user.id
     if params[:wall][:shared_with] == "specific users"
       if params[:user_ids].blank?
         message = "User ids can't be blank for shared with specific users"
@@ -112,7 +113,7 @@ class WallsController < ApplicationController
   def comments
     if params[:wall][:content].blank?
       flash[:alert] = "Comment can't be left blank. &nbsp;".html_safe
-    else  
+    else
       @comment = Wall.new(content: params[:wall][:content], parent_id: params[:id], circle_id: params[:circle_id], from_user_id: current_user.id)
       if @comment.save
         @auditinsert = audit_user('walls_info', session[:user_id],'create_wall')

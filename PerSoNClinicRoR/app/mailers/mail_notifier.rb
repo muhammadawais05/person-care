@@ -73,7 +73,7 @@ class MailNotifier < ActionMailer::Base
     subject = "You have been #{type}d"
     content = " Hi " +healthcoach.screen_name+ " \n\n    " +patient.screen_name + " has #{type}d you."+"\n\n" + "Best regards \nPerSoN team "
     mail(:to=>healthcoach.email,:subject=>subject) do |format|
-      format.text { render :text =>  content +"\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
+      format.text { render :html =>  content +"\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
     end
   end
 
@@ -95,7 +95,7 @@ class MailNotifier < ActionMailer::Base
      subject= "Helathcoach profile has been updated"  
      content = " Hi " +@superadmin.screen_name+ " \n\n    "+@curentuser.screen_name + " has updated his/her profile."+"\n\n" + "Best regards \nPerSoN team "
       mail(:to=>to,:subject=>subject,:cc=> 'velmurugan@msitl.com') do |format|
-         format.text { render :text =>  content +"\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
+         format.text { render :html =>  content +"\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
      end
  end
 
@@ -107,7 +107,7 @@ class MailNotifier < ActionMailer::Base
      subject= "Your profile has been updated"  
      content = " Hi " +@user.screen_name+ " \n\n    " +@curentuser.screen_name + " has updated your profile."+"\n\n" + "Best regards \nPerSoN team "
       mail(:to=>to,:subject=>subject) do |format|
-         format.text { render :text =>  content +"\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
+         format.text { render :html =>  content +"\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
      end
  end
 
@@ -117,7 +117,7 @@ class MailNotifier < ActionMailer::Base
      subject= fromuser+" has commented on your PerSoN post"  
      content = fromuser + " has commented on your post "+topic+"."
       mail(:to=>to,:subject=>subject) do |format|
-         format.text { render :text =>  content +"\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
+         format.text { render :html =>  content +"\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
      end
  end
 
@@ -126,7 +126,7 @@ class MailNotifier < ActionMailer::Base
      subject= fromuser+" has commented on your wall"  
      content = fromuser + " has commented on your wall post."
       mail(:to=>to,:subject=>subject) do |format|
-         format.text { render :text => content + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
+         format.text { render :html => content + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
       end
  end
 
@@ -137,7 +137,7 @@ class MailNotifier < ActionMailer::Base
     to=[Rails.configuration.report_receipients]
     subject= User.find(id).name+" Rejected the Invitation"
     mail(:to=>to,:subject=>subject) do |format|
-      format.text { render :text => "User not willing to change as healthcoach, User rejected the inviation." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
+      format.text { render :html => "User not willing to change as healthcoach, User rejected the inviation." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
     end
  end
 
@@ -146,7 +146,7 @@ class MailNotifier < ActionMailer::Base
     to= 'lead@personclinic.net'
     subject= User.find(current_user_id).name+error_subject
     mail(:to=>to,:subject=>subject) do |format|
-      format.text { render :text => error_message  }
+      format.text { render :html => error_message  }
     end
  end
 
@@ -161,7 +161,7 @@ def email_pain_report_old(email,start_date1,end_date1,current_user_id,healthcoac
     attachments[filename] = {mime_type: Mime::XLSX, content: xlsx}
     subject="PerSoN User Pain Report for " + Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC")
     mail(:to=>to,:subject=>subject) do |format|
-      format.text { render :text => "The PerSoN  Pain Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@ersonclinic.net in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
+      format.text { render :html => "The PerSoN  Pain Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@ersonclinic.net in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
    end
 end
 
@@ -170,10 +170,10 @@ def email_weightlog_report(email,start_date1,end_date1,current_user_id,healthcoa
  @weight =  WeightLog.where("user_id= ? AND weight_entered_date  BETWEEN ? AND ? AND status= ?",current_user_id,start_date1,end_date1,'active').order("weight_entered_date DESC,weight_entered_time DESC")
  @user =  User.where("id= ?",current_user_id).first
  
-
-    header_html = render_to_string( partial: 'weight_log/header.pdf.erb', locals:  { report_title: 'Weightlog_Report' } )
-    body_html   = render_to_string( partial: "weight_log/show.pdf.erb") #,:javascript_delay => 5000
-    footer_html = render_to_string( partial: 'weight_log/footer.pdf.erb' )
+    ac = ActionController::Base.new()
+    header_html = ac.render_to_string( partial: 'weight_log/header.pdf.erb', locals:  { report_title: 'Weightlog_Report', user: @user } )
+    body_html   = ac.render_to_string( partial: "weight_log/show.pdf.erb", locals:  { weight: @weight}) #,:javascript_delay => 5000
+    footer_html = ac.render_to_string( partial: 'weight_log/footer.pdf.erb' )
     
     @pdf = WickedPdf.new.pdf_from_string(
            body_html,
@@ -187,7 +187,7 @@ def email_weightlog_report(email,start_date1,end_date1,current_user_id,healthcoa
   # Send email. Attachment assigned above will automatically be included.  
    subject= User.find(@user.id).name+ " PerSoN Weight log Report for " + Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC")
    mail(:to=>email,:subject=>subject) do |format|
-      format.text { render :text => User.find(@user.id).name + " Weight log Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@ersonclinic.net in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
+      format.text { render :html => User.find(@user.id).name + " Weight log Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@ersonclinic.net in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
    end
 end
 
@@ -198,10 +198,11 @@ def email_pain_report(email,start_date1,end_date1,current_user_id,healthcoach_in
  @user =  User.where("id= ?",current_user_id).first
  @daypains =  Pain.where("user_id= ?  AND   status = ? AND to_char(DATE(scheduling_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",current_user_id,'active',start_date1,end_date1).order("scheduling_date DESC,scheduling_time DESC") 
  @day_pains =  Pain.where("user_id= ? AND  status = ? AND to_char(DATE(scheduling_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",current_user_id,'active',start_date1,end_date1).order("location ASC") 
-
-    header_html = render_to_string( partial: 'reports/header.pdf.erb', locals:  { report_title: 'Pain_Report' } )
-    body_html   = render_to_string( partial: "pains/show.pdf.erb") #,:javascript_delay => 5000
-    footer_html = render_to_string( partial: 'reports/footer.pdf.erb' )
+    ac = ActionController::Base.new()
+    header_html = ac.render_to_string( partial: 'reports/header.pdf.erb', locals:  { report_title: 'Pain_Report', user: @user } )
+    body_html   = ac.render_to_string( partial: "pains/show.pdf.erb", locals: {daypains: @daypains, 
+day_pains: @day_pains}) #,:javascript_delay => 5000
+    footer_html = ac.render_to_string( partial: 'reports/footer.pdf.erb' )
     
     @pdf = WickedPdf.new.pdf_from_string(
            body_html,
@@ -215,7 +216,7 @@ def email_pain_report(email,start_date1,end_date1,current_user_id,healthcoach_in
   # Send email. Attachment assigned above will automatically be included.  
    subject= User.find(@user.id).name+ " PerSoN Pain Report for " + Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC")
    mail(:to=>email,:subject=>subject) do |format|
-      format.text { render :text => User.find(@user.id).name + " Pain Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@ersonclinic.net in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
+      format.text { render :html => User.find(@user.id).name + " Pain Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@ersonclinic.net in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
    end
 end
 
@@ -228,7 +229,7 @@ def email_depression_report_old(email,start_date1,end_date1,uid,healthcoach_ind)
     attachments[filename] = {mime_type: Mime::XLSX, content: xlsx}
     subject="PerSoN user Depression Report for " + Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC")
     mail(:to=>to,:subject=>subject) do |format|
-      format.text { render :text => "The PerSoN Depression Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@ersonclinic.net in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
+      format.text { render :html => "The PerSoN Depression Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@ersonclinic.net in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
    end
 end
 
@@ -242,10 +243,10 @@ def email_depression_report(email,start_date1,end_date1,uid,healthcoach_ind)
       @day_depresults =  DepressionResult.where("user_id= ?  AND to_char(DATE(depression_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",uid,start_date1,end_date1).order("severity ASC") 
       @daydepresults =   DepressionResult.where("user_id= ?  AND to_char(DATE(depression_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",uid,start_date1,end_date1).order("depression_date DESC,depression_time DESC") 
 
-
-    header_html = render_to_string( partial: 'pains/header.pdf.erb', locals:  { report_title: 'Mood_Report' } )
-    body_html   = render_to_string( partial: 'reports/show.pdf.erb' )
-    footer_html = render_to_string( partial: 'pains/footer.pdf.erb' )
+    ac = ActionController::Base.new()
+    header_html = ac.render_to_string( partial: 'pains/header.pdf.erb', locals:  { report_title: 'Mood_Report', user: @user } )
+    body_html   = ac.render_to_string( partial: 'reports/show.pdf.erb', locals: {depressions: @depressions} )
+    footer_html = ac.render_to_string( partial: 'pains/footer.pdf.erb' )
 
     @pdfs = WickedPdf.new.pdf_from_string(
            body_html,
@@ -257,7 +258,7 @@ def email_depression_report(email,start_date1,end_date1,uid,healthcoach_ind)
    attachments["Mood_Report.pdf"] = @pdfs     
    subject= User.find(@user.id).name+ " PerSoN Mood Report for " + Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC")
    mail(:to=>email,:subject=>subject) do |format|
-      format.text { render :text => User.find(@user.id).name+  " Mood Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@personclinic.net in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
+      format.text { render :html => User.find(@user.id).name+  " Mood Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@personclinic.net in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
    end
 end
 
@@ -268,8 +269,8 @@ def email_depression_result_report(email,start_date1,end_date1,current_user_id,h
     @user =  User.where("id= ?",current_user_id).first
     @depresdata = DepressionResult.where("user_id= ? AND depression_date  BETWEEN ? AND ? ",current_user_id,start_date1,end_date1)     
     
-    header_html = render_to_string( partial: 'depression/header.pdf.erb', locals:  { report_title: 'Depression Result Export' })
-    body_html   = render_to_string( partial: "depression/show.pdf.erb" )
+    header_html = render_to_string( partial: 'depression/header.pdf.erb', locals:  { report_title: 'Depression Result Export', user: @user })
+    body_html   = render_to_string( partial: "depression/show.pdf.erb", locals: {depresdata: @depresdata} )
     footer_html = render_to_string( partial: 'depression/footer.pdf.erb' )
     
     @pdf = WickedPdf.new.pdf_from_string(
@@ -283,7 +284,7 @@ def email_depression_result_report(email,start_date1,end_date1,current_user_id,h
    attachments["Depression_Result_Report.pdf"] = @pdf     
    subject= User.find(@user.id).name+ " PerSoN Depression Result Report for " + Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC")
    mail(:to=>email,:subject=>subject) do |format|
-      format.text { render :text => User.find(@user.id).name+  " Depression Result Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@stage.person-clinic.com in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
+      format.text { render :html => User.find(@user.id).name+  " Depression Result Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@stage.person-clinic.com in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
    end
 
 
@@ -333,7 +334,7 @@ end
     attachments[filename] = {mime_type: Mime::XLSX, content: xlsx}
     subject="PerSoN Excel Report for " + Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC")
     mail(:to=>to,:subject=>subject) do |format|
-      format.text { render :text => "The PerSoN User Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@stage.person-clinic.com in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
+      format.text { render :html => "The PerSoN User Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@stage.person-clinic.com in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
     end
     
   end

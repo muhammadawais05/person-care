@@ -41,7 +41,7 @@ include ApplicationHelper
 
  def self.send_depnotifications_to_android(android_users) 
    #require 'json'
-    fcm = FCM.new("AIzaSyA5XHTwJf5-MuQzSCoeL1UkCPIzSTfSftQ")     
+    fcm = FCM.new(ENV['fcm_key'])     
     android_users.each do |user|
        unless user[:message].blank?
             #puts "testandroid"
@@ -61,7 +61,7 @@ include ApplicationHelper
   end
 
  def self.send_depnotifications_to_ios(ios_users)    
-    fcm = FCM.new("AAAAlRgB1AM:APA91bGfVxuutKx8iXcOYjpbm25wp9eMbRmZNOIxcLJbz3SM6ZX-4fjV14qe86hhPpKo5yArqLwh5dnB4bR3isKuEvmWfOVCHeabKwnlGbaU7HW5H-F5FiT1v-93JgWqrPFb8kM8-vtJ")  
+    fcm = FCM.new(ENV['fcm_key'])  
     #puts "test"      
     ios_users.each do |user|
     unless user[:message].blank?  

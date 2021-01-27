@@ -75,11 +75,13 @@ require 'bcrypt'
 	end
          
         def healthcoach_status
-                user = User.unscoped.where(:id => params[:id]).first
-                user.update_attributes(health_coach_invited: 1,healthcoach_user_id: current_user.id)
-		user.send_heathcoach_notification(user.email,user.id)
-                redirect_to basic_info_user_path(:id => user.id) 
-	end
+          user = User.unscoped.where(:id => params[:id]).first
+          user.update_attributes(health_coach_invited: 1,healthcoach_user_id: current_user.id)
+		      user.send_heathcoach_notification(user.email,user.id)
+          respond_to do |format|
+            format.js {redirect_to basic_info_user_path(:id => user.id), turbolinks: false}
+          end
+	      end
         
        def set_healthcoach
                 @user  = User.unscoped.where(:id => params[:id]).first

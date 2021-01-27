@@ -17,7 +17,8 @@ class ActivityObserver < ActiveRecord::Observer
     when "all"
       users_to_notify = User.joins(:user_circle_roles).where("user_circle_roles.circle_id = ? AND users.account_status_id = 1 AND users.id != ?", wall_post.circle_id, activity.user_id)
     when "specific users"
-      users_to_notify = User.joins(:user_walls).where("user_walls.wall_id = ? AND users.account_status_id = 1 AND users.id != ?", wall_post.id, activity.user_id)
+      users = User.joins(:user_walls).where("user_walls.wall_id = ? AND users.account_status_id = 1 AND users.id != ?", wall_post.id, activity.user_id)
+      users_to_notify = users if users.present?
       if activity.user_id != wall_post.from_user_id
         users_to_notify <<  User.where(:id => wall_post.from_user_id, :account_status_id => 1).first
       end

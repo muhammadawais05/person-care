@@ -15,9 +15,14 @@ class Wall < ActiveRecord::Base
 	# validates :content, presence: true
 	validates :from_user_id, presence: true
 	validates :circle_id, presence: true
-	validates :shared_with, presence: true, if: -> { 'parent_id.blank?' }
+	validate :shared_with_method
 
-
+  def shared_with_method
+    if self.parent_id.blank? && self.shared_with.blank?
+      errors.add(:base, "shared with can't be blank")
+    end
+  end
+  
 	def self.get_posts(circle_id, user_id)
 		user = User.where(id: user_id).first
 		if user.is_admin?

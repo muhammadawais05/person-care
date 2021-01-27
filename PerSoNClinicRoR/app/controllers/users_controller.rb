@@ -66,7 +66,12 @@ healthcoach_user_id: current_user.id,spent_minutes: minutes,actions: 'monitor')
 
 	def basic_info
                 @user = User.where(id: params[:id]).first
-                @user.update(healthcoach_user_id: 0, healthcoach_indicator: 0) if params[:type].to_s == "unsubscribe"
+                if params[:type].to_s == "unsubscribe"
+                  walls = Wall.where("from_user_id NOT IN (?) and from_user_id = ? and healthcoach_user_id = ?", User.where(is_admin: true).pluck(:id), params[:id], current_user.id)
+                  if @user.update(healthcoach_user_id: 0, healthcoach_indicator: 0)
+                    walls.update_all(healthcoach_indicator: 0)
+                  end
+                end
                 @circle = @user.user_circle_roles.first.circle
                 respond_to do |format|
 			format.js
@@ -129,7 +134,9 @@ healthcoach_user_id: current_user.id,spent_minutes: minutes,actions: 'monitor')
                 user = User.unscoped.where(:id => params[:id]).first
                 user.update_attributes(health_coach_invited: 1,healthcoach_user_id: current_user.id)
 		user.send_heathcoach_notification(user.email,user.id)
-                redirect_to basic_info_user_path(:id => user.id) 
+    respond_to do |format|
+                format.js {redirect_to basic_info_user_path(:id => user.id), turbolinks: false}
+                end 
 	end
         
        def set_healthcoach

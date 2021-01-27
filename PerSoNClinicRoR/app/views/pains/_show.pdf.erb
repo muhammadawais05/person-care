@@ -31,12 +31,12 @@ tfoot { display: table-row-group; }
 <% scheduling_time = [] %>
 <% pain_locations = [] %>
 <% pain_date_levels = [] %>
-<%  if @daypains.blank? %>
+<%  if daypains.blank? %>
 <% else %>
 <br><br>
 <div id="container" style="width: 1000px; height: 500px;"></div>
 
-<% @day_pains.each do |pain| %>
+<% day_pains.each do |pain| %>
     <% pain_date_time =  (pain.scheduling_date.to_s + "T"+ pain.scheduling_time.to_s) + "Z" %> 
     <% pain_date_levels << [pain_date_time,pain.pain_level.to_i,pain.location]  %>  
     <% pain_level << pain.pain_level.to_i %> 
@@ -202,7 +202,7 @@ plotOptions: {
 
  <br><br><br><br><br>
 
-<% if @daypains.blank? %>
+<% if daypains.blank? %>
 	<br>
 	<div class="alert alert-norecord" role="alert">
       <strong>There is no Report available.</strong>
@@ -221,7 +221,7 @@ plotOptions: {
 			</thead>
 
 		      <tbody >
-		       <% @daypains.each do |pain| %>
+		       <% daypains.each do |pain| %>
 			  <% @answerlists = PainsymptomQuestion.joins(:painsymptom_answers).select("painsymptom_answers.id, painsymptom_answers.painsymptom_question_id, painsymptom_answers.pains_id, painsymptom_answers.answer, painsymptom_answers.painsymptom_id,painsymptom_questions.question,painsymptom_questions.question_type,painsymptom_questions.symptom_term").where("painsymptom_answers.painsymptom_id = painsymptom_questions.question_type AND painsymptom_answers.painsymptom_question_id = painsymptom_questions.id AND  painsymptom_answers.status = 'active' AND painsymptom_answers.pains_id = ?",pain.id)  %>
 		         <tr>
                           <td><%= pain.scheduling_date.strftime("%m/%d/%Y") unless pain.scheduling_date.blank? %></td>

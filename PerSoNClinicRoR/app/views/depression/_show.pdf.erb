@@ -19,7 +19,7 @@ tfoot { display: table-row-group; }
   <body>
     
     <div id="content">
-<% if @depresdata.blank? %>
+<% if depresdata.blank? %>
 	<br>
       <strong>There is no Report available.</strong>
 <% else %>
@@ -35,7 +35,7 @@ tfoot { display: table-row-group; }
 			</tr>
 		      </thead>
 		      <tbody>
-		       <% @depresdata.each do |dep| %>
+		       <% depresdata.each do |dep| %>
 			<tr>
                           <td><%= dep.diagnostic_test_type.to_s %></td>
 			  <td><%= dep.depression_date.strftime("%m/%d/%Y") unless dep.depression_date.blank? %></td>
