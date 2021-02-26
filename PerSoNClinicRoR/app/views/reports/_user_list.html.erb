@@ -1,6 +1,6 @@
 <h2>Members</h2>
-<%= form_tag('/reports/download', format: "xls",id:"report_form") do %>
-  <div class="row" style="width: 100%;">          
+<%#= form_tag('/reports/download', format: "xls",id:"report_form") do %>
+<!--   <div class="row" style="width: 100%;">          
   <div class="radio col-md-2">
             <label>
               <input type="radio" name="download_type" id="download_type_o1" value="all_users" class="report_download_select" checked>
@@ -26,9 +26,9 @@
   <div style="text-align:center"> 
           <span onclick="validate()" type="" class="btn btn-success">Download Report</span>
         </div> 
-        <% end %>
+        <%# end %>
 
-<br>
+<br> -->
 <%= form_tag request.path, :method => 'get', remote: true do %>
   <div class="input-group stylish-input-group">
     <input type="text" name= "search" value = "<%= params[:search].to_s %>" class="form-control pagesearch" placeholder="Search" results="5" data-searchdiv="" id= "report-search" onkeyup="searchFnc(event, 'report-search')">
@@ -41,7 +41,6 @@
 <% end %>
 <div class="patient-list" id="user_member_list">
   <%= render :partial => "reports/list" %>
-</div>
 </div>
 
 <script type="text/javascript">
