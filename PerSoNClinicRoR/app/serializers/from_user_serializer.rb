@@ -19,7 +19,7 @@ class FromUserSerializer < ActiveModel::Serializer
 
 	def role
 		if object.is_admin
-			"Patient"
+			"Healthcoach"
 		else
 			object.roles.first.name
 		end

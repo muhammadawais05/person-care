@@ -19,7 +19,7 @@
                 <p class="margin-none"><%= truncate(wall.content, length: 50) %></p>
                 <%= link_to "<span class='label label-default'>View</span>".html_safe, users_path(basic_info: wall.from_user_id, wall_id: wall.id), class: "patient_list_row pull-left"%>
             </div>
-            <div class="col-xs-3 date"><%= wall.created_at.strftime("%m/%d/%y") %></div>
+            <div class="col-xs-3 date"><%= wall.created_at.strftime("%b %d, %I:%M %p") %></div>
         </div>
         <% end %>
         

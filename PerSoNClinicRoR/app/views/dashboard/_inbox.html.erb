@@ -1,11 +1,11 @@
 <div class="content-box-4">
     <h5>Inbox</h5>
     <div class="inbox-list dashboard" style="height:310px !important;">
-        <% @messages.each do |message|%>
+        <% messages.each do |message|%>
             <div class="row">
                 <div class="col-xs-7 desc">
                     <p class="margin-none"><%= truncate(message.content, length: 50) %></p>
-                    <%= link_to "<span class='label label-default'>View</span>".html_safe, inbox_mailbox_path(inbox_message: message.id), class: "pull-left"%>
+                    <%= link_to "<span class='label label-default'>View</span>".html_safe, inbox_mailbox_path(inbox_message: (message.parent_id.blank? ? message.id : message.parent_id)), class: "pull-left"%>
                 </div>
                 <div class="col-xs-3 from"><%= message.user_name%></div>
                 <div class="col-xs-2 date"><%= message.created_at.strftime("%m/%d/%y") %></div>

@@ -1,10 +1,11 @@
-
 <%@members.each do |user|%>
   <div class="row pagesearch_div" id="user-highlight-<%=user.id%>" onclick="highlight_patient('<%=user.id%>');">
-    <div class="col-xs-2 patient-img"><span class="<%= user.user_avatar_icon %>"></span><img class="patient-profile-pic" src="<%=user.user_avatar%>" alt="user" class="img-circle"></div>
-    <div class="col-xs-10 patient-name pagesearch_text">
-      <a class="patient_list_row" id="user-list-link-<%=user.id%>" href="<%=basic_info_user_path(user.id)%>" data-remote="true" data-itemid="<%=user.id%>">
-      <%=user.user_name%>
+    <div class="patient-name pagesearch_text">
+      <a class="col-xs-12 patient_list_row" id="user-list-link-<%=user.id%>" href="<%=basic_info_user_path(user.id)%>" data-remote="true" data-itemid="<%=user.id%>">
+        <span class="patient-img col-xs-2" style="float: left; margin-left: -23px; margin-top: -15px;"><span class="<%= user.user_avatar_icon %>"></span><img class="patient-profile-pic" src="<%=user.user_avatar%>" alt="user" class="img-circle"></span>
+        <span class="col-xs-10" style="margin-left: 14px;">
+          <%=user.user_name%>
+        </span>
       </a>
       <span class="hide"><%=user.email.downcase%></span>
             <span class="hide"><%=user.user_name.downcase%></span>

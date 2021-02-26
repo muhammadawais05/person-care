@@ -79,7 +79,7 @@ require 'bcrypt'
           user.update_attributes(health_coach_invited: 1,healthcoach_user_id: current_user.id)
 		      user.send_heathcoach_notification(user.email,user.id)
           respond_to do |format|
-            format.js {redirect_to basic_info_user_path(:id => user.id), turbolinks: false}
+            format.js {redirect_to basic_info_healthcoach_path(:id => user.id), turbolinks: false}
           end
 	      end
         
@@ -204,7 +204,10 @@ end
                SendNotification.send_email_notification(@user.email,current_user.id)
             end
             flash[:notice] = 'User updated successfully'         
-        redirect_to basic_info_healthcoach_path(:id => params[:id])   
+        #redirect_to basic_info_healthcoach_path(:id => params[:id])
+          respond_to do |format|
+            format.js {redirect_to basic_info_healthcoach_path(:id => params[:id]), turbolinks: false}
+          end   
     end
 
 

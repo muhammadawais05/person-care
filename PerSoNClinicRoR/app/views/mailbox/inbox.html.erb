@@ -31,7 +31,7 @@
 							</div>
 							<span class="hide pagesearch_text"><%= message.content.downcase %></span> 
 						</td>
-						<td> <div class="pull-right"><%= message.created_at.strftime("%b %d") %></div></td>
+						<td> <div class="pull-right"><%= message.created_at.strftime("%b %d, %I:%M %p") %></div></td>
 						
 					</tr>
 					<% end %>
@@ -176,4 +176,12 @@ function playImage(el) {
     }); 
     centralizePlayer();
 }
+    $('.text-wrapper').click(function() {
+      $(this).fadeIn(200).toggleClass('text-wrapper-expand');
+      if ($(this).siblings('.reply-btn-div').hasClass('hide')) {
+        $(this).siblings('.reply-btn-div').removeClass('hide');
+      } else {
+        $(this).siblings('.reply-btn-div').addClass('hide');
+      }
+    });
 </script>

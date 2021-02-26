@@ -4,7 +4,8 @@ class MailboxController < ApplicationController
         if current_user.is_superadmin == true
               @messages = Wall.where(shared_with: "admin").order("created_at DESC")
         else
-              @messages = Wall.where("shared_with = 'admin' AND healthcoach_indicator =?  and healthcoach_user_id = ?",1, current_user.id).order("created_at DESC")
+          msg_cond = " (shared_with = 'specific users' or shared_with = 'admin') or (walls.parent_id is not null and shared_with is null)"
+              @messages = Wall.where("(shared_with = 'admin' or shared_with = 'specific users' or (walls.parent_id is not null and shared_with is null)) AND healthcoach_indicator =?  and healthcoach_user_id = ?",1, current_user.id).order("created_at DESC")
         end
   end
 

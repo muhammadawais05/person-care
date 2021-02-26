@@ -2,15 +2,15 @@ class LibrariesSerializer < ActiveModel::Serializer
   attributes :id, :title, :author, :description, :link_url, :cover_url_small, :cover_url_thumb, :cover_url_original, :content_url, :data_url
 
   def cover_url_small
-		object.cover.url(:small)
+		object.cover.present? ? object.cover.url(:small) : nil
 	end
 
 	def cover_url_thumb
-		object.cover.url(:thumb)
+		object.cover.present? ?  object.cover.url(:thumb) : nil
 	end
 
 	def cover_url_original
-		object.cover.url
+		object.cover.present? ? object.cover.url : nil
 	end
 
 	def content_url

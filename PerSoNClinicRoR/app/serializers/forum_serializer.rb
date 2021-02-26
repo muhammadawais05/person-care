@@ -1,5 +1,5 @@
 class ForumSerializer < ActiveModel::Serializer
-attributes :id, :content, :location, :shared_with, :abuse_count,:like_count, :dislike_count, :comment_count, :topic, :current_user_report_abuse, :high_five_count, :created_at, :updated_at, :current_user_high_five, :current_user_dislike, :current_user_like
+attributes :id, :content, :location, :shared_with, :abuse_count,:like_count, :dislike_count, :comment_count, :topic, :current_user_report_abuse, :high_five_count, :created_at, :updated_at, :current_user_high_five, :current_user_dislike, :current_user_like, :created_at
   #:parent_id, :from_user_id, :circle_id,:is_abuse_action_taken, :abuse_action_taken_by, :abuse_action, :abuse_action_taken_at,
 
   has_one :threat_level

@@ -153,7 +153,8 @@ class Api::V1::AuthenticationController < Doorkeeper::TokensController
 
 	def sign_out
 		unless params[:access_token].blank?
-			if revoke_token(params[:access_token])
+      params["token"] = params[:access_token]
+			if revoke_token#(params[:access_token])
 				render :json => {status: "success", code: 200,  message: "Signed out successfully.", meta: nil, data:nil}
 			else
 				render :json => {status: "failure", code: 401,  message: "Invalid access token.", meta: nil, data:nil}

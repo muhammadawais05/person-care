@@ -1,7 +1,7 @@
 $(".list-group-item").removeClass("active");
 $("a[data-itemid='<%=@user.id%>']").addClass("active");
-$("#adminuser_info").html('<%= escape_javascript(render :partial=>"healthcoach/user_details") %>')
 $('.modal-backdrop').remove();
+$("#adminuser_info").html('<%= escape_javascript(render :partial=>"healthcoach/user_details") %>')
 <% unless params[:wall_id].blank? %>
 	var old_link = $("#subnav_walls a").attr('href');
 	var new_link = old_link + "?wall_id=<%=params[:wall_id]%>"

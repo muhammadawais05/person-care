@@ -119,8 +119,8 @@ div.btn-group.btn-group-sm.pull-right
     <div class="col-md-6">
         <%= render :partial => "dashboard/patient_wall" %>
     </div>
-    <div class="col-md-6">
-        <%= render :partial => "dashboard/inbox" %>
+    <div class="col-md-6" id="refresh-inbox">
+        <%= render :partial => "dashboard/inbox", locals: {messages: @messages} %>
     </div>
    <% end %>
 </div>

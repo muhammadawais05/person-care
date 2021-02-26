@@ -7,8 +7,8 @@ class Library < ActiveRecord::Base
 	
 	has_attached_file :cover, :styles => { :thumb => "50X50", :small => "200x200>" },
   		:url => "/system/:attachment/:id/:style/:basename.:extension",
-  		:path => ":rails_root/public/system/:attachment/:id/:style/:basename.:extension",
-  		:default_url => "/noimage.jpg"
+  		:path => ":rails_root/public/system/:attachment/:id/:style/:basename.:extension"#,
+  		#:default_url => "/noimage.jpg"
 	has_attached_file :item,
 		:url => "/system/:attachment/:id/:style/:basename.:extension",
 		:path => ":rails_root/public/system/:attachment/:id/:style/:basename.:extension"
