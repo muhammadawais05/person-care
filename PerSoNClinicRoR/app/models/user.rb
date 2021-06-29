@@ -11,6 +11,7 @@ class User < ActiveRecord::Base
 	before_destroy :destroy_supporters, :destroy_activites
 
 	belongs_to :account_status
+	has_many :scheduled_meetings, foreign_key: :scheduler_id, class_name: "Meeting", dependent: :destroy
 	has_many :user_circle_roles
         has_many :audits
 	has_many :user_walls, :dependent => :destroy
@@ -54,6 +55,12 @@ class User < ActiveRecord::Base
   	validates_confirmation_of :password
 
 	# validates :screen_name, presence: true
+
+
+	def meetings
+		Meeting.joins(:meeting_attendees)
+					 .where("scheduler_id = :userId OR meeting_attendees.user_id = :userId", userId: self.id)
+	end
 
   def send_subscription_mail params
     if self.saved_changes.include?("healthcoach_user_id") && self.saved_changes.include?("healthcoach_indicator")

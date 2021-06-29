@@ -1,0 +1,31 @@
+$(document).on 'click', '.day', (e) ->
+  console.log(e.target)
+  elm = $(e.target)
+  day = elm.text()
+  date = elm.closest('#calendarWrap').find('.date-heading').text()
+
+  $('#currentDate').text(day + ' '  + date)
+  $('#meetingDate').val(day + ' '  + date)
+  $('#meetingModal').modal('show')
+
+$(document).on 'click', '.meeting-modal-user', (e) ->
+  value = [$(e.currentTarget).data('user-id')]
+  $('#attendeeIds').val(JSON.stringify(value))
+  $('.patient-list .meeting-modal-user i').addClass('hide')
+  $(e.currentTarget).find('.fa-check').removeClass('hide')
+
+onTimechange = (evt) ->
+  now = new Date();
+  hour = evt.hour
+  if hour != undefined
+    if hour.length == 1
+      hour = '0' + hour
+  else
+    hour = now.getHours()
+    if hour.length == 1
+      hour = '0' + hour
+  value = (hour or '00') + ':' + (evt.minute or '00')
+  evt.element.value = value
+
+$(document).ready ->
+  $('.time').datetimepicker({format: 'LT'})

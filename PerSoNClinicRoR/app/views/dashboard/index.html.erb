@@ -107,8 +107,14 @@ div.btn-group.btn-group-sm.pull-right
   <span class="dismiss"><a title="dismiss this notification">x</a></span>
 </div>
 <div class="row">
-    <div class="col-md-6">
-        <%= render :partial => "dashboard/member_list" %>
+    <div class="col-md-6" id="dashboardCalendar">
+        <%= render :partial => "dashboard/calendar",
+                    locals: {
+                        calendar_date: @calendar_date,
+                        calender_type: @calender_type,
+                        meetings: @meetings
+                    }
+        %>
     </div>
     <div class="col-md-6">
        <%= render :partial => "dashboard/patient_forum" %>
@@ -124,3 +130,5 @@ div.btn-group.btn-group-sm.pull-right
     </div>
    <% end %>
 </div>
+
+<%= render :partial => "shared/add_meeting_modal" %>

@@ -44,6 +44,8 @@ GEM
       i18n (>= 0.7, < 2)
       minitest (~> 5.1)
       tzinfo (~> 1.1)
+    addressable (2.7.0)
+      public_suffix (>= 2.0.2, < 5.0)
     arel (9.0.0)
     autoprefixer-rails (10.0.3.0)
       execjs
@@ -71,6 +73,8 @@ GEM
     bootstrap-sass (3.4.1)
       autoprefixer-rails (>= 5.2.1)
       sassc (>= 2.0.0)
+    bootstrap3-datetimepicker-rails (4.14.30)
+      momentjs-rails (>= 2.8.1)
     builder (3.2.4)
     caxlsx (3.0.2)
       htmlentities (~> 4.3, >= 4.3.4)
@@ -173,6 +177,10 @@ GEM
       kaminari-core (= 1.2.1)
     kaminari-core (1.2.1)
     kgio (2.11.3)
+    launchy (2.5.0)
+      addressable (~> 2.7)
+    letter_opener (1.7.0)
+      launchy (~> 2.2)
     loofah (2.8.0)
       crass (~> 1.0.2)
       nokogiri (>= 1.5.9)
@@ -184,10 +192,14 @@ GEM
     mime-types (3.3.1)
       mime-types-data (~> 3.2015)
     mime-types-data (3.2020.1104)
-    mimemagic (0.3.5)
+    mimemagic (0.3.10)
+      nokogiri (~> 1)
+      rake
     mini_mime (1.0.2)
     mini_portile2 (2.4.0)
     minitest (5.14.2)
+    momentjs-rails (2.20.1)
+      railties (>= 3.1)
     multipart-post (2.1.1)
     nio4r (2.5.4)
     nokogiri (1.10.10)
@@ -203,6 +215,7 @@ GEM
     pry (0.13.1)
       coderay (~> 1.1)
       method_source (~> 1.0)
+    public_suffix (4.0.6)
     raabro (1.4.0)
     rack (2.2.3)
     rack-cors (1.1.1)
@@ -269,6 +282,8 @@ GEM
     sdoc (2.0.2)
       rdoc (>= 5.0)
     selectize-rails (0.12.6)
+    simple_calendar (2.4.2)
+      rails (>= 3.0)
     sixarm_ruby_unaccent (1.2.0)
     spinjs-rails (1.4)
       rails (>= 3.1)
@@ -314,6 +329,7 @@ DEPENDENCIES
   aws-sdk-s3
   axlsx
   bootstrap-sass
+  bootstrap3-datetimepicker-rails (~> 4.14.30)
   caxlsx_rails
   client_side_validations
   coffee-rails
@@ -334,6 +350,8 @@ DEPENDENCIES
   jquery-validation-rails
   json (>= 2.3.0)
   kaminari
+  letter_opener
+  momentjs-rails (>= 2.9.0)
   paperclip
   pg
   pry
@@ -349,6 +367,7 @@ DEPENDENCIES
   sass-rails
   sdoc
   selectize-rails
+  simple_calendar (~> 2.4)
   spinjs-rails
   spring
   turbolinks

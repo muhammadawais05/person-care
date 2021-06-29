@@ -1,5 +1,6 @@
 class DashboardController < ApplicationController
   # before_action :check_admin_user,
+  before_action :setup_calendar, only: [:index, :calendar]
   def index
     admin_ids = User.find_by_sql("select id from users where is_admin = true").map(&:id)
     member_cond = " is_admin = false"
@@ -20,7 +21,11 @@ class DashboardController < ApplicationController
     @patient_forums_commented = forums.sort_by { |forum| forum.comment_count }.reverse
     @patient_forums_favourite = forums.sort_by { |forum| forum.like_count }.reverse
   end
-    def refresh_inbox
+
+  def calendar
+  end
+
+  def refresh_inbox
         msg_cond = " ((shared_with = 'specific users' or shared_with = 'admin') or (walls.parent_id is not null and shared_with is null)) AND users.healthcoach_indicator = 1 and walls.healthcoach_user_id = #{current_user.id}"
     # msg_cond = " (shared_with = 'specific users' or shared_with = 'admin') or (walls.parent_id is not null and shared_with is null) AND users.healthcoach_indicator = 1 and walls.healthcoach_user_id = #{current_user.id}"
      @messages = Wall.find_by_sql("select walls.parent_id, walls.id, walls.from_user_id, walls.content, walls.id, walls.created_at, (select CASE WHEN users.screen_name is null THEN email ELSE screen_name END from users where users.id = walls.from_user_id) as user_name from walls inner join users on walls.from_user_id = users.id where #{msg_cond} order by walls.created_at desc")

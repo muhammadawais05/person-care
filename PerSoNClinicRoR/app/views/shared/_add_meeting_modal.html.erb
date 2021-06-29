@@ -1,0 +1,61 @@
+<div class="modal fade" id="meetingModal" tabindex="-1" role="dialog" aria-labelledby="meetingModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+        <h4 class="modal-title">Adding The Meeting</h4>
+      </div>
+
+      <div class="modal-body">
+        <%= form_for Meeting.new, :url =>  meetings_path, :multipart => true, :html => {:method => :post, class: "", id: "new_forum_#{0}", remote:true} do |f| %>
+          <input type="hidden" required name="meeting[user_ids]" id="attendeeIds" />
+          <input type="hidden" name="meeting[date]" id="meetingDate" />
+          <div class="row">
+            <div class="col-md-12 text-center" id="currentDate">22 May, 2021</div>
+          </div>
+
+          <div class="row">
+            <div class="col-xs-6 col-md-6 col-sm-6">
+              <div class="input-group stylish-input-group">
+                <input type="text" class="form-control pagesearch" placeholder="Search" results="5" data-searchdiv="user_member_list">
+                <span class="input-group-addon">
+                <button type="submit">
+                <span class="glyphicon glyphicon-search"></span>
+                </button>
+                </span>
+              </div>
+            </div>
+
+            <div class="col-xs-6 col-md-6 col-sm-6 timepicker-wrap">
+              <label>Time</label>
+              <%= f.text_field :start_time, class: "time start-time", required: true, placeholder: "00 AM" %>
+              <hr/>
+              <%= f.text_field :end_time, class: "time end-time", required: true, placeholder: "00 PM" %>
+            </div>
+          </div>
+          <div class="patient-list dashboard">
+            <% @members.each do |member|%>
+              <div class="row pagesearch_div meeting-modal-user" data-user-id="<%= member.id %>">
+                <div class="col-xs-2 patient-img">
+                <span class="<%= member.user_avatar_icon %>"></span>
+                <img class="patient-profile-pic" src="<%=member.user_avatar%>" alt="user" class="img-circle"></div>
+                <div class="col-xs-10 patient-name pagesearch_text">
+                  <span><%= member.user_name %></span>
+                  <span class="hide"><%=member.email.downcase%></span>
+                  <span class="hide"><%=member.name.downcase%></span>
+                  <i class="fas fa-check hide"></i>
+                </div>
+              </div>
+            <% end %>
+          </div>
+
+          <div class="modal-footer">
+             <button type="submit" class="btn btn-success" onclick="javascript:hides();">Apply</button>
+             <a href="#" class="btn btn-danger" data-dismiss="modal">Cancel</a>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

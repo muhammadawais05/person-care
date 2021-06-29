@@ -42,6 +42,12 @@ class ApplicationController < ActionController::Base
         puts session[:expires_at]
        end
 
+   def setup_calendar
+      @calendar_date = params[:date] || DateTime.now
+      @calender_type = params[:calender_type] || "day"
+      @meetings = current_user.meetings.includes(:users)#.limit_date(@calendar_date, @calender_type)
+   end
+
 	protected
 
 	def configure_permitted_parameters

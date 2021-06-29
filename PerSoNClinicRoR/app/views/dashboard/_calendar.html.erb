@@ -1,0 +1,63 @@
+<div class="content-box-4 person-calendar">
+    <div class="calendar-options">
+        <div class="calendar-option <%= calender_type == 'day' ? 'selected' : '' %>">Day</div>
+        <div class="calendar-option <%= calender_type == 'week' ? 'selected' : '' %>">Week</div>
+        <div class="calendar-option <%= calender_type == 'month' ? 'selected' : '' %>">Month</div>
+    </div>
+    <div class="border-divider"></div>
+    <div id="calendarWrap">
+        <% if calender_type == "month" %>
+            <div class="title-dates">
+                <span><%= calendar_date.beginning_of_month.strftime("%d %b %Y") %></span>
+                <hr/>
+                <span><%= calendar_date.end_of_month.strftime("%d %b %Y") %></span>
+            </div>
+
+            <div class="calendar-headings">
+                <i class="calender-icons fas fa-chevron-left"></i>
+                <span class="date-heading"><%= calendar_date.strftime("%b, %Y") %></span>
+                <i class="calender-icons fas fa-chevron-right"></i>
+            </div>
+
+            <%= month_calendar(events: meetings) do |date, meetings| %>
+                <span class="month-day"><%= date.day %></span>
+
+                <% meetings.each do |meeting| %>
+                <% end %>
+            <% end %>
+        <% end %>
+
+        <% if calender_type == "week" %>
+            <%= month_calendar(events: meetings) do |date, meetings| %>
+                <span class="month-day"><%= date.day %></span>
+
+                <% meetings.each do |meeting| %>
+                <% end %>
+            <% end %>
+        <% end %>
+
+        <% if calender_type == "day" %>
+             <div class="calendar-headings">
+                <i class="calender-icons fas fa-chevron-left"></i>
+                <span class="date-heading"><%= calendar_date.strftime("%d %b, %Y") %></span>
+                <i class="calender-icons fas fa-chevron-right"></i>
+            </div>
+
+            <% meetings.each do |meeting| %>
+                <div class="day-calendar-wrap">
+                    <span><%= meeting.users.first.name %></span>
+
+                    <span>
+                        <span class="at-text">at</span>
+                        <span><%= meeting.start_time.strftime("%l%P") %></span>
+                        -
+                        <span><%= meeting.end_time.strftime("%l%P") %></span>
+                        <i class="fas fa-phone-alt"></i>
+                        <i class="fas fa-pencil-alt"></i>
+                    </span>
+                </div>
+            <% end %>
+        <% end %>
+
+    </div>
+</div>

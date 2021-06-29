@@ -82,3 +82,74 @@ div.btn-group.btn-group-sm.pull-right
 }
 
 }
+
+#meetingModal {
+    #currentDate {
+        color: #817474;
+        font-size: 21.6082px;
+        line-height: 20px;
+        margin-top: 10px;
+        margin-bottom: 25px;
+    }
+
+    .pagesearch {
+        border-top-left-radius: 100px;
+        border-bottom-left-radius: 100px;
+    }
+
+    .input-group-addon {
+        border-top-right-radius: 100px;
+        border-bottom-right-radius: 100px;
+    }
+
+    .patient_list_row {
+        border: none;
+    }
+
+    .timepicker-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: start;
+
+        .time {
+            width: 75px;
+            height: 33px;
+            border-radius: 100px;
+            border: 1px solid #817474;
+            padding-left: 10px;
+        }
+
+        .start-time {
+            margin-left: 20px;
+        }
+
+        .end-time {
+            margin-right: 20px;
+        }
+
+        label {
+            color: #817474;
+            font-weight: normal;
+        }
+
+        hr {
+            width: 10px;
+            border-top: 1px solid #817474;
+        }
+    }
+
+    .pagesearch_text {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-right: 40px;
+
+        i {
+            color: green;
+        }
+    }
+
+    .meeting-modal-user {
+        cursor: pointer;
+    }
+}

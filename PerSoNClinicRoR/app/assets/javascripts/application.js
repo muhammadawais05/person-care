@@ -21,4 +21,6 @@
 //= require selectize
 //= require spin
 //= require jquery.remotipart
+//= require moment
+//= require bootstrap-datetimepicker
 //= require_tree .
