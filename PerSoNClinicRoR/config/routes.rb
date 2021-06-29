@@ -223,7 +223,12 @@ resources :healthcoach do
     get :deleteforum, :on => :collection
   end
 
-  resources :meetings, only: :create
+  resources :meetings, only: :create do
+    member do
+      get :chime_call
+    end
+  end
+
   resources :forums do
            get :abuses, :on => :member
            get :abuse, :on => :member

@@ -52,7 +52,9 @@
                         <span><%= meeting.start_time.strftime("%l%P") %></span>
                         -
                         <span><%= meeting.end_time.strftime("%l%P") %></span>
-                        <i class="fas fa-phone-alt"></i>
+                        <%= link_to chime_call_meeting_path(meeting), remote: true do %>
+                            <i class="fas fa-phone-alt"></i>
+                        <% end %>
                         <i class="fas fa-pencil-alt"></i>
                     </span>
                 </div>

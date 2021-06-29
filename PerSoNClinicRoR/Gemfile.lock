@@ -51,6 +51,9 @@ GEM
       execjs
     aws-eventstream (1.1.0)
     aws-partitions (1.402.0)
+    aws-sdk-chime (1.40.0)
+      aws-sdk-core (~> 3, >= 3.109.0)
+      aws-sigv4 (~> 1.1)
     aws-sdk-core (3.109.3)
       aws-eventstream (~> 1, >= 1.0.2)
       aws-partitions (~> 1, >= 1.239.0)
@@ -326,6 +329,7 @@ PLATFORMS
 
 DEPENDENCIES
   active_model_serializers (~> 0.8.3)
+  aws-sdk-chime
   aws-sdk-s3
   axlsx
   bootstrap-sass

@@ -83,7 +83,7 @@ div.btn-group.btn-group-sm.pull-right
 
 }
 
-#meetingModal {
+#addMeetingModal {
     #currentDate {
         color: #817474;
         font-size: 21.6082px;
@@ -151,5 +151,48 @@ div.btn-group.btn-group-sm.pull-right
 
     .meeting-modal-user {
         cursor: pointer;
+    }
+}
+
+#chimeMeetingModal {
+    .modal-body {
+        padding: 0;
+    }
+
+    .patient-profile-pic {
+        width: 100%;
+    }
+
+    .meeting-name {
+        position: absolute;
+        top: 7px;
+        left: 15px;
+    }
+
+    .icons-wrap {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .fa-phone {
+            color: #DB111C;
+            transform: rotate(225deg);
+        }
+
+        i {
+            font-size: 20px;
+            background: #C4C4C4;
+            border: 1px solid #C4C4C4;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-left: 10px;
+            margin-right: 10px;
+        }
     }
 }

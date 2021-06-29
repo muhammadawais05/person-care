@@ -10,6 +10,11 @@ class MeetingsController < ApplicationController
     end
   end
 
+  def chime_call
+    @meeting = Meeting.find(params[:id])
+    @current_user_id = current_user.id
+  end
+
   private
     def create_params
       {

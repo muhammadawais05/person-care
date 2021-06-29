@@ -6,7 +6,7 @@ $(document).on 'click', '.day', (e) ->
 
   $('#currentDate').text(day + ' '  + date)
   $('#meetingDate').val(day + ' '  + date)
-  $('#meetingModal').modal('show')
+  $('#addMeetingModal').modal('show')
 
 $(document).on 'click', '.meeting-modal-user', (e) ->
   value = [$(e.currentTarget).data('user-id')]

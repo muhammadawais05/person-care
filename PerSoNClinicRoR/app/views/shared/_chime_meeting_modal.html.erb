@@ -1,0 +1,30 @@
+<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+<div class="modal-dialog">
+  <div class="modal-content">
+    <div class="modal-body">
+      <div class="meeting-name">
+        <%= meeting.meeting_user(current_user_id).name %>
+      </div>
+      <img class="patient-profile-pic" src="<%=meeting.meeting_user(current_user_id).avatar.url%>" alt="user" class="img-circle">
+
+      <div class="icons-wrap">
+        <span>
+          <i class="fas fa-microphone-slash"></i>
+          <i class="fas fa-microphone hide"></i>
+        </span>
+
+        <span>
+          <i class="fas fa-phone"></i>
+        </span>
+
+        <span>
+          <i class="fas fa-video"></i>
+        </span>
+
+        <span>
+          <i class="fas fa-file-alt"></i>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

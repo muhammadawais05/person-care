@@ -427,6 +427,7 @@ ActiveRecord::Schema.define(version: 2021_06_28_120109) do
   create_table "meeting_attendees", force: :cascade do |t|
     t.bigint "meeting_id"
     t.bigint "user_id"
+    t.json "attendee_details"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["meeting_id"], name: "index_meeting_attendees_on_meeting_id"
@@ -437,6 +438,8 @@ ActiveRecord::Schema.define(version: 2021_06_28_120109) do
     t.datetime "start_time"
     t.datetime "end_time"
     t.bigint "scheduler_id"
+    t.json "meeting_details"
+    t.datetime "meeting_created_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["scheduler_id"], name: "index_meetings_on_scheduler_id"

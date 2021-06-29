@@ -5,11 +5,21 @@ class Meeting < ActiveRecord::Base
 
   accepts_nested_attributes_for :meeting_attendees
 
-  def name
-    "Event #{self.id}"
-  end
-
   def self.limit_date(date, type)
     all
+  end
+
+  def meeting_user user_id
+    if self.scheduler_id == user_id
+      users.first
+
+    else
+      scheduler
+    end
+  end
+
+  def chime_meeting
+    ChimeService.new(self).create_meeting unless self.meeting_created_at
+    self.meeting_details
   end
 end
