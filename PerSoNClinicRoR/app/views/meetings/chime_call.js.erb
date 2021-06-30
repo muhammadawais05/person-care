@@ -1,2 +1,3 @@
 $('#chimeMeetingModal').html("<%= escape_javascript render(:partial => 'shared/chime_meeting_modal', locals: { meeting: @meeting, current_user_id: @current_user_id}) %>");
 $('#chimeMeetingModal').modal('show');
+join();

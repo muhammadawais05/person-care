@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_06_28_120109) do
+ActiveRecord::Schema.define(version: 2021_06_30_103157) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -442,6 +442,7 @@ ActiveRecord::Schema.define(version: 2021_06_28_120109) do
     t.datetime "meeting_created_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.json "scheduler_details"
     t.index ["scheduler_id"], name: "index_meetings_on_scheduler_id"
   end
 

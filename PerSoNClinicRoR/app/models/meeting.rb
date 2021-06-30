@@ -18,8 +18,17 @@ class Meeting < ActiveRecord::Base
     end
   end
 
-  def chime_meeting
-    ChimeService.new(self).create_meeting unless self.meeting_created_at
+  def chime_attendee user_id
+    if self.scheduler_id == user_id
+      self.scheduler_details
+
+    else
+      meeting_attendees.find_by_user_id(user_id)&.attendee_details || {}
+    end
+  end
+
+  def create_chime_meeting
+    ChimeService.new(self).create_meeting #unless self.meeting_created_at
     self.meeting_details
   end
 end

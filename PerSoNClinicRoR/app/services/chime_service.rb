@@ -10,25 +10,35 @@ class ChimeService
   end
 
   def create_meeting
-    resp = client.create_meeting({
-      client_request_token: PREFIX + @meeting.id,
-      external_meeting_id: PREFIX + @meeting.id,
-      meeting_host_id: meeting.scheduler.id,
+    resp = @client.create_meeting({
+      client_request_token: "#{PREFIX}#{@meeting.id}",
+      external_meeting_id: "#{PREFIX}enternal#{@meeting.id}",
+      meeting_host_id: "meetingHost#{@meeting.scheduler.id}",
       media_region: MEDIA_REGION,
       tags: tags,
       notifications_configuration: notifications_configuration
     })
 
     @meeting.update(meeting_details: meeting_as_json(resp.meeting), meeting_created_at: DateTime.now)
-    create_attendees(resp.meeting.id)
+    create_schduler_details(resp.meeting.meeting_id)
+    create_attendees(resp.meeting.meeting_id)
   end
 
   private
+    def create_schduler_details(meeting_id)
+      resp = @client.create_attendee({
+        meeting_id: meeting_id,
+        external_user_id: "#{PREFIX}enternal#{@meeting.scheduler.id}",
+        tags: tags
+      })
+      @meeting.update(scheduler_details: attendee_as_json(resp.attendee))
+    end
+
     def create_attendees(meeting_id)
-      meeting.meeting_attendees do |meeting_attendee|
-        resp = client.create_attendee({
+      @meeting.meeting_attendees do |meeting_attendee|
+        resp = @client.create_attendee({
           meeting_id: meeting_id,
-          external_user_id: PREFIX + meeting_attendee.user.id,
+          external_user_id: "#{PREFIX}enternal#{meeting_attendee.user.id}",
           tags: tags
         })
         meeting_attendee.update(attendee_details: attendee_as_json(resp.attendee))
