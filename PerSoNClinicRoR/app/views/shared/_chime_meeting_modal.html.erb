@@ -11,7 +11,7 @@
       </div>
       <img class="patient-profile-pic" src="<%=meeting.meeting_user(current_user_id).avatar.url%>" alt="user" class="img-circle">
 
-      <div class="icons-wrap" id="attendee" attendee-data="<%= meeting.chime_attendee(current_user_id).to_json %>">
+      <div class="icons-wrap" id="attendee" attendee-data="<%= meeting.chime_attendee(current_user_id)["Attendee"].to_json %>">
         <audio id="audio"></audio>
         <span>
           <i class="fas fa-microphone-slash"></i>
@@ -63,6 +63,7 @@
 
     const meeting = JSON.parse(document.getElementById('meeting').getAttribute('meeting-data'));
     const attendee = JSON.parse(document.getElementById('attendee').getAttribute('attendee-data'));
+    const presentAttendeeId = attendee.AttendeeId
     // const attendeeResourcesPath = document.getElementById('attendee-resources-path').getAttribute('attendee-resources-path-data');
     const audioOutputElement = document.getElementById('audio');
 
@@ -70,10 +71,18 @@
     const deviceController = new ChimeSDK.DefaultDeviceController(logger);
     const configuration = new ChimeSDK.MeetingSessionConfiguration(meeting, attendee);
     const meetingSession = new ChimeSDK.DefaultMeetingSession(configuration, logger, deviceController);
+    console.log(meetingSession)
 
     const attendeeApi = axios.create({
       baseURL: `${attendeeResourcesPath}/`
     });
+
+    const observer = {
+      audioVideoDidStart: () => {
+        alert('Started');
+      }
+    };
+
 
     async function join() {
       try {
@@ -86,6 +95,23 @@
         console.log(error);
       }
       meetingSession.audioVideo.bindAudioElement(audioOutputElement);
+      meetingSession.audioVideo.realtimeSubscribeToVolumeIndicator(
+        presentAttendeeId,
+        (attendeeId, volume, muted, signalStrength) => {
+          // const baseAttendeeId = new DefaultModality(attendeeId).base();
+          // if (baseAttendeeId !== attendeeId) {
+          //   // See the "Screen and content share" section for details.
+          //   console.log(`The volume of ${baseAttendeeId}'s content changes`);
+          // }
+
+          // A null value for any field means that it has not changed.
+          console.log(`${attendeeId}'s volume data: `, {
+            volume, // a fraction between 0 and 1
+            muted, // a boolean
+            signalStrength // 0 (no signal), 0.5 (weak), 1 (strong)
+          });
+        }
+      );
       meetingSession.audioVideo.start();
       document.getElementById("meeting-status").innerHTML = '<p>Meeting : Online <input type="button" value="Leave a meeting" onclick="leave()"></p><div id="audio-status"></div>';
       document.getElementById("audio-status").innerHTML = '<p>Audio : Active <input type="button" value="Mute" onclick="mute()"></p>';
