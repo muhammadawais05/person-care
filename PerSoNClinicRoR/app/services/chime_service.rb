@@ -9,6 +9,16 @@ class ChimeService
     @client = Aws::Chime::Client.new(region: MEDIA_REGION)
   end
 
+  def is_meeting_active?
+    begin
+      @client.get_meeting({meeting_id: @meeting.meeting_details["Meeting"]["MeetingId"]})
+      return true
+
+    rescue Aws::Chime::Errors::NotFoundException => e
+      return false
+    end
+  end
+
   def create_meeting
     resp = @client.create_meeting({
       client_request_token: "#{PREFIX}#{@meeting.id}",
@@ -35,12 +45,13 @@ class ChimeService
     end
 
     def create_attendees(meeting_id)
-      @meeting.meeting_attendees do |meeting_attendee|
+      @meeting.meeting_attendees.each do |meeting_attendee|
         resp = @client.create_attendee({
           meeting_id: meeting_id,
           external_user_id: "#{PREFIX}enternal#{meeting_attendee.user.id}",
           tags: tags
         })
+        puts meeting_attendee.id
         meeting_attendee.update(attendee_details: attendee_as_json(resp.attendee, meeting_attendee.user))
       end
     end

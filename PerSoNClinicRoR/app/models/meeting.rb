@@ -28,7 +28,12 @@ class Meeting < ActiveRecord::Base
   end
 
   def create_chime_meeting
-    ChimeService.new(self).create_meeting unless self.meeting_created_at
+    service = ChimeService.new(self)
+
+    if !self.meeting_created_at.present? || !service.is_meeting_active?
+      service.create_meeting
+    end
+
     self.meeting_details
   end
 end
