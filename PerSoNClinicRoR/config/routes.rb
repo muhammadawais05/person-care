@@ -160,7 +160,12 @@ Rails.application.routes.draw do
       root 'devise/sessions#new', as: :unauthenticated_root
     end
   end
-  resources :dashboard, only: [:index, :calendar]
+  resources :dashboard, only: :index do
+    collection do
+      get :calendar
+    end
+  end
+
   get "dashboard/refresh_inbox" => "dashboard#refresh_inbox", as: "refresh_inbox"
   resources :users do
   	put :set_status, :on => :member
