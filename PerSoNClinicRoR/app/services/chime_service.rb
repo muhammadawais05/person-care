@@ -31,7 +31,7 @@ class ChimeService
         external_user_id: "#{PREFIX}enternal#{@meeting.scheduler.id}",
         tags: tags
       })
-      @meeting.update(scheduler_details: attendee_as_json(resp.attendee))
+      @meeting.update(scheduler_details: attendee_as_json(resp.attendee, @meeting.scheduler))
     end
 
     def create_attendees(meeting_id)
@@ -41,7 +41,7 @@ class ChimeService
           external_user_id: "#{PREFIX}enternal#{meeting_attendee.user.id}",
           tags: tags
         })
-        meeting_attendee.update(attendee_details: attendee_as_json(resp.attendee))
+        meeting_attendee.update(attendee_details: attendee_as_json(resp.attendee, meeting_attendee.user))
       end
     end
 
@@ -49,6 +49,9 @@ class ChimeService
       return {} unless meeting.is_a?(Aws::Chime::Types::Meeting)
       {
         "Meeting": {
+          "ApplicationMetadata": {
+            "MeetingType": "PrivateRoom"
+          },
           "MeetingId": meeting.meeting_id,
           "ExternalMeetingId": meeting.external_meeting_id,
           "MediaPlacement": {
@@ -65,10 +68,14 @@ class ChimeService
       }
     end
 
-    def attendee_as_json(attendee)
+    def attendee_as_json(attendee, user)
       return {} unless attendee.is_a?(Aws::Chime::Types::Attendee)
       {
         "Attendee": {
+          "ApplicationMetadata": {
+            "AttendeeType": "User",
+            "User": user
+          },
           "ExternalUserId": attendee.external_user_id,
           "AttendeeId": attendee.attendee_id,
           "JoinToken": attendee.join_token

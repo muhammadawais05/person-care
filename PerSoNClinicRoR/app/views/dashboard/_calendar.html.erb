@@ -1,11 +1,19 @@
-<div class="content-box-4 person-calendar">
-    <div class="calendar-options">
-        <div class="calendar-option <%= calender_type == 'day' ? 'selected' : '' %>">Day</div>
-        <div class="calendar-option <%= calender_type == 'week' ? 'selected' : '' %>">Week</div>
-        <div class="calendar-option <%= calender_type == 'month' ? 'selected' : '' %>">Month</div>
+<div class="content-box-4 person-calendar row">
+    <div class="calendar-options col-md-3">
+        <%= link_to calendar_dashboard_index_path(calender_type: "day"), remote: true do %>
+            <div class="calendar-option <%= calender_type == 'day' ? 'selected' : '' %>">Day</div>
+        <% end %>
+
+        <%= link_to calendar_dashboard_index_path(calender_type: "month"), remote: true do %>
+            <div class="calendar-option <%= calender_type == 'week' ? 'selected' : '' %>">Week</div>
+        <% end %>
+
+        <%= link_to calendar_dashboard_index_path(calender_type: "month"), remote: true do %>
+            <div class="calendar-option <%= calender_type == 'month' ? 'selected' : '' %>">Month</div>
+        <% end %>
     </div>
-    <div class="border-divider"></div>
-    <div id="calendarWrap">
+    <div class="border-divider col-md-1"></div>
+    <div id="calendarWrap" class="col-md-8">
         <% if calender_type == "month" %>
             <div class="title-dates">
                 <span><%= calendar_date.beginning_of_month.strftime("%d %b %Y") %></span>
@@ -37,7 +45,7 @@
         <% end %>
 
         <% if calender_type == "day" %>
-             <div class="calendar-headings">
+            <div class="calendar-headings">
                 <i class="calender-icons fas fa-chevron-left"></i>
                 <span class="date-heading"><%= calendar_date.strftime("%d %b, %Y") %></span>
                 <i class="calender-icons fas fa-chevron-right"></i>
