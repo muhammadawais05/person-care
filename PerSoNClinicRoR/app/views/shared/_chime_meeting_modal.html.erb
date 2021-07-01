@@ -71,7 +71,6 @@
     const deviceController = new ChimeSDK.DefaultDeviceController(logger);
     const configuration = new ChimeSDK.MeetingSessionConfiguration(meeting, attendee);
     const meetingSession = new ChimeSDK.DefaultMeetingSession(configuration, logger, deviceController);
-    console.log(meetingSession)
 
     const attendeeApi = axios.create({
       baseURL: `${attendeeResourcesPath}/`
