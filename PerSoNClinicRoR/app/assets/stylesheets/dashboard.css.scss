@@ -154,13 +154,98 @@ div.btn-group.btn-group-sm.pull-right
     }
 }
 
+@media (min-width: 768px) {
+    #chimeMeetingModalBody {
+        width: 870px;
+        margin: 30px auto;
+    }
+}
+
+#chimeMeetingModalBody {
+    .modal-content {
+        background: transparent;
+        box-shadow: none;
+        border: none;
+    }
+
+    .modal-body {
+        display: flex;
+    }
+
+    .meeting-wrap {
+        box-shadow: 0 5px 15px 'rgb(0 0 0 / 50%)';
+        position: relative;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid #999;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        border-radius: 20px;
+        outline: 0;
+        width: 80%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .files-wrap {
+        box-shadow: 0 5px 15px 'rgb(0 0 0 / 50%)';
+        position: relative;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid #999;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        border-radius: 20px;
+        outline: 0;
+        width: 45%;
+        margin-left: 1%;
+        padding-left: 20px;
+        padding-right: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+}
+
 #chimeMeetingModal {
+    .file-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0px;
+
+        i {
+            font-size: 24px;
+        }
+    }
+
+    .add-files {
+        color: #1479FF;
+        font-weight: 500;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    #chimeVideo {
+        width: 100%;
+    }
+
     .modal-body {
         padding: 0;
+        height: 90vh;
+    }
+
+    .media-wrap {
+        display: flex;
+        align-items: center;
+        height: 80vh;
+        background: black;
     }
 
     .patient-profile-pic {
         width: 100%;
+        border-top-right-radius: 20px;
+        border-top-left-radius: 20px;
+        max-height: 80vh;
     }
 
     .meeting-name {
@@ -195,5 +280,12 @@ div.btn-group.btn-group-sm.pull-right
             margin-left: 10px;
             margin-right: 10px;
         }
+    }
+
+    .file-text {
+        margin-top: 25px;
+        font-weight: 500;
+        font-size: 22px;
+        line-height: 33px;
     }
 }
