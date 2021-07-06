@@ -154,12 +154,12 @@ div.btn-group.btn-group-sm.pull-right
     }
 }
 
-@media (min-width: 768px) {
-    #chimeMeetingModalBody {
-        width: 870px;
-        margin: 30px auto;
-    }
-}
+// @media (min-width: 768px) {
+//     #chimeMeetingModalBody {
+//         width: 870px;
+//         margin: 30px auto;
+//     }
+// }
 
 #chimeMeetingModalBody {
     .modal-content {
@@ -181,7 +181,7 @@ div.btn-group.btn-group-sm.pull-right
         border: 1px solid rgba(0, 0, 0, 0.2);
         border-radius: 20px;
         outline: 0;
-        width: 80%;
+        width: 100%;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -231,7 +231,7 @@ div.btn-group.btn-group-sm.pull-right
 
     .modal-body {
         padding: 0;
-        height: 90vh;
+        // height: 90vh;
     }
 
     .media-wrap {
@@ -239,13 +239,23 @@ div.btn-group.btn-group-sm.pull-right
         align-items: center;
         height: 80vh;
         background: black;
+        border-top-right-radius: 18px;
+        border-top-left-radius: 18px;
     }
 
     .patient-profile-pic {
         width: 100%;
-        border-top-right-radius: 20px;
-        border-top-left-radius: 20px;
+        border-top-right-radius: 17px;
+        border-top-left-radius: 17px;
         max-height: 80vh;
+    }
+
+    .red-dot {
+        background: #FF2D2D;
+        width: 11px;
+        height: 11px;
+        display: inline-block;
+        border-radius: 50%;
     }
 
     .meeting-name {
@@ -253,6 +263,9 @@ div.btn-group.btn-group-sm.pull-right
         top: 7px;
         left: 15px;
         z-index: 1000;
+        color: white;
+        font-size: 16px;
+        line-height: 24px;
     }
 
     .icons-wrap {
@@ -266,10 +279,17 @@ div.btn-group.btn-group-sm.pull-right
             transform: rotate(225deg);
         }
 
+        span.disable {
+            i {
+                color: red;
+            }
+        }
+
         i {
+            color: #6C9CE5;
             font-size: 20px;
-            background: #C4C4C4;
-            border: 1px solid #C4C4C4;
+            background: #F6F9FB;
+            border: 1px solid #F6F9FB;
             border-radius: 50%;
             width: 35px;
             height: 35px;

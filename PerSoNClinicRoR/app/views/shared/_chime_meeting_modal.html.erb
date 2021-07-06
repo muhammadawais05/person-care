@@ -4,41 +4,39 @@
       <div class="meeting-wrap">
         <div class="meeting-name" id="meeting" meeting-data="<%= get_meeting_data(meeting, current_user_id) %>">
           <%= meeting.meeting_user(current_user_id).name %>
+          |
+          <div class="red-dot"></div>
+          <span id="meetingTimer"><label id="minutes">00</label>:<label id="seconds">00</label></span>
           <!-- <div id="attendee-status"> -->
           <!-- </div> -->
         </div>
 
-        <div class="media-wrap">
-          <video id="chimeVideo" style="display: none;"></video>
-          <img id="userPic" class="patient-profile-pic" src="<%=meeting.meeting_user(current_user_id).avatar.url%>" alt="user" class="img-circle">
+        <img id="userPic" class="patient-profile-pic" src="<%=meeting.meeting_user(current_user_id).avatar.url%>" alt="user" class="img-circle">
+        <div class="media-wrap" id="chimeVideoWrap" style="display: none;">
+          <video id="chimeVideo" ></video>
         </div>
 
         <div class="icons-wrap" id="attendee" attendee-data="<%= meeting.chime_attendee(current_user_id).to_json %>">
 
-          <span>
-            <i class="fas fa-microphone-slash"></i>
-            <i class="fas fa-microphone hide"></i>
+          <span onclick="toggleMute()" id="audioControl">
+            <i class="fas fa-microphone-slash" ></i>
           </span>
 
           <span onclick="leave()">
             <i class="fas fa-phone"></i>
           </span>
 
-          <span onclick="enableVideo()" id="enableVideo">
-            <i class="fas fa-video"></i>
+          <span onclick="toggleVideo()" class="disable" id="enableVideo">
+            <i class="fas fa-video" ></i>
           </span>
 
-          <span onclick="disableVideo()" id="disableVideo" class="hide">
-            <i class="fas fa-video-slash"></i>
-          </span>
-
-          <span>
+          <!-- <span>
             <i class="fas fa-file-alt"></i>
-          </span>
+          </span> -->
         </div>
       </div>
 
-      <div class="files-wrap">
+      <!-- <div class="files-wrap">
         <div>
 
           <p class="file-text">Files</p>
@@ -49,7 +47,7 @@
           <i class="fas fa-file-alt"></i>
           <div class="add-files">+ Add Files</div>
         </div>
-      </div>
+      </div> -->
     </div>
     <audio id="chimeAudioLink"></audio>
   </div>
@@ -75,6 +73,26 @@
     const deviceController = new ChimeSDK.DefaultDeviceController(logger);
     const configuration = new ChimeSDK.MeetingSessionConfiguration(meeting, attendee);
     const meetingSession = new ChimeSDK.DefaultMeetingSession(configuration, logger, deviceController);
+
+    var minutesLabel = document.getElementById("minutes");
+    var secondsLabel = document.getElementById("seconds");
+    var totalSeconds = 0;
+    setInterval(setTime, 1000);
+
+    function setTime() {
+      ++totalSeconds;
+      secondsLabel.innerHTML = pad(totalSeconds % 60);
+      minutesLabel.innerHTML = pad(parseInt(totalSeconds / 60));
+    }
+
+    function pad(val) {
+      var valString = val + "";
+      if (valString.length < 2) {
+        return "0" + valString;
+      } else {
+        return valString;
+      }
+    }
 
     const observer = {
       audioVideoDidStart: () => {
@@ -118,6 +136,20 @@
       parepareAttendeeStatus();
     }
 
+    function toggleVideo() {
+      if ($('#enableVideo').hasClass('disable'))
+        enableVideo();
+      else
+        disableVideo();
+    }
+
+    function disableVideo() {
+      meetingSession.audioVideo.stopLocalVideoTile();
+      $('#enableVideo').addClass('disable');
+      $('#userPic').show();
+      $('#chimeVideoWrap').hide();
+    }
+
     async function enableVideo() {
       try {
         const videoInputDevices = await meetingSession.audioVideo.listVideoInputDevices();
@@ -141,9 +173,8 @@
       meetingSession.audioVideo.addObserver(observer);
       meetingSession.audioVideo.startLocalVideoTile();
       $('#userPic').hide();
-      $('#chimeVideo').show();
-      $('#enableVideo').addClass('hide');
-      $('#disableVideo').removeClass('hide');
+      $('#chimeVideoWrap').show();
+      $('#enableVideo').removeClass('disable');
     }
 
     setTimeout(join);
@@ -154,15 +185,22 @@
       // document.getElementById("attendee-status").innerHTML = '';
     }
 
+    function toggleMute() {
+      if ($('#audioControl').hasClass('disable'))
+        unmute();
+      else
+        mute();
+    }
+
     function mute() {
       meetingSession.audioVideo.realtimeMuteLocalAudio();
-      // document.getElementById("audio-status").innerHTML = '<p>Audio : Muted <input type="button" value="Unmute" onclick="unmute()"></p>';
+      $('#audioControl').addClass('disable');
     }
 
     function unmute() {
       const unmuted = meetingSession.audioVideo.realtimeUnmuteLocalAudio();
       if (unmuted) {
-        // document.getElementById("audio-status").innerHTML = '<p>Audio : Active <input type="button" value="Mute" onclick="mute()"></p>';
+        $('#audioControl').removeClass('disable');
       } else {
         console.log('You cannot unmute yourself');
       }
