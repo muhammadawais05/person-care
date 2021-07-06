@@ -20,6 +20,7 @@ class DashboardController < ApplicationController
     @patient_forums = forums.sort_by{|forum| forum.created_at}.reverse
     @patient_forums_commented = forums.sort_by { |forum| forum.comment_count }.reverse
     @patient_forums_favourite = forums.sort_by { |forum| forum.like_count }.reverse
+    @current_user_id = current_user.id
   end
 
   def calendar

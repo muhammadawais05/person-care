@@ -2,13 +2,17 @@
   <div class="modal-content">
     <div class="modal-body">
       <div class="meeting-wrap">
+        <div id="loadingAttendee">
+          <div class="loading-circle selected"></div>
+          <div class="loading-circle"></div>
+          <div class="loading-circle"></div>
+        </div>
+
         <div class="meeting-name" id="meeting" meeting-data="<%= get_meeting_data(meeting, current_user_id) %>">
           <%= meeting.meeting_user(current_user_id).name %>
           |
           <div class="red-dot"></div>
           <span id="meetingTimer"><label id="minutes">00</label>:<label id="seconds">00</label></span>
-          <!-- <div id="attendee-status"> -->
-          <!-- </div> -->
         </div>
 
         <img id="userPic" class="patient-profile-pic" src="<%=meeting.meeting_user(current_user_id).avatar.url%>" alt="user" class="img-circle">
@@ -78,6 +82,7 @@
     var secondsLabel = document.getElementById("seconds");
     var totalSeconds = 0;
     setInterval(setTime, 1000);
+    setInterval(moveLoader, 1000);
 
     function setTime() {
       ++totalSeconds;
@@ -92,6 +97,15 @@
       } else {
         return valString;
       }
+    }
+
+    function moveLoader() {
+      let index = $('.loading-circle.selected').index() + 1;
+      if(index > 2)
+        index = 0
+
+      $('.loading-circle').removeClass("selected");
+      $($('.loading-circle')[index]).addClass("selected");
     }
 
     const observer = {
@@ -209,7 +223,8 @@
     function parepareAttendeeStatus() {
       const presentAttendeeMap = {};
       const callback = (presentAttendeeId, present) => {
-        if (present) {
+        if (present && attendee.Attendee.AttendeeId != presentAttendeeId) {
+          $('#loadingAttendee').hide();
           // attendeeApi.get(presentAttendeeId)
           //   .then(response => {
           //     console.log(response.data)

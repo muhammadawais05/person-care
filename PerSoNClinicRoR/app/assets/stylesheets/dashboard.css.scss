@@ -162,6 +162,32 @@ div.btn-group.btn-group-sm.pull-right
 // }
 
 #chimeMeetingModalBody {
+    #loadingAttendee {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 76vh;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .loading-circle.selected {
+            background: #FFFFFF;
+        }
+
+        .loading-circle {
+            background: #221811;
+            width: 13.96px;
+            height: 14px;
+            border-radius: 50%;
+            margin-left: 10px;
+            margin-right: 10px;
+        }
+    }
+
     .modal-content {
         background: transparent;
         box-shadow: none;

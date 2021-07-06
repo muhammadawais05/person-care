@@ -53,7 +53,7 @@
 
             <% meetings.each do |meeting| %>
                 <div class="day-calendar-wrap">
-                    <span><%= meeting.users.first.name %></span>
+                    <span><%= meeting.meeting_user(current_user_id).name %></span>
 
                     <span>
                         <span class="at-text">at</span>
