@@ -11,7 +11,6 @@ Rails.application.routes.draw do
   #API
   namespace :api, defaults: {format: 'json'} do
       namespace :v1 do
-          resources :meetings, only: :show
           resources :forgot_password
           resources :authentication do
             post :accept_invitation, :on => :collection
@@ -228,6 +227,8 @@ resources :healthcoach do
     get :abuse_actions, :on => :collection
     get :deleteforum, :on => :collection
   end
+
+  resources :mobile_apps, only: :show
 
   resources :meetings, only: :create do
     member do
