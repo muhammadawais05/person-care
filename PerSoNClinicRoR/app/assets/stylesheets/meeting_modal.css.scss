@@ -1,0 +1,85 @@
+.modal-header .close {
+    color: #3e2651;
+    opacity: 1;
+    padding-top: 25px;
+    font-weight: lighter;
+    width: 20px;
+  }
+  .modal-title {
+    font-weight: bold;
+    font-size: 25px;
+    color: #3e2651;
+    padding-top: 15px;
+  }
+  .modal-header,.modal-footer {
+      border-bottom: 0 none;
+  }
+  .current_date{
+    font-size: 25px;
+    color: black;
+  }
+  .time {
+    background: #f6f9fb;
+    outline: none;
+    height: 40px;
+  }
+  .time::placeholder {
+    color: #3e2651;
+  }
+  #addMeetingModal .timepicker-wrap .time {
+    border: none;
+  }
+  .pagesearch{
+    background: #f6f9fb;
+    border: none;
+    height: 40px;
+  }
+  .p_name {
+    position: relative;
+    left: -25px;
+    top: 8px;
+    color: #3e2651;
+  }
+  .btn_apply, .btn_cancel {
+    background: #669ee2;
+    color: white;
+    padding: 10px 50px 10px 50px;
+    font-size: 20px;
+    border-radius: 50px;
+  }
+  .btn_apply:hover, .btn_cancel:hover {
+    color: white;
+  }
+
+  @media only screen and (max-width: 600px) {
+    .p_name {
+        top: 10px;
+      }
+  }
+  @media only screen and (max-width: 500px) {
+      .search-bar {
+          width: 100%;
+      }
+      .btn_apply, .btn_cancel {
+          padding: 10px 20px 10px 20px;
+          font-size: 18px;
+      }
+      .p_name {
+        left: -10px;
+        top: 10px;
+        font-size: 20px;
+      }
+      .btn_apply,.btn_cancel {
+        width: 100%;
+        margin-bottom: 5px;
+      }
+      .btn_apply {
+          margin-left: 5px;
+      }
+  }
+  @media only screen and (max-width: 400px) {
+    .p_name {
+        left: 15px;
+    }
+
+  }

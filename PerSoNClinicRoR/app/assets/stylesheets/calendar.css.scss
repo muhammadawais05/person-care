@@ -76,7 +76,7 @@
     }
 
     .calendar-option.selected {
-        background-color: #817474;
+        background-color: #669ee2;
         border-color: #817474;
     }
 
@@ -98,12 +98,13 @@
     }
 
     .calender-icons {
-        color: #817474;
+        color: #3e2651;;
     }
 
     .date-heading {
-        color: #817474;
+        color: #3e2651;
         margin: auto 20px;
+        font-weight: bold;
     }
 
     .simple-calendar .day {
@@ -154,20 +155,28 @@
         justify-content: space-between;
         padding-right: 15px;
         margin-bottom: 15px;
+        color: #3e2651;
 
         .at-text {
             color: #817474;
+            padding-right: 10px;
         }
 
         i {
             background: #817474;
             color: white;
-            border: 1px solid #817474;
             border-radius: 50%;
             padding: 5px;
             font-size: 12px;
             cursor: pointer;
             margin-left: 10px;
+        }
+
+        .fa-phone-alt {
+            background-color: #03e1a4;
+        }
+        fa-pencil-alt {
+            background-color: #669ee2;
         }
     }
 }

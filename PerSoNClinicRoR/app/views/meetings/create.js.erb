@@ -1,2 +1,2 @@
 $('#addMeetingModal').modal('hide');
-$('#dashboardCalendar').html("<%= escape_javascript render(:partial => 'dashboard/calendar', locals: { calendar_date: @calendar_date, calender_type: @calender_type, meetings: @meetings }) %>");
+$('#dashboardCalendar').html("<%= escape_javascript render(:partial => 'dashboard/calendar', locals: { current_user_id: @current_user_id, calendar_date: @calendar_date, calender_type: @calender_type, meetings: @meetings }) %>");

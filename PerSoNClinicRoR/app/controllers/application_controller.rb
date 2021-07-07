@@ -43,6 +43,7 @@ class ApplicationController < ActionController::Base
        end
 
    def setup_calendar
+      @current_user_id = current_user.id
       @calendar_date = params[:date] || DateTime.now
       @calender_type = params[:calender_type] || "day"
       @meetings = current_user.meetings.includes(:users)#.limit_date(@calendar_date, @calender_type)

@@ -85,8 +85,8 @@ div.btn-group.btn-group-sm.pull-right
 
 #addMeetingModal {
     #currentDate {
-        color: #817474;
-        font-size: 21.6082px;
+        color: #543f65;
+        font-size: 23px;
         line-height: 20px;
         margin-top: 10px;
         margin-bottom: 25px;
@@ -100,6 +100,9 @@ div.btn-group.btn-group-sm.pull-right
     .input-group-addon {
         border-top-right-radius: 100px;
         border-bottom-right-radius: 100px;
+        background: #f6f9fb!important;
+        border: none;
+        color: #a29898;
     }
 
     .patient_list_row {
@@ -128,7 +131,7 @@ div.btn-group.btn-group-sm.pull-right
         }
 
         label {
-            color: #817474;
+            color: #3e2651;
             font-weight: normal;
         }
 
@@ -160,6 +163,13 @@ div.btn-group.btn-group-sm.pull-right
 //         margin: 30px auto;
 //     }
 // }
+
+@media only screen and (max-width: 500px) {
+    .timepicker-wrap {
+        width: 60%;
+        padding: 10px 0px 10px 20px;
+    }
+}
 
 #chimeMeetingModalBody {
     #loadingAttendee {
