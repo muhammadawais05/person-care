@@ -1,0 +1,105 @@
+#content.mobile-content {
+  padding-top: 20px;
+  background: white;
+}
+
+.meeting-title {
+  font-size: 20px;
+  line-height: 30px;
+}
+
+#myMeeting {
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-bottom: 16px;
+
+  .patient-profile-pic {
+    width: 50px;
+  }
+
+  .image-name-wrap {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+
+    .name {
+      font-size: 14px;
+      line-height: 21px;
+    }
+  }
+
+  .date-time-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    div {
+      margin-top: 5px;
+    }
+
+    i {
+      color: #6C9CE5;
+      margin-right: 4px;
+      font-size: 16px;
+    }
+  }
+
+  .name-wrap {
+    margin-left: 6px;
+    flex-grow: 1;
+  }
+
+  .my-plan-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F6F9FB;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #F6F9FB;
+    border-radius: 12px;
+    padding: 7px 0px 7px 0px;
+  }
+
+  .icons-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .schedule {
+    padding-top: 30px;
+  }
+
+  .person-calendar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.green-icon {
+  background: #2FE1A1;
+  border: 1px solid #2FE1A1;
+}
+
+.blue-icon {
+  background: #6C9CE5;
+  border: 1px solid #6C9CE5;
+  margin-left: 10px;
+}
+
+.mobile-icon {
+  border-radius: 50%;
+  padding: 8px;
+  color: white;
+}
+
+.mobile-font-size {
+  font-size: 16px;
+}
+
+.mr-16 {
+  margin-right: 16px;
+}

@@ -70,6 +70,14 @@ class User < ActiveRecord::Base
     end
   end
 
+  def user_avatar_url
+  	if avatar_file_name.present?
+  		"/system/avatars/#{id}/small/#{avatar_file_name}"
+  	else
+  		'/default_profile_pic.jpg'
+    end
+  end
+
 	def name
 		self.screen_name.blank? ? self.email : self.screen_name
 	end

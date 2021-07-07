@@ -228,7 +228,11 @@ resources :healthcoach do
     get :deleteforum, :on => :collection
   end
 
-  resources :mobile_apps, only: :show
+  resources :mobile_apps, only: :show do
+    collection do
+      get :my_meetings
+    end
+  end
 
   resources :meetings, only: :create do
     member do

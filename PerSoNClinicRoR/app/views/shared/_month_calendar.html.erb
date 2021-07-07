@@ -1,0 +1,20 @@
+<% unless defined?(is_ios) and is_ios %>
+    <div class="title-dates">
+        <span><%= calendar_date.beginning_of_month.strftime("%d %b %Y") %></span>
+        <hr/>
+        <span><%= calendar_date.end_of_month.strftime("%d %b %Y") %></span>
+    </div>
+<% end %>
+
+<div class="calendar-headings">
+    <i class="calender-icons fas fa-chevron-left"></i>
+    <span class="date-heading"><%= calendar_date.strftime("%b, %Y") %></span>
+    <i class="calender-icons fas fa-chevron-right"></i>
+</div>
+
+<%= month_calendar(events: meetings) do |date, meetings| %>
+    <span class="month-day"><%= date.day %></span>
+
+    <% meetings.each do |meeting| %>
+    <% end %>
+<% end %>

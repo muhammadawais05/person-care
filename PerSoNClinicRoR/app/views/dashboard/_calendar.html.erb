@@ -15,24 +15,12 @@
     <div class="border-divider col-md-1"></div>
     <div id="calendarWrap" class="col-md-8">
         <% if calender_type == "month" %>
-            <div class="title-dates">
-                <span><%= calendar_date.beginning_of_month.strftime("%d %b %Y") %></span>
-                <hr/>
-                <span><%= calendar_date.end_of_month.strftime("%d %b %Y") %></span>
-            </div>
-
-            <div class="calendar-headings">
-                <i class="calender-icons fas fa-chevron-left"></i>
-                <span class="date-heading"><%= calendar_date.strftime("%b, %Y") %></span>
-                <i class="calender-icons fas fa-chevron-right"></i>
-            </div>
-
-            <%= month_calendar(events: meetings) do |date, meetings| %>
-                <span class="month-day"><%= date.day %></span>
-
-                <% meetings.each do |meeting| %>
-                <% end %>
-            <% end %>
+            <%= render :partial => "shared/month_calendar",
+                    locals: {
+                        calendar_date: @calendar_date,
+                        meetings: @meetings,
+                    }
+            %>
         <% end %>
 
         <% if calender_type == "week" %>
