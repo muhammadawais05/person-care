@@ -54,7 +54,7 @@
     <div id="calendarWrap" class="person-calendar">
         <%= render partial: "shared/month_calendar",
             locals: {
-                calendar_date: @calendar_date,
+                current_date: @current_date,
                 meetings: @meetings,
                 is_ios: true
             }

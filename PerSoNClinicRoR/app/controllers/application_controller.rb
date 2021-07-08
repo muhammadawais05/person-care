@@ -44,9 +44,17 @@ class ApplicationController < ActionController::Base
 
    def setup_calendar
       @current_user_id = current_user.id
-      @calendar_date = params[:date] || DateTime.now
+      @current_date = params[:current_date]&.to_datetime || Time.now
       @calender_type = params[:calender_type] || "day"
-      @meetings = current_user.meetings.includes(:users)#.limit_date(@calendar_date, @calender_type)
+
+      @mobile_app = params[:mobile_app] || false
+
+      @meetings = case @calender_type
+         when "day"
+            current_user.meetings.includes(:users).limit_day(@current_date)
+         when "month"
+            current_user.meetings.includes(:users).limit_month(@current_date)
+         end
    end
 
 	protected

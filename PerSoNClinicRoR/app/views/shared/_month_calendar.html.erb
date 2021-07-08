@@ -1,20 +1,27 @@
-<% unless defined?(is_ios) and is_ios %>
-    <div class="title-dates">
-        <span><%= calendar_date.beginning_of_month.strftime("%d %b %Y") %></span>
-        <hr/>
-        <span><%= calendar_date.end_of_month.strftime("%d %b %Y") %></span>
-    </div>
-<% end %>
-
-<div class="calendar-headings">
-    <i class="calender-icons fas fa-chevron-left"></i>
-    <span class="date-heading"><%= calendar_date.strftime("%b, %Y") %></span>
-    <i class="calender-icons fas fa-chevron-right"></i>
-</div>
-
-<%= month_calendar(events: meetings) do |date, meetings| %>
-    <span class="month-day"><%= date.day %></span>
-
-    <% meetings.each do |meeting| %>
+<div id="dashboardCalendar">
+    <% unless defined?(is_ios) and is_ios %>
+        <div class="title-dates">
+            <span><%= current_date.beginning_of_month.strftime("%d %b %Y") %></span>
+            <hr/>
+            <span><%= current_date.end_of_month.strftime("%d %b %Y") %></span>
+        </div>
     <% end %>
-<% end %>
+
+    <div class="calendar-headings">
+        <%= link_to calendar_dashboard_index_path(mobile_app: (defined?(is_ios) and is_ios), calender_type: "month", start_date: (current_date - 1.month).beginning_of_month.to_date, current_date: (current_date - 1.month).beginning_of_month), remote: true do %>
+            <i class="calender-icons fas fa-chevron-left"></i>
+        <% end %>
+
+        <span class="date-heading"><%= current_date.strftime("%b, %Y") %></span>
+        <%= link_to calendar_dashboard_index_path(mobile_app: (defined?(is_ios) and is_ios), calender_type: "month", start_date: (current_date + 1.month).beginning_of_month.to_date, current_date: (current_date + 1.month).beginning_of_month), remote: true do %>
+            <i class="calender-icons fas fa-chevron-right"></i>
+        <% end %>
+    </div>
+
+    <%= month_calendar(events: meetings) do |date, meetings| %>
+        <span class="month-day"><%= date.day %></span>
+
+        <% meetings.each do |meeting| %>
+        <% end %>
+    <% end %>
+</div>

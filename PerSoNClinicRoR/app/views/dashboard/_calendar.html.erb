@@ -17,15 +17,17 @@
         <% if calender_type == "month" %>
             <%= render :partial => "shared/month_calendar",
                     locals: {
-                        calendar_date: @calendar_date,
+                        current_date: current_date,
                         meetings: @meetings,
                     }
             %>
         <% end %>
 
         <% if calender_type == "week" %>
-            <%= month_calendar(events: meetings) do |date, meetings| %>
-                <span class="month-day"><%= date.day %></span>
+            <%= month_calendar(current_date: current_date, events: meetings) do |date, meetings| %>
+                <span class="month-day">
+                    <%= date.day %>
+                </span>
 
                 <% meetings.each do |meeting| %>
                 <% end %>
@@ -34,9 +36,15 @@
 
         <% if calender_type == "day" %>
             <div class="calendar-headings">
-                <i class="calender-icons fas fa-chevron-left"></i>
-                <span class="date-heading"><%= calendar_date.strftime("%d %b, %Y") %></span>
-                <i class="calender-icons fas fa-chevron-right"></i>
+                <%= link_to calendar_dashboard_index_path(calender_type: "day", start_date: (current_date - 1.day), current_date: (current_date - 1.day)), remote: true do %>
+                    <i class="calender-icons fas fa-chevron-left"></i>
+                <% end %>
+
+                <span class="date-heading"><%= current_date.strftime("%d %b, %Y") %></span>
+
+                <%= link_to calendar_dashboard_index_path(calender_type: "day", start_date: (current_date + 1.day), current_date: (current_date + 1.day)), remote: true do %>
+                    <i class="calender-icons fas fa-chevron-right"></i>
+                <% end %>
             </div>
 
             <% meetings.each do |meeting| %>

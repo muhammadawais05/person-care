@@ -2,6 +2,8 @@ class Meeting < ActiveRecord::Base
   belongs_to :scheduler, class_name: 'User', foreign_key: :scheduler_id
   has_many :meeting_attendees
   has_many :users, through: :meeting_attendees
+  scope :limit_month, -> (date) { where(start_time: date.beginning_of_month..date.end_of_month) }
+  scope :limit_day, -> (date) { where(start_time: date.beginning_of_day..date.end_of_day) }
 
   accepts_nested_attributes_for :meeting_attendees
 
