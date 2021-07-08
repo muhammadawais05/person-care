@@ -1,5 +1,5 @@
 <% if @mobile_app %>
-  $('#dashboardCalendar').html("<%= escape_javascript render(:partial => 'shared/month_calendar', locals: {is_ios: true, current_user_id: @current_user_id, current_date: @current_date, calender_type: @calender_type, meetings: @meetings }) %>");
+  $('#calendarWrap').html("<%= escape_javascript render(:partial => 'shared/month_calendar', locals: {is_ios: true, current_user_id: @current_user_id, current_date: @current_date, calender_type: @calender_type, meetings: @meetings }) %>");
 <% else %>
   $('#dashboardCalendar').html("<%= escape_javascript render(:partial => 'dashboard/calendar', locals: { current_user_id: @current_user_id, current_date: @current_date, calender_type: @calender_type, meetings: @meetings }) %>");
 <% end %>

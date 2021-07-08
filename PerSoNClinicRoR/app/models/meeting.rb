@@ -3,7 +3,7 @@ class Meeting < ActiveRecord::Base
   has_many :meeting_attendees
   has_many :users, through: :meeting_attendees
   scope :limit_month, -> (date) { where(start_time: date.beginning_of_month..date.end_of_month) }
-  scope :limit_day, -> (date) { where(start_time: date.beginning_of_day..date.end_of_day) }
+  scope :limit_day, -> (date) { where(start_time: date.utc.beginning_of_day..date.utc.end_of_day) }
 
   accepts_nested_attributes_for :meeting_attendees
 

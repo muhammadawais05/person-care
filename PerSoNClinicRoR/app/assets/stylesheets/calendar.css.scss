@@ -117,8 +117,12 @@
     .simple-calendar .has-events .month-day {
         background-color: #6C9CE5;
         border-radius: 50%;
-        padding: 6px;
         color: white;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .simple-calendar .today {

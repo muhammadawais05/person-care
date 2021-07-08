@@ -4,7 +4,8 @@ class MeetingsController < ApplicationController
   def create
     ActiveRecord::Base.transaction do
       meeting = current_user.scheduled_meetings.create(create_params)
-      JSON.parse(params[:meeting][:user_ids]).each do |id|
+
+      users_params.each do |id|
         meeting.meeting_attendees.create(user_id: id)
       end
     end
@@ -17,6 +18,14 @@ class MeetingsController < ApplicationController
   end
 
   private
+    def users_params
+      if params[:meeting][:user_ids].class == Array
+        params[:meeting][:user_ids]
+      else
+        JSON.parse(params[:meeting][:user_ids])
+      end
+    end
+
     def create_params
       {
         start_time: "#{params[:meeting][:date]} #{params[:meeting][:start_time]}",

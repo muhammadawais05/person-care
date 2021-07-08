@@ -103,3 +103,40 @@
 .mr-16 {
   margin-right: 16px;
 }
+
+.shift {
+  background: #F6F9FB;
+  border-radius: 8px;
+  padding: 10px;
+  margin: 5px 15px 5px 0;
+  cursor: pointer;
+}
+
+.shift.selected {
+  background: #6C9CE5;
+  color: white;
+}
+
+.choose-health {
+  margin-top: 20px;
+}
+
+.choose-health-coach {
+  width: 100%;
+  margin-top: 5px;
+  margin-bottom: 32px;
+  background: #F6F9FB;
+  border-radius: 8px;
+  padding: 8px 8px 8px 16px;
+  border: none;
+}
+
+.meeting-submit-button {
+  background: #6C9CE5;
+  border-radius: 100px;
+  width: 100%;
+  color: white;
+  border: none;
+  padding-top: 13px;
+  padding-bottom: 13px;
+}
