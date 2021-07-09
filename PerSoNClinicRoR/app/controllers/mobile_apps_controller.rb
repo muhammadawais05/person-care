@@ -15,6 +15,8 @@ class MobileAppsController < ApplicationController
   end
 
   def edit_meeting
+    @meeting = current_user.meetings.find_by_id(params[:id])
+    @current_user_id = current_user.id
   end
 
   def show

@@ -29,3 +29,7 @@ onTimechange = (evt) ->
 
 $(document).ready ->
   $('.time').datetimepicker({format: 'LT'})
+  $('.date').datetimepicker({
+      viewMode: 'years',
+      format: 'MM.DD.YYYY'
+  });

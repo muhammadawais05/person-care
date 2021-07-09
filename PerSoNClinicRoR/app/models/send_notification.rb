@@ -150,27 +150,27 @@ def self.send_notifications_to_android(android_users)
 
 
 def self.send_notifications_to_ios(ios_users) 
-    fcm = FCM.new(ENV['fcm_key'])  
-    puts "test"      
-    ios_users.each do |user|
-    unless user[:message].blank?  
-    puts "testios" 
+    # fcm = FCM.new(ENV['fcm_key'])
+    # puts "test"
+    # ios_users.each do |user|
+    # unless user[:message].blank?
+    # puts "testios"
                  
-	    registration_ids= [user[:registration_id]]
+	   #  registration_ids= [user[:registration_id]]
              
-	    options = {notification: {body: user[:message],sound: 'true', badge: user[:badge]},priority: 'high'}
-	    response = fcm.send(registration_ids, options) 
-            #puts response            
-            my_logger.info "user_id : #{user[:user_id]} | message: #{user[:message]}| device :IOS | token: #{user[:registration_id]} | response: #{response}"  
-            #if response == "success"
-            # my_logger.info "Notification successfully pushed through! succeded"
-            #else if response == "failure"
-            #  my_logger.info "Notification successfully pushed through! failed"
-            #else
-            #  my_logger.error "Unable to send android notification to user_id #{user[:user_id]} => #{e.message}"
-            #end
-       end 
-      end    
+	   #  options = {notification: {body: user[:message],sound: 'true', badge: user[:badge]},priority: 'high'}
+	   #  response = fcm.send(registration_ids, options)
+    #         #puts response
+    #         my_logger.info "user_id : #{user[:user_id]} | message: #{user[:message]}| device :IOS | token: #{user[:registration_id]} | response: #{response}"
+    #         #if response == "success"
+    #         # my_logger.info "Notification successfully pushed through! succeded"
+    #         #else if response == "failure"
+    #         #  my_logger.info "Notification successfully pushed through! failed"
+    #         #else
+    #         #  my_logger.error "Unable to send android notification to user_id #{user[:user_id]} => #{e.message}"
+    #         #end
+    #    end
+    #   end
   end
 
   def self.send_notifications_to_android1(android_users)

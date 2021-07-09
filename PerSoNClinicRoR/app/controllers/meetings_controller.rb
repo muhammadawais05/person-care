@@ -17,6 +17,17 @@ class MeetingsController < ApplicationController
     @current_user_id = current_user.id
   end
 
+  def update
+    meeting = current_user.meetings.find_by_id(params[:id])
+
+    if meeting
+      meeting.update(create_params)
+
+    else
+
+    end
+  end
+
   private
     def users_params
       if params[:meeting][:user_ids].class == Array
@@ -29,7 +40,8 @@ class MeetingsController < ApplicationController
     def create_params
       {
         start_time: "#{params[:meeting][:date]} #{params[:meeting][:start_time]}",
-        end_time: "#{params[:meeting][:date]} #{params[:meeting][:end_time]}"
+        end_time: "#{params[:meeting][:date]} #{params[:meeting][:end_time]}",
+        change_reason: params[:meeting][:change_reason]
       }
     end
 end

@@ -33,7 +33,9 @@
                             <%= link_to mobile_app_path(meeting) do %>
                                 <i class="fas fa-phone-alt mobile-icon green-icon "></i>
                             <% end %>
-                            <i class="fas fa-pencil-alt mobile-icon blue-icon"></i>
+                            <%= link_to edit_meeting_mobile_app_path(meeting) do %>
+                                <i class="fas fa-pencil-alt mobile-icon blue-icon"></i>
+                            <% end %>
                         </div>
                     </div>
 

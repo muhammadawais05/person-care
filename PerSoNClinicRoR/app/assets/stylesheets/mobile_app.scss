@@ -144,3 +144,100 @@
   padding-top: 13px;
   padding-bottom: 13px;
 }
+
+#editMeeting {
+  padding: 17px;
+}
+
+.datepciker-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+
+  p {
+    font-size: 12px;
+    line-height: 18px;
+    color: #2D1143;
+    margin-bottom: 0;
+  }
+
+  input {
+    margin-left: 1rem;
+    margin-right: 1rem;
+    background: #F6F9FB;
+    border-radius: 100px;
+    border: none;
+    width: 89px;
+    height: 40px;
+    padding-left: 10px;
+  }
+}
+
+.reason-wrap {
+  margin-top: 33px;
+  width: 100%;
+
+  textarea {
+    width: 100%;
+    background: #F6F9FB;
+    border-radius: 20px;
+    border: none;
+    padding: 14px;
+  }
+}
+
+.cancel-edit-button {
+  background: #817474;
+  opacity: 0.4;
+  border-radius: 100px;
+  width: 155px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+.submit-button {
+  background: #6C9CE5;
+  opacity: 0.4;
+  border-radius: 100px;
+  width: 155px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  border: none;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+.edit-button-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.meeting-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-grow: 1;
+  margin-left: 15px;
+
+  .secondary-text {
+    margin-right: 10px;
+  }
+}
+
+.mt-15 {
+  margin-top: 15px;
+}
+
+.small-image {
+  width: 50px;
+}

@@ -1,0 +1,55 @@
+<div id="editMeeting">
+  <div class="d-flex align-items-center justify-content-center meeting-title">
+    Edit the Meeting
+  </div>
+
+  <div class="d-flex align-items-center justify-content-center meeting-title mt-15">
+    <%= @meeting.start_time.strftime("%d %b, %Y") %>
+  </div>
+
+  <div class="d-flex align-items-center mt-15">
+    <img class="patient-profile-pic img-circle small-image" src="<%= @meeting.meeting_user(@current_user_id).user_avatar_url %>" alt="user">
+
+    <div class="meeting-wrap">
+      <span class="name"><%= @meeting.meeting_user(@current_user_id).name %></span>
+
+      <div class="d-flex">
+        <p class="secondary-text">at</p>
+        <span><%= @meeting.start_time.strftime("%H %p") %></span>
+        -
+        <span><%= @meeting.end_time.strftime("%H %p") %></span>
+      </div>
+    </div>
+  </div>
+
+  <%= form_for @meeting, url: meetings_path, html: { method: :post, class: "", id: "createMeetingForm ", remote: true } do |f| %>
+
+    <div class="d-flex align-items-center meeting-title mt-15">
+      Move Meeting
+    </div>
+
+    <div class="datepciker-wrap">
+      <p>Date</p>
+      <input class="date" type="text" name="meeting[date]" id="meetingDate" value="<%= @meeting.start_time.strftime("%m.%d.%Y") %>" />
+    </div>
+
+    <div class="datepciker-wrap">
+      <p>Time</p>
+      <input class="time" type="text" name="meeting[start_time]" id="meetingDate" value="<%= @meeting.start_time.strftime("%H %p") %>" />
+      -
+      <input class="time" type="text" name="meeting[end_time]" id="meetingDate" value="<%= @meeting.end_time.strftime("%H %p") %>" />
+    </div>
+
+    <div class="reason-wrap">
+      <textarea rows="8" placeholder="Specify the reason why you want to move meeting" name="meeting[change_reason]"></textarea>
+    </div>
+
+    <div class="edit-button-wrap" >
+      <%= link_to my_meetings_mobile_apps_path, class: "cancel-edit-button" do %>
+        <div>Cancel</div>
+      <% end %>
+
+      <%= f.submit "Reschedule", class: "submit-button" %>
+    </div>
+  <% end %>
+</div>
