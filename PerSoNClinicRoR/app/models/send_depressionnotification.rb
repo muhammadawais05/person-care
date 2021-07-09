@@ -61,19 +61,19 @@ include ApplicationHelper
   end
 
  def self.send_depnotifications_to_ios(ios_users)    
-    # fcm = FCM.new(ENV['fcm_key'])
-    # #puts "test"
-    # ios_users.each do |user|
-    # unless user[:message].blank?
-    # puts "testios"
-	   #  registration_ids= [user[:registration_id]]
-	   #  options = {notification: {body: user[:message],sound: 'true', badge: user[:badge]},priority: 'high'}
-	   #  response = fcm.send(registration_ids, options)
-    #        my_logger.info "user_id : #{user[:user_id]} | message: #{user[:message]}| device :IOS | token: #{user[:registration_id]} | response: #{response}"
+    fcm = FCM.new(ENV['fcm_key'])
+    #puts "test"
+    ios_users.each do |user|
+    unless user[:message].blank?
+    puts "testios"
+	    registration_ids= [user[:registration_id]]
+	    options = {notification: {body: user[:message],sound: 'true', badge: user[:badge]},priority: 'high'}
+	    response = fcm.send(registration_ids, options)
+           my_logger.info "user_id : #{user[:user_id]} | message: #{user[:message]}| device :IOS | token: #{user[:registration_id]} | response: #{response}"
          
-    #          my_logger.info "Notification successfully pushed through! Results Ios succeded"
-    #    end
-    #   end
+             my_logger.info "Notification successfully pushed through! Results Ios succeded"
+       end
+      end
   end
  
 
