@@ -1,18 +1,20 @@
 .modal-header .close {
-    color: #3e2651;
+    color: #2D1143;
     opacity: 1;
-    padding-top: 25px;
+    padding-top: 12px;
     font-weight: lighter;
     width: 20px;
   }
   .modal-title {
-    font-weight: bold;
-    font-size: 25px;
-    color: #3e2651;
-    padding-top: 15px;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 21.6082px;
+    color: #2D1143;
+    padding-top: 5px;
   }
   .modal-header,.modal-footer {
       border-bottom: 0 none;
+      border: none;
   }
   .current_date{
     font-size: 25px;
@@ -24,7 +26,7 @@
     height: 40px;
   }
   .time::placeholder {
-    color: #3e2651;
+    color: #2D1143;
   }
   #addMeetingModal .timepicker-wrap .time {
     border: none;
@@ -35,26 +37,18 @@
     height: 40px;
   }
   .p_name {
-    position: relative;
-    left: -25px;
-    top: 8px;
-    color: #3e2651;
+    color: #2D1143;
+    padding-top: 15px;
   }
   .btn_apply, .btn_cancel {
-    background: #669ee2;
+    background: #6C9CE5;
     color: white;
     padding: 10px 50px 10px 50px;
-    font-size: 20px;
+    font-size: 18px;
     border-radius: 50px;
   }
   .btn_apply:hover, .btn_cancel:hover {
     color: white;
-  }
-
-  @media only screen and (max-width: 600px) {
-    .p_name {
-        top: 10px;
-      }
   }
   @media only screen and (max-width: 500px) {
       .search-bar {
@@ -64,11 +58,6 @@
           padding: 10px 20px 10px 20px;
           font-size: 18px;
       }
-      .p_name {
-        left: -10px;
-        top: 10px;
-        font-size: 20px;
-      }
       .btn_apply,.btn_cancel {
         width: 100%;
         margin-bottom: 5px;
@@ -76,10 +65,7 @@
       .btn_apply {
           margin-left: 5px;
       }
-  }
-  @media only screen and (max-width: 400px) {
-    .p_name {
-        left: 15px;
-    }
-
+      .p_name {
+        padding-left: 20px;
+      }
   }

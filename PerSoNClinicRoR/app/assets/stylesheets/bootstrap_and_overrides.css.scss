@@ -237,9 +237,10 @@ font-size: 12px;
 }
 
 .patient-img img.patient-profile-pic{
-  width:60px;
+  width:52px;
   border-radius:100px;
-  height:60px;
+  height:52px;
+  margin-top: 10px;
 }
 
 
@@ -268,11 +269,11 @@ font-size: 12px;
 }
 .patient-list .patient-name {
   text-align: left;
-  padding-top: 7px;
-  padding-left: 25px;
+  padding-top: 9px;
+  padding-left: 0px;
   font-family: 'Roboto', sans-serif;
   font-weight: 300;
-  font-size: 24px
+  font-size: 16px
 }
 
 .patient-list .patient-name a.patient_list_row { display:block; padding:10px 0; border-bottom:1px dotted #B6B6B6; color:#4D4D4D}

@@ -30,7 +30,7 @@ span.glyphicon {
 .content-box-4 {
     border: 1px solid #e0e0e0;
     margin: 16px;
-    height: 410px;
+    min-height: 450px;
     background: #fff;
     padding: 10px;
 }
@@ -41,6 +41,10 @@ span.glyphicon {
     font-family: 'Roboto', sans-serif;
     font-weight: 300;
     font-size: 17px;
+}
+.content-box-4 {
+    min-height: 450px!important;
+    overflow: scroll;
 }
 
 div.btn-group.btn-group-sm.pull-right
@@ -67,17 +71,17 @@ div.btn-group.btn-group-sm.pull-right
 
 
 #forum_list .patient-img img.patient-profile-pic {
-    width: 60px;
+    width: 52px;
     border-radius: 100px;
-    height: 60px;
+    height: 52px;
     float: left;
     margin-left: -92%;
 }
 
 .patient-activity .patient-img img.patient-profile-pic {
-    width: 60px;
+    width: 52px;
     border-radius: 100px;
-    height: 60px;
+    height: 52px;
     float: left;
 }
 
@@ -85,8 +89,8 @@ div.btn-group.btn-group-sm.pull-right
 
 #addMeetingModal {
     #currentDate {
-        color: #543f65;
-        font-size: 23px;
+        color: #2D1143;
+        font-size: 21.61px;
         line-height: 20px;
         margin-top: 10px;
         margin-bottom: 25px;
@@ -131,7 +135,7 @@ div.btn-group.btn-group-sm.pull-right
         }
 
         label {
-            color: #3e2651;
+            color: #2D1143;
             font-weight: normal;
         }
 
