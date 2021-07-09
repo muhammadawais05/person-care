@@ -229,6 +229,10 @@ resources :healthcoach do
   end
 
   resources :mobile_apps, only: :show do
+    member do
+      get :edit_meeting
+    end
+
     collection do
       get :my_meetings
     end

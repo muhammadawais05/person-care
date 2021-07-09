@@ -41,6 +41,8 @@ class User < ActiveRecord::Base
   has_many :forums, :foreign_key => "from_user_id", :dependent => :destroy
   has_many :user_healthcoaches, :foreign_key => "user_id", :dependent => :destroy
 
+  belongs_to :healthcoach_user, foreign_key: "healthcoach_user_id", class_name: "User"
+
   accepts_nested_attributes_for :user_circle_roles, allow_destroy: true
 
   has_attached_file :avatar, :styles => { :thumb => "50X50", :small => "200x200>" },

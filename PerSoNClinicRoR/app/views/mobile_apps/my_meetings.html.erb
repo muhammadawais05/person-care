@@ -69,46 +69,53 @@
         %>
     </div>
 
-    <%= form_for Meeting.new, url:  meetings_path, html: { method: :post, class: "", id: "createMeetingForm ", remote: true } do |f| %>
-        <input type="hidden" required name="meeting[start_time]" id="startTime" />
-        <input type="hidden" required name="meeting[end_time]" id="endTime" />
+    <% if @health_coach.present? %>
+        <%= form_for Meeting.new, url:  meetings_path, html: { method: :post, class: "", id: "createMeetingForm ", remote: true } do |f| %>
+            <input type="hidden" required name="meeting[start_time]" id="startTime" />
+            <input type="hidden" required name="meeting[end_time]" id="endTime" />
+            <input type="hidden" required name="meeting[user_ids]" id="attendeeIds" value="<%= [@health_coach.id] %>" />
+            <input type="hidden" name="meeting[date]" id="meetingDate" value="<%= Date.today %>" />
 
-        <div>
-            <p class="mobile-font-size">
-                Morning Slots
-            </p>
-            <div class="d-flex align-items-center flex-wrap">
-                <% @shifts.morning_sifts.each do |shift| %>
-                    <div class="shift"><%= shift %></div>
-                <% end %>
+            <div>
+                <p class="mobile-font-size">
+                    Morning Slots
+                </p>
+                <div class="d-flex align-items-center flex-wrap">
+                    <% @shifts.morning_sifts.each do |shift| %>
+                        <div class="shift"><%= shift %></div>
+                    <% end %>
+                </div>
+
+                <p class="mobile-font-size">
+                    Afternoon Slots
+                </p>
+                <div class="d-flex align-items-center flex-wrap">
+                    <% @shifts.afternoon_shifts.each do |shift|%>
+                        <div  class="shift"><%= shift %></div>
+                    <% end %>
+                </div>
+
+                <p class="mobile-font-size">
+                    Evening Slots
+                </p>
+                <div class="d-flex align-items-center flex-wrap">
+                    <% @shifts.evening_shifts.each do |shift|%>
+                        <div  class="shift"><%= shift %></div>
+                    <% end %>
+                </div>
             </div>
 
-            <p class="mobile-font-size">
-                Afternoon Slots
-            </p>
-            <div class="d-flex align-items-center flex-wrap">
-                <% @shifts.afternoon_shifts.each do |shift|%>
-                    <div  class="shift"><%= shift %></div>
-                <% end %>
+            <div class="choose-health">
+                <p class="mobile-font-size">
+                    Health Coach
+                </p>
+                <div class="user-details-wrap">
+                    <img class="patient-profile-pic img-circle" src="<%= @health_coach.user_avatar_url %>" alt="user">
+                    <span class="name"><%= @health_coach.name %></span>
+                </div>
             </div>
 
-            <p class="mobile-font-size">
-                Evening Slots
-            </p>
-            <div class="d-flex align-items-center flex-wrap">
-                <% @shifts.evening_shifts.each do |shift|%>
-                    <div  class="shift"><%= shift %></div>
-                <% end %>
-            </div>
-        </div>
-
-        <div class="choose-health">
-            <p class="mobile-font-size">
-                Choose a health coach
-            </p>
-            <%= f.select :user_ids, @health_coaches.collect { |p| [ p.name, p.id ] }, { include_blank: true }, {name: "meeting[user_ids][]", required: true, class: "choose-health-coach" } %>
-        </div>
-
-        <%= f.submit "Send Request", class: "meeting-submit-button" %>
+            <%= f.submit "Send Request", class: "meeting-submit-button" %>
+        <% end %>
     <% end %>
 </div>

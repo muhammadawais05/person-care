@@ -1,4 +1,4 @@
-class MobileAppsController < Api::V1::BaseController
+class MobileAppsController < ApplicationController
   layout 'ios-app'
 
   def my_meetings
@@ -11,7 +11,10 @@ class MobileAppsController < Api::V1::BaseController
     @current_user_id = current_user.id
     @shifts = ShiftService.new(@today.pluck(:start_time, :end_time))
 
-    @health_coaches = User.joins(user_circle_roles: :role).where(roles: {name:  "Support Member"}).uniq
+    @health_coach = current_user.healthcoach_user
+  end
+
+  def edit_meeting
   end
 
   def show

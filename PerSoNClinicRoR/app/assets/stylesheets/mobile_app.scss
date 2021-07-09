@@ -121,7 +121,7 @@
   margin-top: 20px;
 }
 
-.choose-health-coach {
+.user-details-wrap {
   width: 100%;
   margin-top: 5px;
   margin-bottom: 32px;
@@ -129,6 +129,10 @@
   border-radius: 8px;
   padding: 8px 8px 8px 16px;
   border: none;
+
+  span {
+    margin-left: 10px;
+  }
 }
 
 .meeting-submit-button {
