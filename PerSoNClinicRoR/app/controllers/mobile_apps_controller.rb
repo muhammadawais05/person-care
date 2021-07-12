@@ -1,4 +1,4 @@
-class MobileAppsController < ApplicationController
+class MobileAppsController < Api::V1::BaseController
   layout 'ios-app'
 
   def my_meetings
