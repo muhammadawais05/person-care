@@ -96,10 +96,12 @@ Rails.application.configure do
   #   location: '/usr/sbin/sendmail',
   #   arguments: '-i -t'
   # }
-  config.action_mailer.perform_deliveries = true
   config.action_mailer.default_options = {from: 'noreply@personclinic.net'}
   config.action_mailer.default :charset => "utf-8"
   config.per_page = 20
+
+  config.action_mailer.delivery_method = :letter_opener
+  config.action_mailer.perform_deliveries = true
 
   #config.action_mailer.delivery_method = :smtp
   #ActionMailer::Base.smtp_settings = {

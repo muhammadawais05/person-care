@@ -239,6 +239,9 @@ resources :healthcoach do
   end
 
   resources :meetings, only: :create do
+    collection do
+      get :confirm_meeting_attendee
+    end
     member do
       get :chime_call
     end

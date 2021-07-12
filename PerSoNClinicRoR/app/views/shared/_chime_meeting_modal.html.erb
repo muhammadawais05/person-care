@@ -2,36 +2,41 @@
   <div class="modal-content">
     <div class="modal-body">
       <div class="meeting-wrap">
-        <div id="loadingAttendee">
-          <div class="loading-circle selected"></div>
-          <div class="loading-circle"></div>
-          <div class="loading-circle"></div>
+
+        <div class="media-wrap">
+          <div class="meeting-name attendee-info hide" id="meeting" meeting-data="<%= get_meeting_data(meeting, current_user.id) %>">
+            <%= meeting.meeting_user(current_user.id).name %>
+            |
+            <div class="red-dot"></div>
+            <span id="meetingTimer"><label id="minutes">00</label>:<label id="seconds">00</label></span>
+          </div>
+
+          <img id="userPic" class="patient-profile-pic attendee-info hide" src="<%=meeting.meeting_user(current_user.id).avatar.url%>" alt="user" class="img-circle">
+
+          <video id="chimeVideo" class="hide" ></video>
+
+          <div class="you-wrap" id="currentUser">
+            <img class="patient-profile-pic" src="<%=current_user.avatar.url%>" alt="user" class="img-circle">
+            <p>
+              Waiting for the Patient to Join...
+            </p>
+          </div>
         </div>
 
-        <div class="meeting-name" id="meeting" meeting-data="<%= get_meeting_data(meeting, current_user_id) %>">
-          <%= meeting.meeting_user(current_user_id).name %>
-          |
-          <div class="red-dot"></div>
-          <span id="meetingTimer"><label id="minutes">00</label>:<label id="seconds">00</label></span>
-        </div>
-
-        <img id="userPic" class="patient-profile-pic" src="<%=meeting.meeting_user(current_user_id).avatar.url%>" alt="user" class="img-circle">
-        <div class="media-wrap" id="chimeVideoWrap" style="display: none;">
-          <video id="chimeVideo" ></video>
-        </div>
-
-        <div class="icons-wrap" id="attendee" attendee-data="<%= meeting.chime_attendee(current_user_id).to_json %>">
+        <div class="icons-wrap" id="attendee" attendee-data="<%= meeting.chime_attendee(current_user.id).to_json %>">
 
           <span onclick="toggleMute()" id="audioControl">
-            <i class="fas fa-microphone-slash" ></i>
+            <i class="fas fa-microphone-slash disable hide" id="mute"></i>
+            <i class="fas fa-microphone" id="unmute"></i>
           </span>
 
           <span onclick="leave()">
             <i class="fas fa-phone"></i>
           </span>
 
-          <span onclick="toggleVideo()" class="disable" id="enableVideo">
-            <i class="fas fa-video" ></i>
+          <span onclick="toggleVideo()" id="enableVideo">
+            <i class="fas fa-video-slash disable" id="diableVideoButton"></i>
+            <i class="fas fa-video hide" id="enableVideoButton"></i>
           </span>
 
           <!-- <span>
@@ -66,10 +71,13 @@
       return `${attendee.Attendee.ApplicationMetadata.User.name} (${attendee.Attendee.AttendeeId})`;
     }
 
+    let isVideoEnabled = false;
+    let attendeeJoined = false;
+    let isMute = false;
+
     const meeting = JSON.parse(document.getElementById('meeting').getAttribute('meeting-data'));
     const attendee = JSON.parse(document.getElementById('attendee').getAttribute('attendee-data'));
     const presentAttendeeId = attendee.AttendeeId
-    // const attendeeResourcesPath = document.getElementById('attendee-resources-path').getAttribute('attendee-resources-path-data');
     const audioOutputElement = document.getElementById('chimeAudioLink');
     const videoElement = document.getElementById('chimeVideo');
 
@@ -126,42 +134,30 @@
       }
 
       meetingSession.audioVideo.bindAudioElement(audioOutputElement);
-
-      meetingSession.audioVideo.realtimeSubscribeToVolumeIndicator(
-        presentAttendeeId,
-        (attendeeId, volume, muted, signalStrength) => {
-          // const baseAttendeeId = new DefaultModality(attendeeId).base();
-          // if (baseAttendeeId !== attendeeId) {
-          //   // See the "Screen and content share" section for details.
-          //   console.log(`The volume of ${baseAttendeeId}'s content changes`);
-          // }
-
-          // A null value for any field means that it has not changed.
-          console.log(`${attendeeId}'s volume data: `, {
-            volume, // a fraction between 0 and 1
-            muted, // a boolean
-            signalStrength // 0 (no signal), 0.5 (weak), 1 (strong)
-          });
-        }
-      );
       meetingSession.audioVideo.start();
-      // document.getElementById("audio-status").innerHTML = '<p>Audio : Active <input type="button" value="Mute" onclick="mute()"></p>';
-      // document.getElementById("attendee-status").innerHTML = '<strong>Present Attendees</strong>';
       parepareAttendeeStatus();
     }
 
     function toggleVideo() {
-      if ($('#enableVideo').hasClass('disable'))
-        enableVideo();
-      else
+      if (isVideoEnabled)
         disableVideo();
+      else
+        enableVideo();
     }
 
     function disableVideo() {
       meetingSession.audioVideo.stopLocalVideoTile();
-      $('#enableVideo').addClass('disable');
-      $('#userPic').show();
-      $('#chimeVideoWrap').hide();
+      $('#diableVideoButton').removeClass("hide");
+      $('#enableVideoButton').addClass("hide");
+
+      $('#chimeVideo').addClass("hide");
+
+      if (attendeeJoined)
+        $('#userPic').removeClass("hide");
+      else
+        $('#currentUser').removeClass("hide");
+
+      isVideoEnabled = false;
     }
 
     async function enableVideo() {
@@ -173,9 +169,7 @@
       }
 
       const observer = {
-        // videoTileDidUpdate is called whenever a new tile is created or tileState changes.
         videoTileDidUpdate: tileState => {
-          // Ignore a tile without attendee ID and other attendee's tile.
           if (!tileState.boundAttendeeId || !tileState.localTile) {
             return;
           }
@@ -186,9 +180,15 @@
 
       meetingSession.audioVideo.addObserver(observer);
       meetingSession.audioVideo.startLocalVideoTile();
-      $('#userPic').hide();
-      $('#chimeVideoWrap').show();
-      $('#enableVideo').removeClass('disable');
+
+      $('#userPic').addClass("hide");
+      $('#currentUser').addClass("hide");
+
+      $('#chimeVideo').removeClass("hide");
+
+      $('#diableVideoButton').addClass("hide");
+      $('#enableVideoButton').removeClass("hide");
+      isVideoEnabled = true;
     }
 
     setTimeout(join);
@@ -196,11 +196,10 @@
     function leave() {
       meetingSession.audioVideo.stop();
       $('#chimeMeetingModal').modal('hide');
-      // document.getElementById("attendee-status").innerHTML = '';
     }
 
     function toggleMute() {
-      if ($('#audioControl').hasClass('disable'))
+      if (isMute)
         unmute();
       else
         mute();
@@ -208,13 +207,18 @@
 
     function mute() {
       meetingSession.audioVideo.realtimeMuteLocalAudio();
-      $('#audioControl').addClass('disable');
+      $('#mute').removeClass('hide');
+      $('#unmute').addClass('hide');
+      isMute = true;
     }
 
     function unmute() {
       const unmuted = meetingSession.audioVideo.realtimeUnmuteLocalAudio();
       if (unmuted) {
-        $('#audioControl').removeClass('disable');
+        $('#mute').addClass('hide');
+        $('#unmute').removeClass('hide');
+        isMute = false;
+
       } else {
         console.log('You cannot unmute yourself');
       }
@@ -224,16 +228,9 @@
       const presentAttendeeMap = {};
       const callback = (presentAttendeeId, present) => {
         if (present && attendee.Attendee.AttendeeId != presentAttendeeId) {
-          $('#loadingAttendee').hide();
-          // attendeeApi.get(presentAttendeeId)
-          //   .then(response => {
-          //     console.log(response.data)
-          //     presentAttendeeMap[presentAttendeeId] = response.data;
-          //     updateAttendeeStatus(presentAttendeeMap);
-          //   })
-          //   .catch(error => {
-          //     console.log(error);
-          //   });
+          $('#currentUser').addClass("hide");
+          $('#userPic').removeClass("hide");
+
         } else {
           delete presentAttendeeMap[presentAttendeeId]
           updateAttendeeStatus(presentAttendeeMap);

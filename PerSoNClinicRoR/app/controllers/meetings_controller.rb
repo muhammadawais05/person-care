@@ -14,7 +14,7 @@ class MeetingsController < ApplicationController
   def chime_call
     @meeting = Meeting.find(params[:id])
     @meeting.create_chime_meeting
-    @current_user_id = current_user.id
+    @current_user = current_user
   end
 
   def update
@@ -26,6 +26,12 @@ class MeetingsController < ApplicationController
     else
 
     end
+  end
+
+  def confirm_meeting_attendee
+    puts "here\n"*10
+    puts params.inspect
+    puts "here\n"*10
   end
 
   private

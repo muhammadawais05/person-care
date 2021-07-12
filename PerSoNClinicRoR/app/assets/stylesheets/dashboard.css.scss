@@ -176,6 +176,10 @@ div.btn-group.btn-group-sm.pull-right
 }
 
 #chimeMeetingModalBody {
+    i.disable {
+        color: red !important;
+    }
+
     #loadingAttendee {
         position: absolute;
         top: 0;
@@ -276,9 +280,11 @@ div.btn-group.btn-group-sm.pull-right
         display: flex;
         align-items: center;
         height: 80vh;
-        background: black;
+        background: #353535;
         border-top-right-radius: 18px;
         border-top-left-radius: 18px;
+        width: 100%;
+        opacity: 0.8;
     }
 
     .patient-profile-pic {
@@ -317,12 +323,6 @@ div.btn-group.btn-group-sm.pull-right
             transform: rotate(225deg);
         }
 
-        span.disable {
-            i {
-                color: red;
-            }
-        }
-
         i {
             color: #6C9CE5;
             font-size: 20px;
@@ -345,5 +345,24 @@ div.btn-group.btn-group-sm.pull-right
         font-weight: 500;
         font-size: 22px;
         line-height: 33px;
+    }
+}
+
+.you-wrap {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    p {
+        color: #b5b4b4;
+        margin-top: 4rem;
+        font-size: 16px;
+    }
+
+    .patient-profile-pic {
+        width: 200px !important;
+        border-radius: 50% !important;
     }
 }

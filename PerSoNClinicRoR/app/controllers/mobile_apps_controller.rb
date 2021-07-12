@@ -8,7 +8,7 @@ class MobileAppsController < ApplicationController
     @meetings = current_user.meetings.includes(:users).limit_month(@current_date)
     @today = current_user.meetings.includes(:users).limit_day(@current_date)
 
-    @current_user_id = current_user.id
+    @current_user = current_user
     @shifts = ShiftService.new(@today.pluck(:start_time, :end_time))
 
     @health_coach = current_user.healthcoach_user
