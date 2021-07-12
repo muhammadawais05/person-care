@@ -44,25 +44,27 @@
                         <i class="calender-icons fas fa-chevron-right"></i>
                     <% end %>
                 </div>
-                <% meetings.each do |meeting| %>
-                    <div class="day-calendar-wrap">
-                        <span class="meeting-user col-md-4"><%= meeting.users.first.name %></span>
-                        <span class="meeting-time-icons col-md-8">
-                            <span class="meeting-time">
-                                <span class="at-text">at</span>
-                                <span><%= meeting.start_time.strftime("%l%P") %></span>
-                                -
-                                <span><%= meeting.end_time.strftime("%l%P") %></span>
+                <div class="days-wrap">
+                    <% meetings.each do |meeting| %>
+                        <div class="day-calendar-wrap">
+                            <span class="meeting-user col-md-4"><%= meeting.meeting_user(current_user_id).name %></span>
+                            <span class="meeting-time-icons col-md-8">
+                                <span class="meeting-time">
+                                    <span class="at-text">at</span>
+                                    <span><%= meeting.start_time.strftime("%l%P") %></span>
+                                    -
+                                    <span><%= meeting.end_time.strftime("%l%P") %></span>
+                                </span>
+                                <span class="meeting-icons">
+                                    <%= link_to chime_call_meeting_path(meeting), remote: true do %>
+                                        <i class="fas fa-phone-alt"></i>
+                                    <% end %>
+                                    <i class="fas fa-pencil-alt"></i>
+                                </span>
                             </span>
-                            <span class="meeting-icons">
-                                <%= link_to chime_call_meeting_path(meeting), remote: true do %>
-                                    <i class="fas fa-phone-alt"></i>
-                                <% end %>
-                                <i class="fas fa-pencil-alt"></i>
-                            </span>
-                        </span>
-                    </div>
-                <% end %>
+                        </div>
+                    <% end %>
+                </div>
             <% end %>
         </div>
     </div>

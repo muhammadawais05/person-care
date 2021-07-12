@@ -186,6 +186,12 @@
         float: none;
         margin: 0px auto;
     }
+
+    .days-wrap {
+        max-height: 284px;
+        overflow-y: auto;
+    }
+
     .day-calendar-wrap {
         display: flex;
         justify-content: space-between;

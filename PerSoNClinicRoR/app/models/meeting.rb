@@ -48,7 +48,7 @@ class Meeting < ActiveRecord::Base
           attendee.user,
           scheduler,
           attendee.confirmation_token
-        ).deliver
+        ).deliver_now
       end
     end
 end
