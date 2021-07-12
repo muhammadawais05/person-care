@@ -241,3 +241,29 @@
 .small-image {
   width: 50px;
 }
+
+#mobileChimeCall {
+    margin-top: -21px;
+    width: 100% !important;
+    height: 100vh;
+
+    #chimeMeetingModalBody {
+      margin: 0;
+      width: 100% !important;
+      height: 100vh;
+
+      .meeting-wrap {
+        margin: 0;
+        border-radius: 0;
+      }
+
+      .media-wrap {
+        border-radius: 0;
+        height: 90vh;
+      }
+
+      .modal-body {
+        height: 100vh;
+      }
+    }
+}
