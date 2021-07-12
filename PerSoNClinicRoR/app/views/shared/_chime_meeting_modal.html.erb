@@ -11,6 +11,14 @@
             <span id="meetingTimer"><label id="minutes">00</label>:<label id="seconds">00</label></span>
           </div>
 
+          <div class="toast-notification hide" id="toastNotification">
+            <span>
+              <p><%= current_user.is_admin ? "Patient" : "Health Coach"%></p>&nbsp;
+              <p class="text" onclick="hideNoticiation()">has joined</p>
+            </span>
+            <i class="fas fa-times"></i>
+          </div>
+
           <img id="userPic" class="patient-profile-pic hide" src="<%=meeting.meeting_user(current_user.id).avatar.url%>" alt="user" class="img-circle">
 
           <video id="chimeVideo" class="hide" ></video>
@@ -102,6 +110,10 @@
       }
     }
 
+    function hideNoticiation() {
+      $('#toastNotification').addClass("hide")
+    }
+
     function moveLoader() {
       let index = $('.loading-circle.selected').index() + 1;
       if(index > 2)
@@ -132,6 +144,7 @@
       meetingSession.audioVideo.start();
       parepareAttendeeStatus();
     }
+
     setTimeout(join);
 
     function toggleVideo() {
@@ -226,13 +239,22 @@
           $('#userPic').removeClass("hide");
           $('#meeting').removeClass("hide");
           attendeeJoined = true;
+          $('#toastNotification .text').html("has joined")
+          $('#toastNotification').removeClass("hide")
+          console.log('here')
 
         }
         else if (!present && attendee.Attendee.AttendeeId != presentAttendeeId) {
           $('#currentUser').removeClass("hide");
           $('#userPic').addClass("hide");
           $('#meeting').addClass("hide");
+          $('#toastNotification .text').html("has left")
+          $('#toastNotification').removeClass("hide")
         }
+
+        setTimeout(() => {
+          $('#toastNotification').addClass("hide")
+        }, 1400)
       };
       meetingSession.audioVideo.realtimeSubscribeToAttendeeIdPresence(callback);
     }
