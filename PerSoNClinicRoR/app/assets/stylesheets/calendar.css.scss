@@ -310,3 +310,22 @@
         }
     }
 }
+
+.no-meetings-wrap {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 1rem;
+
+    i {
+        font-size: 100px;
+        color: #d2d2d2;
+        margin-top: 14px;
+    }
+
+    p {
+        color: #a7a4a4;
+        margin-top: 3rem;
+        font-size: 18px;
+    }
+}
