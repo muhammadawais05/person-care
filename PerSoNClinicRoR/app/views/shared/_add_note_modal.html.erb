@@ -1,0 +1,27 @@
+<div class="modal-dialog">
+  <div class="modal-content">
+    <div class="modal-header">
+      <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true" class="close-btn">&times;</span><span class="sr-only">Close</span></button>
+      <h4 class="modal-title">Adding The Note</h4>
+    </div>
+    <div class="modal-body">
+      <%= form_for @meeting, html: {method: :put, class: "", remote: true, id: "addNoteForm"} do |f| %>
+
+        <div class="row parent-note">
+          <div class="col-xs-12 col-md-1 col-sm-1 text-note">
+            Note
+          </div>
+
+          <div class="col-xs-12 col-md-11 col-sm-11">
+          <%= f.text_area :meeting_note, rows: 10, class: "msg-note", required: true %>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+           <button type="submit" class="btn pull-left btn_apply">Save</button>
+           <a href="#" class="btn btn_cancel" data-dismiss="modal">Cancel</a>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

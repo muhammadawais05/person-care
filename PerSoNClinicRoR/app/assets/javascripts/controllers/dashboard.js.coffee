@@ -27,9 +27,25 @@ onTimechange = (evt) ->
   value = (hour or '00') + ':' + (evt.minute or '00')
   evt.element.value = value
 
-$(document).ready ->
+$(document).on 'turbolinks:load',  ->
   $('.time').datetimepicker({format: 'LT'})
   $('.date').datetimepicker({
       viewMode: 'years',
       format: 'MM.DD.YYYY'
   });
+
+  $('#addNoteForm').on 'ajax:success', (event, data, status, xhr) ->
+    console.log(event)
+    console.log("Form sub")
+
+  $('#addNoteForm').on 'ajax:error', (event, data, status, xhr) ->
+    console.log(event)
+    console.log("Form sub")
+
+# $( document ).ajaxSuccess ( event, xhr, settings ) ->
+#   console.log(settings.url)
+#   if settings.url.match(/\/meetings\/\d*/g)
+#     console.log(event)
+#     console.log(xhr)
+#     console.log(settings)
+

@@ -1,0 +1,7 @@
+$('#addNoteModal').modal({
+  backdrop: 'static',
+  keyboard: false
+});
+$('#addNoteModal').modal('show');
+$('#addNoteModal').html("<%= escape_javascript render(:partial => 'shared/add_note_modal', locals: { meeting: @meeting, current_user_id: @current_user_id}) %>");
+

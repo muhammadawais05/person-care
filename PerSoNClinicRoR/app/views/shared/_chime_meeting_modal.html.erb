@@ -203,6 +203,10 @@
     function leave() {
       meetingSession.audioVideo.stop();
       $('#chimeMeetingModal').modal('hide');
+      $.ajax({
+        url: "<%= meeting_notes_meeting_path(meeting) %>",
+        context: document.body
+      })
     }
 
     function toggleMute() {

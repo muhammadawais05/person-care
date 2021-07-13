@@ -96,7 +96,10 @@ Rails.application.configure do
   #   location: '/usr/sbin/sendmail',
   #   arguments: '-i -t'
   # }
-  config.action_mailer.default_options = {from: 'noreply@personclinic.net'}
+  config.action_mailer.default_options = {
+    from: 'noreply@personclinic.net',
+    host: 'http://localhost:3000'
+  }
   config.action_mailer.default :charset => "utf-8"
   config.per_page = 20
 

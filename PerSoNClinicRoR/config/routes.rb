@@ -238,12 +238,18 @@ resources :healthcoach do
     end
   end
 
-  resources :meetings, only: :create do
+  resources :meetings, only: [:create, :update] do
     collection do
       get :confirm_meeting_attendee
     end
     member do
       get :chime_call
+    end
+  end
+
+  resources :meetings do
+    member do
+      get :meeting_notes
     end
   end
 
