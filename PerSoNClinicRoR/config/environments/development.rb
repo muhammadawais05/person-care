@@ -96,10 +96,7 @@ Rails.application.configure do
   #   location: '/usr/sbin/sendmail',
   #   arguments: '-i -t'
   # }
-  config.action_mailer.default_options = {
-    from: 'noreply@personclinic.net',
-    host: 'http://localhost:3000'
-  }
+  config.action_mailer.default_options = { from: 'noreply@personclinic.net'  }
   config.action_mailer.default :charset => "utf-8"
   config.per_page = 20
 
@@ -116,7 +113,7 @@ Rails.application.configure do
 #:authentication       => "password",
 # :enable_starttls_auto => true
 #}
-  # config.action_mailer.default_url_options = { host: 'https://holycrosshealth.person-clinic.com' }
+  config.action_mailer.default_url_options = { host: 'http://localhost:3000' }
   # Rails.application.routes.default_url_options[:host] = 'https://holycrosshealth.person-clinic.com'
 
   # # Report receipients
