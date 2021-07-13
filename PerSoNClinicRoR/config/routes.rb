@@ -46,21 +46,21 @@ Rails.application.routes.draw do
                   post :pain_detailsbyid, :on => :collection
                   post :weather_bycity, :on => :collection
                   post :email_pain_report, :on => :collection
-                  post :pains_symptoms_main, :on => :collection  
+                  post :pains_symptoms_main, :on => :collection
                   post :pains_symptoms_sub, :on => :collection
-                  post :weathers_forecast_update, :on => :collection 
+                  post :weathers_forecast_update, :on => :collection
            end
-                
 
-             resources :weightlogs do             
+
+             resources :weightlogs do
                   post :weightlog_insert, :on => :collection
                   post :weightlog_update, :on => :collection
-                  post :weightlog_list, :on => :collection                                 
-                  post :weightlog_reportslist, :on => :collection                 
+                  post :weightlog_list, :on => :collection
+                  post :weightlog_reportslist, :on => :collection
                   post :share_weightlog_report, :on => :collection
                   post :weightlog_delete,  :on => :collection
                end
-               
+
             resources :depression do
 		  post :dep_questions, :on => :collection
                   post :depression_widgets, :on => :collection
@@ -78,10 +78,10 @@ Rails.application.routes.draw do
 
              resources :forumspost do
                   post :forum_most_favorites, :on => :collection
-                  post :forum_most_comments, :on => :collection 
-                  post :forumtopics, :on => :collection                  
+                  post :forum_most_comments, :on => :collection
+                  post :forumtopics, :on => :collection
               end
-           
+
 
 
           resources :circles do
@@ -113,8 +113,8 @@ Rails.application.routes.draw do
           resources :notifications do
 	    post :reset_notification_count, :on => :collection
             post :get_notification_count, :on => :collection
-          end             
-              
+          end
+
           resources :users do
             get :basic_info, :on => :collection
             get :subscribe, :on => :collection
@@ -130,13 +130,13 @@ Rails.application.routes.draw do
             post :change_healthcoach, :on => :collection
             post :healthcoach_update, :on => :collection
             post :forum_countreset, :on => :collection
-            get :healthcoaches_list, :on => :collection 
+            get :healthcoaches_list, :on => :collection
             resources :goal_settings
             resources :selfreports do
               post :update_report, :on => :collection
-              
+
             end
-            resources :journals  
+            resources :journals
             resources :moneyjars
             resources :reports
           end
@@ -170,7 +170,7 @@ Rails.application.routes.draw do
   resources :users do
   	put :set_status, :on => :member
     post :change_status, :on => :member
-    post :healthcoach_status, :on => :member  
+    post :healthcoach_status, :on => :member
     get :basic_info, :on => :member
     get :user_details, :on => :member
     get :set_profile, :on => :collection
@@ -182,7 +182,7 @@ Rails.application.routes.draw do
     post :userdetails_insert, :on => :member
     get :edit_profile, :on => :collection
     get :show_profile, :on => :collection
-    post :update_profile, :on => :collection    
+    post :update_profile, :on => :collection
     get :journals, :on => :member
     get :report, :on => :member
     get :pains, :on => :member
@@ -199,7 +199,7 @@ Rails.application.routes.draw do
 resources :healthcoach do
   	put :set_status, :on => :member
     post :change_status, :on => :member
-    post :healthcoach_status, :on => :member  
+    post :healthcoach_status, :on => :member
     get :basic_info, :on => :member
     get :members, :on => :member
     get :member_audit, :on => :member
@@ -209,7 +209,7 @@ resources :healthcoach do
     get :set_accountactivation, :on => :collection
     get :edit_profile, :on => :collection
     get :show_profile, :on => :collection
-    post :update_profile, :on => :collection    
+    post :update_profile, :on => :collection
     get :weight_logs, :on => :member
     post :editadmin, :on => :member
   end
@@ -244,7 +244,7 @@ resources :healthcoach do
     member do
       get :chime_call
       get :meeting_notes
-
+      get :edit_meeting
     end
   end
 
@@ -262,7 +262,7 @@ resources :healthcoach do
            get :abuse_action, :on => :collection
        end
 
-  resources :reports do 
+  resources :reports do
     get :goal, :on => :member
     get :module, :on => :member
     get :daily_usage, :on => :member
@@ -277,5 +277,5 @@ resources :healthcoach do
     get :therapists, :on => :member
     post :createtherapist, :on => :member
   end
-  resources :admin 
+  resources :admin
 end

@@ -14,7 +14,7 @@
   }
   .modal-header,.modal-footer {
       border-bottom: 0 none;
-      border: none; 
+      border: none;
   }
   .modal-footer {
     margin-top: 20px;
@@ -23,13 +23,20 @@
     padding: 10px 40px;
   }
   .text-note {
-    // border: 2px solid coral;
     font-size: 12px;
     color: #817474;
     padding-top: 10px;
   }
+  .date-and-time {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 15px;
+    .at-text {
+      padding-right: 5px;
+    }
+  }
+
   .msg-note {
-    // border: 2px solid green;
     font-size: 18px;
     color: #2D1143;
     padding: 10px;
@@ -48,6 +55,35 @@
     outline: 0;
     box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075), 0 0 8px rgba(102, 175, 233, 0.6);
   }
+  .edit-modal-reason {
+    margin-bottom: 70px;
+    padding: 20px;
+  }
+  .edit-modal-patient-name {
+    //border: 2px solid green;
+    padding-left: 50px;
+    padding-top: 20px;
+    font-size: 16px;
+    color: #2D1143;
+  }
+  .edit-meeting-details {
+    margin-bottom: 40px;
+  }
+  #edit-modal-currentDate {
+    color: #6C9CE5;
+    font-size: 21.61px;
+  }
+  .edit-modal-meeting-time {
+    padding-top: 5px;
+  }
+  .edit-modal-at-text {
+    color: #6C9CE5;
+    font-size: 16px;
+  }
+
+  .at-text-hyphen {
+    color: #6C9CE5;
+  }
   .current_date{
     font-size: 25px;
     color: black;
@@ -62,6 +98,21 @@
   }
   #addMeetingModal .timepicker-wrap .time {
     border: none;
+  }
+  #editMeetingModal .timepicker-wrap .time {
+    border: none;
+  }
+  #edit-modal-date-inside {
+    font-weight: lighter;
+    color: #2D1143;
+  }
+  .edit-modal-date-input{
+    background: #F8FAFB;
+    width:  100px;
+    border:  none;
+    border-radius: 50px;
+    padding: 10px;
+    margin-left: 5px;
   }
   .pagesearch{
     background: #f6f9fb;
@@ -81,11 +132,34 @@
     border: none;
     outline: none;
   }
-  .btn_apply:hover, .btn_cancel:hover {
+  .btn_apply:hover, .btn_cancel:hover, .edit_modal_btn_apply:hover,.edit_modal_btn_cancel:hover {
     color: white;
   }
-  
+  .edit_modal_btn_apply, .edit_modal_btn_cancel {
+    background: #6C9CE5;
+    color: white;
+    padding: 10px 15px;
+    font-size: 18px;
+    border-radius: 50px;
+    border: none;
+    outline: none;
+  }
+  .edit-modal-footer {
+    margin-bottom: 20px;
+  }
 
+  @media only screen and (max-width: 1000px) {
+    .edit-modal-patient-name {
+      padding-left: 0px;
+    }
+    .date-and-time {
+      justify-content: start;
+      .at-text {
+        padding-left: 20px;
+        padding-right: 5px;
+      }
+    }
+  }
   @media only screen and (max-width: 768px) {
     .parent-note {
       padding: 10px 0px;
@@ -95,11 +169,17 @@
     }
   }
   @media only screen and (max-width: 500px) {
-        .modal-footer {
-          padding-left: 0px;
-        }
+      .edit-modal-patient-name {
+        padding-left: 15px;
+      }
+      .modal-footer {
+        padding-left: 0px;
+      }
       .search-bar {
           width: 100%;
+      }
+      .edit-modal-reason {
+        height: 120px;
       }
       .btn_apply, .btn_cancel {
           padding: 10px 20px 10px 20px;
@@ -107,7 +187,12 @@
           width: 100%;
           margin-bottom: 15px;
       }
-      .btn_apply {
+      .edit_modal_btn_apply, .edit_modal_btn_cancel {
+        width: 100%;
+        font-size: 18px;
+        margin-bottom: 15px;
+      }
+      .btn_apply, .edit_modal_btn_apply {
           margin-left: 5px;
       }
       .p_name {

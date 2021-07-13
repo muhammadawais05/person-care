@@ -3,11 +3,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true" class="close-btn">&times;</span><span class="sr-only">Close</span></button>
-        <% if @isEdit  %>
-          <h4 class="modal-title">Edit The Meeting</h4>
-        <% else  %>
-          <h4 class="modal-title">Adding The Meeting</h4>
-        <% end %>
+        <h4 class="modal-title">Adding The Meeting</h4>
       </div>
       <div class="modal-body">
         <%= form_for Meeting.new, :url =>  meetings_path, :multipart => true, :html => {:method => :post, class: "", id: "new_forum_#{0}", remote:true} do |f| %>

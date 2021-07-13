@@ -58,7 +58,9 @@
                                     <%= link_to chime_call_meeting_path(meeting), remote: true do %>
                                         <i class="fas fa-phone-alt"></i>
                                     <% end %>
-                                    <i class="fas fa-pencil-alt"></i>
+                                    <%= link_to edit_meeting_meeting_path(meeting), remote: true do %>
+                                        <i class="fas fa-pencil-alt" id="open-edit-modal"></i>
+                                    <% end %>
                                 </span>
                             </span>
                         </div>
@@ -69,7 +71,7 @@
     </div>
     <div class="parent_btn_add">
         <% if calender_type != "month" %>
-            <button class="btn_add">Add +</button>
+            <button class="btn_add" id="add-btn-on-calendar">Add +</button>
         <% end %>
     </div>
 </div>

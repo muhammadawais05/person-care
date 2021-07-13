@@ -20,6 +20,10 @@ class MeetingsController < ApplicationController
     return head :ok unless current_user.is_admin
   end
 
+  def edit_meeting
+    @meeting = Meeting.find(params[:id])
+    @current_user_id = current_user.id
+  end
 
   def chime_call
     @meeting = Meeting.find(params[:id])
@@ -73,11 +77,5 @@ class MeetingsController < ApplicationController
       end
 
       meeting_params
-    end
-
-    def meetingNote_params
-      {
-        meeting_note: params[:meeting][:meeting_note]
-      }
     end
 end
