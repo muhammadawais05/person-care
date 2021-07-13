@@ -43,7 +43,7 @@ class Meeting < ActiveRecord::Base
 
   private
     def confirm_attendees
-      meeting_attendees.each do |attendee|
+      self.meeting_attendees.each do |attendee|
         MailNotifier.send_meeting_confirmation(
           attendee.user,
           scheduler,
