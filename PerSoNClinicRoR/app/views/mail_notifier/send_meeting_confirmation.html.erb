@@ -1,7 +1,9 @@
 <p>Hello there,</p>
 
 <p>A meeting as been scheduled by your health coach, please use the link below to confirm it.</p>
-<%= link_to confirm_meeting_attendee_meetings_path(token: @token) %>
+<%= link_to confirm_meeting_attendee_url(@token) do %>
+  <%= confirm_meeting_attendee_url(@token) %>
+<% end %>
 
 <p>Regards,</p>
 <p>PerSoN Team.</p>

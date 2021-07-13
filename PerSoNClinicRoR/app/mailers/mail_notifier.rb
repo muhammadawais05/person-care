@@ -17,9 +17,6 @@ class MailNotifier < ActionMailer::Base
    end
 
   def send_meeting_confirmation(user, scheduler, token)
-    puts "\n"*10
-    puts user.id
-    puts "\n"*10
     @token = token
     @user = user
     subject =  "Meeting Invite by " + scheduler.name
