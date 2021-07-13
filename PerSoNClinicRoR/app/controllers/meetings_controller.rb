@@ -6,7 +6,7 @@ class MeetingsController < ApplicationController
   end
   def create
     ActiveRecord::Base.transaction do
-      meeting = current_user.scheduled_meetings.create(meeting_params)
+      meeting = current_user.scheduled_meetings.create(create_params)
 
       users_params.each do |id|
         meeting.meeting_attendees.create(user_id: id)
@@ -31,8 +31,13 @@ class MeetingsController < ApplicationController
   def update
     meeting = current_user.meetings.find_by_id(params[:id])
 
-    if meeting
-      meeting.update(meeting_params)
+    puts "here\n"*10
+    puts update_params.inspect
+
+    puts "here\n"*10
+
+
+    if meeting and meeting.update(update_params)
       head :ok
 
     else
@@ -55,11 +60,26 @@ class MeetingsController < ApplicationController
       end
     end
 
-    def meeting_params
-      params.require(:meeting).permit(:meeting_note, :change_reason).merge({
+    def create_params
+      {
         start_time: "#{params[:meeting][:date]} #{params[:meeting][:start_time]}",
         end_time: "#{params[:meeting][:date]} #{params[:meeting][:end_time]}",
-      })
+      }
+    end
+
+    def update_params
+      meeting_params = params.require(:meeting).permit(:meeting_note, :change_reason)
+
+      if params[:meeting][:date].present?
+        if params[:meeting][:start_time].present?
+          meeting_params = meeting_params.merge({start_time: "#{params[:meeting][:date]} #{params[:meeting][:start_time]}"})
+        end
+        if params[:meeting][:end_time].present?
+         meeting_params = meeting_params.merge({end_time: "#{params[:meeting][:date]} #{params[:meeting][:end_time]}"})
+        end
+      end
+
+      meeting_params
     end
 
     def meetingNote_params

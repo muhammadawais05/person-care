@@ -1,5 +1,4 @@
 $(document).on 'click', '.day', (e) ->
-  console.log(e.target)
   elm = $(e.target)
   day = elm.text()
   date = elm.closest('#calendarWrap').find('.date-heading').text()
@@ -31,21 +30,12 @@ $(document).on 'turbolinks:load',  ->
   $('.time').datetimepicker({format: 'LT'})
   $('.date').datetimepicker({
       viewMode: 'years',
-      format: 'MM.DD.YYYY'
+      format: 'DD MMM, YYYY'
   });
 
-  $('#addNoteForm').on 'ajax:success', (event, data, status, xhr) ->
-    console.log(event)
-    console.log("Form sub")
+  $(document).on 'ajax:success', '#addNoteForm', () ->
+    location.reload();
 
-  $('#addNoteForm').on 'ajax:error', (event, data, status, xhr) ->
-    console.log(event)
-    console.log("Form sub")
-
-# $( document ).ajaxSuccess ( event, xhr, settings ) ->
-#   console.log(settings.url)
-#   if settings.url.match(/\/meetings\/\d*/g)
-#     console.log(event)
-#     console.log(xhr)
-#     console.log(settings)
+  $(document).on 'ajax:success', '#editMobileMeetingForm', (event) ->
+    window.location = $(event.target).data().redirect
 

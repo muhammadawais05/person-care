@@ -3,12 +3,3 @@ $(document).on('click', '.btn_add', function() {
     $('#currentDate').text(date_heading);
     $('#addMeetingModal').modal('show');
 });
-
-$(document).on('click', '.fa-pencil-alt', function() {
-    //$('#addMeetingModal').modal('show');
-    alert("Hello");
-    if ($.get('/edit_meeting')) {
-        $('#addMeetingModal').modal('show');
-    }
-    
-});

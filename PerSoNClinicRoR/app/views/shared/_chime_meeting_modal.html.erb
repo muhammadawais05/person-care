@@ -38,7 +38,7 @@
             <i class="fas fa-microphone" id="unmute"></i>
           </span>
 
-          <span onclick="leave()">
+          <span onclick="leave('<%= defined?(is_ios) and is_ios ? my_meetings_mobile_apps_url : "" %>')">
             <i class="fas fa-phone"></i>
           </span>
 
@@ -200,13 +200,16 @@
       isVideoEnabled = true;
     }
 
-    function leave() {
+    function leave(redirectURL) {
       meetingSession.audioVideo.stop();
       $('#chimeMeetingModal').modal('hide');
       $.ajax({
         url: "<%= meeting_notes_meeting_path(meeting) %>",
         context: document.body
       })
+
+      if (redirectURL.length > 0)
+        window.location = redirectURL
     }
 
     function toggleMute() {

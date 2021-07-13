@@ -1,4 +1,4 @@
-class MobileAppsController < ApplicationController # Api::V1::BaseController
+class MobileAppsController < Api::V1::BaseController
   layout 'ios-app'
 
   def my_meetings
@@ -21,6 +21,7 @@ class MobileAppsController < ApplicationController # Api::V1::BaseController
 
   def show
     @meeting = current_user.meetings.find_by_id(params[:id])
+    @meeting.create_chime_meeting
     @current_user_id = current_user.id
   end
 end
