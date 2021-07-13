@@ -1,9 +1,8 @@
 class MeetingsController < ApplicationController
   before_action :setup_calendar, only: :create
+  layout "simple", only: :confirm_meeting_attendee
+  skip_before_action :verify_authenticity_token, only: :confirm_meeting_attendee
 
-  def initialize
-    @isEdit = false
-  end
   def create
     ActiveRecord::Base.transaction do
       meeting = current_user.scheduled_meetings.create(create_params)
@@ -31,12 +30,6 @@ class MeetingsController < ApplicationController
   def update
     meeting = current_user.meetings.find_by_id(params[:id])
 
-    puts "here\n"*10
-    puts update_params.inspect
-
-    puts "here\n"*10
-
-
     if meeting and meeting.update(update_params)
       head :ok
 
@@ -46,9 +39,9 @@ class MeetingsController < ApplicationController
   end
 
   def confirm_meeting_attendee
-    puts "here\n"*10
-    puts params.inspect
-    puts "here\n"*10
+    meeting = MeetingAttendee.where(confirmation_token: params[:token])
+                             .where.not(confirmation_token: nil).first
+    @confirmed = meeting and meeting.update(confirmed_at: Time.now, confirmation_token: nil)
   end
 
   private

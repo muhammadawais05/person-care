@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>PerSoN</title>
+    <link rel="icon" href="apps/PerSoN/favicon.ico" type="image/ico">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <%= stylesheet_link_tag    "application", media: "all", "data-turbolinks-track" => true %>
+    <%= javascript_include_tag "application", "data-turbolinks-track" => true %>
+    <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css" rel="stylesheet">
+    <%= csrf_meta_tags %>
+  </head>
+
+  <body style="overflow-y:scroll" id="simpleLayout">
+    <div id="content">
+      <%= yield %>
+    </div>
+  </body>
+</html>

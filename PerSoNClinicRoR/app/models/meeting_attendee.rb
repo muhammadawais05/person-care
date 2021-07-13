@@ -5,6 +5,6 @@ class MeetingAttendee < ActiveRecord::Base
 
   private
     def generate_token
-      confirmation_token = SecureRandom.hex(35)
+      self.confirmation_token = SecureRandom.hex(35)
     end
 end

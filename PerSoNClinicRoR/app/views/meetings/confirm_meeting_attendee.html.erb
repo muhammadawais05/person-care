@@ -1,0 +1,15 @@
+<div class="row d-flex align-items-center justify-content-center">
+  <% if @confirmed %>
+    <div class="content-box-4">
+      <i class="fa fa-check-circle"></i>
+      <p>Meeting confirmed successfully.</p>
+    </div>
+
+  <% else %>
+    <div class="content-box-4">
+      <i class="fas fa-times"></i>
+      <p>Unable to confirm the meeting.</p>
+    </div>
+  <% end %>
+</div>
+

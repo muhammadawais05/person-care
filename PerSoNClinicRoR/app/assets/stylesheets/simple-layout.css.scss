@@ -1,0 +1,24 @@
+#simpleLayout {
+  #content {
+    margin-left: 0;
+    height: 100vh;
+  }
+
+  .content-box-4 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-height: 100px;
+    width: 45%;
+  }
+
+  i {
+    font-size: 100px;
+    color: #08d208;
+  }
+
+  i.fa-times {
+    color: red;
+  }
+}
