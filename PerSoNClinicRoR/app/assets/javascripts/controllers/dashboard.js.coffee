@@ -1,3 +1,14 @@
+accessToken = null;
+
+setAccessToken = (token) ->
+  if token
+    accessToken = token
+    anchorTags = $('a')
+
+    anchorTags.each (index) ->
+      elm = anchorTags[index]
+      elm.href = elm.href + "?access_token=" + token
+
 $(document).on 'click', '.day', (e) ->
   elm = $(e.target)
   day = elm.text()
@@ -27,6 +38,9 @@ onTimechange = (evt) ->
   evt.element.value = value
 
 $(document).on 'turbolinks:load',  ->
+  if accessToken
+    setAccessToken(accessToken)
+
   $('.time').datetimepicker({format: 'LT'})
   $('.date').datetimepicker({
       viewMode: 'years',
@@ -37,5 +51,4 @@ $(document).on 'turbolinks:load',  ->
     location.reload();
 
   $(document).on 'ajax:success', '#editMobileMeetingForm', (event) ->
-    window.location = $(event.target).data().redirect
-
+    window.location = $(event.target).data().redirect + "?access_token=" + accessToken
