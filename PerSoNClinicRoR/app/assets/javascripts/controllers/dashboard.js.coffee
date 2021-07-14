@@ -50,5 +50,8 @@ $(document).on 'turbolinks:load',  ->
   $(document).on 'ajax:success', '#addNoteForm', () ->
     location.reload();
 
+  $(document).on 'ajax:success', '#editMeetingForm', () ->
+    location.reload();
+
   $(document).on 'ajax:success', '#editMobileMeetingForm', (event) ->
     window.location = $(event.target).data().redirect + "?access_token=" + accessToken

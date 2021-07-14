@@ -5,45 +5,43 @@
         <h4 class="modal-title">Edit The Meeting</h4>
         </div>
         <div class="modal-body">
-        <%= form_for @meeting, :url =>  meetings_path, :multipart => true, :html => {:method => :post, class: "", id: "new_forum_#{0}", remote:true} do |f| %>
+        <%= form_for @meeting, :multipart => true, :html => {class: "", id: "editMeetingForm", remote:true} do |f| %>
 
-            <div class="row edit-meeting-details">
-                <div class="col-xs-12 col-md-4 col-sm-12 user-img-name">
-                    <div class="row">
-                        <div class="col-xs-2 patient-img">
-                            <img class="patient-profile-pic" src="<%=meeting.meeting_user(current_user.id).avatar.url%>" alt="user">
+            <div class="edit-meeting-details d-flex align-items-center justify-content-between">
+                <div class="user-img-name">
+                    <div class="edit-modal-pic-name d-flex align-items-center">
+                        <div class="patient-img">
+                            <img class="patient-profile-pic edit-modal-patient-profile-pic" src="<%=meeting.meeting_user(current_user.id).avatar.url%>" alt="user">
                         </div>
-                        <div class="col-xs-8 edit-modal-patient-name">
+                        <div class="edit-modal-patient-name">
                             <span><%= meeting.meeting_user(current_user.id).name %></span>
                         </div>
                     </div>
                 </div>
-                <div class="col-xs-12 col-md-8 col-sm-12 date-and-time">
-
-
-                    <div class="date-heading">
-                        <span id="edit-modal-currentDate">22 May, 2021</span>
-                    </div>
+                <div class="date-heading edit-modal-date-heading">
+                    <span id="edit-modal-currentDate"><%= @meeting.start_time&.strftime("%d %b, %Y") %></span>
+                </div>
+                <div class="date-and-time">
                     <div class="meeting-time edit-modal-meeting-time">
-                        <span class="at-text">at</span>
+                        <span class="at-text edit-modal-at">at</span>
                         <span class="edit-modal-at-text"><%= meeting.start_time.strftime("%l%P") %></span>
                         <span class="at-text-hyphen">-</span>
                         <span class="edit-modal-at-text"><%= meeting.end_time.strftime("%l%P") %></span>
                     </div>
-
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-6 col-sm-12 col-xs-12 current-date" id="edit-modal-date">
-                    <label id="edit-modal-date-inside">Date</label>
-                    <input class="date edit-modal-date-input" type="text" name="meeting[date]" id="meetingDate" value="<%= @meeting.start_time&.strftime("%d %b, %Y") %>" />
+
+            <div class="row edit-modal-date-time">
+                <div class="col-md-4 col-sm-4 col-xs-4 current-date" id="edit-modal-date">
+                    <div><label id="edit-modal-date-inside">Date</label></div>
+                    <div><input class="date edit-modal-date-input" type="text" name="meeting[date]" id="meetingDate" value="<%= @meeting.start_time&.strftime("%d %b, %Y") %>" /></div>
 
                 </div>
-                <div class="col-xs-6 col-md-6 col-sm-6 timepicker-wrap">
-                <label>Time</label>
-                <%= f.text_field :start_time, class: "time start-time", required: true, placeholder: "00 AM" %>
-                <hr/>
-                <%= f.text_field :end_time, class: "time end-time", required: true, placeholder: "00 PM" %>
+                <div class="col-xs-6 col-md-6 col-sm-6 timepicker-wrap edit-modal-timepicker-wrap">
+                    <div><label class="edit-modal-timepicker-wrap-label-time">Time</label></div>
+                    <div class="edit-modal-timepicker-wrap-inside"><%= f.text_field :start_time, class: "time start-time", required: true, placeholder: "00 AM" %>
+                    <hr class="edit-modal-hr" />
+                    <%= f.text_field :end_time, class: "time end-time", required: true, placeholder: "00 PM" %></div>
                 </div>
             </div>
 
@@ -52,7 +50,7 @@
             </div>
 
             <div class="modal-footer edit-modal-footer">
-                <button type="submit" class="btn pull-left edit_modal_btn_apply" onclick="javascript:hides();">Reshedule request</button>
+                <button type="submit" class="btn pull-left edit_modal_btn_apply" onclick="javascript:hides();">Reschedule request</button>
                 <a href="#" class="btn edit_modal_btn_cancel" data-dismiss="modal">Cancel the meeting</a>
             </div>
         <% end %>

@@ -36,7 +36,6 @@ class MeetingsController < ApplicationController
 
     if meeting and meeting.update(update_params)
       head :ok
-
     else
       render json: { message: meeting.errors.full_messages.first }, status: 422
     end

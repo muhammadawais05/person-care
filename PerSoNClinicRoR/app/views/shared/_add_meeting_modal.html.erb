@@ -5,7 +5,7 @@
         <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true" class="close-btn">&times;</span><span class="sr-only">Close</span></button>
         <h4 class="modal-title">Adding The Meeting</h4>
       </div>
-      <div class="modal-body">
+    <div class="modal-body">
         <%= form_for Meeting.new, :url =>  meetings_path, :multipart => true, :html => {:method => :post, class: "", id: "new_forum_#{0}", remote:true} do |f| %>
           <input type="hidden" required name="meeting[user_ids]" id="attendeeIds" />
           <input type="hidden" name="meeting[date]" id="meetingDate" />
@@ -37,8 +37,8 @@
               <div class="row pagesearch_div meeting-modal-user" data-user-id="<%= member.id %>">
                 <div class="col-xs-2 patient-img">
                 <span class="<%= member.user_avatar_icon %>"></span>
-                <img class="patient-profile-pic" src="<%=member.user_avatar%>" alt="user" class="img-circle"></div>
-                <div class="col-xs-8 patient-name pagesearch_text">
+                <img class="patient-profile-pic add-modal-patient-profile-pic" src="<%=member.user_avatar%>" alt="user" class="img-circle"></div>
+                <div class="col-xs-8 patient-name pagesearch_text add-modal-patient-name">
                   <span class="p_name"><%= member.user_name %></span>
                   <span class="hide"><%=member.email.downcase%></span>
                   <span class="hide"><%=member.name.downcase%></span>

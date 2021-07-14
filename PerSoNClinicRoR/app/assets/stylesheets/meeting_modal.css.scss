@@ -30,12 +30,20 @@
   .date-and-time {
     display: flex;
     justify-content: space-between;
-    padding-top: 15px;
+
     .at-text {
       padding-right: 5px;
     }
   }
-
+  .add-modal-patient-name {
+    padding-top: 2px!important;
+    padding-left: 0px!important;
+  }
+  .add-modal-patient-profile-pic {
+    height: 52px!important;
+    width: 52px!important;
+    margin:6px;
+  }
   .msg-note {
     font-size: 18px;
     color: #2D1143;
@@ -60,14 +68,14 @@
     padding: 20px;
   }
   .edit-modal-patient-name {
-    //border: 2px solid green;
-    padding-left: 50px;
-    padding-top: 20px;
+    padding-left: 10px;
     font-size: 16px;
     color: #2D1143;
   }
   .edit-meeting-details {
     margin-bottom: 40px;
+    padding-left: 10px;
+    padding-right: 20px;
   }
   #edit-modal-currentDate {
     color: #6C9CE5;
@@ -80,7 +88,18 @@
     color: #6C9CE5;
     font-size: 16px;
   }
-
+  .edit-modal-date-time {
+    margin-bottom: 20px;
+    padding-left: 16px;
+  }
+  #edit-modal-date {
+    display: flex;
+  }
+  .edit-modal-timepicker-wrap {
+  }
+  .edit-modal-pic-name {
+    display: flex;
+  }
   .at-text-hyphen {
     color: #6C9CE5;
   }
@@ -105,14 +124,20 @@
   #edit-modal-date-inside {
     font-weight: lighter;
     color: #2D1143;
+    padding-top: 10px;
   }
   .edit-modal-date-input{
     background: #F8FAFB;
-    width:  100px;
+    width:  110px;
     border:  none;
     border-radius: 50px;
     padding: 10px;
     margin-left: 5px;
+    border: none;
+    outline: none;
+  }
+  .edit-modal-timepicker-wrap-inside {
+    display: flex;
   }
   .pagesearch{
     background: #f6f9fb;
@@ -135,6 +160,16 @@
   .btn_apply:hover, .btn_cancel:hover, .edit_modal_btn_apply:hover,.edit_modal_btn_cancel:hover {
     color: white;
   }
+  .edit-modal-hr {
+    color: #2D1143;
+    margin-top: 15px;
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+  .edit-modal-patient-profile-pic {
+    height: 52px!important;
+    width: 52px!important;
+  }
   .edit_modal_btn_apply, .edit_modal_btn_cancel {
     background: #6C9CE5;
     color: white;
@@ -144,14 +179,15 @@
     border: none;
     outline: none;
   }
+  .edit_modal_btn_cancel {
+    background: #E2EBFA;
+    color: white;
+  }
   .edit-modal-footer {
     margin-bottom: 20px;
   }
 
   @media only screen and (max-width: 1000px) {
-    .edit-modal-patient-name {
-      padding-left: 0px;
-    }
     .date-and-time {
       justify-content: start;
       .at-text {
@@ -168,9 +204,28 @@
       padding-bottom: 5px;
     }
   }
+  @media only screen and (max-width: 550px) {
+    .edit-meeting-details {
+      flex-wrap: wrap;
+    }
+  }
   @media only screen and (max-width: 500px) {
-      .edit-modal-patient-name {
-        padding-left: 15px;
+      #edit-modal-date {
+        flex-direction: column;
+      }
+      .edit-modal-date-input{
+        margin-left: -2px;
+      }
+      .edit-modal-timepicker-wrap {
+        flex-direction: column;
+        align-items: flex-start!important;
+      }
+      .edit-modal-timepicker-wrap-inside {
+        margin-left: -22px;
+      }
+      .add-modal-patient-name {
+        padding-top: 6px!important;
+        padding-left: 15px!important;
       }
       .modal-footer {
         padding-left: 0px;
@@ -198,4 +253,28 @@
       .p_name {
         padding-left: 20px;
       }
+  }
+  @media only screen and (max-width: 400px) {
+    #edit-modal-date {
+      width: 100%;
+      flex-direction: row!important;
+    }
+    .edit-modal-timepicker-wrap {
+      flex-direction: row;
+    }
+    .edit-modal-timepicker-wrap-label-time {
+      padding-top: 6px;
+    }
+    .edit-modal-timepicker-wrap-inside {
+      margin-left: 0px;
+    }
+    .edit-modal-date-input {
+      margin-left: 22px;
+    }
+    .date-and-time {
+      flex-direction: column;
+    }
+    .edit-modal-at {
+      padding-left: 6px!important;
+    }
   }
