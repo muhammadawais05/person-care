@@ -1,13 +1,3 @@
-accessToken = null;
-
-setAccessToken = (token) ->
-  if token
-    accessToken = token
-    anchorTags = $('a')
-
-    anchorTags.each (index) ->
-      elm = anchorTags[index]
-      elm.href = elm.href + "?access_token=" + token
 
 $(document).on 'click', '.day', (e) ->
   elm = $(e.target)

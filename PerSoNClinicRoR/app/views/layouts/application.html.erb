@@ -7,6 +7,24 @@
 		<%= stylesheet_link_tag    "application", media: "all", "data-turbolinks-track" => true %>
 		<%= javascript_include_tag "application", "data-turbolinks-track" => true %>
     <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+    <script type="text/javascript">
+      var accessToken = null;
+      function setAccessToken(token) {
+        var accessToken, anchorTags;
+
+        if (token) {
+          accessToken = token;
+          anchorTags = $('a');
+          anchorTags.each(function(index) {
+            var elm;
+            elm = anchorTags[index];
+            return elm.href = elm.href + "?access_token=" + token;
+          });
+        }
+
+      }
+    </script>
 		
 <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css" rel="stylesheet">
 
