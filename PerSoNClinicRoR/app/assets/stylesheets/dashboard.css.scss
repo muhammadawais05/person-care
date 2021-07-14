@@ -271,9 +271,32 @@ div.btn-group.btn-group-sm.pull-right
         width: 100%;
     }
 
+    #chimeAttendeeVideo {
+        width: 100%;
+    }
+
+    .video-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    .user-video {
+        position: relative;
+
+        p {
+            color: white;
+            position: absolute;
+            bottom: 0;
+            left: 11px;
+            background: black;
+            padding: 1px 10px;
+            border-radius: 3px;
+        }
+    }
+
     .modal-body {
         padding: 0;
-        // height: 90vh;
     }
 
     .media-wrap {

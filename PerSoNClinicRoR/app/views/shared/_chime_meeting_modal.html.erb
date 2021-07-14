@@ -21,7 +21,16 @@
 
           <img id="userPic" class="patient-profile-pic hide" src="<%=meeting.meeting_user(current_user.id).avatar.url%>" alt="user" class="img-circle">
 
-          <video id="chimeVideo" class="hide" ></video>
+          <div class="video-wrap">
+            <div id="currentUserVideo" class="hide user-video">
+              <video id="chimeVideo"></video>
+              <p>You</p>
+            </div>
+            <div id="attendeeVideo" class="hide user-video">
+              <video id="chimeAttendeeVideo"></video>
+              <p><%= meeting.meeting_user(current_user.id).name %></p>
+            </div>
+          </div>
 
           <div class="you-wrap" id="currentUser">
             <img class="patient-profile-pic" src="<%=current_user.avatar.url%>" alt="user" class="img-circle">
@@ -77,12 +86,14 @@
   <script defer>
     let isVideoEnabled = false;
     let attendeeJoined = false;
+    let isAttendeeVideoEnabled = false;
     let isMute = false;
 
     const meeting = JSON.parse(document.getElementById('meeting').getAttribute('meeting-data'));
     const attendee = JSON.parse(document.getElementById('attendee').getAttribute('attendee-data'));
     const audioOutputElement = document.getElementById('chimeAudioLink');
     const videoElement = document.getElementById('chimeVideo');
+    const videoAttendeeElement = document.getElementById('chimeAttendeeVideo');
 
     const logger = new ChimeSDK.ConsoleLogger('ChimeMeetingLogs', ChimeSDK.LogLevel.INFO);
     const deviceController = new ChimeSDK.DefaultDeviceController(logger);
@@ -123,9 +134,49 @@
       $($('.loading-circle')[index]).addClass("selected");
     }
 
-    const observer = {
-      audioVideoDidStart: () => {
-        alert('Started');
+    function handleCurrentUserDisplay() {
+      $('#userPic').addClass("hide");
+      $('#currentUser').addClass("hide");
+      $('#attendeeVideo').addClass("hide");
+      $('#currentUserVideo').addClass("hide");
+
+      if (isAttendeeVideoEnabled) {
+        $('#attendeeVideo').removeClass("hide");
+      }
+
+      if (isVideoEnabled) {
+        $('#currentUserVideo').removeClass("hide");
+      }
+
+      if ( isAttendeeVideoEnabled || isVideoEnabled ) {
+        return;
+      }
+
+      if (attendeeJoined) {
+        $('#userPic').removeClass("hide");
+      }
+
+      else {
+        $('#currentUser').removeClass("hide");
+      }
+    }
+
+    const remoteVideoObserver = {
+      videoTileDidUpdate: tileState => {
+        if (!tileState.boundAttendeeId || tileState.localTile || tileState.isContent) {
+          return;
+        }
+
+        meetingSession.audioVideo.bindVideoElement(tileState.tileId, videoAttendeeElement);
+        isAttendeeVideoEnabled = true;
+        $('#attendeeVideo').data("tileId", tileState.tileId)
+        handleCurrentUserDisplay();
+      },
+      videoTileWasRemoved: tileId => {
+        if ($('#attendeeVideo').data("tileId") === tileId){
+          isAttendeeVideoEnabled = false;
+          handleCurrentUserDisplay();
+        }
       }
     };
 
@@ -143,6 +194,7 @@
       meetingSession.audioVideo.bindAudioElement(audioOutputElement);
       meetingSession.audioVideo.start();
       parepareAttendeeStatus();
+      meetingSession.audioVideo.addObserver(remoteVideoObserver);
     }
 
     setTimeout(join);
@@ -158,15 +210,8 @@
       meetingSession.audioVideo.stopLocalVideoTile();
       $('#diableVideoButton').removeClass("hide");
       $('#enableVideoButton').addClass("hide");
-
-      $('#chimeVideo').addClass("hide");
-
-      if (attendeeJoined)
-        $('#userPic').removeClass("hide");
-      else
-        $('#currentUser').removeClass("hide");
-
       isVideoEnabled = false;
+      handleCurrentUserDisplay();
     }
 
     async function enableVideo() {
@@ -177,7 +222,7 @@
         console.log(error);
       }
 
-      const observer = {
+      const localVideoObserver = {
         videoTileDidUpdate: tileState => {
           if (!tileState.boundAttendeeId || !tileState.localTile) {
             return;
@@ -187,17 +232,13 @@
         }
       };
 
-      meetingSession.audioVideo.addObserver(observer);
+      meetingSession.audioVideo.addObserver(localVideoObserver);
       meetingSession.audioVideo.startLocalVideoTile();
-
-      $('#userPic').addClass("hide");
-      $('#currentUser').addClass("hide");
-
-      $('#chimeVideo').removeClass("hide");
 
       $('#diableVideoButton').addClass("hide");
       $('#enableVideoButton').removeClass("hide");
       isVideoEnabled = true;
+      handleCurrentUserDisplay();
     }
 
     function leave(redirectURL) {
@@ -242,21 +283,20 @@
       const presentAttendeeMap = {};
       const callback = (presentAttendeeId, present) => {
         if (present && attendee.Attendee.AttendeeId != presentAttendeeId) {
-          $('#currentUser').addClass("hide");
-          $('#userPic').removeClass("hide");
           $('#meeting').removeClass("hide");
-          attendeeJoined = true;
           $('#toastNotification .text').html("has joined")
           $('#toastNotification').removeClass("hide")
-          console.log('here')
+          attendeeJoined = true;
 
+          handleCurrentUserDisplay();
         }
+
         else if (!present && attendee.Attendee.AttendeeId != presentAttendeeId) {
-          $('#currentUser').removeClass("hide");
-          $('#userPic').addClass("hide");
           $('#meeting').addClass("hide");
           $('#toastNotification .text').html("has left")
           $('#toastNotification').removeClass("hide")
+          attendeeJoined = false;
+          handleCurrentUserDisplay();
         }
 
         setTimeout(() => {
