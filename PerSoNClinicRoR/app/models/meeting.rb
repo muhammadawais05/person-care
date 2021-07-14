@@ -7,8 +7,6 @@ class Meeting < ActiveRecord::Base
 
   accepts_nested_attributes_for :meeting_attendees
 
-  after_create :confirm_attendees
-
   def self.limit_date(date, type)
     all
   end
@@ -40,15 +38,4 @@ class Meeting < ActiveRecord::Base
 
     self.meeting_details
   end
-
-  private
-    def confirm_attendees
-      self.meeting_attendees.each do |attendee|
-        MailNotifier.send_meeting_confirmation(
-          attendee.user,
-          scheduler,
-          attendee.confirmation_token
-        ).deliver_now
-      end
-    end
 end
