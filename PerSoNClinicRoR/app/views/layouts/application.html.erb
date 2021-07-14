@@ -9,12 +9,12 @@
     <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
 
     <script type="text/javascript">
-      var accessToken = null;
+      var window.accessToken = null;
       function setAccessToken(token) {
         var anchorTags;
 
         if (token) {
-          accessToken = token;
+          window.accessToken = token;
           anchorTags = $('a');
           anchorTags.each(function(index) {
             var elm;
