@@ -10,6 +10,23 @@
     <%= javascript_include_tag "application", "data-turbolinks-track" => true %>
     <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css" rel="stylesheet">
     <%= csrf_meta_tags %>
+    <script type="text/javascript">
+      var window.accessToken = null;
+      function setAccessToken(token) {
+        var anchorTags;
+
+        if (token) {
+          window.accessToken = token;
+          anchorTags = $('a');
+          anchorTags.each(function(index) {
+            var elm;
+            elm = anchorTags[index];
+            return elm.href = elm.href + "?access_token=" + token;
+          });
+        }
+
+      }
+    </script>
   </head>
 
   <body style="overflow-y:scroll">
