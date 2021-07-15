@@ -70,6 +70,7 @@
             }
         %>
     </div>
+    <% @health_coach = User.first %>
 
     <% if @health_coach.present? %>
         <%= form_for Meeting.new, url:  meetings_path, html: { method: :post, class: "", id: "createMeetingForm ", remote: true } do |f| %>

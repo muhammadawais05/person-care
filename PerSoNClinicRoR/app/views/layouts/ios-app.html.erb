@@ -17,11 +17,20 @@
 
         if (token) {
           window.accessToken = token;
+
           anchorTags = $('a');
+          formTags = $('form');
+
           anchorTags.each(function(index) {
             var elm;
             elm = anchorTags[index];
             return elm.href = elm.href + "?access_token=" + token;
+          });
+
+          formTags.each(function(index) {
+            var elm;
+            elm = formTags[index];
+            return elm.action = elm.action + "?access_token=" + token;
           });
         }
         console.log("done")

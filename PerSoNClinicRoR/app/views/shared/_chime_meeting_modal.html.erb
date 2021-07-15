@@ -250,7 +250,7 @@
       })
 
       if (redirectURL.length > 0)
-        window.location = redirectURL
+        window.location = redirectURL + "?access_token=" + window.accessToken;
     }
 
     function toggleMute() {
