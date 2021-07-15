@@ -231,10 +231,12 @@ resources :healthcoach do
   resources :mobile_apps, only: :show do
     member do
       get :edit_meeting
+      put :update_meeting
     end
 
     collection do
       get :my_meetings
+      post :create_meetng
     end
   end
 
