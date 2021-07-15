@@ -73,7 +73,7 @@
     <% @health_coach = User.first %>
 
     <% if @health_coach.present? %>
-        <%= form_for Meeting.new, url:  create_meetng_mobile_apps_path, html: { method: :post, class: "", id: "createMeetingForm ", remote: true } do |f| %>
+        <%= form_for Meeting.new, url:  create_meetng_mobile_apps_path, html: { method: :post, class: "", id: "createMeetingForm", remote: true } do |f| %>
             <input type="hidden" required name="meeting[start_time]" id="startTime" />
             <input type="hidden" required name="meeting[end_time]" id="endTime" />
             <input type="hidden" required name="meeting[user_ids]" id="attendeeIds" value="<%= [@health_coach.id] %>" />

@@ -54,6 +54,10 @@ $(document).on('turbolinks:load', function() {
     location.reload();
   });
 
+  $(document).on('ajax:success', '#createMeetingForm', function() {
+    location.reload();
+  });
+
   $(document).on('ajax:success', '#editMeetingForm', function() {
     location.reload();
   });

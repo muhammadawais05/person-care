@@ -1,4 +1,4 @@
-class MobileAppsController < Api::V1::BaseController
+class MobileAppsController <  Api::V1::BaseController
   layout 'ios-app'
 
   def create_meetng
@@ -46,6 +46,14 @@ class MobileAppsController < Api::V1::BaseController
   end
 
   private
+    def users_params
+      if params[:meeting][:user_ids].class == Array
+        params[:meeting][:user_ids]
+      else
+        JSON.parse(params[:meeting][:user_ids])
+      end
+    end
+
     def update_params
       meeting_params = params.require(:meeting).permit(:meeting_note, :change_reason)
 
