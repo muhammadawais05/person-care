@@ -22,7 +22,7 @@
     </div>
   </div>
 
-  <%= form_for @meeting, url: meeting_path(@meeting), html: { method: :put, id: "editMobileMeetingForm", remote: true }, data: { redirect: my_meetings_mobile_apps_url} do |f| %>
+  <%= form_for @meeting, url: update_meeting_mobile_app_path(@meeting), html: { method: :put, id: "editMobileMeetingForm", remote: true }, data: { redirect: my_meetings_mobile_apps_url} do |f| %>
 
     <div class="d-flex align-items-center meeting-title mt-15">
       Move Meeting

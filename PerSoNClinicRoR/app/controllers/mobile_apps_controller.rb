@@ -1,6 +1,26 @@
 class MobileAppsController < Api::V1::BaseController
   layout 'ios-app'
 
+  def create_meetng
+    ActiveRecord::Base.transaction do
+      meeting = current_user.scheduled_meetings.create(create_params)
+
+      users_params.each do |id|
+        meeting.meeting_attendees.create(user_id: id)
+      end
+    end
+  end
+
+  def update_meeting
+    meeting = current_user.meetings.find_by_id(params[:id])
+
+    if meeting and meeting.update(update_params)
+      head :ok
+    else
+      render json: { message: meeting.errors.full_messages.first }, status: 422
+    end
+  end
+
   def my_meetings
     @current_date = params[:date] || DateTime.now
     @calender_type = params[:calender_type] || "day"
@@ -24,4 +44,27 @@ class MobileAppsController < Api::V1::BaseController
     @meeting.create_chime_meeting
     @current_user_id = current_user.id
   end
+
+  private
+    def update_params
+      meeting_params = params.require(:meeting).permit(:meeting_note, :change_reason)
+
+      if params[:meeting][:date].present?
+        if params[:meeting][:start_time].present?
+          meeting_params = meeting_params.merge({start_time: "#{params[:meeting][:date]} #{params[:meeting][:start_time]}"})
+        end
+        if params[:meeting][:end_time].present?
+         meeting_params = meeting_params.merge({end_time: "#{params[:meeting][:date]} #{params[:meeting][:end_time]}"})
+        end
+      end
+
+      meeting_params
+    end
+
+    def create_params
+      {
+        start_time: "#{params[:meeting][:date]} #{params[:meeting][:start_time]}",
+        end_time: "#{params[:meeting][:date]} #{params[:meeting][:end_time]}",
+      }
+    end
 end
