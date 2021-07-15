@@ -85,7 +85,9 @@
                 </p>
                 <div class="d-flex align-items-center flex-wrap">
                     <% @shifts.morning_sifts.each do |shift| %>
-                        <div class="shift"><%= shift %></div>
+                        <div class="shift" data-start="<%= shift.beginning.to_s %>" data-end="<%= shift.ending.to_s %>">
+                            <%= @shifts.format_shift(shift) %>
+                        </div>
                     <% end %>
                 </div>
 
@@ -94,7 +96,7 @@
                 </p>
                 <div class="d-flex align-items-center flex-wrap">
                     <% @shifts.afternoon_shifts.each do |shift|%>
-                        <div  class="shift"><%= shift %></div>
+                        <div  class="shift" data-start="<%= shift.beginning.to_s %>" data-end="<%= shift.ending.to_s %>"><%= @shifts.format_shift(shift) %></div>
                     <% end %>
                 </div>
 
@@ -103,7 +105,7 @@
                 </p>
                 <div class="d-flex align-items-center flex-wrap">
                     <% @shifts.evening_shifts.each do |shift|%>
-                        <div  class="shift"><%= shift %></div>
+                        <div  class="shift" data-start="<%= shift.beginning.to_s %>" data-end="<%= shift.ending.to_s %>"><%= @shifts.format_shift(shift) %></div>
                     <% end %>
                 </div>
             </div>

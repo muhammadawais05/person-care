@@ -3,9 +3,8 @@ $(document).on('click', '.shift', function(event) {
   $('.shift').removeClass('selected')
   elm.addClass('selected')
 
-  let times = elm.html().split(" - ");
-  let startTime = moment( moment().format("YYYY-MM-DD") + " " + times[0] ).format("YYYY-MM-DD H:M")
-  let endTime = moment( moment().format("YYYY-MM-DD") + " " + times[1] ).format("YYYY-MM-DD H:M")
+  let startTime = elm.data().start
+  let endTime = elm.data().end
 
   $('#startTime').val(startTime)
   $('#endTime').val(endTime)
