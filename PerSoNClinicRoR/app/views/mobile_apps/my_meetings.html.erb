@@ -22,7 +22,7 @@
     <% end %>
 
     <% @today.each do |meeting| %>
-        <% meeting_user = meeting.meeting_user(@current_user_id) %>
+        <% meeting_user = meeting.meeting_user(@@current_user.id) %>
         <div class="my-plan-wrap">
             <div class="image-name-wrap">
                 <img class="patient-profile-pic img-circle" src="<%= meeting_user.user_avatar_url %>" alt="user">
@@ -70,7 +70,6 @@
             }
         %>
     </div>
-    <% @health_coach = User.first %>
 
     <% if @health_coach.present? %>
         <%= form_for Meeting.new, url:  create_meetng_mobile_apps_path, html: { method: :post, class: "", id: "createMeetingForm", remote: true } do |f| %>

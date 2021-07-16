@@ -87,27 +87,4 @@
       dataType: 'script'
     });
   }
-  var interval = 5000
-    function refreshPage(){
-        jQuery.ajax({
-          url: "<%= refresh_inbox_path %>",
-          type: "GET",
-          dataType: "script",
-          async: false,
-      beforeSend: function() {
-        $(".spinner").remove();
-      }
-        });
-    }
-
-$(document).ready(function () {
-<% if current_user.present? && current_user.is_superadmin != true %>
-    <% if request.path == "/dashboard" || request.path == "/" %>
-      interval = setInterval("refreshPage();", 5000); // In every 5 seconds
-    <% end %>
-  <% if request.path != "/dashboard" %>
-    clearInterval(interval);
-  <% end %>
-<% end %>
-})
 </script> 
