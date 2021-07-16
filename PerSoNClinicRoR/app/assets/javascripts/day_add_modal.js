@@ -4,9 +4,60 @@ $(document).on('click', '#add-btn-on-calendar', function() {
     $('#meetingDate').val(date_heading);
     $('#addMeetingModal').modal('show');
 });
+$(document).on('show.bs.modal','#addMeetingModal', function (e) {
+    $('.start-time').val('');
+    $('.end-time').val('');
+    $('.fa-check').addClass('hide');
+  })
 
-$(document).on('click', '.edit_modal_btn_apply', function() {
-    $('.edit_modal_btn_apply').css("border", "none");
-    $('.edit_modal_btn_apply').css("outline", "none");
-    $('.edit_modal_btn_apply').css("color", "white");
+var add_modal_tick_select = false;
+$(document).on('click',".pagesearch_text",function(){
+    add_modal_tick_select = true;
+});
+
+$(document).on('click', '#add-meeting-modal-btn-apply', function(e) {
+    var add_modal_start_time = $('#add-modal-start-time').val();
+    var add_modal_end_time = $('#add-modal-end-time').val();
+
+    var start_t = moment(add_modal_start_time, 'hh:mm:aa')
+    var end_t = moment(add_modal_end_time, 'hh:mm:aa')
+
+    var checkTime = validateTime(start_t, end_t);
+
+    if(add_modal_tick_select != true) {
+        e.preventDefault();
+        $('.add-modal-form-error').css('display','block');
+        $('.add-modal-select-tick-error').css('display', 'block');
+        $('.add-modal-select-tick-error').css('display', 'list-item');
+        $('.add-modal-select-tick-error').text("Please select a patient");
+    }
+    else if(checkTime) {
+        e.preventDefault();
+        $('.add-modal-form-error').css('display','block');
+        $('.add-modal-time-error').css('display','list-item');
+        $('.add-modal-time-error').text("Invalid start/end time");
+    } else {
+        $('.add-modal-time-error').css('display','none');
+        $('.add-modal-form-error').css('display','none');
+    }
+})
+
+function validateTime(start, end) {
+    if(start.isAfter(end)) {
+        return true;
+    }
+}
+
+$(document).on('click', '.pagesearch_text', function(e) {
+    $('.add-modal-select-tick-error').css('display', 'none');
+    $('.add-modal-form-error').css('display', 'none');
+})
+
+$(document).on('click', '#add-note-save', function(e) {
+    var msg_note = $('#add-note-msg-note').val();
+    if(msg_note.trim() == '') {
+        e.preventDefault();
+        $('.add-note-form-error').text("Note can't be blank!");
+        $('.add-note-form-error').css('display','block');
+    }
 })

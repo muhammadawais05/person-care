@@ -6,19 +6,23 @@
     </div>
     <div class="modal-body">
       <%= form_for @meeting, html: {method: :put, class: "", remote: true, id: "addNoteForm"} do |f| %>
-
+        <div class="row">
+          <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="alert alert-danger add-note-form-error"></div>
+          </div>
+        </div>
         <div class="row parent-note">
           <div class="col-xs-12 col-md-1 col-sm-1 text-note">
             Note
           </div>
 
           <div class="col-xs-12 col-md-11 col-sm-11">
-          <%= f.text_area :meeting_note, rows: 10, class: "msg-note", required: true %>
+          <%= f.text_area :meeting_note, rows: 10, class: "msg-note", id: "add-note-msg-note", required: true %>
           </div>
         </div>
 
         <div class="modal-footer">
-           <button type="submit" class="btn pull-left btn_apply">Save</button>
+           <button type="submit" class="btn pull-left btn_apply" id="add-note-save">Save</button>
            <a href="#" class="btn btn_cancel" data-dismiss="modal">Cancel</a>
         </div>
       <% end %>
