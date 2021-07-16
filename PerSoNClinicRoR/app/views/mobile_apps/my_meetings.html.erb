@@ -22,7 +22,7 @@
     <% end %>
 
     <% @today.each do |meeting| %>
-        <% meeting_user = meeting.meeting_user(@@current_user.id) %>
+        <% meeting_user = meeting.meeting_user(@current_user.id) %>
         <div class="my-plan-wrap">
             <div class="image-name-wrap">
                 <img class="patient-profile-pic img-circle" src="<%= meeting_user.user_avatar_url %>" alt="user">
