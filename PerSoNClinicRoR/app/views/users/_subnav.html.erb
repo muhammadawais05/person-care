@@ -1,21 +1,34 @@
 <ul class="nav nav-pills">
   <li id="subnav_basic_info" class="<%if active == 'basic_info'%>active<%end%> subnav"><a href="<%=basic_info_user_path(@user.id)%>" data-remote="true">Basic Info</a></li>
-<% if (@user.healthcoach_indicator == 1 && current_user.is_superadmin ==  false) then %>
-  <li id="subnav_members" class="<%if active == 'circle'%>active<%end%> subnav"><a href="<%=members_circle_path(:circle_id => @circle.id)%>" data-remote="true">Circle</a></li>
 
- <li id="subnav_walls" class="<%if active == 'wall'%>active<%end%> subnav"><a href="<%=circle_walls_path(:circle_id => @circle.id)%>" data-remote="true">Wall Activity</a></li>
+  <% if (@user.healthcoach_indicator == 1 && current_user.is_superadmin ==  false) %>
+    <li id="subnav_members" class="<%if active == 'circle'%>active<%end%> subnav"><a href="<%=members_circle_path(:circle_id => @circle.id)%>" data-remote="true">Circle</a></li>
 
-  <li id="subnav_report" class="<%if active == 'report'%>active<%end%> subnav"><a href="<%=report_user_path(:circle_id => @circle.id)%>" data-remote="true">Smoking Report</a></li>
+    <li id="subnav_walls" class="<%if active == 'wall'%>active<%end%> subnav"><a href="<%=circle_walls_path(:circle_id => @circle.id)%>" data-remote="true">Wall Activity</a></li>
 
-<li id="subnav_journals" class="<%if active == 'journal'%>active<%end%> subnav"><a href="<%=journals_user_path(@user.id)%>" data-remote="true">Journal</a></li>
+    <li id="subnav_report" class="<%if active == 'report'%>active<%end%> subnav"><a href="<%=report_user_path(:circle_id => @circle.id)%>" data-remote="true">Smoking Report</a></li>
 
-<li id="subnav_pain" class="<%if active == 'pain'%>active<%end%> subnav"><a href="/users/<%=@user.id%>/pains" data-remote="true">Pain & Symptoms</a></li>
-<li id="subnav_depression" class="<%if active == 'depression'%>active<%end%> subnav"><a href="/users/<%=@user.id%>/depressions" data-remote="true">Depressions</a></li>
-<li id="subnav_weightlogs" class="<%if active == 'weight_logs'%>active<%end%> subnav"><a href="/users/<%=@user.id%>/weight_logs" data-remote="true">Weight</a></li>
-<li id="subnav_therapists" class="<%if active == 'therapist'%>active<%end%> subnav"><a href="<%=therapists_user_path(@user.id)%>" data-remote="true">Therapist Note</a></li> 
-<% end %>
-<% if current_user.is_superadmin ==  true %>
-<li id="subnav_payments" class="<%if active == 'payments'%>active<%end%> subnav hide"><a href="<%=payments_user_path(@user.id)%>" data-remote="true">Payments</a></li> 
-<li id="subnav_creditcard" class="<%if active == 'creditcard'%>active<%end%> subnav hide"><a href="<%=creditcard_user_path(@user.id)%>" data-remote="true">Credit card</a></li> 
-<% end %>
+    <li id="subnav_journals" class="<%if active == 'journal'%>active<%end%> subnav"><a href="<%=journals_user_path(@user.id)%>" data-remote="true">Journal</a></li>
+
+    <li id="subnav_pain" class="<%if active == 'pain'%>active<%end%> subnav"><a href="/users/<%=@user.id%>/pains" data-remote="true">Pain & Symptoms</a></li>
+    <li id="subnav_depression" class="<%if active == 'depression'%>active<%end%> subnav"><a href="/users/<%=@user.id%>/depressions" data-remote="true">Depressions</a></li>
+    <li id="subnav_weightlogs" class="<%if active == 'weight_logs'%>active<%end%> subnav"><a href="/users/<%=@user.id%>/weight_logs" data-remote="true">Weight</a></li>
+    <li id="subnav_therapists" class="<%if active == 'therapist'%>active<%end%> subnav"><a href="<%=therapists_user_path(@user.id)%>" data-remote="true">Therapist Note</a></li>
+    <li id="subnav_therapists" class="<%if active == 'therapist'%>active<%end%> subnav">
+      <a href="<%=therapists_user_path(@user.id)%>" data-remote="true">
+        Therapist Note
+      </a>
+    </li>
+
+    <li id="subnav_evisits" class="<%if active == 'evisits'%>active<%end%> subnav">
+      <a href="<%= meetings_details_user_path(@user.id) %>" data-remote="true">
+        E-visit History
+      </a>
+    </li>
+  <% end %>
+
+  <% if current_user.is_superadmin ==  true %>
+    <li id="subnav_payments" class="<%if active == 'payments'%>active<%end%> subnav hide"><a href="<%=payments_user_path(@user.id)%>" data-remote="true">Payments</a></li>
+    <li id="subnav_creditcard" class="<%if active == 'creditcard'%>active<%end%> subnav hide"><a href="<%=creditcard_user_path(@user.id)%>" data-remote="true">Credit card</a></li>
+  <% end %>
 </ul>
