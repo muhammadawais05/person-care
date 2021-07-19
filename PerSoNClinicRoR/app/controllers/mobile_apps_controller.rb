@@ -30,7 +30,6 @@ class MobileAppsController <  ApplicationController#Api::V1::BaseController
 
     @current_user = current_user
     @shifts = ShiftService.new(@today.pluck(:start_time, :end_time))
-
     @health_coach = current_user.healthcoach_user
 
     @health_coach = User.last
@@ -45,6 +44,13 @@ class MobileAppsController <  ApplicationController#Api::V1::BaseController
     @meeting = current_user.meetings.find_by_id(params[:id])
     @meeting.create_chime_meeting
     @current_user_id = current_user.id
+  end
+
+  def meeting_slots
+    @selected_date = params[:selected_date]
+    @selected_date = @selected_date.to_datetime
+    @today = current_user.meetings.includes(:users).limit_day(@selected_date)
+    @shifts = ShiftService.new(@today.pluck(:start_time, :end_time))
   end
 
   private

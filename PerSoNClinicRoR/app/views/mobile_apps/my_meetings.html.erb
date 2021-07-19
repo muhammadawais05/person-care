@@ -83,51 +83,8 @@
             <input type="hidden" required name="meeting[user_ids]" id="attendeeIds" value="<%= [@health_coach.id] %>" />
             <input type="hidden" name="meeting[date]" id="meetingDate" value="<%= Date.today %>" />
 
-            <div>
-                <p class="mobile-font-size">
-                    Morning Slots
-                </p>
-                <div class="d-flex align-items-center flex-wrap">
-                    <% if @shifts.morning_sifts.length > 0 %>
-                        <% @shifts.morning_sifts.each do |shift| %>
-                            <div class="shift" data-start="<%= shift.beginning.to_s %>" data-end="<%= shift.ending.to_s %>">
-                                <%= @shifts.format_shift(shift) %>
-                            </div>
-                        <% end %>
-                    <% else %>
-                        <p class="secondary-text no-slot-text">No slots available</p>
-                    <% end %>
-                </div>
-
-                <p class="mobile-font-size">
-                    Afternoon Slots
-                </p>
-                <div class="d-flex align-items-center flex-wrap">
-                    <% if @shifts.afternoon_shifts.length > 0 %>
-                    <% @shifts.afternoon_shifts.each do |shift| %>
-                        <div class="shift" data-start="<%= shift.beginning.to_s %>" data-end="<%= shift.ending.to_s %>">
-                            <%= @shifts.format_shift(shift) %>
-                        </div>
-                    <% end %>
-                    <% else %>
-                        <p class="secondary-text no-slot-text">No slots available</p>
-                    <% end %>
-                </div>
-
-                <p class="mobile-font-size">
-                    Evening Slots
-                </p>
-                <div class="d-flex align-items-center flex-wrap">
-                    <% if @shifts.evening_shifts.length > 0 %>
-                    <% @shifts.evening_shifts.each do |shift| %>
-                        <div class="shift" data-start="<%= shift.beginning.to_s %>" data-end="<%= shift.ending.to_s %>">
-                            <%= @shifts.format_shift(shift) %>
-                        </div>
-                    <% end %>
-                    <% else %>
-                        <p class="secondary-text no-slot-text">No slots available</p>
-                    <% end %>
-                </div>
+            <div id="show-meeting-slots">
+                <%= render partial: 'shared/show_slots', locals: { shifts: @shifts }  %>
             </div>
 
             <div class="choose-health">

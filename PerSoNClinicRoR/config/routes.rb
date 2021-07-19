@@ -237,6 +237,7 @@ resources :healthcoach do
     collection do
       get :my_meetings
       post :create_meetng
+      get :meeting_slots
     end
   end
 

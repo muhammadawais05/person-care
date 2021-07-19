@@ -25,4 +25,25 @@ $( document ).ajaxSuccess(function( event, xhr, settings ) {
       location.reload();
 })
 
+$(document).on('click', '.day', function(e) {
+  $('.day').removeClass('has-events');
+  var elm;
+  elm = $(e.target);
 
+  var elm_tagname = $(e.target).prop('tagName');
+
+  if(elm_tagname == 'DIV') {
+    elm.parent().addClass('has-events');
+  }
+
+  elm_value = elm.text();
+
+  var selected_date = elm_value +' '+ $('.date-heading').text();
+
+  $.ajax({
+    type: "GET",
+    beforeSend: function(xhr) {xhr.setRequestHeader('X-CSRF-Token', $('meta[name="csrf-token"]').attr('content'))},
+    url: "/mobile_apps/meeting_slots",
+    data: { selected_date: selected_date }
+  })
+});
