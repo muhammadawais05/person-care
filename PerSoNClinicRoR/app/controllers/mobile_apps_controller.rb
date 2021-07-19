@@ -1,4 +1,4 @@
-class MobileAppsController <  Api::V1::BaseController
+class MobileAppsController <  ApplicationController#Api::V1::BaseController
   layout 'ios-app'
 
   def create_meetng
@@ -32,6 +32,8 @@ class MobileAppsController <  Api::V1::BaseController
     @shifts = ShiftService.new(@today.pluck(:start_time, :end_time))
 
     @health_coach = current_user.healthcoach_user
+
+    @health_coach = User.last
   end
 
   def edit_meeting

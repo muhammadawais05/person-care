@@ -73,6 +73,11 @@
 
     <% if @health_coach.present? %>
         <%= form_for Meeting.new, url:  create_meetng_mobile_apps_path, html: { method: :post, class: "", id: "createMeetingForm", remote: true } do |f| %>
+            <div class="row">
+                <div class="row col-md-12 col-sm-12 col-xs-12">
+                    <div class='alert alert-danger my-meetings-form-error'></div>
+                </div>
+            </div>
             <input type="hidden" required name="meeting[start_time]" id="startTime" />
             <input type="hidden" required name="meeting[end_time]" id="endTime" />
             <input type="hidden" required name="meeting[user_ids]" id="attendeeIds" value="<%= [@health_coach.id] %>" />
@@ -83,10 +88,14 @@
                     Morning Slots
                 </p>
                 <div class="d-flex align-items-center flex-wrap">
-                    <% @shifts.morning_sifts.each do |shift| %>
-                        <div class="shift" data-start="<%= shift.beginning.to_s %>" data-end="<%= shift.ending.to_s %>">
-                            <%= @shifts.format_shift(shift) %>
-                        </div>
+                    <% if @shifts.morning_sifts.length > 0 %>
+                        <% @shifts.morning_sifts.each do |shift| %>
+                            <div class="shift" data-start="<%= shift.beginning.to_s %>" data-end="<%= shift.ending.to_s %>">
+                                <%= @shifts.format_shift(shift) %>
+                            </div>
+                        <% end %>
+                    <% else %>
+                        <p class="secondary-text no-slot-text">No slots available</p>
                     <% end %>
                 </div>
 
@@ -94,8 +103,14 @@
                     Afternoon Slots
                 </p>
                 <div class="d-flex align-items-center flex-wrap">
-                    <% @shifts.afternoon_shifts.each do |shift|%>
-                        <div  class="shift" data-start="<%= shift.beginning.to_s %>" data-end="<%= shift.ending.to_s %>"><%= @shifts.format_shift(shift) %></div>
+                    <% if @shifts.afternoon_shifts.length > 0 %>
+                    <% @shifts.afternoon_shifts.each do |shift| %>
+                        <div class="shift" data-start="<%= shift.beginning.to_s %>" data-end="<%= shift.ending.to_s %>">
+                            <%= @shifts.format_shift(shift) %>
+                        </div>
+                    <% end %>
+                    <% else %>
+                        <p class="secondary-text no-slot-text">No slots available</p>
                     <% end %>
                 </div>
 
@@ -103,8 +118,14 @@
                     Evening Slots
                 </p>
                 <div class="d-flex align-items-center flex-wrap">
-                    <% @shifts.evening_shifts.each do |shift|%>
-                        <div  class="shift" data-start="<%= shift.beginning.to_s %>" data-end="<%= shift.ending.to_s %>"><%= @shifts.format_shift(shift) %></div>
+                    <% if @shifts.evening_shifts.length > 0 %>
+                    <% @shifts.evening_shifts.each do |shift| %>
+                        <div class="shift" data-start="<%= shift.beginning.to_s %>" data-end="<%= shift.ending.to_s %>">
+                            <%= @shifts.format_shift(shift) %>
+                        </div>
+                    <% end %>
+                    <% else %>
+                        <p class="secondary-text no-slot-text">No slots available</p>
                     <% end %>
                 </div>
             </div>
