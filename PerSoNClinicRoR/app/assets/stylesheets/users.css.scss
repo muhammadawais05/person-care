@@ -1,3 +1,45 @@
 // Place all the styles related to the users controller here.
 // They will automatically be included in application.css.
 // You can use Sass (SCSS) here: http://sass-lang.com/
+
+#userMeetingsDetails {
+  margin-top: 3rem;
+
+  th {
+    font-size: 10px;
+    line-height: 15px;
+    color: #817474;
+    font-weight: normal;
+    border: none;
+  }
+
+  td {
+    border: none;
+  }
+
+  tbody {
+    tr {
+      background: #F6F9FB;
+      border: 10px solid white;
+      border-radius: 100px;
+    }
+  }
+
+  .add-notes {
+    color: #6C9CE5;
+
+    i {
+      margin-left: 3px;
+    }
+  }
+
+  .pager {
+    p {
+      display: inline-block;
+      padding-left: 0;
+      margin: 20px 0;
+      text-align: center;
+      list-style: none;
+    }
+  }
+}

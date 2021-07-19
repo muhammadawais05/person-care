@@ -11,6 +11,11 @@ class Meeting < ActiveRecord::Base
     all
   end
 
+  def duration
+    return 0.0 if end_time.nil? || start_time.nil?
+    ((end_time - start_time) / 1.hour ).round(2)
+  end
+
   def meeting_user user_id
     if self.scheduler_id == user_id
       users.first

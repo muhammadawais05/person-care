@@ -1,0 +1,3 @@
+$(".subnav").removeClass("active");
+$("#subnav_evisits").addClass("active");
+$("#user_details").html('<%= escape_javascript(render :partial=>"users/meetings_details", locals: { user: @user, meetings: @meetings, total_pages: @total_pages, page: @page }) %>')

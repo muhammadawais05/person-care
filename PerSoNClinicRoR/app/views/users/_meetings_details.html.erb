@@ -1,0 +1,52 @@
+<div id="userMeetingsDetails">
+  <table class="table">
+    <thead>
+      <th>Session Notes</th>
+      <th>Doctor</th>
+      <th>Date</th>
+      <th>Begin</th>
+      <th>End</th>
+      <th>Period</th>
+    </thead>
+    <tbody>
+      <% meetings.each do |meeting| %>
+        <tr>
+          <td>
+            <a href="<%= meeting_notes_meeting_path(meeting.id) %>" data-remote="true" class="add-notes">
+              +<i class="fas fa-file-signature"></i>
+            </a>
+          </td>
+          <td><%= user.healthcoach_user&.name %></td>
+          <td><%= meeting.start_time&.strftime("%d.%m.%Y") %></td>
+          <td><%= meeting.start_time&.strftime("%H:%M") %></td>
+          <td><%= meeting.end_time&.strftime("%H:%M") %></td>
+          <td><%= meeting.duration %>h</td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <nav>
+    <ul class="pager">
+      <li>
+        <% if page > 1 %>
+          <%= link_to "Previous", meetings_details_user_path(page: page - 1 < 1 ? nil : page - 1), remote: true %>
+
+        <% else %>
+          <p>Previous</p>
+        <% end %>
+      </li>
+      <li>
+        <% if page <= total_pages %>
+          <%= link_to "Next", meetings_details_user_path(page: page + 1), remote: true %>
+
+        <% else %>
+          <p>Next</p>
+        <% end %>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="modal fade" id="addNoteModal" tabindex="-1" role="dialog" aria-labelledby="addNoteModal" aria-hidden="true">
+  </div>
+</div>
