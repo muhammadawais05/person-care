@@ -236,6 +236,10 @@
             return;
           }
 
+          console.log("--------LocalTile---------------")
+          console.log(tileState)
+          console.log("-----------------------")
+
           meetingSession.audioVideo.bindVideoElement(tileState.tileId, videoElement);
         }
       };
@@ -290,6 +294,11 @@
     function parepareAttendeeStatus() {
       const presentAttendeeMap = {};
       const callback = (presentAttendeeId, present) => {
+        console.log("-----------Attendee Added------------")
+        console.log(presentAttendeeId)
+        console.log(present)
+        console.log("-----------------------")
+
         if (present && attendee.Attendee.AttendeeId != presentAttendeeId) {
           $('#meeting').removeClass("hide");
           $('#toastNotification .text').html("has joined")
