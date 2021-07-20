@@ -244,12 +244,12 @@
           console.log(tileState)
           console.log("-----------------------")
 
-          // meetingSession.audioVideo.bindVideoElement(tileState.tileId, videoElement);
+          meetingSession.audioVideo.bindVideoElement(tileState.tileId, videoElement);
         }
       };
 
       meetingSession.audioVideo.addObserver(localVideoObserver);
-      meetingSession.audioVideo.startLocalVideoTile();
+      // meetingSession.audioVideo.startLocalVideoTile();
 
       $('#diableVideoButton').addClass("hide");
       $('#enableVideoButton').removeClass("hide");
