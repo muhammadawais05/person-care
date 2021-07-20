@@ -36,10 +36,11 @@
   .pager {
     p {
       display: inline-block;
-      padding-left: 0;
-      margin: 20px 0;
-      text-align: center;
-      list-style: none;
+      padding: 5px 14px;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 15px;
+      opacity: 0.5;
     }
   }
 }

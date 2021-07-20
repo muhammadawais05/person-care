@@ -62,6 +62,7 @@ class User < ActiveRecord::Base
   def meetings
     Meeting.joins(:meeting_attendees)
            .where("scheduler_id = :userId OR meeting_attendees.user_id = :userId", userId: self.id)
+           .order(start_time: :asc)
   end
 
   def send_subscription_mail params

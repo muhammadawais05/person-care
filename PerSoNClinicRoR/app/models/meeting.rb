@@ -5,6 +5,9 @@ class Meeting < ActiveRecord::Base
   scope :limit_month, -> (date) { where(start_time: date.beginning_of_month..date.end_of_month) }
   scope :limit_day, -> (date) { where(start_time: date.utc.beginning_of_day..date.utc.end_of_day) }
 
+  validates :start_time, presence: true
+  validates :end_time, presence: true
+
   accepts_nested_attributes_for :meeting_attendees
 
   def self.limit_date(date, type)
@@ -42,5 +45,9 @@ class Meeting < ActiveRecord::Base
     end
 
     self.meeting_details
+  end
+
+  def self.current_time_as_utc
+    Time.now.strftime("%H:%M %p").to_datetime
   end
 end

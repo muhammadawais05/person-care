@@ -244,7 +244,7 @@ resources :healthcoach do
 
   get 'confirm_meeting_attendee/:token' => 'meetings#confirm_meeting_attendee', as: :confirm_meeting_attendee
 
-  resources :meetings, only: [:create, :update] do
+  resources :meetings, only: [:create, :update, :destroy] do
     member do
       get :chime_call
       get :meeting_notes

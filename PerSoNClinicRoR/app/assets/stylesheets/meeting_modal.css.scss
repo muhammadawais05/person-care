@@ -300,3 +300,13 @@
       padding-left: 6px!important;
     }
   }
+
+#meetingMessage {
+  .modal-header, .modal-footer {
+    border-top: 1px solid #e5e5e5;
+  }
+}
+.user-pics-wrap {
+  display: flex;
+  width: 100%;
+}

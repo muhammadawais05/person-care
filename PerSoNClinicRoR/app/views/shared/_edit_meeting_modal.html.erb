@@ -51,7 +51,9 @@
 
             <div class="modal-footer edit-modal-footer">
                 <button type="submit" class="btn pull-left edit_modal_btn_apply" onclick="javascript:hides();">Reschedule request</button>
-                <a href="#" class="btn edit_modal_btn_cancel" data-dismiss="modal">Cancel the meeting</a>
+                <% if meeting.scheduler_id == current_user.id %>
+                    <%= link_to 'Cancel the meeting', meeting_path(meeting) ,method: :delete, data: {confirm: "Are you sure?"}, class: "btn edit_modal_btn_cancel" %>
+                <% end %>
             </div>
         <% end %>
         </div>
