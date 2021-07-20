@@ -1,6 +1,12 @@
-$('#chimeMeetingModal').modal({
-  backdrop: 'static',
-  keyboard: false
-});
-$('#chimeMeetingModal').modal('show');
-$('#chimeMeetingModal').html("<%= escape_javascript render(:partial => 'shared/chime_meeting_modal', locals: { meeting: @meeting, current_user: @current_user}) %>");
+<% if @message %>
+  $('#chimeMeetingModal').html("<%= escape_javascript render(:partial => 'shared/chime_meeting_message', locals: { message: @message }) %>");
+  $('#chimeMeetingModal').modal('show');
+
+<% else %>
+  $('#chimeMeetingModal').modal({
+    backdrop: 'static',
+    keyboard: false
+  });
+  $('#chimeMeetingModal').modal('show');
+  $('#chimeMeetingModal').html("<%= escape_javascript render(:partial => 'shared/chime_meeting_modal', locals: { meeting: @meeting, current_user: @current_user }) %>");
+<% end %>

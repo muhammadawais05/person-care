@@ -5,30 +5,43 @@ class MeetingsController < ApplicationController
 
   def create
     ActiveRecord::Base.transaction do
-      meeting = current_user.scheduled_meetings.create(create_params)
+      meeting = current_user.scheduled_meetings.new(create_params)
 
       users_params.each do |id|
         meeting.meeting_attendees.create(user_id: id)
-      end
+      end if meeting.save
     end
   end
 
   def meeting_notes
-    @meeting = Meeting.find(params[:id])
+    @meeting = current_user.meetings.find(params[:id])
     @current_user_id = current_user.id
 
     return head :ok unless current_user.is_admin
   end
 
   def edit_meeting
-    @meeting = Meeting.find(params[:id])
+    @meeting = current_user.meetings.find(params[:id])
     @current_user_id = current_user.id
   end
 
   def chime_call
-    @meeting = Meeting.find(params[:id])
-    @meeting.create_chime_meeting
     @current_user = current_user
+    @meeting = current_user.meetings.find_by_id(params[:id])
+    @message = nil
+
+    # if @meeting.nil?
+    #   @message = "Sorry! we were unable to find this meeting"
+
+    # elsif (@meeting.end_time + 5.hours) < Meeting.current_time_as_utc
+    #   @message = "Meeting time has ended please schedule a new one"
+
+    # elsif (@meeting.start_time - 15.minutes) > Meeting.current_time_as_utc
+    #   @message = "You can only start this meeting 15 minutes before start time"
+
+    # else
+      @meeting.create_chime_meeting
+    # end
   end
 
   def update
@@ -45,6 +58,15 @@ class MeetingsController < ApplicationController
     meeting = MeetingAttendee.where(confirmation_token: params[:token])
                              .where.not(confirmation_token: nil).first
     @confirmed = meeting and meeting.update(confirmed_at: Time.now, confirmation_token: nil)
+  end
+
+  def destroy
+    meeting = current_user.scheduled_meetings.find_by_id(params[:id])
+    if meeting
+      meeting.destroy
+    end
+
+    redirect_to dashboard_index_path
   end
 
   private

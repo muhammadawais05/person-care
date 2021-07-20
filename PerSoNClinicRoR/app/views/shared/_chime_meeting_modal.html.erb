@@ -19,7 +19,10 @@
             <i class="fas fa-times"></i>
           </div>
 
-          <img id="userPic" class="patient-profile-pic hide" src="<%=meeting.meeting_user(current_user.id).avatar.url%>" alt="user" class="img-circle">
+          <div class="user-pics-wrap hide" id="userPic">
+            <img class="patient-profile-pic" src="<%= meeting.meeting_user(current_user.id).avatar.url %>" alt="user" class="img-circle">
+            <img class="patient-profile-pic" src="<%= current_user.avatar.url %>" alt="user" class="img-circle">
+          </div>
 
           <div class="video-wrap">
             <div id="currentUserVideo" class="hide user-video">
@@ -191,7 +194,14 @@
         console.log(error);
       }
 
+      const observer = {
+        audioVideoDidStart: () => {
+
+        }
+      };
+
       meetingSession.audioVideo.bindAudioElement(audioOutputElement);
+      meetingSession.audioVideo.addObserver(observer);
       meetingSession.audioVideo.start();
       parepareAttendeeStatus();
       meetingSession.audioVideo.addObserver(remoteVideoObserver);
