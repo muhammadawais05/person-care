@@ -106,7 +106,6 @@
     var minutesLabel = document.getElementById("minutes");
     var secondsLabel = document.getElementById("seconds");
     var totalSeconds = 0;
-    setInterval(setTime, 1000);
     setInterval(moveLoader, 1000);
 
     function setTime() {
@@ -196,7 +195,6 @@
 
       const observer = {
         audioVideoDidStart: () => {
-
         }
       };
 
@@ -298,6 +296,8 @@
           $('#toastNotification').removeClass("hide")
           attendeeJoined = true;
 
+          if ( totalSeconds === 0)
+            setInterval(setTime, 1000);
           handleCurrentUserDisplay();
         }
 
