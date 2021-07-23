@@ -61,9 +61,14 @@
                                         <span><%= meeting.end_time.strftime("%l%P") %></span>
                                     </span>
                                     <span class="meeting-icons">
-                                        <%= link_to chime_call_meeting_path(meeting), remote: true do %>
+                                        <% if meeting.confirmed? %>
+                                            <%= link_to chime_call_meeting_path(meeting), remote: true do %>
+                                                <i class="fas fa-phone-alt"></i>
+                                            <% end %>
+                                        <% else %>
                                             <i class="fas fa-phone-alt"></i>
                                         <% end %>
+
                                         <%= link_to edit_meeting_meeting_path(meeting), remote: true do %>
                                             <i class="fas fa-pencil-alt" id="open-edit-modal"></i>
                                         <% end %>

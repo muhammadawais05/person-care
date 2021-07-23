@@ -30,18 +30,18 @@ class MeetingsController < ApplicationController
     @meeting = current_user.meetings.find_by_id(params[:id])
     @message = nil
 
-    # if @meeting.nil?
-    #   @message = "Sorry! we were unable to find this meeting"
+    if @meeting.nil?
+      @message = "Sorry! we were unable to find this meeting"
 
-    # elsif (@meeting.end_time + 5.hours) < Meeting.current_time_as_utc
-    #   @message = "Meeting time has ended please schedule a new one"
+    elsif (@meeting.end_time + 5.hours) < Meeting.current_time_as_utc
+      @message = "Meeting time has ended please schedule a new one"
 
-    # elsif (@meeting.start_time - 15.minutes) > Meeting.current_time_as_utc
-    #   @message = "You can only start this meeting 15 minutes before start time"
+    elsif (@meeting.start_time - 15.minutes) > Meeting.current_time_as_utc
+      @message = "You can only start this meeting 15 minutes before start time"
 
-    # else
+    else
       @meeting.create_chime_meeting
-    # end
+    end
   end
 
   def update

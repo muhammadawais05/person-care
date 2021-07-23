@@ -2,19 +2,31 @@
     display: flex;
     flex-direction: column;
 
+
+    .meeting-icons {
+
+        i {
+            opacity: 0.5;
+        }
+
+        a i {
+            opacity: 1;
+        }
+    }
+
     .parent_calendar_header {
         flex-grow: 1;
     }
 
     .calendar-header {
-        display: flex;    
+        display: flex;
     }
 
     .parent-calendar-text {
         display: flex;
         justify-content: center;
         align-items: center;
-        margin-left: 28px;    
+        margin-left: 28px;
         .calendar-text {
             color: #2D1143;
             font-size: 18px;
@@ -75,7 +87,7 @@
         flex-direction: row;
         cursor: pointer;
         justify-content: space-around;
-        
+
     }
 
     .calendar-option {
@@ -119,7 +131,7 @@
         align-items: center;
         margin-bottom: 15px;
         margin-top: 15px;
-        
+
         color: #2D1143;
     }
 
@@ -197,7 +209,7 @@
         justify-content: space-between;
         margin-bottom: 15px;
         color: #2D1143;
-        
+
         .at-text {
             color: #817474;
             padding-right: 15px;
@@ -237,7 +249,7 @@
         background: transparent;
         border: none;
         margin-left: 8px;
-        
+
     }
     .btn_add:focus {
         outline: none;
@@ -254,6 +266,9 @@
 }
 
 @media only screen and (max-width: 500px) {
+    .person-calendar .simple-calendar table {
+        margin-left: 0px;
+    }
     .person-calendar {
         .calendar-header {
             flex-direction: column;
@@ -263,8 +278,8 @@
         }
         .parent-calendar-text {
             justify-content: left;
-            align-items: center;  
-            text-align: left;  
+            align-items: center;
+            text-align: left;
             margin-left: 0px;
         }
         .calendar-options {
@@ -294,7 +309,7 @@
                 position: relative;
                 top: -15px;
             }
-            
+
         }
         .parent_btn_add {
             padding-left: 0px;

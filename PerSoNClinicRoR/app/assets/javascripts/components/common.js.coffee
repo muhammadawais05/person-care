@@ -1,5 +1,5 @@
 ready = ->
-  
+
   $(".checkToggle").bootstrapToggle()
   $("#open_menu").click ->
     $("#sidebar-wrapper").toggleClass "nav-open"
@@ -27,7 +27,7 @@ $(document).on('page:load', ready)
 
 
 spinnerInit = ->
-  opts = 
+  opts =
     lines: 15
     length: 10
     width: 5
@@ -42,7 +42,7 @@ spinnerInit = ->
     className: 'spinner'
     zIndex: 2e9
     top: '50%'
-    left: '50%'
+    left: if $('#spinnerContainer').attr('data-mobile-view') then '60%' else '50%'
     visibility: true
   $('#spinnerContainer').after new Spinner(opts).spin().el
   return
@@ -57,7 +57,7 @@ $(document).ready ->
     spinnerInit()
     $('#content').fadeTo 50, 0.5
     return
-    
+
 $(document).on 'page:change', ->
   $('form').submit (event) ->
     spinnerInit()
@@ -78,7 +78,7 @@ $(document).on 'click', '.change-status-radio', ->
     searchDiv = $(this).attr('data-searchdiv')
 
     if searchDiv is "" or searchDiv is "undefined" or searchDiv is "null"
-      $searchElement = $("#"+searchDiv+" .pagesearch_div")  
+      $searchElement = $("#"+searchDiv+" .pagesearch_div")
     else
       $searchElement = $(".pagesearch_div")
 
@@ -96,7 +96,7 @@ $(document).on 'click', '.change-status-radio', ->
       searchDiv = $(this).attr('data-searchdiv')
 
       if searchDiv is "" or searchDiv is "undefined" or searchDiv is "null"
-        $searchElement = $("#"+searchDiv+" .pagesearch_div")  
+        $searchElement = $("#"+searchDiv+" .pagesearch_div")
       else
         $searchElement = $(".pagesearch_div")
 
@@ -118,7 +118,7 @@ $(document).on 'click', '.change-status-radio', ->
     searchDiv = $(this).attr('data-searchdiv')
 
     if searchDiv is "" or searchDiv is "undefined" or searchDiv is "null"
-      $searchElement = $("#"+searchDiv+" .pagesearchfourm_div")  
+      $searchElement = $("#"+searchDiv+" .pagesearchfourm_div")
     else
       $searchElement = $(".pagesearchfourm_div")
 
@@ -136,7 +136,7 @@ $(document).on 'click', '.change-status-radio', ->
       searchDiv = $(this).attr('data-searchdiv')
 
       if searchDiv is "" or searchDiv is "undefined" or searchDiv is "null"
-        $searchElement = $("#"+searchDiv+" .pagesearchfourm_div")  
+        $searchElement = $("#"+searchDiv+" .pagesearchfourm_div")
       else
         $searchElement = $(".pagesearchfourm_div")
 
