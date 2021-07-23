@@ -28,6 +28,10 @@ class Meeting < ActiveRecord::Base
     end
   end
 
+  def confirmed?
+    !meeting_attendees.where(confirmed_at: nil).any?
+  end
+
   def chime_attendee user_id
     if self.scheduler_id == user_id
       self.scheduler_details

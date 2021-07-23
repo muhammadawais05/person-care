@@ -26,7 +26,7 @@ padding-bottom: 10px
 .right_nav_menu li a{padding: 0 10px ; display: inline-block; color: #bebebe; line-height: 50px }
 .right_nav_menu li a:hover{ text-decoration: none; color: #fff}
 .right_nav_menu li {
-    height: 50px; 
+    height: 50px;
 
     float: left;
     list-style: none;
@@ -165,7 +165,8 @@ font-weight: bold;
     margin-left: -32px; /* -1 * image width / 2 */
     margin-top: -32px;  /* -1 * image height / 2 */
     z-index: 99999999;
-  }
+}
+
 a:link {
     text-decoration: none;
 }
