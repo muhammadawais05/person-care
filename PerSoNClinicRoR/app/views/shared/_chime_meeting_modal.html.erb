@@ -108,6 +108,9 @@
     var totalSeconds = 0;
     setInterval(moveLoader, 1000);
 
+    console.log(meeting)
+    console.log(moment().toString())
+
     function setTime() {
       ++totalSeconds;
       secondsLabel.innerHTML = pad(totalSeconds % 60);
@@ -248,7 +251,7 @@
         }
       };
 
-      // meetingSession.audioVideo.addObserver(localVideoObserver);
+      meetingSession.audioVideo.addObserver(localVideoObserver);
       meetingSession.audioVideo.startLocalVideoTile();
 
       $('#diableVideoButton').addClass("hide");
