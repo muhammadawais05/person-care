@@ -1,4 +1,4 @@
-class MobileAppsController < Api::V1::BaseController
+class MobileAppsController < ApplicationController #Api::V1::BaseController
   layout 'ios-app'
 
   def create_meetng
@@ -13,8 +13,9 @@ class MobileAppsController < Api::V1::BaseController
 
   def update_meeting
     meeting = current_user.meetings.find_by_id(params[:id])
-
-    if meeting and meeting.update(update_params)
+    if !current_user.id == @meeting.scheduler_id
+      @message = "Sorry! You're not allowed to edit this meeting"
+    elsif meeting and meeting.update(update_params)
       head :ok
     else
       render json: { message: meeting.errors.full_messages.first }, status: 422
@@ -38,6 +39,9 @@ class MobileAppsController < Api::V1::BaseController
   def edit_meeting
     @meeting = current_user.meetings.find_by_id(params[:id])
     @current_user_id = current_user.id
+    if !current_user.id == @meeting.scheduler_id
+      @message = "Sorry! You're not allowed to edit this meeting"
+    end
   end
 
   def show
@@ -51,6 +55,12 @@ class MobileAppsController < Api::V1::BaseController
     @selected_date = @selected_date.to_datetime
     @today = current_user.meetings.includes(:users).limit_day(@selected_date)
     @shifts = ShiftService.new(@today.pluck(:start_time, :end_time))
+  end
+
+  def confirm_meeting_attendee
+    meeting = MeetingAttendee.where(confirmation_token: params[:token])
+                             .where.not(confirmation_token: nil).first
+    @confirmed = meeting and meeting.update(confirmed_at: Time.now, confirmation_token: nil)
   end
 
   private

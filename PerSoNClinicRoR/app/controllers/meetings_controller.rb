@@ -21,8 +21,8 @@ class MeetingsController < ApplicationController
   end
 
   def edit_meeting
-    @meeting = current_user.meetings.find(params[:id])
-    @current_user_id = current_user.id
+      @meeting = current_user.meetings.find(params[:id])
+      @current_user_id = current_user.id
   end
 
   def chime_call
@@ -32,6 +32,9 @@ class MeetingsController < ApplicationController
 
     if @meeting.nil?
       @message = "Sorry! we were unable to find this meeting"
+
+    elsif !@meeting.confirmed?
+      @message = "Unable to call! Meeting not confirmed"
 
     elsif (@meeting.end_time + 5.hours) < Meeting.current_time_as_utc
       @message = "Meeting time has ended please schedule a new one"
@@ -47,8 +50,12 @@ class MeetingsController < ApplicationController
   def update
     meeting = current_user.meetings.find_by_id(params[:id])
 
-    if meeting and meeting.update(update_params)
+    if !current_user.id == meeting.scheduler_id
+      render json: { message: "You do not have permission to update this meeting" }, status: 422
+
+    elsif meeting and meeting.update(update_params)
       head :ok
+
     else
       render json: { message: meeting.errors.full_messages.first }, status: 422
     end
