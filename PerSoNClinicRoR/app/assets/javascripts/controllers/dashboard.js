@@ -7,7 +7,20 @@ $(document).on('click', '.day', function(e) {
   date = elm.closest('#calendarWrap').find('.date-heading').text();
   $('#currentDate').text(day + ' ' + date);
   $('#meetingDate').val(day + ' ' + date);
-  $('#addMeetingModal').modal('show');
+
+  var current_date = moment(moment().format("DD/MM/YYYY"),'DD/MM/YYYY');
+
+  var selected_date = moment(moment($('#currentDate').text()).format("DD/MM/YYYY"),'DD/MM/YYYY');
+
+  if(current_date.isAfter(selected_date)) {
+    $.ajax({
+      type: 'GET',
+      beforeSend: function(xhr) {xhr.setRequestHeader('X-CSRF-Token', $('meta[name="csrf-token"]').attr('content'))},
+      url: "/dashboard/calendar?calender_type=day&current_date=" + $('#currentDate').text() + "&start_date=" + $('#currentDate').text()
+    });
+  } else {
+    $('#addMeetingModal').modal('show');
+  }
 });
 
 $(document).on('click', '.meeting-modal-user', function(e) {
@@ -66,3 +79,15 @@ $(document).on('turbolinks:load', function() {
     window.location = $(event.target).data().redirect + "?access_token=" + accessToken;
   });
 });
+
+//for tooltips
+$(function () {
+  $('[data-toggle="tooltip"]').tooltip({
+    placement: function (context, source) {
+      if ($(source).offset().top - $(window).scrollTop() < 230) {
+        return "bottom";
+      }
+      return "top";
+    }
+  })
+})

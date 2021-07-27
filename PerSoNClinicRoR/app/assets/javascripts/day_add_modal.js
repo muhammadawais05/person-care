@@ -61,3 +61,4 @@ $(document).on('click', '#add-note-save', function(e) {
         $('.add-note-form-error').css('display','block');
     }
 })
+
