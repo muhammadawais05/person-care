@@ -176,7 +176,7 @@
         console.log(tileState)
         console.log("-----------------------")
 
-        // meetingSession.audioVideo.bindVideoElement(tileState.tileId, videoAttendeeElement);
+        meetingSession.audioVideo.bindVideoElement(tileState.tileId, videoAttendeeElement);
         isAttendeeVideoEnabled = true;
         $('#attendeeVideo').data("tileId", tileState.tileId)
         handleCurrentUserDisplay();
@@ -209,7 +209,7 @@
       meetingSession.audioVideo.addObserver(observer);
       meetingSession.audioVideo.start();
       parepareAttendeeStatus();
-      // meetingSession.audioVideo.addObserver(remoteVideoObserver);
+      meetingSession.audioVideo.addObserver(remoteVideoObserver);
     }
 
     setTimeout(join);
