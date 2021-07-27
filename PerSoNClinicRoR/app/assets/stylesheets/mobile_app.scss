@@ -91,7 +91,12 @@
   background: #2FE1A1;
   border: 1px solid #2FE1A1;
 }
-
+.disable-mobile-call-icon {
+  background: #97F0D0;
+}
+.disable-mobile-call-icon:hover {
+  cursor: pointer;
+}
 .blue-icon {
   background: #6C9CE5;
   border: 1px solid #6C9CE5;
