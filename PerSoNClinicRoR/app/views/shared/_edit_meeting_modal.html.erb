@@ -30,7 +30,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="row edit-modal-date-time">
                 <div class="col-md-4 col-sm-4 col-xs-4 current-date" id="edit-modal-date">
                     <div><label id="edit-modal-date-inside">Date</label></div>
@@ -39,12 +38,16 @@
                 </div>
                 <div class="col-xs-6 col-md-6 col-sm-6 timepicker-wrap edit-modal-timepicker-wrap">
                     <div><label class="edit-modal-timepicker-wrap-label-time">Time</label></div>
-                    <div class="edit-modal-timepicker-wrap-inside"><%= f.text_field :start_time, class: "time start-time", required: true, placeholder: "00 AM" %>
+                    <div class="edit-modal-timepicker-wrap-inside"><%= f.text_field :start_time, class: "time start-time edit-modal-start-time", required: true, placeholder: "00 AM", value: meeting.start_time.strftime("%l%P") %>
                     <hr class="edit-modal-hr" />
-                    <%= f.text_field :end_time, class: "time end-time", required: true, placeholder: "00 PM" %></div>
+                    <%= f.text_field :end_time, class: "time end-time edit-modal-end-time", required: true, placeholder: "00 PM", value: meeting.end_time.strftime("%l%P") %></div>
                 </div>
             </div>
-
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="alert alert-danger edit-modal-form-error"></div>
+                </div>
+            </div>
             <div class="col-xs-12 col-md-12 col-sm-12">
                 <%= f.text_area :change_reason, class: "msg-note edit-modal-reason", placeholder: "Specify the reason why you want to move meeting", required: true %>
             </div>
