@@ -15,9 +15,9 @@
 
       <div class="d-flex">
         <p class="secondary-text">at</p>
-        <span><%= @meeting.start_time&.strftime("%H %p") %></span>
+        <span><%= @meeting.start_time&.strftime("%l%P") %></span>
         -
-        <span><%= @meeting.end_time&.strftime("%H %p") %></span>
+        <span><%= @meeting.end_time&.strftime("%l%P") %></span>
       </div>
     </div>
   </div>
@@ -35,13 +35,19 @@
 
     <div class="datepciker-wrap">
       <p>Time</p>
-      <input class="time" type="text" name="meeting[start_time]" id="meetingDate" value="<%= @meeting.start_time&.strftime("%H:%M %p") %>" />
+      <input class="time mobile-edit-modal-start-time" type="text" name="meeting[start_time]" id="meetingDate" value="<%= @meeting.start_time&.strftime("%H:%M %p") %>" />
       -
-      <input class="time" type="text" name="meeting[end_time]" id="meetingDate" value="<%= @meeting.end_time&.strftime("%H:%M %p") %>" />
+      <input class="time mobile-edit-modal-end-time" type="text" name="meeting[end_time]" id="meetingDate" value="<%= @meeting.end_time&.strftime("%H:%M %p") %>" />
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="alert alert-danger mobile-edit-modal-form-error"></div>
+        </div>
     </div>
 
     <div class="reason-wrap">
-      <textarea rows="8" placeholder="Specify the reason why you want to move meeting" value="<%= @meeting.change_reason %>" name="meeting[change_reason]"></textarea>
+      <textarea rows="8" placeholder="Specify the reason why you want to move meeting" value="<%= @meeting.change_reason %>" name="meeting[change_reason]" class="mobile-view-reason-text"></textarea>
     </div>
 
     <div class="edit-button-wrap" >
@@ -49,7 +55,7 @@
         <div>Cancel</div>
       <% end %>
 
-      <%= f.submit "Reschedule", class: "submit-button" %>
+      <%= f.submit "Reschedule", class: "submit-button mobile-view-reschedule" %>
     </div>
   <% end %>
 </div>

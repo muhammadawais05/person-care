@@ -50,3 +50,25 @@ $(document).on('click', '.day', function(e) {
   }
 });
 
+$(document).on('click','.mobile-view-reschedule',function(e) {
+
+  var reason_text = $('.mobile-view-reason-text').val();
+
+  var mobile_edit_start_time = $('.mobile-edit-modal-start-time').val();
+  var mobile_edit_end_time = $('.mobile-edit-modal-end-time').val();
+
+  var start_t = moment(mobile_edit_start_time, 'hh:mm:aa')
+  var end_t = moment(mobile_edit_end_time, 'hh:mm:aa')
+
+  if(reason_text.trim() == '') {
+    e.preventDefault();
+    $('.mobile-edit-modal-form-error').text("Reason can't be blank");
+    $('.mobile-edit-modal-form-error').css('display', 'block');
+  } else if(start_t.isAfter(end_t)) {
+    e.preventDefault();
+    $('.mobile-edit-modal-form-error').text("Invalid start/end time");
+    $('.mobile-edit-modal-form-error').css('display', 'block');
+  } else {
+    $('.mobile-edit-modal-form-error').css('display', 'block');
+  }
+})

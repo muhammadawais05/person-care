@@ -3,3 +3,12 @@
 <% else %>
   $('#dashboardCalendar').html("<%= escape_javascript render(:partial => 'dashboard/calendar', locals: { current_user_id: @current_user_id, current_date: @current_date, calender_type: @calender_type, meetings: @meetings }) %>");
 <% end %>
+
+$('[data-toggle="tooltip"]').tooltip({
+  placement: function (context, source) {
+    if ($(source).offset().top - $(window).scrollTop() < 230) {
+      return "bottom";
+    }
+    return "top";
+  }
+})

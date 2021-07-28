@@ -80,7 +80,6 @@ $(document).on('turbolinks:load', function() {
   });
 });
 
-//for tooltips
 $(function () {
   $('[data-toggle="tooltip"]').tooltip({
     placement: function (context, source) {
