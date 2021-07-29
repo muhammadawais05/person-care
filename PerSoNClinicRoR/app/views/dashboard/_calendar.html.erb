@@ -37,7 +37,7 @@
                         <i class="calender-icons fas fa-chevron-left"></i>
                     <% end %>
 
-                    <span class="date-heading"><%= current_date.strftime("%d %b, %Y") %></span>
+                    <span class="date-heading" id="edit-date-heading"><%= current_date.strftime("%d %b, %Y") %></span>
 
                     <%= link_to calendar_dashboard_index_path(calender_type: "day", start_date: (current_date + 1.day), current_date: (current_date + 1.day)), remote: true do %>
                         <i class="calender-icons fas fa-chevron-right"></i>

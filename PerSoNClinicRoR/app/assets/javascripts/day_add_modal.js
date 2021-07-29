@@ -78,5 +78,4 @@ $(document).on('click', '.edit_modal_btn_apply', function(e) {
         $('.edit-modal-form-error').text("Invalid start/end time");
         $('.edit-modal-form-error').css('display','block');
     }
-
 })

@@ -21,8 +21,12 @@ class MeetingsController < ApplicationController
   end
 
   def edit_meeting
-      @meeting = current_user.meetings.find(params[:id])
+    @meeting = current_user.meetings.find(params[:id])
+    if @meeting.start_time.to_date < Date.today
+      @message = "Meeting time has ended, you can't edit this meeting"
+    else
       @current_user_id = current_user.id
+    end
   end
 
   def chime_call
