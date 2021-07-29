@@ -1,12 +1,18 @@
+<% if @message %>
+  $('#chimeMeetingModal').html("<%= escape_javascript render(:partial => 'shared/chime_meeting_message', locals: { message: @message }) %>");
+  $('#chimeMeetingModal').modal('show');
+
+<% else %>
 $('#editMeetingModal').modal({
-  backdrop: 'static',
-  keyboard: false
-});
-$('#editMeetingModal').modal('show');
-$('#editMeetingModal').html("<%= escape_javascript render(:partial => 'shared/edit_meeting_modal', locals: { meeting: @meeting, current_user_id: @current_user_id}) %>");
-$('.time').datetimepicker({format: 'LT'})
-  $('.date').datetimepicker({
-      viewMode: 'years',
-      format: 'DD MMM, YYYY'
+    backdrop: 'static',
+    keyboard: false
   });
 
+  $('#editMeetingModal').modal('show');
+  $('#editMeetingModal').html("<%= escape_javascript render(:partial => 'shared/edit_meeting_modal', locals: { meeting: @meeting, current_user_id: @current_user_id}) %>");
+  $('.time').datetimepicker({format: 'LT'})
+    $('.date').datetimepicker({
+        viewMode: 'years',
+        format: 'DD MMM, YYYY'
+    });
+<% end %>
