@@ -3,7 +3,7 @@ class Api::V1::ForumsController < Api::V1::BaseController
 
 	def index
 		user_forum_ids = UserForum.where("user_id = ?",  current_user.id).pluck(:forum_id)
-		forums = Forum.where('abuse_action != ? OR abuse_action is null', "Approved").where("parent_id is null AND (shared_with = all) or (walls.parent_id is not null and shared_with is null)" ).order('created_at DESC')
+		forums = Forum.where('abuse_action != ? OR abuse_action is null', "Approved").where("parent_id is null AND (shared_with = 'all') or (walls.parent_id is not null and shared_with is null)" ).order('created_at DESC')
 		if forums.blank?
 			failure_response("No records found")
 		else
