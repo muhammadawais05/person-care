@@ -60,21 +60,23 @@
                                         -
                                         <span><%= meeting.end_time.strftime("%l%P") %></span>
                                     </span>
-                                    <span class="meeting-icons">
-                                        <% if meeting.confirmed? %>
-                                            <%= link_to chime_call_meeting_path(meeting), remote: true do %>
-                                                <i class="fas fa-phone-alt"></i>
+                                    <% unless current_user.is_superadmin %>
+                                        <span class="meeting-icons">
+                                            <% if meeting.confirmed? %>
+                                                <%= link_to chime_call_meeting_path(meeting), remote: true do %>
+                                                    <i class="fas fa-phone-alt"></i>
+                                                <% end %>
+                                            <% else %>
+                                                <span data-toggle="tooltip" data-placement="auto" title="Waiting confirmation"><i class="fas fa-phone-alt"></i></span>
                                             <% end %>
-                                        <% else %>
-                                            <span data-toggle="tooltip" data-placement="auto" title="Waiting confirmation"><i class="fas fa-phone-alt"></i></span>
-                                        <% end %>
 
-                                        <% if current_user.id == meeting.scheduler_id %>
-                                            <%= link_to edit_meeting_meeting_path(meeting), remote: true do %>
-                                                <i class="fas fa-pencil-alt" id="open-edit-modal"></i>
+                                            <% if current_user.id == meeting.scheduler_id %>
+                                                <%= link_to edit_meeting_meeting_path(meeting), remote: true do %>
+                                                    <i class="fas fa-pencil-alt" id="open-edit-modal"></i>
+                                                <% end %>
                                             <% end %>
-                                        <% end %>
-                                    </span>
+                                        </span>
+                                    <% end %>
                                 </span>
                             </div>
                         <% end %>
@@ -83,9 +85,9 @@
             <% end %>
         </div>
     </div>
-    <div class="parent_btn_add">
-        <% if calender_type != "month" %>
+    <% if !current_user.is_superadmin and calender_type != "month" %>
+        <div class="parent_btn_add">
             <button class="btn_add" id="add-btn-on-calendar">Add +</button>
-        <% end %>
-    </div>
+        </div>
+    <% end %>
 </div>

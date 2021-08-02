@@ -132,7 +132,9 @@ div.btn-group.btn-group-sm.pull-right
    <% end %>
 </div>
 
-<%= render :partial => "shared/add_meeting_modal" %>
+<% unless current_user.is_superadmin %>
+    <%= render :partial => "shared/add_meeting_modal" %>
+<% end %>
 
 <div class="modal fade" id="chimeMeetingModal" tabindex="-1" role="dialog" aria-labelledby="chimeMeetingModalLabel" aria-hidden="true">
 </div>
