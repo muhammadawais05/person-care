@@ -32,8 +32,6 @@ class MobileAppsController < ApplicationController #Api::V1::BaseController
     @current_user = current_user
     @shifts = ShiftService.new(@today.pluck(:start_time, :end_time))
     @health_coach = current_user.healthcoach_user
-
-    @health_coach = User.last
   end
 
   def edit_meeting
