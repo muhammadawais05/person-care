@@ -1,7 +1,9 @@
 class MeetingsController < ApplicationController
+  before_action :respond_for_superadmin
   before_action :setup_calendar, only: :create
-  layout "simple", only: :confirm_meeting_attendee
+
   skip_before_action :verify_authenticity_token, only: :confirm_meeting_attendee
+  layout "simple", only: :confirm_meeting_attendee
 
   def create
     ActiveRecord::Base.transaction do
@@ -81,6 +83,13 @@ class MeetingsController < ApplicationController
   end
 
   private
+
+    def respond_for_superadmin
+      if current_user.is_superadmin
+        return render json: { message: "You do not have permission to perform this action" }, status: 422
+      end
+    end
+
     def users_params
       if params[:meeting][:user_ids].class == Array
         params[:meeting][:user_ids]

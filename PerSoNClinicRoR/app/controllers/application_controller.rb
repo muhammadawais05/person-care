@@ -49,11 +49,17 @@ class ApplicationController < ActionController::Base
 
       @mobile_app = params[:mobile_app] || false
 
+      if current_user.is_superadmin
+         @meetings = Meeting.all
+      else
+         @meetings = current_user.meetings
+      end
+
       @meetings = case @calender_type
          when "day"
-            current_user.meetings.includes(:users).limit_day(@current_date)
+            @meetings.includes(:users).limit_day(@current_date)
          when "month"
-            current_user.meetings.includes(:users).limit_month(@current_date)
+            @meetings.includes(:users).limit_month(@current_date)
          end
    end
 
