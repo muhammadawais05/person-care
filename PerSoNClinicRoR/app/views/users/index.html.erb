@@ -129,10 +129,11 @@
 
 <script type="text/javascript">
  function highlight_patient(id){
-      // highlightDiv("#user-highlight-"+id);
-       $(".pagesearch_div").css('background-color','#fff');
-       $("#user-highlight-"+id).css('background-color','#ffff00');
-}
+    // highlightDiv("#user-highlight-"+id);
+    $(".pagesearch_div").css('background-color','#fff');
+    $("#user-highlight-"+id).css('background-color','#ffff00');
+  }
+
   <% unless params[:basic_info].blank? %>
     highlightDiv("#user-highlight-<%=params[:basic_info]%>");
     <% unless params[:wall_id].blank? %>

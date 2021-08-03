@@ -64,20 +64,21 @@ healthcoach_user_id: current_user.id,spent_minutes: minutes,actions: 'monitor')
 		  #super()
 	end
 
-	def basic_info
-                @user = User.where(id: params[:id]).first
-                if params[:type].to_s == "unsubscribe"
-                  walls = Wall.where("from_user_id NOT IN (?) and from_user_id = ? and healthcoach_user_id = ?", User.where(is_admin: true).pluck(:id), params[:id], current_user.id)
-                  if @user.update(healthcoach_user_id: 0, healthcoach_indicator: 0)
-                    walls.update_all(healthcoach_indicator: 0)
-                  end
-                end
-                @circle = @user.user_circle_roles.first.circle
-                respond_to do |format|
-			format.js
-		end
-                @auditinsert = audit_user('basic_info',@user.id,'monitor')
-          end 
+  def basic_info
+    @user = User.where(id: params[:id]).first
+    if params[:type].to_s == "unsubscribe"
+      walls = Wall.where("from_user_id NOT IN (?) and from_user_id = ? and healthcoach_user_id = ?", User.where(is_admin: true).pluck(:id), params[:id], current_user.id)
+      if @user.update(healthcoach_user_id: 0, healthcoach_indicator: 0)
+        walls.update_all(healthcoach_indicator: 0)
+      end
+    end
+    @circle = @user.user_circle_roles.first.circle
+    respond_to do |format|
+      format.js
+    end
+
+    @auditinsert = audit_user('basic_info',@user.id,'monitor')
+  end
 
          def audit_user(location,userid,actions)
               if (session[:user_id] != nil and current_user.id != 1) then
