@@ -21,7 +21,11 @@
         <div class="col-md-12">
           <p>
             <%= wall.content %>
-            <a class="label label-default" href="<%=circle_wall_path(wall.circle_id, wall.id)%>" data-toggle="modal" data-target="#wallModal">View</a>
+            <a class="label label-default" id="user-wall-view-<%=wall.id%>" href="<%=circle_wall_path(wall.circle_id, wall.id)%>" data-toggle="modal" data-target="#wallModal">View</a>
+
+            <% if params[:wall_id].to_i == wall.id %>
+              <script>$("#user-wall-view-<%=wall.id%>").click()</script>
+            <% end %>
           </p>
         </div>
       </div>
