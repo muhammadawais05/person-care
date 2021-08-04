@@ -44,8 +44,8 @@
 
 <div class="modal-footer">
   <%= form_for Wall.new(parent_id: @wall.id), :url => comments_circle_wall_path(@circle.id, @wall.id), :html => {:method => :post, class: "form-inline", remote:true} do |f| %>
-    <div class="form-group col-sm-10">
-      <div class="input-group col-sm-12">
+    <div class="form-group wall-form col-sm-12">
+      <div class="input-group col-sm-12 col-xs-12">
         <label class="sr-only" for="exampleInputEmail2">Comment</label>
         <%= f.text_area :content, class: "form-control", placeholder: "Comment"%>
       </div>
