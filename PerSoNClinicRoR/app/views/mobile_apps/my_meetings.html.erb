@@ -31,9 +31,9 @@
                         <span class="name"><%= meeting_user.name %></span>
                         <div class="icons-wrap">
                             <% if meeting.confirmed? %>
-                                <%= link_to mobile_app_path(meeting) do %>
+                                <a target="_blank">
                                     <i class="fas fa-phone-alt mobile-icon green-icon "></i>
-                                <% end %>
+                                </a>
                             <% else %>
                                 <span data-toggle="tooltip" data-placement="auto" title="Waiting confirmation"><i class="fas fa-phone-alt mobile-icon disable-mobile-call-icon"></i></span>
                             <% end %>
