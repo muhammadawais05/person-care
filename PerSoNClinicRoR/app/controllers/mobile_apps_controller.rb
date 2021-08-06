@@ -1,4 +1,4 @@
-class MobileAppsController < Api::V1::BaseController
+class MobileAppsController < ApplicationController #Api::V1::BaseController
   layout 'ios-app'
 
   def create_meetng
@@ -41,14 +41,29 @@ class MobileAppsController < Api::V1::BaseController
 
   def show
     meeting = current_user.meetings.find_by_id(params[:id])
-    meeting.create_chime_meeting
 
-    data = {
-      Meeting: meeting.meeting_details["Meeting"],
-      Attendee: meeting.chime_attendee(current_user.id)["Attendee"]
-    }
 
-    render json: { status: "success", code: 200, meta: nil, data: data }
+    if meeting.nil?
+      render_error "Sorry! we were unable to find this meeting"
+
+    elsif !meeting.confirmed?
+      render_error "Unable to call! Meeting not confirmed"
+
+    elsif (meeting.end_time + 5.hours) < Meeting.current_time_as_utc
+      render_error "Meeting time has ended please schedule a new one"
+
+    elsif (meeting.start_time - 15.minutes) > Meeting.current_time_as_utc
+      render_error "You can only start this meeting 15 minutes before start time"
+
+    else
+      meeting.create_chime_meeting
+
+      data = {
+        Meeting: meeting.meeting_details["Meeting"],
+        Attendee: meeting.chime_attendee(current_user.id)["Attendee"]
+      }
+      render json: { status: "success", code: 200, meta: nil, data: data }
+    end
   end
 
   def meeting_slots
@@ -65,6 +80,10 @@ class MobileAppsController < Api::V1::BaseController
   end
 
   private
+    def render_error message
+      render json: { status: "failed", code: 400, message: message }
+    end
+
     def users_params
       if params[:meeting][:user_ids].class == Array
         params[:meeting][:user_ids]
