@@ -1,6 +1,8 @@
 class MobileAppsController < Api::V1::BaseController
   layout 'ios-app'
 
+  before_action :load_data, only: [:my_meetings, :meeting_slots]
+
   def create_meetng
     ActiveRecord::Base.transaction do
       meeting = current_user.scheduled_meetings.create(create_params)
@@ -23,15 +25,9 @@ class MobileAppsController < Api::V1::BaseController
   end
 
   def my_meetings
-    @current_date = params[:date] || DateTime.now
-    @calender_type = params[:calender_type] || "day"
+  end
 
-    @meetings = current_user.meetings.includes(:users).limit_month(@current_date)
-    @today = current_user.meetings.includes(:users).limit_day(@current_date)
-
-    @current_user = current_user
-    @shifts = ShiftService.new(@today.pluck(:start_time, :end_time))
-    @health_coach = current_user.healthcoach_user
+  def meeting_slots
   end
 
   def edit_meeting
@@ -66,13 +62,6 @@ class MobileAppsController < Api::V1::BaseController
     end
   end
 
-  def meeting_slots
-    @selected_date = params[:selected_date]
-    @selected_date = @selected_date.to_datetime
-    @today = current_user.meetings.includes(:users).limit_day(@selected_date)
-    @shifts = ShiftService.new(@today.pluck(:start_time, :end_time))
-  end
-
   def confirm_meeting_attendee
     meeting = MeetingAttendee.where(confirmation_token: params[:token])
                              .where.not(confirmation_token: nil).first
@@ -80,6 +69,18 @@ class MobileAppsController < Api::V1::BaseController
   end
 
   private
+    def load_data
+      @current_date = params[:date]&.to_datetime || DateTime.now
+      @calender_type = params[:calender_type] || "day"
+
+      @meetings = current_user.meetings.includes(:users).limit_month(@current_date)
+      @today = current_user.meetings.includes(:users).limit_day(@current_date)
+
+      @current_user = current_user
+      @shifts = ShiftService.new(@today.pluck(:start_time, :end_time))
+      @health_coach = current_user.healthcoach_user
+    end
+
     def render_error message
       render json: { status: "failed", code: 400, message: message }
     end

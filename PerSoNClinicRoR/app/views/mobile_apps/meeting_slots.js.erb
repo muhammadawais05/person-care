@@ -1,1 +1,1 @@
-$('#show-meeting-slots').html("<%= escape_javascript render(:partial => 'shared/show_slots', locals: { shifts: @shifts } ) %>");
+$('#myMeeting').html("<%= escape_javascript render(partial: 'shared/my_meetings', locals: { health_coach: @health_coach, meetings: @meetings, current_date: @current_date, current_user: @current_user, today: @today, shifts: @shifts } ) %>");

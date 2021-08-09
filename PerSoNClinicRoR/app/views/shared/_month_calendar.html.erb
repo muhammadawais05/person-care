@@ -17,7 +17,7 @@
     <% end %>
 </div>
 
-<%= month_calendar(events: (defined?(is_ios) and is_ios) ? [Meeting.new(start_time: Time.now)] : meetings) do |date, meetings| %>
+<%= month_calendar(events: (defined?(is_ios) and is_ios) ? [Meeting.new(start_time: current_date)] : meetings) do |date, meetings| %>
     <div class="month-day"><%= date.day %></div>
 
     <% meetings.each do |meeting| %>
