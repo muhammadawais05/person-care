@@ -20,11 +20,6 @@ $(document).on('click', '.meeting-submit-button', function(e) {
   }
 })
 
-$( document ).ajaxSuccess(function( event, xhr, settings ) {
-    if( settings.url === "/meetings")
-      location.reload();
-})
-
 $(document).on('click', '.day', function(e) {
   if ($('#spinnerContainer').attr('data-mobile-view')) {
     $('.day').removeClass('has-events');

@@ -75,6 +75,10 @@ $(document).on('turbolinks:load', function() {
     location.reload();
   });
 
+  $(document).on('ajax:success', '#addNewMeetingForm', function() {
+    location.reload();
+  });
+
   $(document).on('ajax:success', '#editMobileMeetingForm', function(event) {
     window.location = $(event.target).data().redirect + "?access_token=" + accessToken;
   });

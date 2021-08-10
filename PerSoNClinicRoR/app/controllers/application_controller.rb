@@ -44,26 +44,28 @@ class ApplicationController < ActionController::Base
 
    def setup_calendar
       @current_user_id = current_user.id
-      @current_date = params[:current_date]&.to_datetime || Time.now
+      @current_date = calendar_current_date
       @calender_type = params[:calender_type] || "day"
-
       @mobile_app = params[:mobile_app] || false
-
-      if current_user.is_superadmin
-         @meetings = Meeting.all
-      else
-         @meetings = current_user.meetings
-      end
-
-      @meetings = case @calender_type
-         when "day"
-            @meetings.includes(:users).limit_day(@current_date)
-         when "month"
-            @meetings.includes(:users).limit_month(@current_date)
-         end
+      @meetings = load_meetings
    end
 
 	protected
+
+   def calendar_current_date
+      params[:current_date]&.to_datetime || Time.now
+   end
+
+   def load_meetings
+      meetings = current_user.is_superadmin ? Meeting.all : current_user.meetings
+
+      case @calender_type
+         when "day"
+            meetings.limit_day(@current_date)
+         when "month"
+            meetings.limit_month(@current_date)
+         end
+   end
 
 	def configure_permitted_parameters
     devise_parameter_sanitizer.permit(:sign_up, keys: [:email, :password, :screen_name, :is_admin, :account_status_id, :password_confirmation])
