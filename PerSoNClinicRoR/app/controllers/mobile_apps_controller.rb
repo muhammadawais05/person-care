@@ -39,7 +39,6 @@ class MobileAppsController < Api::V1::BaseController
   def show
     meeting = current_user.meetings.find_by_id(params[:id])
 
-
     if meeting.nil?
       render_error "Sorry! we were unable to find this meeting"
 
@@ -57,7 +56,8 @@ class MobileAppsController < Api::V1::BaseController
 
       data = {
         Meeting: meeting.meeting_details["Meeting"],
-        Attendee: meeting.chime_attendee(current_user.id)["Attendee"]
+        Attendee: meeting.chime_attendee(current_user.id)["Attendee"],
+        current_user_avatar: current_user.avatar.url
       }
       render json: { status: "success", code: 200, meta: nil, data: data }
     end

@@ -6,7 +6,7 @@
         <h4 class="modal-title">Adding The Meeting</h4>
       </div>
     <div class="modal-body">
-        <%= form_for Meeting.new, :url =>  meetings_path, :multipart => true, :html => {:method => :post, class: "", id: "addNewMeetingForm", remote:true} do |f| %>
+        <%= form_for Meeting.new, url: meetings_path, html: { method: :post, class: "", id: "addNewMeetingForm" } do |f| %>
           <input type="hidden" required name="meeting[user_ids]" id="attendeeIds" />
           <input type="hidden" name="meeting[date]" id="meetingDate" />
           <div class="row current-date">
