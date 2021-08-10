@@ -14,6 +14,7 @@ class MeetingsController < ApplicationController
       end if meeting.save
     end
     flash[:success] = "Meeting created, and verification email has been sent to user!"
+    redirect_to controller: 'dashboard', action: 'index', current_date: params[:meeting][:date]
   end
 
   def meeting_notes
