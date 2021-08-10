@@ -11,6 +11,7 @@ class MobileAppsController < Api::V1::BaseController
         meeting.meeting_attendees.create(user_id: id)
       end
     end
+    flash[:success] = "Meeting created, and verification email has been sent to user!"
   end
 
   def update_meeting

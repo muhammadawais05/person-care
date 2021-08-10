@@ -13,6 +13,7 @@ class MeetingsController < ApplicationController
         meeting.meeting_attendees.create(user_id: id)
       end if meeting.save
     end
+    flash[:success] = "Meeting created, and verification email has been sent to user!"
   end
 
   def meeting_notes

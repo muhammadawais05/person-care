@@ -2,8 +2,8 @@ class Meeting < ActiveRecord::Base
   belongs_to :scheduler, class_name: 'User', foreign_key: :scheduler_id
   has_many :meeting_attendees
   has_many :users, through: :meeting_attendees
-  scope :limit_month, -> (date) { where(start_time: date.beginning_of_month..date.end_of_month) }
-  scope :limit_day, -> (date) { where(start_time: date.utc.beginning_of_day..date.utc.end_of_day) }
+  scope :limit_month, -> (date) { includes(:users, :meeting_attendees).where(start_time: date.beginning_of_month..date.end_of_month) }
+  scope :limit_day, -> (date) { includes(:users, :meeting_attendees).where(start_time: date.utc.beginning_of_day..date.utc.end_of_day) }
 
   validates :start_time, presence: true
   validates :end_time, presence: true
