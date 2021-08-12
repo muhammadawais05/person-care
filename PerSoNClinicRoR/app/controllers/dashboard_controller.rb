@@ -1,7 +1,12 @@
 class DashboardController < ApplicationController
   # before_action :check_admin_user,
   before_action :setup_calendar, only: [:index, :calendar]
+
   def index
+    puts "here\n"*10
+    puts Time.zone.inspect
+    puts "here\n"*10
+
     admin_ids = User.find_by_sql("select id from users where is_admin = true").map(&:id)
     member_cond = " is_admin = false"
     msg_cond = " ((shared_with = 'specific users' or shared_with = 'admin') or (walls.parent_id is not null and shared_with is null))"
