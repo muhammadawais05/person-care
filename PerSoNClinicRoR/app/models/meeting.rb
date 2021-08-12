@@ -58,6 +58,6 @@ class Meeting < ActiveRecord::Base
   end
 
   def self.current_time_as_utc
-    Time.now.strftime("%H:%M %p").to_datetime
+    Time.now.utc
   end
 end
