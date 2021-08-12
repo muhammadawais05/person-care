@@ -3,7 +3,7 @@ class Api::V1::BaseController < ApplicationController
 	before_action :current_user, :is_active_user?
 	# doorkeeper_for :all
   before_action :doorkeeper_authorize!
-
+  include Calendarable
 
 	private
 

@@ -239,6 +239,7 @@ resources :healthcoach do
       get :my_meetings
       post :create_meetng
       get :meeting_slots
+      get :calendar
     end
   end
 

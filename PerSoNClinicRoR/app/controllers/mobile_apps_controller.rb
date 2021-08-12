@@ -2,6 +2,7 @@ class MobileAppsController < Api::V1::BaseController
   layout 'ios-app'
 
   before_action :load_data, only: [:my_meetings, :meeting_slots]
+  before_action :setup_calendar, only: :calendar
 
   def create_meetng
     ActiveRecord::Base.transaction do
@@ -29,6 +30,10 @@ class MobileAppsController < Api::V1::BaseController
   end
 
   def meeting_slots
+  end
+
+  def calendar
+    render 'dashboard/calendar'
   end
 
   def edit_meeting
