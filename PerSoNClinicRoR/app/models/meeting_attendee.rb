@@ -12,7 +12,7 @@ class MeetingAttendee < ActiveRecord::Base
     def confirm_attendee
       MailNotifier.send_meeting_confirmation(
         self.user,
-        self.meeting.scheduler,
+        self.meeting,
         self.confirmation_token
       ).deliver_now
     end

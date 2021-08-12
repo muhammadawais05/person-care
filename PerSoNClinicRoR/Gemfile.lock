@@ -158,6 +158,9 @@ GEM
     i18n (1.8.5)
       concurrent-ruby (~> 1.0)
     i18n_data (0.10.0)
+    icalendar (2.7.1)
+      ice_cube (~> 0.16)
+    ice_cube (0.16.3)
     jbuilder (2.10.1)
       activesupport (>= 5.0.0)
     jmespath (1.4.0)
@@ -358,6 +361,7 @@ DEPENDENCIES
   geocoder
   geokit-rails
   growlyflash
+  icalendar
   jbuilder
   jquery-rails
   jquery-validation-rails
