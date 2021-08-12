@@ -25,10 +25,10 @@
             var elm;
             elm = anchorTags[index];
 
-            if elm.includes("?")
-              elm += "&"
+            if ( elm.href.includes("?") )
+              elm.href += "&";
             else
-              elm += "?"
+              elm.href += "?";
 
             return elm.href = elm.href + "access_token=" + token;
           });
@@ -37,10 +37,10 @@
             var elm;
             elm = formTags[index];
 
-            if elm.includes("?")
-              elm += "&"
+            if ( elm.href.includes("?") )
+              elm.href += "&";
             else
-              elm += "?"
+              elm.href += "?";
 
             return elm.action = elm.action + "?access_token=" + token;
           });
