@@ -283,7 +283,8 @@ div.btn-group.btn-group-sm.pull-right
     .video-wrap {
         display: flex;
         align-items: center;
-        justify-content: flex-start;
+        justify-content: center;
+        width: 100%;
     }
 
     .user-video {

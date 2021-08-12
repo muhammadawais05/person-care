@@ -24,7 +24,7 @@
             <img class="patient-profile-pic" src="<%= current_user.avatar.url %>" alt="user" class="img-circle">
           </div>
 
-          <div class="video-wrap">
+          <div class="video-wrap hide" id="videoWrap">
             <div id="currentUserVideo" class="hide user-video">
               <video id="chimeVideo"></video>
               <p>You</p>
@@ -141,6 +141,7 @@
       $('#currentUser').addClass("hide");
       $('#attendeeVideo').addClass("hide");
       $('#currentUserVideo').addClass("hide");
+      $('#videoWrap').addClass("hide");
 
       if (isAttendeeVideoEnabled) {
         $('#attendeeVideo').removeClass("hide");
@@ -151,6 +152,7 @@
       }
 
       if ( isAttendeeVideoEnabled || isVideoEnabled ) {
+        $('#videoWrap').removeClass("hide");
         return;
       }
 
