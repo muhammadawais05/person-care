@@ -26,16 +26,27 @@
           anchorTags.each(function(index) {
             var elm;
             elm = anchorTags[index];
-            return elm.href = elm.href + "?access_token=" + token;
+
+            if elm.includes("?")
+              elm += "&"
+            else
+              elm += "?"
+
+            return elm.href = elm.href + "access_token=" + token;
           });
 
           formTags.each(function(index) {
             var elm;
             elm = formTags[index];
+
+            if elm.includes("?")
+              elm += "&"
+            else
+              elm += "?"
+
             return elm.action = elm.action + "?access_token=" + token;
           });
         }
-        console.log("done")
         return true;
       }
     </script>
