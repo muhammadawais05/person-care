@@ -55,7 +55,7 @@ $(document).on('turbolinks:load', function() {
   }
 
   $('.time').datetimepicker({
-    format: 'LT'
+    format: 'LT   Z'
   });
 
   $('.date').datetimepicker({
