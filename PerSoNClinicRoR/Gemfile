@@ -63,3 +63,4 @@ gem 'aws-sdk-chime'
 gem 'byebug', group: :development
 gem 'tod'
 gem 'browser-timezone-rails'
+gem 'icalendar'

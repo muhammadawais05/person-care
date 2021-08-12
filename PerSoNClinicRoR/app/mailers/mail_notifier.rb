@@ -16,11 +16,44 @@ class MailNotifier < ActionMailer::Base
     mail( :to => @user.email, :subject => subject)
    end
 
-  def send_meeting_confirmation(user, scheduler, token)
+  def send_meeting_confirmation(user, meeting, token)
     @token = token
     @user = user
-    subject =  "Meeting Invite by " + scheduler.name
+    @attendees = meeting.users.pluck(:email).collect { |mail| "mailto:#{mail}" }
+
+    subject =  "Meeting Invite by " + meeting.scheduler.name
+
+    ical = Icalendar::Calendar.new
+    e = Icalendar::Event.new
+    e.dtstart = Icalendar::Values::DateTime.new meeting.start_time
+    e.dtend   = Icalendar::Values::DateTime.new meeting.end_time
+    e.organizer = "mailto:#{meeting.scheduler.email}"
+    e.organizer = Icalendar::Values::CalAddress.new(@organiser, cn: "Appointment scheduled from PerSonCare")
+    e.attendee  = @attendees
+    ical.add_event(e)
+    ical.append_custom_property('METHOD', 'REQUEST')
+    mail.attachments['appointment_invitation.ics'] = { :mime_type => 'text/calendar', content: ical.to_ical }
+
     mail( to: @user.email, subject: subject)
+  end
+
+  def meeting_scheduled(meeting)
+    @meeting = meeting
+    @attendees = meeting.users.pluck(:email).collect { |mail| "mailto:#{mail}" }
+    subject =  "Meeting scheduled with " + meeting.scheduler.name
+
+    ical = Icalendar::Calendar.new
+    e = Icalendar::Event.new
+    e.dtstart = Icalendar::Values::DateTime.new meeting.start_time
+    e.dtend   = Icalendar::Values::DateTime.new meeting.end_time
+    e.organizer = "mailto:#{meeting.scheduler.email}"
+    e.organizer = Icalendar::Values::CalAddress.new(@organiser, cn: "Appointment scheduled from PerSonCare")
+    e.attendee  = @attendees
+    ical.add_event(e)
+    ical.append_custom_property('METHOD', 'REQUEST')
+    mail.attachments['appointment_invitation.ics'] = { :mime_type => 'text/calendar', content: ical.to_ical }
+
+    mail( to: meeting.scheduler.email, subject: subject)
   end
 
   def send_account_status_details(user)
