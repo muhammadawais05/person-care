@@ -10,6 +10,7 @@ class ApplicationController < ActionController::Base
 	before_action :authenticate_user!, unless: :devise_controller?
 	before_action :check_admin_user, unless: :devise_controller?
 	before_action :doorkeeper_unauthorized_render_options
+   include Calendarable
 
       def session_expiry
          unless session[:expires_at].blank?
@@ -42,30 +43,7 @@ class ApplicationController < ActionController::Base
         puts session[:expires_at]
        end
 
-   def setup_calendar
-      @current_user_id = current_user.id
-      @current_date = calendar_current_date
-      @calender_type = params[:calender_type] || "day"
-      @mobile_app = params[:mobile_app] || false
-      @meetings = load_meetings
-   end
-
 	protected
-
-   def calendar_current_date
-      params[:current_date]&.to_datetime || Time.now
-   end
-
-   def load_meetings
-      meetings = current_user.is_superadmin ? Meeting.all : current_user.meetings
-
-      case @calender_type
-         when "day"
-            meetings.limit_day(@current_date)
-         when "month"
-            meetings.limit_month(@current_date)
-         end
-   end
 
 	def configure_permitted_parameters
     devise_parameter_sanitizer.permit(:sign_up, keys: [:email, :password, :screen_name, :is_admin, :account_status_id, :password_confirmation])

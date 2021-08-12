@@ -40,7 +40,7 @@ $(document).on('click', '.day', function(e) {
       type: "GET",
       beforeSend: function(xhr) {xhr.setRequestHeader('X-CSRF-Token', $('meta[name="csrf-token"]').attr('content'))},
       url: "/mobile_apps/meeting_slots",
-      data: { date: selected_date, calender_type: "day" }
+      data: { date: selected_date, calender_type: "day", access_token: window.accessToken }
     })
   }
 });
