@@ -21,7 +21,12 @@ class MeetingsController < ApplicationController
     @meeting = current_user.meetings.find(params[:id])
     @current_user_id = current_user.id
 
-    return head :ok unless current_user.is_admin
+    if current_user.is_admin
+      MailNotifier.send_meeting_details(@meeting).deliver_now
+
+    else
+      return head :ok
+    end
   end
 
   def edit_meeting
