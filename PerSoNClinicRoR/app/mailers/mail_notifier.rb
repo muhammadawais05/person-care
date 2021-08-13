@@ -12,7 +12,7 @@ class MailNotifier < ActionMailer::Base
   	@user = user
         @code = code
         subject =  User.find(@user.invited_by_id).name+" Patient has invited you to join PerSoN"
-	#subject =  "SarahPatient has invited you to join PerSoN" 
+	#subject =  "SarahPatient has invited you to join PerSoN"
     mail( :to => @user.email, :subject => subject)
    end
 
@@ -56,6 +56,14 @@ class MailNotifier < ActionMailer::Base
     mail( to: meeting.scheduler.email, subject: subject)
   end
 
+  def send_meeting_details(meeting)
+   @meeting = meeting
+   @emails = meeting.users.pluck(:email).push(meeting.scheduler.email)
+   subject =  "Meeting scheduled with " + meeting.scheduler.name + " has ended"
+
+   mail( to: @emails, subject: subject)
+ end
+
   def send_account_status_details(user)
   	@user = user
   	mail( :to => @user.email, :subject => 'PerSoN Account status changed')
@@ -65,30 +73,30 @@ class MailNotifier < ActionMailer::Base
   	@code = code
   	mail( :to => email, :subject => 'PerSoN Registration code')
   end
-   
-  def send_heathcoach_notification_to_user(email,id)   
+
+  def send_heathcoach_notification_to_user(email,id)
      @id = id
-     @email = email 
+     @email = email
       mail( :to => email, :subject => 'PerSoN Request to Join as Health Coach User')
   end
 
-  def send_account_activation_to_user(email,id)   
+  def send_account_activation_to_user(email,id)
      @id = id
-     @email = email 
+     @email = email
      @user = User.where("id = ?",id).first
      subject="Account activation for "+@user.screen_name+" at PerSoN."
       mail( :to => email, :subject => subject)
   end
 
-  def send_account_activation_toes_user(email,id)   
+  def send_account_activation_toes_user(email,id)
      @id = id
-     @email = email 
+     @email = email
      @user = User.where("id = ?",id).first
      subject="Activación de cuenta para "+@user.screen_name+" at PerSoN."
       mail( :to => email, :subject => subject)
   end
 
-  def send_account_activation_to_admin(email,id,password)   
+  def send_account_activation_to_admin(email,id,password)
      @id = id
      @email = email
      @password = password
@@ -97,7 +105,7 @@ class MailNotifier < ActionMailer::Base
       mail( :to => email, :subject => subject)
    end
 
-  def  send_email_to_health(email,id,user_id)   
+  def  send_email_to_health(email,id,user_id)
      @id = id
      @email = email
      @admin = User.where("id = ?",id).first
@@ -117,7 +125,7 @@ class MailNotifier < ActionMailer::Base
     end
   end
 
-   def  send_email_to_disablehealth(id,user_id)   
+   def  send_email_to_disablehealth(id,user_id)
      @id = id
      @admin = User.where("id = ?",id).first
      @user = User.where("id = ?",user_id).first
@@ -128,11 +136,11 @@ class MailNotifier < ActionMailer::Base
       end
     end
 
-   def send_email_superadmin(current_user_id)     
+   def send_email_superadmin(current_user_id)
      @curentuser = User.where("id = ?",current_user_id).first
      @superadmin = User.where("is_superadmin = ?",true).first
      to= @superadmin.email
-     subject= "Helathcoach profile has been updated"  
+     subject= "Helathcoach profile has been updated"
      content = " Hi " +@superadmin.screen_name+ " \n\n    "+@curentuser.screen_name + " has updated his/her profile."+"\n\n" + "Best regards \nPerSoN team "
       mail(:to=>to,:subject=>subject,:cc=> 'velmurugan@msitl.com') do |format|
          format.text { render :html =>  content +"\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
@@ -140,11 +148,11 @@ class MailNotifier < ActionMailer::Base
  end
 
 
-   def send_email_notification(toemail,current_user_id)     
+   def send_email_notification(toemail,current_user_id)
      to= toemail
      @user= User.where("email = ?",toemail).first
      @curentuser = User.where("id = ?",current_user_id).first
-     subject= "Your profile has been updated"  
+     subject= "Your profile has been updated"
      content = " Hi " +@user.screen_name+ " \n\n    " +@curentuser.screen_name + " has updated your profile."+"\n\n" + "Best regards \nPerSoN team "
       mail(:to=>to,:subject=>subject) do |format|
          format.text { render :html =>  content +"\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
@@ -152,18 +160,18 @@ class MailNotifier < ActionMailer::Base
  end
 
 
- def emailnotification_forum(toemail,fromuser,topic)     
+ def emailnotification_forum(toemail,fromuser,topic)
       to= toemail
-     subject= fromuser+" has commented on your PerSoN post"  
+     subject= fromuser+" has commented on your PerSoN post"
      content = fromuser + " has commented on your post "+topic+"."
       mail(:to=>to,:subject=>subject) do |format|
          format.text { render :html =>  content +"\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
      end
  end
 
- def  emailnotification_wall(toemail,fromuser)     
+ def  emailnotification_wall(toemail,fromuser)
       to= toemail
-     subject= fromuser+" has commented on your wall"  
+     subject= fromuser+" has commented on your wall"
      content = fromuser + " has commented on your wall post."
       mail(:to=>to,:subject=>subject) do |format|
          format.text { render :html => content + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
@@ -209,22 +217,22 @@ def email_weightlog_report(email,start_date1,end_date1,current_user_id,healthcoa
 
  @weight =  WeightLog.where("user_id= ? AND weight_entered_date  BETWEEN ? AND ? AND status= ?",current_user_id,start_date1,end_date1,'active').order("weight_entered_date DESC,weight_entered_time DESC")
  @user =  User.where("id= ?",current_user_id).first
- 
+
     ac = ActionController::Base.new()
     header_html = ac.render_to_string( partial: 'weight_log/header.pdf.erb', locals:  { report_title: 'Weightlog_Report', user: @user } )
     body_html   = ac.render_to_string( partial: "weight_log/show.pdf.erb", locals:  { weight: @weight}) #,:javascript_delay => 5000
     footer_html = ac.render_to_string( partial: 'weight_log/footer.pdf.erb' )
-    
+
     @pdf = WickedPdf.new.pdf_from_string(
            body_html,
            orientation: 'Portrait',
            margin: { bottom: 10, top: 20 },
            header: { content: header_html }, footer: { content: footer_html } )
- 
+
   # Attach to email as attachment.
   attachments["Weightlog_Report.pdf"] = @pdf
- 
-  # Send email. Attachment assigned above will automatically be included.  
+
+  # Send email. Attachment assigned above will automatically be included.
    subject= User.find(@user.id).name+ " PerSoN Weight log Report for " + Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC")
    mail(:to=>email,:subject=>subject) do |format|
       format.text { render :html => User.find(@user.id).name + " Weight log Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@ersonclinic.net in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
@@ -236,36 +244,36 @@ def email_pain_report(email,start_date1,end_date1,current_user_id,healthcoach_in
 
  @pains =  Pain.where("user_id= ? AND scheduling_date  BETWEEN ? AND ? AND status= ?",current_user_id,start_date1,end_date1,'active').order("scheduling_date DESC,scheduling_time DESC")
  @user =  User.where("id= ?",current_user_id).first
- @daypains =  Pain.where("user_id= ?  AND   status = ? AND to_char(DATE(scheduling_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",current_user_id,'active',start_date1,end_date1).order("scheduling_date DESC,scheduling_time DESC") 
- @day_pains =  Pain.where("user_id= ? AND  status = ? AND to_char(DATE(scheduling_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",current_user_id,'active',start_date1,end_date1).order("location ASC") 
+ @daypains =  Pain.where("user_id= ?  AND   status = ? AND to_char(DATE(scheduling_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",current_user_id,'active',start_date1,end_date1).order("scheduling_date DESC,scheduling_time DESC")
+ @day_pains =  Pain.where("user_id= ? AND  status = ? AND to_char(DATE(scheduling_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",current_user_id,'active',start_date1,end_date1).order("location ASC")
     ac = ActionController::Base.new()
     header_html = ac.render_to_string( partial: 'reports/header.pdf.erb', locals:  { report_title: 'Pain_Report', user: @user } )
-    body_html   = ac.render_to_string( partial: "pains/show.pdf.erb", locals: {daypains: @daypains, 
+    body_html   = ac.render_to_string( partial: "pains/show.pdf.erb", locals: {daypains: @daypains,
 day_pains: @day_pains}) #,:javascript_delay => 5000
     footer_html = ac.render_to_string( partial: 'reports/footer.pdf.erb' )
-    
+
     @pdf = WickedPdf.new.pdf_from_string(
            body_html,
            orientation: 'Portrait',
            margin: { bottom: 7, top: 10 },
            header: { content: header_html }, footer: { content: footer_html } )
- 
+
   # Attach to email as attachment.
   attachments["Pains_Report.pdf"] = @pdf
- 
-  # Send email. Attachment assigned above will automatically be included.  
+
+  # Send email. Attachment assigned above will automatically be included.
    subject= User.find(@user.id).name+ " PerSoN Pain Report for " + Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC")
    mail(:to=>email,:subject=>subject) do |format|
       format.text { render :html => User.find(@user.id).name + " Pain Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@ersonclinic.net in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
    end
 end
 
-def email_depression_report_old(email,start_date1,end_date1,uid,healthcoach_ind)      
-       @depressions =  DepressionWidget.where("user_id= ? AND depression_date  BETWEEN ? AND ?  AND status= ? AND healthcoach_indicator=?",uid,start_date1,end_date1,'active',healthcoach_ind)     
-    to= email    
+def email_depression_report_old(email,start_date1,end_date1,uid,healthcoach_ind)
+       @depressions =  DepressionWidget.where("user_id= ? AND depression_date  BETWEEN ? AND ?  AND status= ? AND healthcoach_indicator=?",uid,start_date1,end_date1,'active',healthcoach_ind)
+    to= email
     content_type = "multipart/alternative"
     xlsx = render_to_string handlers: [:axlsx], template: "reports/downloaddepression.xlsx.axlsx"
-    filename = "PerSoN Depression Report-" + Time.now.utc.strftime("%Y-%m-%d-%H-%M UTC") + ".xlsx"     
+    filename = "PerSoN Depression Report-" + Time.now.utc.strftime("%Y-%m-%d-%H-%M UTC") + ".xlsx"
     attachments[filename] = {mime_type: Mime::XLSX, content: xlsx}
     subject="PerSoN user Depression Report for " + Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC")
     mail(:to=>to,:subject=>subject) do |format|
@@ -276,12 +284,12 @@ end
 
 
 
-def email_depression_report(email,start_date1,end_date1,uid,healthcoach_ind)      
-      @depressions =  DepressionWidget.where("user_id= ? AND depression_date  BETWEEN ? AND ?  AND status= ?",uid,start_date1,end_date1,'active').order("depression_date DESC,depression_time DESC")   
+def email_depression_report(email,start_date1,end_date1,uid,healthcoach_ind)
+      @depressions =  DepressionWidget.where("user_id= ? AND depression_date  BETWEEN ? AND ?  AND status= ?",uid,start_date1,end_date1,'active').order("depression_date DESC,depression_time DESC")
       @user =  User.where("id= ?",uid).first
-      @daydepressions =  DepressionWidget.where("user_id= ?  AND to_char(DATE(depression_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",uid,start_date1,end_date1).order("depression_date ASC,depression_time ASC") 
-      @day_depresults =  DepressionResult.where("user_id= ?  AND to_char(DATE(depression_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",uid,start_date1,end_date1).order("severity ASC") 
-      @daydepresults =   DepressionResult.where("user_id= ?  AND to_char(DATE(depression_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",uid,start_date1,end_date1).order("depression_date DESC,depression_time DESC") 
+      @daydepressions =  DepressionWidget.where("user_id= ?  AND to_char(DATE(depression_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",uid,start_date1,end_date1).order("depression_date ASC,depression_time ASC")
+      @day_depresults =  DepressionResult.where("user_id= ?  AND to_char(DATE(depression_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",uid,start_date1,end_date1).order("severity ASC")
+      @daydepresults =   DepressionResult.where("user_id= ?  AND to_char(DATE(depression_date), 'YYYY-MM-DD')  BETWEEN ? AND ?",uid,start_date1,end_date1).order("depression_date DESC,depression_time DESC")
 
     ac = ActionController::Base.new()
     header_html = ac.render_to_string( partial: 'pains/header.pdf.erb', locals:  { report_title: 'Mood_Report', user: @user } )
@@ -294,8 +302,8 @@ def email_depression_report(email,start_date1,end_date1,uid,healthcoach_ind)
            margin: { bottom: 10, top: 20 },
            header: { content: header_html },
            footer: { content: footer_html } )
- 
-   attachments["Mood_Report.pdf"] = @pdfs     
+
+   attachments["Mood_Report.pdf"] = @pdfs
    subject= User.find(@user.id).name+ " PerSoN Mood Report for " + Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC")
    mail(:to=>email,:subject=>subject) do |format|
       format.text { render :html => User.find(@user.id).name+  " Mood Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@personclinic.net in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
@@ -305,14 +313,14 @@ end
 
 
 
-def email_depression_result_report(email,start_date1,end_date1,current_user_id,healthcoach_ind)      
+def email_depression_result_report(email,start_date1,end_date1,current_user_id,healthcoach_ind)
     @user =  User.where("id= ?",current_user_id).first
-    @depresdata = DepressionResult.where("user_id= ? AND depression_date  BETWEEN ? AND ? ",current_user_id,start_date1,end_date1)     
-    
+    @depresdata = DepressionResult.where("user_id= ? AND depression_date  BETWEEN ? AND ? ",current_user_id,start_date1,end_date1)
+
     header_html = render_to_string( partial: 'depression/header.pdf.erb', locals:  { report_title: 'Depression Result Export', user: @user })
     body_html   = render_to_string( partial: "depression/show.pdf.erb", locals: {depresdata: @depresdata} )
     footer_html = render_to_string( partial: 'depression/footer.pdf.erb' )
-    
+
     @pdf = WickedPdf.new.pdf_from_string(
            body_html,
            orientation: 'Portrait',
@@ -321,7 +329,7 @@ def email_depression_result_report(email,start_date1,end_date1,current_user_id,h
            footer: { content: footer_html } )
 
   # Attach to email as attachment.
-   attachments["Depression_Result_Report.pdf"] = @pdf     
+   attachments["Depression_Result_Report.pdf"] = @pdf
    subject= User.find(@user.id).name+ " PerSoN Depression Result Report for " + Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC")
    mail(:to=>email,:subject=>subject) do |format|
       format.text { render :html => User.find(@user.id).name+  " Depression Result Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@stage.person-clinic.com in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
@@ -347,9 +355,9 @@ end
       @user_activities = UserActivity.all.order("created_at DESC")
       #@pains = Pain.where(:status => 'active').order("created_at DESC")
       @pains =  Pain.joins("LEFT JOIN  painsymptom_answers on  pains.id = painsymptom_answers.pains_id
-      LEFT JOIN painsymptom_questions on painsymptom_answers.painsymptom_question_id = painsymptom_questions.id 
+      LEFT JOIN painsymptom_questions on painsymptom_answers.painsymptom_question_id = painsymptom_questions.id
       LEFT JOIN  pains_symptoms on  pains_symptoms.id = painsymptom_answers.painsymptom_id"
-      ).select("pains_symptoms.symptoms, painsymptom_answers.id, painsymptom_answers.painsymptom_question_id, painsymptom_answers.pains_id, 
+      ).select("pains_symptoms.symptoms, painsymptom_answers.id, painsymptom_answers.painsymptom_question_id, painsymptom_answers.pains_id,
       painsymptom_answers.answer,painsymptom_answers.other_symptoms, painsymptom_answers.painsymptom_id,painsymptom_questions.question,
       painsymptom_questions.question_type,painsymptom_questions.symptom_term,
       pains.scheduling_date,pains.scheduling_time,pains.pain_type,pains.location,pains.description,pains.city,pains.climate_name,pains.user_id,
@@ -358,14 +366,14 @@ end
       @depressions = DepressionWidget.where(:status => 'active').order("created_at DESC")
       #@depression_answers = DepressionAnswer.all.order("created_at DESC")
       @depression_answers = DepressionAnswer.joins("INNER JOIN depression_results on depression_results.id=depression_answers.result_id
-                                              LEFT  JOIN depression_answer_types on depression_answer_types.answer_id=depression_answers.answer").select("depression_answers.*,depression_results.location_city,depression_results.weather_name,depression_results.max_temperature,depression_results.min_temperature,depression_results.lat_long,depression_results.pressure_imperial,depression_results.humidity,depression_answer_types.answer_text").order("created_at ASC")    
-      
+                                              LEFT  JOIN depression_answer_types on depression_answer_types.answer_id=depression_answers.answer").select("depression_answers.*,depression_results.location_city,depression_results.weather_name,depression_results.max_temperature,depression_results.min_temperature,depression_results.lat_long,depression_results.pressure_imperial,depression_results.humidity,depression_answer_types.answer_text").order("created_at ASC")
+
       end_dates = Time.now.in_time_zone(current_user.time_zone).to_date
      start_dates = end_dates - 360.days
       @audits= Audit.joins("INNER JOIN  users  on  audits.user_id =users.id").select("audits.*,users.first_name,users.last_name")
-.where("audits.healthcoach_user_id = ? AND to_char(DATE(audits.created_at), 'YYYY-MM-DD') BETWEEN ? AND ? ", current_user.id,start_dates,end_dates).order('audits.created_at DESC') 
+.where("audits.healthcoach_user_id = ? AND to_char(DATE(audits.created_at), 'YYYY-MM-DD') BETWEEN ? AND ? ", current_user.id,start_dates,end_dates).order('audits.created_at DESC')
 
-    
+
     to=[Rails.configuration.report_receipients]
     content_type = "multipart/alternative"
     xlsx = render_to_string handlers: [:axlsx], template: "reports/download.xlsx.axlsx"
@@ -376,6 +384,6 @@ end
     mail(:to=>to,:subject=>subject) do |format|
       format.text { render :html => "The PerSoN User Report for " +  Time.now.utc.strftime("%Y-%m-%d-%H:%M UTC") + " is attached." + "\n\n" + "Please contact the application maintainer noreply@stage.person-clinic.com in case of questions." + "\n\n" + "Please DO NOT reply to this email since it is not a monitored email account." }
     end
-    
+
   end
 end
