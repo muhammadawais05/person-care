@@ -8,7 +8,9 @@ class ChimeEventService
 
   def initialize(params)
     @params = params
-    @meeting = Meeting.includes(:meeting_attendees).find_by_id params["detail"]["meetingId"]
+    @meeting = Meeting.includes(:meeting_attendees)
+                      .where("meeting_details -> 'Meeting' ->> 'MeetingId' = ?", params["detail"]["meetingId"])
+                      .first
   end
 
   def update_meeting
@@ -28,7 +30,7 @@ class ChimeEventService
 
   private
     def self.is_event_relevent? event
-      RELEVENT_EVENTS.incldue? event
+      RELEVENT_EVENTS.include? event
     end
 
     def update_end_time
