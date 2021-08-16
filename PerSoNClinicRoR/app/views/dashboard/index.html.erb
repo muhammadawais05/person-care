@@ -116,7 +116,7 @@ div.btn-group.btn-group-sm.pull-right
 </div>
  <div class="row" <% if current_user.is_superadmin == true %> style="min-height:200px" <% end %>>
    <% if current_user.is_superadmin != true %>
-    <div class="col-md-6">
+    <div class="col-md-6" id="patientWall" data-notofication-token="<%= current_user.is_admin ? current_user.notification_token : nil %>">
         <%= render :partial => "dashboard/patient_wall" %>
     </div>
     <div class="col-md-6" id="refresh-inbox">
