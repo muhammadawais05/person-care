@@ -10,9 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_06_30_103157) do
+ActiveRecord::Schema.define(version: 2021_08_16_151814) do
 
   # These are extensions that must be enabled in order to support this database
+  enable_extension "pgcrypto"
   enable_extension "plpgsql"
 
   create_table "abuses", force: :cascade do |t|
@@ -430,6 +431,8 @@ ActiveRecord::Schema.define(version: 2021_06_30_103157) do
     t.json "attendee_details"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "confirmed_at"
+    t.string "confirmation_token"
     t.index ["meeting_id"], name: "index_meeting_attendees_on_meeting_id"
     t.index ["user_id"], name: "index_meeting_attendees_on_user_id"
   end
@@ -443,6 +446,11 @@ ActiveRecord::Schema.define(version: 2021_06_30_103157) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.json "scheduler_details"
+    t.string "change_reason"
+    t.text "meeting_note"
+    t.string "duration"
+    t.datetime "actual_start_time"
+    t.datetime "actual_end_time"
     t.index ["scheduler_id"], name: "index_meetings_on_scheduler_id"
   end
 
@@ -884,6 +892,7 @@ ActiveRecord::Schema.define(version: 2021_06_30_103157) do
     t.string "description"
     t.string "healthcoach_invited_date_time", limit: 30
     t.string "app_language", limit: 100
+    t.string "notification_token", default: -> { "gen_random_uuid()" }
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["first_name"], name: "index_users_on_first_name"
     t.index ["last_name"], name: "index_users_on_last_name"

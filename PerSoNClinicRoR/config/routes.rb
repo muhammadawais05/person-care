@@ -252,6 +252,10 @@ resources :healthcoach do
       get :meeting_notes
       get :edit_meeting
     end
+
+    collection do
+      post :chime_event
+    end
   end
 
   resources :forums do
