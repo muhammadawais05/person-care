@@ -18,9 +18,7 @@ class MobileAppsController < ApplicationController #Api::V1::BaseController
 
   def update_meeting
     meeting = current_user.meetings.find_by_id(params[:id])
-    if !current_user.id == meeting.scheduler_id
-      @message = "Sorry! You're not allowed to edit this meeting"
-    elsif meeting and meeting.update(update_params)
+    if meeting and meeting.update(update_params)
       head :ok
     else
       render json: { message: meeting.errors.full_messages.first }, status: 422

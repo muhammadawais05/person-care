@@ -70,10 +70,8 @@
                                                 <span data-toggle="tooltip" data-placement="auto" title="Waiting confirmation"><i class="fas fa-phone-alt"></i></span>
                                             <% end %>
 
-                                            <% if current_user.id == meeting.scheduler_id %>
-                                                <%= link_to edit_meeting_meeting_path(meeting), remote: true do %>
-                                                    <i class="fas fa-pencil-alt" id="open-edit-modal"></i>
-                                                <% end %>
+                                            <%= link_to edit_meeting_meeting_path(meeting), remote: true do %>
+                                                <i class="fas fa-pencil-alt" id="open-edit-modal"></i>
                                             <% end %>
                                         </span>
                                     <% end %>

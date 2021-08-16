@@ -11,6 +11,7 @@ class Meeting < ActiveRecord::Base
   accepts_nested_attributes_for :meeting_attendees
 
   after_create :confirm_meeting_scheduled
+  after_update :send_meeting_updated
 
   def self.limit_date(date, type)
     all
@@ -66,5 +67,11 @@ class Meeting < ActiveRecord::Base
   private
     def confirm_meeting_scheduled
       MailNotifier.meeting_scheduled(self).deliver_now
+    end
+
+    def send_meeting_updated
+      if saved_change_to_start_time? or saved_change_to_end_time?
+        MailNotifier.meeting_updated(self).deliver_now
+      end
     end
 end

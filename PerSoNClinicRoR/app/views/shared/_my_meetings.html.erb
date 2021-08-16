@@ -31,10 +31,8 @@
                         <% else %>
                             <span data-toggle="tooltip" data-placement="auto" title="Waiting confirmation"><i class="fas fa-phone-alt mobile-icon disable-mobile-call-icon"></i></span>
                         <% end %>
-                        <% if current_user.id == meeting.scheduler_id %>
-                            <%= link_to edit_meeting_mobile_app_path(meeting) do %>
-                                <i class="fas fa-pencil-alt mobile-icon blue-icon"></i>
-                            <% end %>
+                        <%= link_to edit_meeting_mobile_app_path(meeting) do %>
+                            <i class="fas fa-pencil-alt mobile-icon blue-icon"></i>
                         <% end %>
                     </div>
                 </div>
