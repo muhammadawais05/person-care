@@ -1,8 +1,9 @@
-class MobileAppsController < Api::V1::BaseController
+class MobileAppsController < ApplicationController #Api::V1::BaseController
   layout 'ios-app'
 
   before_action :load_data, only: [:my_meetings, :meeting_slots]
   before_action :setup_calendar, only: :calendar
+  before_action :setup_meeting_details, only: :meeting_history
 
   def create_meetng
     ActiveRecord::Base.transaction do
@@ -30,6 +31,9 @@ class MobileAppsController < Api::V1::BaseController
   end
 
   def meeting_slots
+  end
+
+  def meeting_history
   end
 
   def calendar
@@ -79,12 +83,11 @@ class MobileAppsController < Api::V1::BaseController
       @current_date = params[:date]&.to_datetime || DateTime.now
       @calender_type = params[:calender_type] || "day"
 
-      @meetings = current_user.meetings.includes(:users).limit_month(@current_date)
+      @health_coach = current_user.healthcoach_user || current_user
       @today = current_user.meetings.includes(:users).limit_day(@current_date)
 
       @current_user = current_user
-      @shifts = ShiftService.new(@today.pluck(:start_time, :end_time))
-      @health_coach = current_user.healthcoach_user
+      @shifts = ShiftService.new(@health_coach.meetings.limit_day(@current_date).pluck(:start_time, :end_time))
     end
 
     def render_error message

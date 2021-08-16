@@ -22,13 +22,13 @@ class ShiftService
 
   private
     def generate_shift(h)
-      shift = Tod::Shift.new(Tod::TimeOfDay.new(h), Tod::TimeOfDay.new(h+1))
+      shift = Tod::Shift.new(Tod::TimeOfDay.new(h), Tod::TimeOfDay.new(h+1), true)
       shift if current_shifts.select { |cs| cs.overlaps?(shift)}.length < 1
     end
 
     def current_shifts
       @current_shifts ||= @scheduled.map do |s|
-        Tod::Shift.new(Tod::TimeOfDay(s[0].strftime("%H:%M")), Tod::TimeOfDay(s[1].strftime("%H:%M")))
+        Tod::Shift.new(Tod::TimeOfDay(s[0].strftime("%H:%M")), Tod::TimeOfDay(s[1].strftime("%H:%M")), true)
       end.compact
     end
 end

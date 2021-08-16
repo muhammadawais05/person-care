@@ -2,12 +2,21 @@ module Calendarable
   extend ActiveSupport::Concern
 
   def setup_calendar
-      @current_user_id = current_user.id
-      @current_date = calendar_current_date
-      @calender_type = params[:calender_type] || "day"
-      @mobile_app = params[:mobile_app] || false
-      @meetings = load_meetings
-   end
+    @current_user_id = current_user.id
+    @current_date = calendar_current_date
+    @calender_type = params[:calender_type] || "day"
+    @mobile_app = params[:mobile_app] || false
+    @meetings = load_meetings
+  end
+
+  def setup_meeting_details
+    @user = params[:id] ? User.find(params[:id]) : current_user
+    @meetings = @user.meetings #.where.not(start_time: nil, end_time: nil).order(start_time: :desc)
+
+    @total_pages = (@meetings.count / 10).round
+    @page = params[:page] ? params[:page].to_i : 1
+    @meetings = @meetings.paginate(page: @page, per_page: 10)
+  end
 
   protected
 

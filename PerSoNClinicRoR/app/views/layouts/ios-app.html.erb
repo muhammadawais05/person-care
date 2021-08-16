@@ -12,6 +12,17 @@
     <%= csrf_meta_tags %>
     <script type="text/javascript">
       window.accessToken = null;
+
+      function addTokenToLink(link) {
+        var newLink = link;
+        if ( link.includes("?") )
+          newLink += "&";
+        else
+          newLink += "?";
+
+        return newLink + "access_token=" + window.accessToken;
+      }
+
       function setAccessToken(token) {
         var anchorTags;
 
@@ -22,27 +33,13 @@
           formTags = $('form');
 
           anchorTags.each(function(index) {
-            var elm;
-            elm = anchorTags[index];
-
-            if ( elm.href.includes("?") )
-              elm.href += "&";
-            else
-              elm.href += "?";
-
-            return elm.href = elm.href + "access_token=" + token;
+            var elm = anchorTags[index];
+            return elm.href = addTokenToLink(elm.href);
           });
 
           formTags.each(function(index) {
-            var elm;
-            elm = formTags[index];
-
-            if ( elm.href.includes("?") )
-              elm.href += "&";
-            else
-              elm.href += "?";
-
-            return elm.action = elm.action + "?access_token=" + token;
+            var elm = formTags[index];
+            return elm.action = addTokenToLink(elm.action);
           });
         }
         return true;
