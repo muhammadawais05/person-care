@@ -2,7 +2,7 @@ class ChimeEventService
   RELEVENT_EVENTS = ["chime:MeetingStarted", "chime:MeetingEnded", "chime:AttendeeAuthorized"]
 
   def self.handle_meeting_event params
-    return unless self.is_event_relevent(params["detail"]["eventType"])
+    return unless self.is_event_relevent?(params["detail"]["eventType"])
     new(params).update_meeting
   end
 
