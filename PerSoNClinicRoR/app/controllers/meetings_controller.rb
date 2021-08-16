@@ -1,8 +1,11 @@
 class MeetingsController < ApplicationController
-  before_action :respond_for_superadmin
+  before_action :respond_for_superadmin, except: :chime_event
   before_action :setup_calendar, only: :create
 
-  skip_before_action :verify_authenticity_token, only: :confirm_meeting_attendee
+  skip_before_action :verify_authenticity_token, only: [:confirm_meeting_attendee, :chime_event]
+  skip_before_action :authenticate_user!, only: :chime_event
+  skip_before_action :check_admin_user, only: :chime_event
+  skip_before_action :doorkeeper_unauthorized_render_options, only: :chime_event
   layout "simple", only: :confirm_meeting_attendee
 
   def create
@@ -84,6 +87,13 @@ class MeetingsController < ApplicationController
     end
 
     redirect_to dashboard_index_path
+  end
+
+  def chime_event
+    puts "\n"*10
+    puts params.inspect
+    puts "\n"*10
+    head :ok
   end
 
   private
