@@ -90,14 +90,11 @@ class MeetingsController < ApplicationController
   end
 
   def chime_event
-    puts "\n"*10
-    puts params.inspect
-    puts "\n"*10
+    ChimeEventService.handle_meeting_event(params)
     head :ok
   end
 
   private
-
     def respond_for_superadmin
       if current_user.is_superadmin
         return render json: { message: "You do not have permission to perform this action" }, status: 422
