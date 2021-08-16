@@ -65,6 +65,14 @@ class Meeting < ActiveRecord::Base
     attendees.compact.length > 1
   end
 
+  def all_attendees_left?
+    attendees = meeting_attendees.where("attendee_details -> 'Attendee' ->> 'Joined' = true ")
+                                 .pluck("attendee_details -> 'Attendee' ->> 'Left'")
+
+    attendees.push(scheduler_details["Attendee"]["Left"]) if scheduler_details["Attendee"]["Joined"]
+    attendees.compact.length == attendees.length
+  end
+
   private
     def confirm_meeting_scheduled
       MailNotifier.meeting_scheduled(self).deliver_now

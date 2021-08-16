@@ -1,5 +1,5 @@
 class ChimeEventService
-  RELEVENT_EVENTS = ["chime:MeetingStarted", "chime:MeetingEnded", "chime:AttendeeAuthorized"]
+  RELEVENT_EVENTS = ["chime:MeetingStarted", "chime:AttendeeAuthorized", "chime:AttendeeLeft"]
 
   def self.handle_meeting_event params
     return unless self.is_event_relevent?(params["detail"]["eventType"])
@@ -20,11 +20,12 @@ class ChimeEventService
     when "chime:MeetingStarted"
       @meeting.update(actual_start_time: Time.now)
 
-    when "chime:MeetingEnded"
-      update_end_time
-
     when "chime:AttendeeAuthorized"
-      update_attendee(meeting, @params["detail"]["attendeeId"])
+      update_attendee @params["detail"]["attendeeId"], "Joined"
+
+    when "chime:AttendeeLeft"
+      update_attendee @params["detail"]["attendeeId"], "Left"
+      update_end_time if @meeting.all_attendees_left?
     end
   end
 
@@ -44,15 +45,15 @@ class ChimeEventService
       @meeting.save
     end
 
-    def update_attendee attendeeId
+    def update_attendee attendeeId, state
       if @meeting.scheduler_details["Attendee"]["AttendeeId"] == attendeeId
-        @meeting.scheduler_details["Attendee"]["Joined"] = true
+        @meeting.scheduler_details["Attendee"][state] = true
         @meeting.save
 
       else
         attendee = @meeting.meeting_attendees.where("attendee_details -> 'Attendee' ->> 'AttendeeId' = ?", attendeeId).first
         if attendee
-          attendee["Attendee"]["Joined"] = true
+          attendee.attendee_details["Attendee"][state] = true
           attendee.save
         end
       end
