@@ -1,31 +1,5 @@
 <div id="userMeetingsDetails">
-  <table class="table">
-    <thead>
-      <th>Session Notes</th>
-      <th>Doctor</th>
-      <th>Date</th>
-      <th>Begin</th>
-      <th>End</th>
-      <th>Period</th>
-    </thead>
-    <tbody>
-      <% meetings.each do |meeting| %>
-        <tr>
-          <td>
-            <a href="<%= meeting_notes_meeting_path(meeting.id) %>" data-remote="true" class="add-notes">
-              +<i class="fas fa-file-signature"></i>
-            </a>
-          </td>
-          <td><%= user.healthcoach_user&.name %></td>
-          <td><%= meeting.start_time&.strftime("%d.%m.%Y") %></td>
-          <td><%= meeting.start_time&.strftime("%H:%M") %></td>
-          <td><%= meeting.end_time&.strftime("%H:%M") %></td>
-          <td><%= meeting.duration %>h</td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
-
+  <%= render partial: "shared/meeting_details_table", locals: { meetings: meetings, user: user } %>
   <nav>
     <ul class="pager">
       <li>

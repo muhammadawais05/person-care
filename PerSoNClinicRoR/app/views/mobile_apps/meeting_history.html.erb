@@ -1,0 +1,33 @@
+<div class="mobile-meeting-details">
+  <div class="d-flex align-items-center justify-content-center meeting-title">
+    <%= link_to my_meetings_mobile_apps_path, class: "my-meetings-back-link" do %>
+      <i class="fa fa-angle-left"></i>
+    <% end %>
+    E-Visit History
+  </div>
+
+  <div id="userMeetingsDetails">
+    <%= render partial: "shared/meeting_details_table", locals: { meetings: @meetings, user: @user, hide_notes: true } %>
+
+    <nav>
+      <ul class="pager">
+        <li>
+          <% if @page > 1 %>
+            <%= link_to "Previous", meeting_history_mobile_apps_path(page: @page - 1 < 1 ? nil : @page - 1) %>
+
+          <% else %>
+            <p>Previous</p>
+          <% end %>
+        </li>
+        <li>
+          <% if @page <= @total_pages %>
+            <%= link_to "Next", meeting_history_mobile_apps_path(page: @page + 1) %>
+
+          <% else %>
+            <p>Next</p>
+          <% end %>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>

@@ -6,6 +6,7 @@
     <span class="mobile-font-size">
         My Plan
     </span>
+    <%= link_to "E-Visit History", meeting_history_mobile_apps_path, class: "btn btn-default" %>
 </div>
 
 <% if today.length < 1 %>
@@ -30,10 +31,8 @@
                         <% else %>
                             <span data-toggle="tooltip" data-placement="auto" title="Waiting confirmation"><i class="fas fa-phone-alt mobile-icon disable-mobile-call-icon"></i></span>
                         <% end %>
-                        <% if current_user.id == meeting.scheduler_id %>
-                            <%= link_to edit_meeting_mobile_app_path(meeting) do %>
-                                <i class="fas fa-pencil-alt mobile-icon blue-icon"></i>
-                            <% end %>
+                        <%= link_to edit_meeting_mobile_app_path(meeting) do %>
+                            <i class="fas fa-pencil-alt mobile-icon blue-icon"></i>
                         <% end %>
                     </div>
                 </div>
@@ -80,11 +79,13 @@
         <input type="hidden" required name="meeting[start_time]" id="startTime" />
         <input type="hidden" required name="meeting[end_time]" id="endTime" />
         <input type="hidden" required name="meeting[user_ids]" id="attendeeIds" value="<%= [health_coach.id] %>" />
-        <input type="hidden" name="meeting[date]" id="meetingDate" value="<%= Date.today %>" />
+        <input type="hidden" name="meeting[date]" id="meetingDate" value="<%= current_date.to_date %>" />
 
-        <div id="show-meeting-slots">
-            <%= render partial: 'shared/show_slots', locals: { shifts: shifts }  %>
-        </div>
+        <% unless current_date < Date.today %>
+            <div id="show-meeting-slots">
+                <%= render partial: 'shared/show_slots', locals: { shifts: shifts }  %>
+            </div>
+        <% end %>
 
         <div class="choose-health">
             <p class="mobile-font-size">

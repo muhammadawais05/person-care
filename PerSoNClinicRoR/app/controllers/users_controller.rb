@@ -5,6 +5,7 @@ class UsersController < ApplicationController
   skip_before_action :check_admin_user, only: [:set_profile, :edit_profile, :update_profile, :show_profile, :set_healthcoach,
 :set_activationadmin, :set_accountactivation,:userdetails_get,:userdetails_insert]
 
+  before_action :setup_meeting_details, only: :meetings_details
 
   def index
     cond = (" is_admin = false")
@@ -84,13 +85,6 @@ healthcoach_user_id: current_user.id,spent_minutes: minutes,actions: 'monitor')
   end
 
   def meetings_details
-    @user = User.find_by_id params[:id]
-    @meetings = @user.meetings #.where.not(start_time: nil, end_time: nil).order(start_time: :desc)
-
-    @total_pages = (@meetings.count / 10).round
-    @page = params[:page] ? params[:page].to_i : 1
-    @meetings = @meetings.paginate(page: @page, per_page: 10)
-
   end
 
          def audit_user(location,userid,actions)

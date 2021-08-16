@@ -23,25 +23,19 @@ $(document).on('click', '.meeting-submit-button', function(e) {
 $(document).on('click', '.day', function(e) {
   if ($('#spinnerContainer').attr('data-mobile-view')) {
     $('.day').removeClass('has-events');
-    var elm;
-    elm = $(e.target);
 
+    var elm = $(e.target);
     var elm_tagname = $(e.target).prop('tagName');
 
     if(elm_tagname == 'DIV') {
       elm.parent().addClass('has-events');
     }
 
-    elm_value = elm.text();
+    var selected_date = moment();
+    selected_date = selected_date.date(elm.text());
+    var url = `/mobile_apps/my_meetings?date=${selected_date}&calender_type=day&access_token=${window.accessToken}`
 
-    var selected_date = elm_value +' '+ $('.date-heading').text();
-
-    $.ajax({
-      type: "GET",
-      beforeSend: function(xhr) {xhr.setRequestHeader('X-CSRF-Token', $('meta[name="csrf-token"]').attr('content'))},
-      url: "/mobile_apps/meeting_slots",
-      data: { date: selected_date, calender_type: "day", access_token: window.accessToken }
-    })
+    window.location.href = url;
   }
 });
 

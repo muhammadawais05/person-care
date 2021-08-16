@@ -63,10 +63,7 @@ class MeetingsController < ApplicationController
   def update
     meeting = current_user.meetings.find_by_id(params[:id])
 
-    if !current_user.id == meeting.scheduler_id
-      render json: { message: "You do not have permission to update this meeting" }, status: 422
-
-    elsif meeting and meeting.update(update_params)
+    if meeting and meeting.update(update_params)
       head :ok
 
     else

@@ -240,6 +240,7 @@ resources :healthcoach do
       post :create_meetng
       get :meeting_slots
       get :calendar
+      get :meeting_history
     end
   end
 

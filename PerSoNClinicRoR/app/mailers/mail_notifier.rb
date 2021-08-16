@@ -27,7 +27,7 @@ class MailNotifier < ActionMailer::Base
     e = Icalendar::Event.new
     e.dtstart = Icalendar::Values::DateTime.new meeting.start_time
     e.dtend   = Icalendar::Values::DateTime.new meeting.end_time
-    e.organizer = "mailto:#{meeting.scheduler.email}"
+    @organiser = "mailto:#{meeting.scheduler.email}"
     e.organizer = Icalendar::Values::CalAddress.new(@organiser, cn: "Appointment scheduled from PerSonCare")
     e.attendee  = @attendees
     ical.add_event(e)
@@ -46,7 +46,7 @@ class MailNotifier < ActionMailer::Base
     e = Icalendar::Event.new
     e.dtstart = Icalendar::Values::DateTime.new meeting.start_time
     e.dtend   = Icalendar::Values::DateTime.new meeting.end_time
-    e.organizer = "mailto:#{meeting.scheduler.email}"
+    @organiser = "mailto:#{meeting.scheduler.email}"
     e.organizer = Icalendar::Values::CalAddress.new(@organiser, cn: "Appointment scheduled from PerSonCare")
     e.attendee  = @attendees
     ical.add_event(e)
@@ -54,6 +54,28 @@ class MailNotifier < ActionMailer::Base
     mail.attachments['appointment_invitation.ics'] = { :mime_type => 'text/calendar', content: ical.to_ical }
 
     mail( to: meeting.scheduler.email, subject: subject)
+  end
+
+  def meeting_updated(meeting)
+    attendee_emails = meeting.users.pluck(:email)
+    @attendees = attendee_emails.collect { |mail| "mailto:#{mail}" }
+    @emails = attendee_emails.push(meeting.scheduler.email)
+
+    @organiser = "mailto:#{meeting.scheduler.email}"
+    @meeting = meeting
+    subject =  "Meeting updated with " + meeting.scheduler.name
+
+    ical = Icalendar::Calendar.new
+    e = Icalendar::Event.new
+    e.dtstart = Icalendar::Values::DateTime.new meeting.start_time
+    e.dtend   = Icalendar::Values::DateTime.new meeting.end_time
+    e.organizer = Icalendar::Values::CalAddress.new(@organiser, cn: "Appointment updated from PerSonCare")
+    e.attendee  = @attendees
+    ical.add_event(e)
+    ical.append_custom_property('METHOD', 'REQUEST')
+    mail.attachments['appointment_invitation.ics'] = { :mime_type => 'text/calendar', content: ical.to_ical }
+
+    mail( to: @emails, subject: subject)
   end
 
   def send_meeting_details(meeting)
