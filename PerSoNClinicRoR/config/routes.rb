@@ -163,6 +163,7 @@ Rails.application.routes.draw do
   resources :dashboard, only: :index do
     collection do
       get :calendar
+      get :refresh_wall
     end
   end
 

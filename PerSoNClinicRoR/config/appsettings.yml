@@ -1,5 +1,12 @@
+development:
+  firebase_api_key: AIzaSyDJoGz2dJXU4qoTyfsynkbzf36j8Jt9dlY
+  firebase_database_url: https://person-8f687-default-rtdb.firebaseio.com/
+  firebase_auth_file_path: ../../person-8f687-firebase-adminsdk-duhw0-294a576238.json
+
 production:
   sendmail_email:
   sendmail_password:
   gcm_api_key: AIzaSyA14SlCLRSTqeYDw1WytpHVUp2McIIzv7w
   fcm_api_key: AIzaSyCh8WAdhA_06DY3vqy6bCVSw4pOyl0Ft4U
+  firebase_api_key: AIzaSyDJoGz2dJXU4qoTyfsynkbzf36j8Jt9dlY
+  firebase_database_url: https://person-8f687-default-rtdb.firebaseio.com/
