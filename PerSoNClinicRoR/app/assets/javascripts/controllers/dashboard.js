@@ -60,7 +60,7 @@ $(document).on('turbolinks:load', function() {
     });
   }
 
-  f ( $('.datepicker').length > 0 ){
+  if ( $('.datepicker').length > 0 ){
     $('.datepicker').datetimepicker({
       viewMode: 'years',
       format: 'DD MMM, YYYY'
