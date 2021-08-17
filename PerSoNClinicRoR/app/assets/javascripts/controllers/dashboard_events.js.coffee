@@ -7,7 +7,7 @@ handleEvent = (snapshot) ->
       $.ajax
         url: '/dashboard/refresh_wall'
         type: 'GET'
-        dataType: 'json'
+        dataType: 'script'
 
   else
     loaded = true
