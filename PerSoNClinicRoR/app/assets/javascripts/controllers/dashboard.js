@@ -54,14 +54,18 @@ $(document).on('turbolinks:load', function() {
     setAccessToken(accessToken);
   }
 
-  $('.time').datetimepicker({
-    format: 'LT   Z'
-  });
+  if ( $('.time').length > 0 ){
+    $('.time').datetimepicker({
+      format: 'LT   Z'
+    });
+  }
 
-  $('.date').datetimepicker({
-    viewMode: 'years',
-    format: 'DD MMM, YYYY'
-  });
+  f ( $('.datepicker').length > 0 ){
+    $('.datepicker').datetimepicker({
+      viewMode: 'years',
+      format: 'DD MMM, YYYY'
+    });
+  }
 
   $(document).on('ajax:success', '#addNoteForm', function() {
     location.reload();
