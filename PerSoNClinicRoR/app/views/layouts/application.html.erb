@@ -68,9 +68,9 @@
 </style>
 <script type="text/javascript">
   var config = {
-    apiKey: "AIzaSyDJoGz2dJXU4qoTyfsynkbzf36j8Jt9dlY",
-    authDomain: "https://person-8f687-default-rtdb.firebaseio.com/",
-    databaseURL: "https://person-8f687-default-rtdb.firebaseio.com/",
+    apiKey: "<%= appconfig["firebase_api_key"] %>",
+    authDomain: "<%= appconfig["firebase_database_url"] %>",
+    databaseURL: "<%= appconfig["firebase_database_url"] %>",
   };
   firebase.initializeApp(config);
 
