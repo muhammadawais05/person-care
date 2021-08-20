@@ -35,13 +35,12 @@ class DashboardController < ApplicationController
 
   def refresh_inbox
     msg_cond = " ((shared_with = 'specific users' or shared_with = 'admin') or (walls.parent_id is not null and shared_with is null)) AND users.healthcoach_indicator = 1 and walls.healthcoach_user_id = #{current_user.id}"
-    # msg_cond = " (shared_with = 'specific users' or shared_with = 'admin') or (walls.parent_id is not null and shared_with is null) AND users.healthcoach_indicator = 1 and walls.healthcoach_user_id = #{current_user.id}"
     @messages = Wall.find_by_sql("select walls.parent_id, walls.id, walls.from_user_id, walls.content, walls.id, walls.created_at, (select CASE WHEN users.screen_name is null THEN email ELSE screen_name END from users where users.id = walls.from_user_id) as user_name from walls inner join users on walls.from_user_id = users.id where #{msg_cond} order by walls.created_at desc")
   end
 
   private
     def load_forums
-      forums = Forum.person_community("WHERE forums.id < 1514")
+      forums = Forum.person_community
       @patient_forums = forums.sort_by{|forum| forum.created_at}.reverse
       @patient_forums_commented = forums.sort_by { |forum| forum.comment_count }.reverse
       @patient_forums_favourite = forums.sort_by { |forum| forum.like_count }.reverse
