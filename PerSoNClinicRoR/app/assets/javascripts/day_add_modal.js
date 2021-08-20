@@ -19,12 +19,10 @@ $(document).on('click',".pagesearch_text",function(){
 $(document).on('click', '#add-meeting-modal-btn-apply', function(e) {
     var add_modal_start_time = $('#add-modal-start-time').val();
     var add_modal_end_time = $('#add-modal-end-time').val();
-
-    var start_t = moment(add_modal_start_time, 'hh:mm:aa')
-    var end_t = moment(add_modal_end_time, 'hh:mm:aa')
-
-    var checkTime = validateTime(start_t, end_t);
-
+    var date = $('#currentDate').text();
+    var start_date = date + ' ' + add_modal_start_time
+    var end_date = date + ' '  + add_modal_end_time
+    var checkTime = validateTime(start_date, end_date);
     if(add_modal_tick_select != true) {
         e.preventDefault();
         $('.add-modal-form-error').css('display','block');
@@ -40,7 +38,7 @@ $(document).on('click', '#add-meeting-modal-btn-apply', function(e) {
 })
 
 function validateTime(start, end) {
-    if(start.isAfter(end)) {
+    if(start > end) {
         return true;
     }
 }

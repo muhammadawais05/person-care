@@ -33,7 +33,7 @@
             <div class="row edit-modal-date-time">
                 <div class="col-md-4 col-sm-4 col-xs-4 current-date" id="edit-modal-date">
                     <div><label id="edit-modal-date-inside">Date</label></div>
-                    <div><input class="date edit-modal-date-input" type="text" name="meeting[date]" id="meetingDate" value="<%= @meeting.start_time&.strftime("%d %b, %Y") %>" /></div>
+                    <div><input class="date datepicker edit-modal-date-input" type="text" name="meeting[date]" id="meetingDate" value="<%= @meeting.start_time&.strftime("%d %b, %Y") %>" /></div>
 
                 </div>
                 <div class="col-xs-6 col-md-6 col-sm-6 timepicker-wrap edit-modal-timepicker-wrap">

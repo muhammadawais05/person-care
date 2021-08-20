@@ -12,11 +12,27 @@ $(document).on('click', '.shift', function(event) {
   $('.my-meetings-form-error').css('display', 'none');
 })
 
+var start_t;
+var current_time
+$(document).on('click','.shift',function(e) {
+  if($('.shift').hasClass('selected')) {
+    var selected_start_t = $('.selected').attr('data-start');
+    start_t = moment(selected_start_t, 'hh:mm:aa');
+    current_time = moment();
+  }
+})
+
 $(document).on('click', '.meeting-submit-button', function(e) {
   if(!$('.shift').hasClass('selected')) {
     e.preventDefault();
     $('.my-meetings-form-error').text("Please select a slot");
     $('.my-meetings-form-error').css('display', 'block');
+  } else {
+    if(current_time.isAfter(start_t)) {
+      e.preventDefault();
+      $('.my-meetings-form-error').text("The selected time slot has passed");
+      $('.my-meetings-form-error').css('display', 'block');
+    }
   }
 })
 
