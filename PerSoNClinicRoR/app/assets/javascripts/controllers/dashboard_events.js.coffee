@@ -1,23 +1,24 @@
-loaded = false
+loadedEvents = {}
 
-handleEvent = (snapshot) ->
-  if loaded
+handleFirebaseEvent = (snapshot, eventName) ->
+  if loadedEvents[eventName]
     if snapshot.val()
-      console.log("loading data")
       $.ajax
-        url: '/dashboard/refresh_wall'
+        url: '/dashboard/refresh_' + eventName
         type: 'GET'
         dataType: 'script'
 
   else
-    loaded = true
+    loadedEvents[eventName] = true
 
-addWallListener = (notoficationToken) ->
-  starCountRef = firebase.database().ref('wall_update/' + notoficationToken)
-  starCountRef.on 'value', handleEvent
-
+addFirebaseEventListner = (eventUrl, eventName) ->
+  wallUpdateRef = firebase.database().ref(eventUrl)
+  wallUpdateRef.on 'value', (snaphot) ->
+    handleFirebaseEvent(snaphot, eventName)
 
 $(document).on 'turbolinks:load', ->
+  addFirebaseEventListner('forum_update', 'forum')
+
   notoficationToken = $('#patientWall').data('notoficationToken')
   if notoficationToken
-    addWallListener(notoficationToken)
+    addFirebaseEventListner('wall_update/' + notoficationToken, 'wall')

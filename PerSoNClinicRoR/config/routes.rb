@@ -163,6 +163,7 @@ Rails.application.routes.draw do
   resources :dashboard, only: [:index] do
     collection do
       get :refresh_wall
+      get :refresh_forum
     end
   end
   get "dashboard/refresh_inbox" => "dashboard#refresh_inbox", as: "refresh_inbox"
