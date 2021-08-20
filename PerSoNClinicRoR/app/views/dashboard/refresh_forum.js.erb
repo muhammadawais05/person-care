@@ -1,1 +1,28 @@
-$('#patientForum').html("<%= escape_javascript render( partial: 'dashboard/patient_forum') %>");
+$('#patientForum #all').prepend("<%= escape_javascript render(partial: 'dashboard/forum', locals: { forums: @patient_forums, forumsClass: 'new-forums-background' }) %>");
+$('#formNotification .bubble').html("<%= @patient_forums.length %>")
+
+<% if @patient_forums.length > 0 %>
+  $('#formNotification').removeClass('hide')
+<% end %>
+
+function isVisible($el) {
+  var winTop = $('.forum-list').scrollTop();
+  var winBottom = winTop + $('.forum-list').height();
+  var elTop = $el.offset().top;
+  var elBottom = elTop + $el.height();
+  return ((elBottom <= winBottom) && (elTop >= winTop));
+}
+
+$('.forum-list').scroll(function() {
+  var forms = $(".new-forums-background");
+  forms.each(function (elmIndex) {
+    if( isVisible( $(forms[elmIndex]) ) ) {
+      $(forms[elmIndex]).addClass('new-forums-background-animate');
+    }
+  });
+
+  if ($(".new-forums-background.new-forums-background-animate").length == <%= @patient_forums.length %>) {
+    $('#formNotification').addClass('hide');
+    $('.forum-list').off('scroll');
+  }
+});

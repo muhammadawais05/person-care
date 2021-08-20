@@ -16,48 +16,34 @@
 }
 </style>
 
-
-
-
-
 <div class="content-box-4">
     <div class="row">
         <div class="col-xs-2"><h5>PerSoN Community</h5></div>
-        
         <div class="col-xs-10">
             <div class="btn-group btn-group-sm pull-right" role="group" >
               <button type="button" class="btn btn-default forum_btn" data-filter="all" onclick="javascript:all_forum();">All</button>
               <button type="button" class="btn btn-success forum_btn" data-filter="Most_favourite" onclick="javascript:Most_favourite();">Most Favourite</button>
               <button type="button" class="btn btn-warning forum_btn" data-filter="Most_comment" onclick="javascript:Most_comment();">Most Commented</button>
-             <!--<a href="#" data-toggle="modal"  class="btn btn-danger forum_btn" data-target="#ForumModals"> Add</a> -->
-             <a  href="" onclick = "javascript:locate_url();"   class="btn btn-danger forum_btn" > Add</a>
+              <a  href="" onclick = "javascript:locate_url();"   class="btn btn-danger forum_btn" > Add</a>
             </div>
 
             <div class="input-group stylish-input-group">
-                <input type="text" style="height:30px;" class="form-control pagesearchfourm" placeholder="Search" results="5" data-searchdiv="forum_list">
-                <span class="input-group-addon"><button  style="height:14px;"type="submit"><span class="glyphicon glyphicon-search"></span></button>
-                </span>
-              </div>
-
+              <input type="text" style="height:30px;" class="form-control pagesearchfourm" placeholder="Search" results="5" data-searchdiv="forum_list">
+              <span class="input-group-addon"><button  style="height:14px;"type="submit"><span class="glyphicon glyphicon-search"></span></button>
+              </span>
+            </div>
         </div> 
     </div>
+
+    <div id="formNotification" class="new-forums hide">
+      <i class="fa fa-comment"></i>
+      <span class="bubble">1</span>
+    </div>
       
-       <div class="forum-list" style="height: 350px !important;" >
-       <div id = "all" class="">
-         <% @patient_forums.each do |forum| %>
-        <div class = "row pagesearchfourm_div" id = "forum_list">
-            <div class="col-xs-2 patient-img"><span class="<%= forum.user_avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user_avatar%>" alt="user" class="img-circle"></div>
-          <div class="col-xs-4 patient-desc pagesearchfourm_text">
-                <p class="margin-none"><%= truncate(forum.topic, length: 50) %></p>
-                <p class="margin-none"><%= truncate(forum.content, length: 50) %></p>
-                <%= link_to "<span class='label label-default'>View</span>".html_safe, forums_path(forum_id: forum.id), class: "patient_list_row pull-left"%>&nbsp;<i class="fa fa-reply" aria-hidden="true"></i>&nbsp;<b>Comment(<%= forum.comment_count %>)</b>
-            </div>
-              <div class="col-xs-4 patient-name"><span  style="color:#149CE8;"><%= forum.user_name%></span><br><span style="font-size:15px;">
-              <%= link_to  image_tag("like.png",:size => "15x15").html_safe, addhighfive_forum_path(forum.id), remote:true %>(<%= forum.like_count %>)&nbsp;<%= link_to  image_tag("dislike.png",:size => "15x15").html_safe, add_dislike_forum_path(forum), remote:true %>(<%= forum.dislike_count %>)&nbsp;<%= link_to  image_tag("abuse.png",:size => "15x15").html_safe, add_abuse_forum_path(forum), remote:true %>(<%= forum.abuse_count %>)</span></div>
-            <div class="col-xs-2 date"><%= forum.created_at.strftime("%m/%d/%y") %></div>
-        </div>
-          <% end %>
-       </div>
+    <div class="forum-list" style="height: 350px !important;" >
+      <div id="all" class="">
+        <%= render partial: 'dashboard/forum', locals: { forums: @patient_forums } %>
+      </div>
 
       <div id = "Most_Favourite" class="hide">
         <% @patient_forums_favourite.each do |forum| %>

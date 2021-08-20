@@ -20,6 +20,8 @@ class Forum < ActiveRecord::Base
   validates :circle_id, presence: true
   validate :shared_with_method
 
+  scope :person_community, ->(where_condition="") { find_by_sql("select forums.id, CASE WHEN users.avatar_file_name is null THEN '/default_profile_pic.jpg' ELSE concat('/system/avatars/', users.id, '/small/', users.avatar_file_name) END as user_avatar, (CASE WHEN circle_roles.id is not null Then (CASE WHEN (select name from roles where roles.id = circle_roles.role_id) = 'Patient' THEN 'user-type-patient' ELSE 'user-type-supporter' END) ELSE '' END) as user_avatar_icon, CASE WHEN users.screen_name is null THEN email ELSE screen_name END as user_name, topic, content, forums.id as forum_id, comment_count, like_count, dislike_count, abuse_count, forums.created_at from forums left outer join users on forums.from_user_id = users.id left outer join user_circle_roles circle_roles on users.id = circle_roles.user_id #{where_condition}") }
+
   def shared_with_method
     if self.parent_id.blank? && self.shared_with.blank?
       errors.add(:base, "shared with can't be blank")
