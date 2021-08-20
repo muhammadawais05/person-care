@@ -164,6 +164,7 @@ Rails.application.routes.draw do
     collection do
       get :calendar
       get :refresh_wall
+      get :refresh_forum
     end
   end
 
