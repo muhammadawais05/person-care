@@ -25,7 +25,7 @@
                     <span class="name"><%= meeting_user.name %></span>
                     <div class="icons-wrap">
                         <% if meeting.confirmed? %>
-                            <%= link_to mobile_app_path(meeting), target: "_blank" do %>
+                            <%= link_to mobile_app_path(meeting) do %>
                                 <i class="fas fa-phone-alt mobile-icon green-icon "></i>
                             <% end %>
                         <% else %>
