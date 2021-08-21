@@ -269,16 +269,16 @@ class User < ActiveRecord::Base
          UserVerification.where(:email => self.email).first.destroy
             end
         end
-     
-          def destroy_activites          
-            Wall.where(:from_user_id => self.id).destroy_all   
+
+          def destroy_activites
+            Wall.where(:from_user_id => self.id).destroy_all
             @painsym = Pain.where(:user_id => self.id)
             unless @painsym.blank?
              @painsym.each do |sym|
                  PainsymptomAnswer.where(:pains_id => sym.id).destroy_all
-               end   
+               end
             end
-            if @painsym.last            
+            if @painsym.last
             Pain.where(:user_id => self.id).destroy_all
             end
             #@forum_comment = Forum.where("from_user_id = ? AND parent_id is not null",self.id)

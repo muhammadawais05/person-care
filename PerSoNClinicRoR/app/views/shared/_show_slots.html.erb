@@ -5,9 +5,11 @@
     <div class="d-flex align-items-center flex-wrap">
         <% if shifts.morning_sifts.length > 0 %>
             <% shifts.morning_sifts.each do |shift| %>
+                <% if !(Time.now() > shift.beginning.to_s) %>
                 <div class="shift" data-start="<%= shift.beginning.to_s %>" data-end="<%= shift.ending.to_s %>">
                     <%= shifts.format_shift(shift) %>
                 </div>
+                <% end %>
             <% end %>
         <% else %>
             <p class="secondary-text no-slot-text">No slots available</p>
@@ -20,9 +22,11 @@
     <div class="d-flex align-items-center flex-wrap">
         <% if shifts.afternoon_shifts.length > 0 %>
         <% shifts.afternoon_shifts.each do |shift| %>
-            <div class="shift" data-start="<%= shift.beginning.to_s %>" data-end="<%= shift.ending.to_s %>">
-                <%= shifts.format_shift(shift) %>
-            </div>
+            <% if !(Time.now() > shift.beginning.to_s) %>
+                <div class="shift" data-start="<%= shift.beginning.to_s %>" data-end="<%= shift.ending.to_s %>">
+                    <%= shifts.format_shift(shift) %>
+                </div>
+            <% end %>
         <% end %>
         <% else %>
             <p class="secondary-text no-slot-text">No slots available</p>
@@ -35,9 +39,11 @@
     <div class="d-flex align-items-center flex-wrap">
         <% if shifts.evening_shifts.length > 0 %>
         <% shifts.evening_shifts.each do |shift| %>
+            <% if !(Time.now() > shift.beginning.to_s) %>
             <div class="shift" data-start="<%= shift.beginning.to_s %>" data-end="<%= shift.ending.to_s %>">
                 <%= shifts.format_shift(shift) %>
             </div>
+            <% end %>
         <% end %>
         <% else %>
             <p class="secondary-text no-slot-text">No slots available</p>
