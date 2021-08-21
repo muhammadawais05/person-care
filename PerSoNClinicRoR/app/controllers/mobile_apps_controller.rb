@@ -84,7 +84,7 @@ class MobileAppsController < Api::V1::BaseController
       @current_date = params[:date]&.to_datetime || DateTime.now
       @calender_type = params[:calender_type] || "day"
 
-      @health_coach = current_user.healthcoach_user || User.last
+      @health_coach = current_user.healthcoach_user
       @today = current_user.meetings.includes(:users).limit_day(@current_date)
 
       @current_user = current_user

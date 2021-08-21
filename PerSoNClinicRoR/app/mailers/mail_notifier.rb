@@ -28,8 +28,9 @@ class MailNotifier < ActionMailer::Base
     e.dtstart = Icalendar::Values::DateTime.new meeting.start_time
     e.dtend   = Icalendar::Values::DateTime.new meeting.end_time
     @organiser = "mailto:#{meeting.scheduler.email}"
-    e.organizer = Icalendar::Values::CalAddress.new(@organiser, cn: "Appointment scheduled from PerSonCare")
+    e.organizer = Icalendar::Values::CalAddress.new(@organiser, cn: "#{meeting.scheduler.name}")
     e.attendee  = @attendees
+    e.summary = "Appointment scheduled from PerSonCare"
     ical.add_event(e)
     ical.append_custom_property('METHOD', 'REQUEST')
     mail.attachments['appointment_invitation.ics'] = { :mime_type => 'text/calendar', content: ical.to_ical }
@@ -47,7 +48,8 @@ class MailNotifier < ActionMailer::Base
     e.dtstart = Icalendar::Values::DateTime.new meeting.start_time
     e.dtend   = Icalendar::Values::DateTime.new meeting.end_time
     @organiser = "mailto:#{meeting.scheduler.email}"
-    e.organizer = Icalendar::Values::CalAddress.new(@organiser, cn: "Appointment scheduled from PerSonCare")
+    e.organizer = Icalendar::Values::CalAddress.new(@organiser, cn: "#{meeting.scheduler.name}")
+    e.summary = "Appointment scheduled from PerSonCare"
     e.attendee  = @attendees
     ical.add_event(e)
     ical.append_custom_property('METHOD', 'REQUEST')
@@ -69,7 +71,8 @@ class MailNotifier < ActionMailer::Base
     e = Icalendar::Event.new
     e.dtstart = Icalendar::Values::DateTime.new meeting.start_time
     e.dtend   = Icalendar::Values::DateTime.new meeting.end_time
-    e.organizer = Icalendar::Values::CalAddress.new(@organiser, cn: "Appointment updated from PerSonCare")
+    e.organizer = Icalendar::Values::CalAddress.new(@organiser, cn: "#{meeting.scheduler.name}")
+    e.summary = "Appointment updated from PerSonCare"
     e.attendee  = @attendees
     ical.add_event(e)
     ical.append_custom_property('METHOD', 'REQUEST')
