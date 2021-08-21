@@ -27,18 +27,18 @@ class ApplicationController < ActionController::Base
      end
 
 
-     def get_session_time_left 
+     def get_session_time_left
         puts session[:expires_at]
         #puts Time.parse(session[:expires_at])
         puts  Time.now
-        expire_time = Time.parse(session[:expires_at])  # || Time.now  
+        expire_time = Time.parse(session[:expires_at])  # || Time.now
         @session_timeleft = expire_time - Time.now
         @session_time_left = ((@session_timeleft % 3600) % 60).to_i
         #puts  @session_time_left
       end
 
        def update_activity_time
-        session[:expires_at] =  Time.now + 1*60 
+        session[:expires_at] =  Time.now + 1*60
             # 1.minutes.from_now
         puts session[:expires_at]
        end
@@ -65,6 +65,6 @@ class ApplicationController < ActionController::Base
                         redirect_to new_user_session_path, alert: "Only admin can login"
                 end
 
-                
+
 	end
 end
