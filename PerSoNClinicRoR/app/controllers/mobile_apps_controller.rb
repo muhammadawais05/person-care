@@ -44,29 +44,15 @@ class MobileAppsController < Api::V1::BaseController
   end
 
   def show
-    meeting = current_user.meetings.find_by_id(params[:id])
+    @meeting = current_user.meetings.find_by_id(params[:id])
+    message = validate_meeting
 
-    if meeting.nil?
-      render_error "Sorry! we were unable to find this meeting"
-
-    elsif !meeting.confirmed?
-      render_error "Unable to call! Meeting not confirmed"
-
-    elsif (meeting.end_time + 5.hours) < Meeting.current_time_as_utc
-      render_error "Meeting time has ended please schedule a new one"
-
-    elsif (meeting.start_time - 15.minutes) > Meeting.current_time_as_utc
-      render_error "You can only start this meeting 15 minutes before start time"
+    if message
+      flash[:error] = message
+      redirect_to my_meetings
 
     else
-      meeting.create_chime_meeting
-
-      data = {
-        Meeting: meeting.meeting_details["Meeting"],
-        Attendee: meeting.chime_attendee(current_user.id)["Attendee"],
-        current_user_avatar: current_user.avatar.url
-      }
-      render json: { status: "success", code: 200, meta: nil, data: data }
+      @meeting.create_chime_meeting
     end
   end
 
@@ -77,11 +63,28 @@ class MobileAppsController < Api::V1::BaseController
   end
 
   private
+    def validate_meeting
+      message = nil
+      if @meeting.nil?
+        message = "Sorry! we were unable to find this meeting"
+
+      elsif !@meeting.confirmed?
+        message = "Unable to call! Meeting not confirmed"
+
+      elsif (@meeting.end_time + 5.hours) < Meeting.current_time_as_utc
+        message = "Meeting time has ended please schedule a new one"
+
+      elsif (@meeting.start_time - 15.minutes) > Meeting.current_time_as_utc
+        message = "You can only start this meeting 15 minutes before start time"
+      end
+      message
+    end
+
     def load_data
       @current_date = params[:date]&.to_datetime || DateTime.now
       @calender_type = params[:calender_type] || "day"
 
-      @health_coach = current_user.healthcoach_user
+      @health_coach = current_user.healthcoach_user || User.last
       @today = current_user.meetings.includes(:users).limit_day(@current_date)
 
       @current_user = current_user
