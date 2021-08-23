@@ -14,7 +14,18 @@ $(document).on('click', '.shift', function(event) {
 
 var start_t;
 var current_time
+var dispaly_slots = true;
 $(document).on('click','.shift',function(e) {
+  var selected_day = $('.day').hasClass('has-events');
+  var selected_day_val;
+  if(selected_day) {
+    selected_day_val = $('.has-events > div').text() + ' ' + $('.date-heading').text();
+    var selected_date = moment(selected_day_val);
+    var today_date = moment().toDate();
+    if(selected_date.isAfter(today_date)) {
+      dispaly_slots = false;
+    }
+  }
   if($('.shift').hasClass('selected')) {
     var selected_start_t = $('.selected').attr('data-start');
     start_t = moment(selected_start_t, 'hh:mm:aa');
@@ -29,9 +40,11 @@ $(document).on('click', '.meeting-submit-button', function(e) {
     $('.my-meetings-form-error').css('display', 'block');
   } else {
     if(current_time.isAfter(start_t)) {
-      e.preventDefault();
-      $('.my-meetings-form-error').text("The selected time slot has passed");
-      $('.my-meetings-form-error').css('display', 'block');
+      if(dispaly_slots) {
+        e.preventDefault();
+        $('.my-meetings-form-error').text("The selected time slot has passed");
+        $('.my-meetings-form-error').css('display', 'block');
+      }
     }
   }
 })

@@ -22,7 +22,12 @@ $(document).on('click', '#add-meeting-modal-btn-apply', function(e) {
     var date = $('#currentDate').text();
     var start_date = date + ' ' + add_modal_start_time
     var end_date = date + ' '  + add_modal_end_time
-    var checkTime = validateTime(start_date, end_date);
+
+    var date_start = new Date(start_date);
+    var date_end = new Date(end_date);
+
+    var checkTime = validateTime(date_start, date_end);
+
     if(add_modal_tick_select != true) {
         e.preventDefault();
         $('.add-modal-form-error').css('display','block');

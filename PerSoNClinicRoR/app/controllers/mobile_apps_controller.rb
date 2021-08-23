@@ -49,8 +49,7 @@ class MobileAppsController < Api::V1::BaseController
 
     if message
       flash[:error] = message
-      redirect_to my_meetings
-
+      redirect_to my_meetings_mobile_apps_path, success: "Error"
     else
       @meeting.create_chime_meeting
     end
@@ -82,9 +81,10 @@ class MobileAppsController < Api::V1::BaseController
 
     def load_data
       @current_date = params[:date]&.to_datetime || DateTime.now
+      @today_date = params[:date] ? params[:date].to_date.to_s : Date.today.to_s
       @calender_type = params[:calender_type] || "day"
 
-      @health_coach = current_user.healthcoach_user || User.last
+      @health_coach = current_user.healthcoach_user
       @today = current_user.meetings.includes(:users).limit_day(@current_date)
 
       @current_user = current_user

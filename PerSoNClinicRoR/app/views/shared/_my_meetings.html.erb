@@ -83,7 +83,7 @@
 
         <% unless current_date < Date.today %>
             <div id="show-meeting-slots">
-                <%= render partial: 'shared/show_slots', locals: { shifts: shifts }  %>
+                <%= render partial: 'shared/show_slots', locals: { shifts: shifts, today_date: today_date }  %>
             </div>
         <% end %>
 
