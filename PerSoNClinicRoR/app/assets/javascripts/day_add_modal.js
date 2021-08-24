@@ -1,3 +1,4 @@
+var add_modal_tick_select = false;
 $(document).on('click', '#add-btn-on-calendar', function() {
     var date_heading = $('.date-heading').text();
     $('#currentDate').text(date_heading);
@@ -9,10 +10,10 @@ $(document).on('show.bs.modal','#addMeetingModal', function (e) {
     $('.end-time').val('');
     $('.fa-check').addClass('hide');
     $('.add-modal-form-error').css('display', 'none');
+    add_modal_tick_select = false;
   })
 
-var add_modal_tick_select = false;
-$(document).on('click',".pagesearch_text",function(){
+$(document).on('click',".select_patient",function(){
     add_modal_tick_select = true;
 });
 

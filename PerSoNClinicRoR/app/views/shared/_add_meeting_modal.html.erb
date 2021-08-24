@@ -39,7 +39,7 @@
           </div>
           <div class="patient-list dashboard">
             <% @members.each do |member|%>
-              <div class="row pagesearch_div meeting-modal-user" data-user-id="<%= member.id %>">
+              <div class="row pagesearch_div meeting-modal-user select_patient" data-user-id="<%= member.id %>">
                 <div class="col-xs-2 patient-img">
                 <span class="<%= member.user_avatar_icon %>"></span>
                 <img class="patient-profile-pic add-modal-patient-profile-pic" src="<%=member.user_avatar%>" alt="user" class="img-circle"></div>

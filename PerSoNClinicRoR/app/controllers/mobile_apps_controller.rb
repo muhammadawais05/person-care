@@ -89,6 +89,7 @@ class MobileAppsController < Api::V1::BaseController
 
       @current_user = current_user
       @shifts = ShiftService.new(@health_coach.meetings.limit_day(@current_date).pluck(:start_time, :end_time))
+
     end
 
     def render_error message
