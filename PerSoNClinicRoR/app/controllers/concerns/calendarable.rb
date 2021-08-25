@@ -7,6 +7,7 @@ module Calendarable
     @calender_type = params[:calender_type] || "day"
     @mobile_app = params[:mobile_app] || false
     @meetings = load_meetings
+
   end
 
   def setup_meeting_details
@@ -23,7 +24,7 @@ module Calendarable
   protected
 
    def calendar_current_date
-      params[:current_date]&.to_datetime || Time.now
+      Time.zone.parse(params[:current_date]&.to_datetime.to_s) || Time.now
    end
 
    def load_meetings

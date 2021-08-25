@@ -37,7 +37,7 @@ $(document).on('click', '#add-meeting-modal-btn-apply', function(e) {
     else if(checkTime) {
         e.preventDefault();
         $('.add-modal-form-error').css('display','block');
-        $('.add-modal-form-error').text("Invalid start/end time");
+        $('.add-modal-form-error').text("The meeting end time should not be the before start time");
     } else {
         $('.add-modal-form-error').css('display','none');
     }
