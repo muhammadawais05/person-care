@@ -62,8 +62,8 @@ $(document).on('click', '.day', function(e) {
 
     var selected_date = moment();
     selected_date = selected_date.date(elm.text());
+    selected_date = selected_date.toISOString();
     var url = `/mobile_apps/my_meetings?date=${selected_date}&calender_type=day&access_token=${window.accessToken}`
-
     window.location.href = url;
   }
 });
