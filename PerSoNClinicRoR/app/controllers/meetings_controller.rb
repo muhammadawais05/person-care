@@ -9,14 +9,18 @@ class MeetingsController < ApplicationController
   layout "simple", only: :confirm_meeting_attendee
 
   def create
-    ActiveRecord::Base.transaction do
-      meeting = current_user.scheduled_meetings.new(create_params)
+    if Time.zone.today > params[:meeting][:date].to_date
+      flash[:error] = "Can't create meeting, date has passed!"
+    else
+      ActiveRecord::Base.transaction do
+        meeting = current_user.scheduled_meetings.new(create_params)
 
-      users_params.each do |id|
-        meeting.meeting_attendees.create(user_id: id)
-      end if meeting.save
+        users_params.each do |id|
+          meeting.meeting_attendees.create(user_id: id)
+        end if meeting.save
+      end
+      flash[:success] = "Meeting created, and verification email has been sent to user!"
     end
-    flash[:success] = "Meeting created, and verification email has been sent to user!"
     redirect_to controller: 'dashboard', action: 'index', current_date: params[:meeting][:date]
   end
 

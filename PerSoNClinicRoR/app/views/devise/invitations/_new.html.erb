@@ -9,19 +9,15 @@
            <% end %>
               <% cookies[:message] = nil %>
 	<%#= devise_error_messages! %>
-<% if current_user.is_superadmin == false %> 	
-<%= f.hidden_field :healthcoach_user_id, value: current_user.id %>
-<%= f.hidden_field :account_status_id, :value => 0 %>
-<%= f.hidden_field :healthcoach_indicator, :value => 1  %>
-<% else %>
-<%= f.hidden_field :healthcoach_user_id, value:current_user.id %>
-<%= f.hidden_field :account_status_id, :value => 0 %>
-<%= f.hidden_field :healthcoach_indicator, :value => 0  %>
-
-
-<% end %>
-
-
+	<% if current_user.is_superadmin == false %>
+		<%= f.hidden_field :healthcoach_user_id, value: current_user.id %>
+		<%= f.hidden_field :account_status_id, :value => 0 %>
+		<%= f.hidden_field :healthcoach_indicator, :value => 1  %>
+		<% else %>
+		<%= f.hidden_field :healthcoach_user_id, value:current_user.id %>
+		<%= f.hidden_field :account_status_id, :value => 0 %>
+		<%= f.hidden_field :healthcoach_indicator, :value => 0  %>
+	<% end %>
 	<div class="form-group">
 		<%= f.label "Screen Name *", class: "col-sm-3 control-label" %>
 		<div class="col-sm-9">
@@ -46,14 +42,14 @@
 	<div class="form-group">
 		<%= f.label "Gender *", class: "col-sm-3 control-label" %>
 		<div class="col-sm-9">
-			<%= f.select :gender, User::GENDER, {:prompt => "-- Select --"}, {class: "form-control"} %>
+			<%= f.select :gender, User::GENDER, {}, {class: "form-control"} %>
 			<div id="gender_error" class="error_div"></div>
 		</div>
 	</div>
 	<div class="form-group">
 		<%= f.label :age_group, class: "col-sm-3 control-label" %>
 		<div class="col-sm-9">
-			<%= f.select :age_group, User::AGE_GROUP, {:prompt => "-- Select --"}, {class: "form-control"} %>
+			<%= f.select :age_group, User::AGE_GROUP, {}, {class: "form-control"} %>
 		</div>
 	</div>
 	<div class="form-group">
@@ -157,8 +153,8 @@
 		        }else{
 		          return valid;
 		        }
-			});     
+			});
 		});
-		
+
 	});
 </script>

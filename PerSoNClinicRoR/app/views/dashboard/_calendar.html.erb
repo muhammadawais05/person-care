@@ -84,8 +84,10 @@
         </div>
     </div>
     <% if !current_user.is_superadmin and calender_type != "month" %>
-        <div class="parent_btn_add">
-            <button class="btn_add" id="add-btn-on-calendar">Add +</button>
-        </div>
+        <% if Time.zone.today < current_date %>
+            <div class="parent_btn_add">
+                <button class="btn_add" id="add-btn-on-calendar">Add +</button>
+            </div>
+        <% end %>
     <% end %>
 </div>

@@ -106,7 +106,10 @@ $(document).on 'click', '.change-status-radio', ->
         $searchElement.each ->
           if $(this).find(".pagesearch_text:contains('" + searchText + "')").length > 0
             $(this).show()
+            $('.add-modal-form-error').css 'display', 'none'
           else
+            $('.add-modal-form-error').css 'display', 'block'
+            $('.add-modal-form-error').text 'Patient not found'
             $(this).hide()
 
 @initPageSearchforums = ->
