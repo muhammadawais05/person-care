@@ -14,11 +14,6 @@
     <li id="subnav_depression" class="<%if active == 'depression'%>active<%end%> subnav"><a href="/users/<%=@user.id%>/depressions" data-remote="true">Depressions</a></li>
     <li id="subnav_weightlogs" class="<%if active == 'weight_logs'%>active<%end%> subnav"><a href="/users/<%=@user.id%>/weight_logs" data-remote="true">Weight</a></li>
     <li id="subnav_therapists" class="<%if active == 'therapist'%>active<%end%> subnav"><a href="<%=therapists_user_path(@user.id)%>" data-remote="true">Therapist Note</a></li>
-    <li id="subnav_therapists" class="<%if active == 'therapist'%>active<%end%> subnav">
-      <a href="<%=therapists_user_path(@user.id)%>" data-remote="true">
-        Therapist Note
-      </a>
-    </li>
 
     <li id="subnav_evisits" class="<%if active == 'evisits'%>active<%end%> subnav">
       <a href="<%= meetings_details_user_path(@user.id) %>" data-remote="true">
