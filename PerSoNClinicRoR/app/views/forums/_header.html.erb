@@ -11,28 +11,14 @@
        </div>
 </div>
 
-<br><br>
-
-
 <div class="mail_option row active">
-	  <div class="col-lg-2">
-                 <!--<a  href=""  data-filter="all"  onclick="javascript:allforum();">All</a>-->
-                 <button type="button" class="btn btn-default forum_btn" data-filter="all" onclick="javascript:allforum();">All</button> 
-           </div>
-       <div class="col-lg-2">
-                <!--  <a  href=""  data-filter="Most_favourite"  onclick="javascript:Mostfavourite();">Most Favourite</a> -->
-              <button type="button" class="btn btn-success forum_btn" data-filter="Most_favourite" onclick="javascript:Mostfavourite();">Most Favourite</button>
-        </div>
-         <div class="col-lg-2">
-                <!--  <a  href=""  data-filter="Most_comment"  onclick="javascript:Mostcomment();">Most comment</a> -->
-              <button type="button" class="btn btn-warning forum_btn" data-filter="Most_comment" onclick="javascript:Mostcomment();">Most Commented</button> 
-	</div>
-       <div class="col-lg-2">
-<a  href="" onclick = "javascript:locate_url();"   class="btn btn-danger forum_btn" > Add</a>
-<!--  <a href="#" data-toggle="modal"  class="btn btn-danger forum_btn" data-target="#ForumModals"> Add</a>
- <button type="button" class="btn btn-danger forum_btn"  data-filter="add_forum"><%= link_to "Add", "forums/add_forum"  %></button> --> 
-</div>
-	<div class="col-lg-4">
+  <div class="col-lg-6">
+    <button type="button" class="btn btn-default forum_btn" data-filter="all" onclick="javascript:allforum();">All</button>
+    <button type="button" class="btn btn-success forum_btn" data-filter="Most_favourite" onclick="javascript:Mostfavourite();">Most Favourite</button>
+    <button type="button" class="btn btn-warning forum_btn" data-filter="Most_comment" onclick="javascript:Mostcomment();">Most Commented</button>
+    <a  href="" onclick = "javascript:locate_url();"   class="btn btn-danger forum_btn" > Add</a>
+  </div>
+	<div class="col-lg-4 col-lg-offset-2">
 		<div class="input-group stylish-input-group">
 			<input type="text" class="form-control pagesearch" placeholder="Search" data-searchdiv="forum_box" results="5">
 			<span class="input-group-addon">

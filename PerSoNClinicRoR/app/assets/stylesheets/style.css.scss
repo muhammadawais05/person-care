@@ -231,3 +231,15 @@ color: #0042ff;
 cursor: pointer;
 
 }
+
+@media only screen and (min-width: 600px) {
+    .mail_option {
+        margin-top: 30px;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .mail_option {
+        margin-top: 10px;
+    }
+}
