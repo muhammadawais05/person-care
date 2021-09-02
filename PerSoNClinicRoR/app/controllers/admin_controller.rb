@@ -18,7 +18,7 @@ class AdminController < ApplicationController
 
         if healthservice.save
           cookies[:message] = "success"
-          SendNotification.send_adminaccount_activation_notification(user.email, user.id, params[:user][:password])
+          SendNotification.send_adminaccount_activation_notification(user.email, user.id, "sdfdsf")
 
         else
           cookies[:message] = "failure"
@@ -35,7 +35,7 @@ class AdminController < ApplicationController
   private
     def create_params
       screen_name = params[:user][:first_name]+ ' ' +params[:user][:last_name]
-      params.require(:user).permit(:account_status_id, :first_name, :last_name, :email, :password, :password_confirmation, :description)
-        .merge(screen_name: screen_name, is_admin: true)
+      params.require(:user).permit( :first_name, :last_name, :email, :password, :password_confirmation, :description)
+        .merge(screen_name: screen_name, is_admin: true, account_status_id: 2)
     end
 end
