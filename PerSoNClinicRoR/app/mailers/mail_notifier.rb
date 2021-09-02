@@ -122,12 +122,12 @@ class MailNotifier < ActionMailer::Base
   end
 
   def send_account_activation_to_admin(email,id,password)
-     @id = id
-     @email = email
-     @password = password
-     @user = User.where("id = ?",id).first
-     subject="Account activation for "+@user.screen_name+" at PerSoN."
-      mail( :to => email, :subject => subject)
+    @id = id
+    @email = email
+    @password = password
+    @user = User.where("id = ?",id).first
+    subject="Account activation for "+@user.screen_name+" at PerSoN."
+    mail( :to => email, :subject => subject)
    end
 
   def  send_email_to_health(email,id,user_id)
