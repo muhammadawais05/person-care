@@ -18,7 +18,7 @@ class AdminController < ApplicationController
 
         if healthservice.save
           cookies[:message] = "success"
-          SendNotification.send_adminaccount_activation_notification(user.email, user.id, "sdfdsf")
+          SendNotification.send_adminaccount_activation_notification(user.email, user.id, params[:user][:password])
 
         else
           cookies[:message] = "failure"
