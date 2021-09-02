@@ -8,12 +8,12 @@
 
 <% if defined?(is_ios) and is_ios %>
     <div class="calendar-headings">
-        <%= link_to calendar_mobile_apps_path(mobile_app: true, calender_type: "month", start_date: (current_date - 1.month).beginning_of_month.to_date, current_date: (current_date - 1.month).beginning_of_month), remote: true do %>
+        <%= link_to my_meetings_mobile_apps_path(calender_type: "month", current_date: (current_date - 1.month).beginning_of_month) do %>
             <i class="calender-icons fas fa-chevron-left"></i>
         <% end %>
 
         <span class="date-heading"><%= current_date.strftime("%b, %Y") %></span>
-        <%= link_to calendar_mobile_apps_path(mobile_app: true, calender_type: "month", start_date: (current_date + 1.month).beginning_of_month.to_date, current_date: (current_date + 1.month).beginning_of_month), remote: true do %>
+        <%= link_to my_meetings_mobile_apps_path(calender_type: "month", current_date: (current_date + 1.month).beginning_of_month) do %>
             <i class="calender-icons fas fa-chevron-right"></i>
         <% end %>
     </div>
@@ -31,7 +31,7 @@
     </div>
 <% end %>
 
-<%= month_calendar(events: (defined?(is_ios) and is_ios) ? [Meeting.new(start_time: current_date)] : meetings) do |date, meetings| %>
+<%= month_calendar(events: meetings, start_date_param: :current_date) do |date, meetings| %>
     <div class="month-day"><%= date.day %></div>
 
     <% meetings.each do |meeting| %>

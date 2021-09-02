@@ -7,7 +7,6 @@ module Calendarable
     @calender_type = params[:calender_type] || "day"
     @mobile_app = params[:mobile_app] || false
     @meetings = load_meetings
-
   end
 
   def setup_meeting_details

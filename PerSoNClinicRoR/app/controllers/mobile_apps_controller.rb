@@ -80,16 +80,16 @@ class MobileAppsController < Api::V1::BaseController
     end
 
     def load_data
-      @current_date = params[:date]&.to_datetime || DateTime.now
-      @today_date = params[:date] ? params[:date].to_date.to_s : Date.today.to_s
+      @current_date = params[:current_date]&.to_datetime || DateTime.now
+      @today_date = params[:current_date] ? params[:current_date].to_date.to_s : Date.today.to_s
       @calender_type = params[:calender_type] || "day"
 
-      @health_coach = current_user.healthcoach_user
+      @health_coach = current_user.healthcoach_user || current_user
       @today = current_user.meetings.includes(:users).limit_day(@current_date)
 
       @current_user = current_user
       @shifts = ShiftService.new(@health_coach.meetings.limit_day(@current_date).pluck(:start_time, :end_time))
-
+      @meetings = [ Meeting.new(start_time: @current_date) ]
     end
 
     def render_error message
