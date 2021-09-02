@@ -48,7 +48,7 @@
       <div id = "Most_Favourite" class="hide">
         <% @patient_forums_favourite.each do |forum| %>
          <div class = "row pagesearchfourm_div" id = "forum_list">
-            <div class="col-xs-2 patient-img"><span class="<%= forum.user_avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user_avatar%>" alt="user" class="img-circle"></div>
+            <div class="col-xs-3 patient-img"><span class="<%= forum.user_avatar_icon %>"></span><img class="patient-profile-pic" src="<%=forum.user_avatar%>" alt="user" class="img-circle"></div>
              <div class="col-xs-4 patient-desc pagesearchfourm_text">
                 <p class="margin-none"><%= truncate(forum.topic, length: 50) %></p>
                 <p class="margin-none"><%= truncate(forum.content, length: 50) %></p>
