@@ -114,6 +114,8 @@ Rails.application.configure do
 #:authentication       => "password",
 # :enable_starttls_auto => true
 #}
+  config.action_mailer.default_url_options = { host: 'https://dev.person.clinic/' }
+  Rails.application.routes.default_url_options[:host] = 'https://dev.person.clinic/'
   # config.action_mailer.default_url_options = { host: 'https://localhost:3000' }
   # Rails.application.routes.default_url_options[:host] = 'https://holycrosshealth.person-clinic.com'
 
