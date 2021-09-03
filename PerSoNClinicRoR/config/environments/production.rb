@@ -24,7 +24,7 @@ Rails.application.configure do
   config.serve_static_assets = true
 
   # Compress JavaScripts and CSS.
-  config.assets.js_compressor = Uglifier.new(harmony: true)
+  config.assets.js_compressor = :uglifier
   # config.assets.css_compressor = :sass
 
   # Do not fallback to assets pipeline if a precompiled asset is missed.
@@ -77,12 +77,12 @@ Rails.application.configure do
   # Do not dump schema after migrations.
   config.active_record.dump_schema_after_migration = false
 
-#  SSL configuration
-#   Person::Application.configure do
-#      config.force_ssl = true
-#   end
+  #  SSL configuration
+  #   Person::Application.configure do
+  #      config.force_ssl = true
+  #   end
 
-# Mail configuration
+  # Mail configuration
   config.action_mailer.delivery_method = :sendmail
   # Defaults to:
   # config.action_mailer.sendmail_settings = {
@@ -98,13 +98,13 @@ Rails.application.configure do
   #config.action_mailer.delivery_method = :smtp
   #ActionMailer::Base.smtp_settings = {
   #:address              => "smtp.office365.com",
-#:port                 =>  587,
-#:domain               => "smtp.office365.com",
-#:user_name            => "techsupport@elevationdirect.com",
-# :password             => "smdjq3265T",
-#:authentication       => "password",
-# :enable_starttls_auto => true
-#}
+  #:port                 =>  587,
+  #:domain               => "smtp.office365.com",
+  #:user_name            => "techsupport@elevationdirect.com",
+  # :password             => "smdjq3265T",
+  #:authentication       => "password",
+  # :enable_starttls_auto => true
+  #}
   config.action_mailer.default_url_options = { host: 'https://holycrosshealth.person-clinic.com' }
   Rails.application.routes.default_url_options[:host] = 'https://holycrosshealth.person-clinic.com'
 
