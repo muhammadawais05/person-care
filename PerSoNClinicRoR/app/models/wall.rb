@@ -64,7 +64,7 @@ class Wall < ActiveRecord::Base
     UserWall.where(wall_id: self.id).delete_all
     HighFive.where(wall_id: self.id).delete_all
     Abuse.where(wall_id: self.id).delete_all
-                Wallattachment.where(wall_id: self.id).delete_all
+    Wallattachment.where(wall_id: self.id).delete_all
     Wall.where(parent_id: self.id).delete_all
     self.destroy
   end
@@ -80,9 +80,12 @@ class Wall < ActiveRecord::Base
   end
 
   private
-    def generate_event
-      if user.healthcoach_user.present?
-        EventNotificationService.notify("wall_update/#{user.healthcoach_user.notification_token}", Time.now)
-      end
+  def generate_event
+    if user.is_admin
+      EventNotificationService.notify("wall_update/#{user.notification_token}", Time.now)
+
+    elsif user.healthcoach_user.present?
+      EventNotificationService.notify("wall_update/#{user.healthcoach_user.notification_token}", Time.now)
     end
+  end
 end
