@@ -69,7 +69,7 @@ class User < ActiveRecord::Base
     if is_admin
       notification_token
     else
-      healthcoach_user.notification_token
+      healthcoach_user&.notification_token
     end
   end
 
