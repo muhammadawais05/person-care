@@ -1,6 +1,6 @@
 class User < ActiveRecord::Base
   devise :invitable, :database_authenticatable, :registerable,
-     :recoverable, :rememberable, :trackable, :validatable, :invitable, :async
+    :recoverable, :rememberable, :trackable, :validatable, :invitable, :async
 
   PER_PAGE = 10
   AGE_GROUP = ["--select anyone age group--","10-20","21-30","31-40", "41-50", "51-60", "61-70"]
@@ -46,9 +46,9 @@ class User < ActiveRecord::Base
   accepts_nested_attributes_for :user_circle_roles, allow_destroy: true
 
   has_attached_file :avatar, :styles => { :thumb => "50X50", :small => "200x200>" },
-      :url => "/system/:attachment/:id/:style/:filename",
-      :path => ":rails_root/public/system/:attachment/:id/:style/:basename.:extension",
-      :default_url => "/default_profile_pic.jpg"
+    :url => "/system/:attachment/:id/:style/:filename",
+    :path => ":rails_root/public/system/:attachment/:id/:style/:basename.:extension",
+    :default_url => "/default_profile_pic.jpg"
   has_attached_file :background_image,
     :url => "/system/:attachment/:id/:style/:filename",
     :path => ":rails_root/public/system/:attachment/:id/:style/:basename.:extension",
@@ -61,8 +61,16 @@ class User < ActiveRecord::Base
 
   def meetings
     Meeting.joins(:meeting_attendees)
-           .where("scheduler_id = :userId OR meeting_attendees.user_id = :userId", userId: self.id)
-           .order(start_time: :asc)
+    .where("scheduler_id = :userId OR meeting_attendees.user_id = :userId", userId: self.id)
+    .order(start_time: :asc)
+  end
+
+  def get_notification_token
+    if is_admin
+      notification_token
+    else
+      healthcoach_user.notification_token
+    end
   end
 
   def send_subscription_mail params
@@ -176,10 +184,10 @@ class User < ActiveRecord::Base
   handle_asynchronously :deliver_account_status_details
 
 
-        def send_heathcoach_notification(email,id)
-        MailNotifier.send_heathcoach_notification_to_user(email,id).deliver
-        end
-        handle_asynchronously :send_heathcoach_notification
+  def send_heathcoach_notification(email,id)
+    MailNotifier.send_heathcoach_notification_to_user(email,id).deliver
+  end
+  handle_asynchronously :send_heathcoach_notification
 
 
   def account_status_email
@@ -220,7 +228,7 @@ class User < ActiveRecord::Base
 
   def user_relationship
     if self.user_circle_roles.blank?
-     "N/A"
+      "N/A"
     else
       if self.user_role_name == "Quitter"
         "N/A"
@@ -260,38 +268,38 @@ class User < ActiveRecord::Base
     {"name" => "#{rt}"}
   end
 
-        def destroy_supporters
+  def destroy_supporters
     ucr = UserCircleRole.where(:user_id => self.id).first
     if ucr.role_id == 1
       User.joins(:user_circle_roles).where("user_circle_roles.circle_id = :circle_id AND user_circle_roles.user_id != :user_id", {circle_id: ucr.circle_id, user_id: ucr.user_id}).destroy_all
     end
-            unless UserVerification.where(:email => self.email).first.blank?
-         UserVerification.where(:email => self.email).first.destroy
-            end
-        end
+    unless UserVerification.where(:email => self.email).first.blank?
+      UserVerification.where(:email => self.email).first.destroy
+    end
+  end
 
-          def destroy_activites
-            Wall.where(:from_user_id => self.id).destroy_all
-            @painsym = Pain.where(:user_id => self.id)
-            unless @painsym.blank?
-             @painsym.each do |sym|
-                 PainsymptomAnswer.where(:pains_id => sym.id).destroy_all
-               end
-            end
-            if @painsym.last
-            Pain.where(:user_id => self.id).destroy_all
-            end
-            #@forum_comment = Forum.where("from_user_id = ? AND parent_id is not null",self.id)
-               #unless @forum_comment.blank?
-                #@forum_comment.each do |comm|
-                           #  @forumcomment = Forum.where("id = ? and parent_id is null",comm.parent_id).first
-                            #   @forumcomment.update_attribute(:comment_count, @forumcomment.comment_count - 1)
-                #end
-             #end
-            Forum.where(:from_user_id => self.id).destroy_all
-            DepressionWidget.where(:user_id => self.id).destroy_all
-            DepressionResult.where(:user_id => self.id).destroy_all
-        end
+  def destroy_activites
+    Wall.where(:from_user_id => self.id).destroy_all
+    @painsym = Pain.where(:user_id => self.id)
+    unless @painsym.blank?
+      @painsym.each do |sym|
+        PainsymptomAnswer.where(:pains_id => sym.id).destroy_all
+      end
+    end
+    if @painsym.last
+      Pain.where(:user_id => self.id).destroy_all
+    end
+    #@forum_comment = Forum.where("from_user_id = ? AND parent_id is not null",self.id)
+    #unless @forum_comment.blank?
+    #@forum_comment.each do |comm|
+    #  @forumcomment = Forum.where("id = ? and parent_id is null",comm.parent_id).first
+    #   @forumcomment.update_attribute(:comment_count, @forumcomment.comment_count - 1)
+    #end
+    #end
+    Forum.where(:from_user_id => self.id).destroy_all
+    DepressionWidget.where(:user_id => self.id).destroy_all
+    DepressionResult.where(:user_id => self.id).destroy_all
+  end
   def self.get_users_with_pagination current_user, page, cond = "", per_page = PER_PAGE, is_pagination = true, basic_info = nil
     active_id = AccountStatus.active_id
     select_query = "users.id, screen_name, CASE WHEN users.account_status_id = #{active_id} THEN true ELSE false END as is_active, email, CASE WHEN users.screen_name is null THEN email ELSE screen_name END as user_name, CASE WHEN avatar_file_name is null THEN '/default_profile_pic.jpg' ELSE concat('/system/avatars/', users.id, '/small/', avatar_file_name) END as user_avatar, (CASE WHEN user_circle_roles.id is not null Then (CASE WHEN (select name from roles where roles.id = user_circle_roles.role_id) = 'Patient' THEN 'user-type-patient' ELSE 'user-type-supporter' END) ELSE '' END) as user_avatar_icon"
