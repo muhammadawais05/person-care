@@ -105,8 +105,8 @@ Rails.application.configure do
   #:authentication       => "password",
   # :enable_starttls_auto => true
   #}
-  config.action_mailer.default_url_options = { host: 'https://holycrosshealth.person-clinic.com' }
-  Rails.application.routes.default_url_options[:host] = 'https://holycrosshealth.person-clinic.com'
+  config.action_mailer.default_url_options = { host: 'https://dev.person.clinic' }
+  Rails.application.routes.default_url_options[:host] = 'https://dev.person.clinic'
 
   # Report receipients
   config.report_receipients = 'lead@personclinic.net'
