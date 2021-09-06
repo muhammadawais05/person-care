@@ -1,93 +1,88 @@
 <div class="content-box-4 person-calendar row">
-    <div class="parent_calendar_header">
-        <div class="calendar-header">
-            <div class="parent-calendar-text">
-                <div class="calendar-text">Calendar</div>
-            </div>
-            <div class="calendar-options col-md-8">
-                <%= link_to calendar_dashboard_index_path(calender_type: "day"), remote: true do %>
-                    <div class="calendar-option <%= calender_type == 'day' ? 'selected' : '' %>">Day</div>
-                <% end %>
-
-                <%= link_to calendar_dashboard_index_path(calender_type: "month"), remote: true do %>
-                    <div class="calendar-option <%= calender_type == 'month' ? 'selected' : '' %>">Month</div>
-                <% end %>
-            </div>
-        </div>
-        <div id="calendarWrap" class="col-md-12 col-sm-12 col-xs-12">
-            <% if calender_type == "month" %>
-                <%= render :partial => "shared/month_calendar",
+  <div class="parent_calendar_header">
+    <div class="calendar-header">
+      <div class="parent-calendar-text">
+        <div class="calendar-text">Calendar</div>
+      </div>
+      <div class="calendar-options col-md-8">
+        <%= link_to calendar_dashboard_index_path(calender_type: "day"), remote: true do %>
+          <div class="calendar-option <%= calender_type == 'day' ? 'selected' : '' %>">Day</div>
+        <% end %>
+        <%= link_to calendar_dashboard_index_path(calender_type: "month"), remote: true do %>
+          <div class="calendar-option <%= calender_type == 'month' ? 'selected' : '' %>">Month</div>
+        <% end %>
+      </div>
+    </div>
+    <div id="calendarWrap" class="col-md-12 col-sm-12 col-xs-12">
+      <% if calender_type == "month" %>
+        <%= render :partial => "shared/month_calendar",
                         locals: {
                             current_date: current_date,
                             meetings: @meetings,
                         }
                 %>
-            <% end %>
-            <% if calender_type == "week" %>
-                <%= month_calendar(events: meetings) do |date, meetings| %>
-                    <span class="month-day"><%= date.day %></span>
-
-                    <% meetings.each do |meeting| %>
-                    <% end %>
-                <% end %>
-            <% end %>
-            <% if calender_type == "day" %>
-                <div class="calendar-headings">
-                    <%= link_to calendar_dashboard_index_path(calender_type: "day", start_date: (current_date - 1.day), current_date: (current_date - 1.day)), remote: true do %>
-                        <i class="calender-icons fas fa-chevron-left"></i>
-                    <% end %>
-
-                    <span class="date-heading" id="edit-date-heading"><%= current_date.strftime("%d %b, %Y") %></span>
-
-                    <%= link_to calendar_dashboard_index_path(calender_type: "day", start_date: (current_date + 1.day), current_date: (current_date + 1.day)), remote: true do %>
-                        <i class="calender-icons fas fa-chevron-right"></i>
-                    <% end %>
-                </div>
-                <div class="days-wrap">
-                    <% if meetings.length < 1 %>
-                        <div class="no-meetings-wrap">
-                            <i class="fas fa-calendar-day"></i>
-                            <p>No events in this day</p>
-                        </div>
-                    <% else %>
-                        <% meetings.each do |meeting| %>
-                            <div class="day-calendar-wrap">
-                                <span class="meeting-user col-md-4"><%= meeting.meeting_user(current_user_id).name %></span>
-                                <span class="meeting-time-icons col-md-8">
-                                    <span class="meeting-time">
-                                        <span class="at-text">at</span>
-                                        <span><%= meeting.start_time.strftime("%l%P") %></span>
-                                        -
-                                        <span><%= meeting.end_time.strftime("%l%P") %></span>
-                                    </span>
-                                    <% unless current_user.is_superadmin %>
-                                        <span class="meeting-icons">
-                                            <% if meeting.confirmed? %>
-                                                <%= link_to chime_call_meeting_path(meeting), remote: true do %>
-                                                    <i class="fas fa-phone-alt"></i>
-                                                <% end %>
-                                            <% else %>
-                                                <span data-toggle="tooltip" data-placement="auto" title="Waiting confirmation"><i class="fas fa-phone-alt"></i></span>
-                                            <% end %>
-
-                                            <%= link_to edit_meeting_meeting_path(meeting), remote: true do %>
-                                                <i class="fas fa-pencil-alt" id="open-edit-modal"></i>
-                                            <% end %>
-                                        </span>
-                                    <% end %>
-                                </span>
-                            </div>
-                        <% end %>
-                    <% end %>
-                </div>
-            <% end %>
-        </div>
-    </div>
-    <% if !current_user.is_superadmin and calender_type != "month" %>
-        <% if Time.zone.today < current_date %>
-            <div class="parent_btn_add">
-                <button class="btn_add" id="add-btn-on-calendar">Add +</button>
-            </div>
+      <% end %>
+      <% if calender_type == "week" %>
+        <%= month_calendar(events: meetings) do |date, meetings| %>
+          <span class="month-day"><%= date.day %></span>
+          <% meetings.each do |meeting| %>
+          <% end %>
         <% end %>
+      <% end %>
+      <% if calender_type == "day" %>
+        <div class="calendar-headings">
+          <%= link_to calendar_dashboard_index_path(calender_type: "day", start_date: (current_date - 1.day), current_date: (current_date - 1.day)), remote: true do %>
+            <i class="calender-icons fas fa-chevron-left"></i>
+          <% end %>
+          <span class="date-heading" id="edit-date-heading"><%= current_date.strftime("%d %b, %Y") %></span>
+          <%= link_to calendar_dashboard_index_path(calender_type: "day", start_date: (current_date + 1.day), current_date: (current_date + 1.day)), remote: true do %>
+            <i class="calender-icons fas fa-chevron-right"></i>
+          <% end %>
+        </div>
+        <div class="days-wrap">
+          <% if meetings.length < 1 %>
+            <div class="no-meetings-wrap">
+              <i class="fas fa-calendar-day"></i>
+              <p>No events in this day</p>
+            </div>
+          <% else %>
+            <% meetings.each do |meeting| %>
+              <div class="day-calendar-wrap">
+                <span class="meeting-user col-md-4"><%= meeting.meeting_user(current_user_id).name %></span>
+                <span class="meeting-time-icons col-md-8">
+                  <span class="meeting-time">
+                    <span class="at-text">at</span>
+                    <span><%= meeting.start_time.strftime("%l:%M %P") %></span>
+                    -
+                    <span><%= meeting.end_time.strftime("%l:%M %P") %></span>
+                  </span>
+                  <% unless current_user.is_superadmin %>
+                    <span class="meeting-icons">
+                      <% if meeting.confirmed? %>
+                        <%= link_to chime_call_meeting_path(meeting), remote: true do %>
+                          <i class="fas fa-phone-alt"></i>
+                        <% end %>
+                      <% else %>
+                        <span data-toggle="tooltip" data-placement="auto" title="Waiting confirmation"><i class="fas fa-phone-alt"></i></span>
+                      <% end %>
+                      <%= link_to edit_meeting_meeting_path(meeting), remote: true do %>
+                        <i class="fas fa-pencil-alt" id="open-edit-modal"></i>
+                      <% end %>
+                    </span>
+                  <% end %>
+                </span>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <% if !current_user.is_superadmin and calender_type != "month" %>
+    <% if Time.zone.today < current_date %>
+      <div class="parent_btn_add">
+        <button class="btn_add" id="add-btn-on-calendar">Add +</button>
+      </div>
     <% end %>
+  <% end %>
 </div>
