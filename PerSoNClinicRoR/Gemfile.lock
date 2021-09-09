@@ -139,6 +139,8 @@ GEM
     fcm (1.0.2)
       faraday (~> 1.0.0)
     ffi (1.13.1)
+    figaro (1.2.0)
+      thor (>= 0.14.0, < 2)
     firebase (0.2.8)
       googleauth
       httpclient (>= 2.5.3)
@@ -328,6 +330,11 @@ GEM
       actionpack (>= 4.0)
       activesupport (>= 4.0)
       sprockets (>= 3.0.0)
+    stripe (5.38.0)
+    stripe-rails (2.3.0)
+      rails (>= 5.1)
+      responders
+      stripe (>= 3.15.0)
     terrapin (0.6.0)
       climate_control (>= 0.0.3, < 1.0)
     thor (1.0.1)
@@ -378,6 +385,7 @@ DEPENDENCIES
   devise_invitable
   doorkeeper
   fcm
+  figaro
   firebase
   font-awesome-sass
   geocoder
@@ -409,6 +417,7 @@ DEPENDENCIES
   simple_calendar (~> 2.4)
   spinjs-rails
   spring
+  stripe-rails
   tod
   turbolinks
   uglifier

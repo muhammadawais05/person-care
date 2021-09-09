@@ -19,14 +19,17 @@ module Person
     # The default locale is :en and all translations from config/locales/*.rb,yml are auto loaded.
     # config.i18n.load_path += Dir[Rails.root.join('my', 'locales', '*.{rb,yml}').to_s]
     # config.i18n.default_locale = :de
+    config.stripe.secret_key = ENV["STRIPE_SECRET_KEY"]
+    config.stripe.publishable_key = ENV["STRIPE_PUBLISH_KEY"]
+
     config.active_record.observers = :activity_observer, :wall_observer, :high_five_observer
-    
+
     config.middleware.insert_before 0, Rack::Cors do
       allow do
-       origins '*'
+        origins '*'
         resource '*', :headers => :any, :methods => [:get, :post, :options]
       end
-    end 
+    end
 
   end
 end
