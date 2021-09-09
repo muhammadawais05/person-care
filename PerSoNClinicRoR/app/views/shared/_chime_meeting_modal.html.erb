@@ -4,7 +4,7 @@
       <div class="meeting-wrap">
 
         <div class="media-wrap">
-          <div class="meeting-name hide" id="meeting" meeting-data="<%= get_meeting_data(meeting, current_user.id) %>">
+          <div class="meeting-name hide" id="meeting" meeting-data="<%= get_meeting_data(meeting, current_user.id) %>" meeting-ast="<%= meeting.actual_start_time %>">
             <%= meeting.meeting_user(current_user.id).name %>
             |
             <div class="red-dot"></div>
@@ -106,7 +106,17 @@
     var minutesLabel = document.getElementById("minutes");
     var secondsLabel = document.getElementById("seconds");
     var totalSeconds = 0;
-    setInterval(moveLoader, 1000);
+    var actual_start_time = $('#meeting').attr('meeting-ast');
+
+    if(actual_start_time != '') {
+      var ast = new Date(actual_start_time);
+      var cst = new Date();
+      var seconds = Math.floor((cst - ast) / 1000);
+      totalSeconds = totalSeconds + seconds;
+      alert(totalSeconds)
+    }
+
+    setInterval(setTime, 1000);
 
     function setTime() {
       ++totalSeconds;
