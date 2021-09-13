@@ -29,6 +29,8 @@ class User < ActiveRecord::Base
   has_many :user_device_datas, :dependent => :destroy
   has_many :activity_details, :dependent => :destroy
 
+  has_one :subscription, dependent: :destroy
+
   has_many :edit_entries, :dependent => :destroy
   has_many :journal_reports, :dependent => :destroy
   has_many :library_reports, :dependent => :destroy
