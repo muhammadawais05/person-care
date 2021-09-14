@@ -1,66 +1,59 @@
 <div class="d-flex align-items-center justify-content-center meeting-title">
-    My Meeting
+  My Meeting
 </div>
-
 <div class="d-flex align-items-center justify-content-between">
-    <span class="mobile-font-size">
-        My Plan
-    </span>
-    <%= link_to "E-Visit History", meeting_history_mobile_apps_path, class: "btn btn-default" %>
+  <span class="mobile-font-size">
+    My Plan
+  </span>
+  <%= link_to "E-Visit History", meeting_history_mobile_apps_path, class: "btn btn-default" %>
 </div>
-
 <% if today.length < 1 %>
-    <div class="d-flex align-items-center justify-content-center">
-        <p class="mobile-font-size secondary-text">No meetings today</p>
-    </div>
+  <div class="d-flex align-items-center justify-content-center">
+    <p class="mobile-font-size secondary-text">No meetings today</p>
+  </div>
 <% end %>
-
 <% today.each do |meeting| %>
-    <% meeting_user = meeting.meeting_user(current_user.id) %>
-    <div class="my-plan-wrap">
-        <div class="image-name-wrap">
-            <img class="patient-profile-pic img-circle" src="<%= meeting_user.user_avatar_url %>" alt="user">
-            <div class="name-wrap">
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="name"><%= meeting_user.name %></span>
-                    <div class="icons-wrap">
-                        <% if meeting.confirmed? %>
-                            <%= link_to mobile_app_path(meeting) do %>
-                                <i class="fas fa-phone-alt mobile-icon green-icon "></i>
-                            <% end %>
-                        <% else %>
-                            <span data-toggle="tooltip" data-placement="auto" title="Waiting confirmation"><i class="fas fa-phone-alt mobile-icon disable-mobile-call-icon"></i></span>
-                        <% end %>
-                        <%= link_to edit_meeting_mobile_app_path(meeting) do %>
-                            <i class="fas fa-pencil-alt mobile-icon blue-icon"></i>
-                        <% end %>
-                    </div>
-                </div>
-
-                <div class="date-time-wrap">
-                    <div class="mr-16">
-                        <i class="fa fa-calendar-o"></i>
-                        <%= meeting.start_time.strftime("%m.%d.%Y") %>
-                    </div>
-
-                    <div>
-                        <i class="fa fa-clock-o"></i>
-                        <%= meeting.start_time.strftime("%I:%M %P") %>
-                        -
-                        <%= meeting.end_time.strftime("%I:%M %P") %>
-                    </div>
-                </div>
-            </div>
+  <% meeting_user = meeting.meeting_user(current_user.id) %>
+  <div class="my-plan-wrap">
+    <div class="image-name-wrap">
+      <img class="patient-profile-pic img-circle" src="<%= meeting_user.user_avatar_url %>" alt="user">
+      <div class="name-wrap">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="name"><%= meeting_user.name %></span>
+          <div class="icons-wrap">
+            <% if meeting.confirmed? %>
+              <%= link_to mobile_app_path(meeting), target: '_blank' do %>
+                <i class="fas fa-phone-alt mobile-icon green-icon "></i>
+              <% end %>
+            <% else %>
+              <span data-toggle="tooltip" data-placement="auto" title="Waiting confirmation"><i class="fas fa-phone-alt mobile-icon disable-mobile-call-icon"></i></span>
+            <% end %>
+            <%= link_to edit_meeting_mobile_app_path(meeting) do %>
+              <i class="fas fa-pencil-alt mobile-icon blue-icon"></i>
+            <% end %>
+          </div>
         </div>
+        <div class="date-time-wrap">
+          <div class="mr-16">
+            <i class="fa fa-calendar-o"></i>
+            <%= meeting.start_time.strftime("%m.%d.%Y") %>
+          </div>
+          <div>
+            <i class="fa fa-clock-o"></i>
+            <%= meeting.start_time.strftime("%I:%M %P") %>
+            -
+            <%= meeting.end_time.strftime("%I:%M %P") %>
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
 <% end %>
-
 <div class="d-flex align-items-center justify-content-center meeting-title schedule">
-    Schedule appointment
+  Schedule appointment
 </div>
-
 <div id="calendarWrap" class="person-calendar">
-    <%= render partial: "shared/month_calendar",
+  <%= render partial: "shared/month_calendar",
         locals: {
             current_date: current_date,
             meetings: meetings,
@@ -68,35 +61,31 @@
         }
     %>
 </div>
-
 <% if health_coach.present? %>
-    <%= form_for Meeting.new, url:  create_meetng_mobile_apps_path, html: { method: :post, class: "", id: "createMeetingForm", remote: true } do |f| %>
-        <div class="row">
-            <div class="row col-md-12 col-sm-12 col-xs-12">
-                <div class='alert alert-danger my-meetings-form-error'></div>
-            </div>
-        </div>
-        <input type="hidden" required name="meeting[start_time]" id="startTime" />
-        <input type="hidden" required name="meeting[end_time]" id="endTime" />
-        <input type="hidden" required name="meeting[user_ids]" id="attendeeIds" value="<%= [health_coach.id] %>" />
-        <input type="hidden" name="meeting[date]" id="meetingDate" value="<%= current_date.to_date %>" />
-
-        <% unless current_date < Date.today %>
-            <div id="show-meeting-slots">
-                <%= render partial: 'shared/show_slots', locals: { shifts: shifts, today_date: today_date }  %>
-            </div>
-        <% end %>
-
-        <div class="choose-health">
-            <p class="mobile-font-size">
-                Health Coach
-            </p>
-            <div class="user-details-wrap">
-                <img class="patient-profile-pic img-circle" src="<%= health_coach.user_avatar_url %>" alt="user">
-                <span class="name"><%= health_coach.name %></span>
-            </div>
-        </div>
-
-        <%= f.submit "Send Request", class: "meeting-submit-button" %>
+  <%= form_for Meeting.new, url:  create_meetng_mobile_apps_path, html: { method: :post, class: "", id: "createMeetingForm", remote: true } do |f| %>
+    <div class="row">
+      <div class="row col-md-12 col-sm-12 col-xs-12">
+        <div class='alert alert-danger my-meetings-form-error'></div>
+      </div>
+    </div>
+    <input type="hidden" required name="meeting[start_time]" id="startTime" />
+    <input type="hidden" required name="meeting[end_time]" id="endTime" />
+    <input type="hidden" required name="meeting[user_ids]" id="attendeeIds" value="<%= [health_coach.id] %>" />
+    <input type="hidden" name="meeting[date]" id="meetingDate" value="<%= current_date.to_date %>" />
+    <% unless current_date < Date.today %>
+      <div id="show-meeting-slots">
+        <%= render partial: 'shared/show_slots', locals: { shifts: shifts, today_date: today_date }  %>
+      </div>
     <% end %>
+    <div class="choose-health">
+      <p class="mobile-font-size">
+        Health Coach
+      </p>
+      <div class="user-details-wrap">
+        <img class="patient-profile-pic img-circle" src="<%= health_coach.user_avatar_url %>" alt="user">
+        <span class="name"><%= health_coach.name %></span>
+      </div>
+    </div>
+    <%= f.submit "Send Request", class: "meeting-submit-button" %>
+  <% end %>
 <% end %>
