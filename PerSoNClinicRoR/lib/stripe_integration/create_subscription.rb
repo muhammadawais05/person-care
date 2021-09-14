@@ -28,8 +28,7 @@ module StripeIntegration
       Stripe::Subscription.create(
         {
           customer: customer_id,
-          items: [get_price],
-          trial_end: (Time.now + 15.days).to_i
+          items: [get_price]
         }
       )
     end
