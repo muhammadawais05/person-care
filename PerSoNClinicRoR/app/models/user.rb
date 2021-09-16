@@ -157,7 +157,8 @@ class User < ActiveRecord::Base
   end
 
   def has_support_members
-    UserCircleRole.where("circle_id = ? AND user_id != ?", self.user_circle_roles.first.circle_id, self.id).blank? ? false : true
+    #UserCircleRole.where("circle_id = ? AND user_id != ?", self.user_circle_roles.first.circle_id, self.id).blank? ? false : true
+    UserCircleRole.where("circle_id = ? AND user_id != ?", UserCircleRole.first.circle_id, self.id).blank? ? false : true
   end
 
   def avatar_icon
@@ -266,7 +267,8 @@ class User < ActiveRecord::Base
   end
 
   def relationship_type
-    rt = self.user_circle_roles.first.relationship_type.name unless self.user_circle_roles.first.relationship_type.blank?
+    #rt = self.user_circle_roles.first.relationship_type.name unless self.user_circle_roles.first.relationship_type.blank?
+    rt = UserCircleRole.first.relationship_type.name unless UserCircleRole.first.relationship_type.blank?
     {"name" => "#{rt}"}
   end
 

@@ -29,7 +29,7 @@ module Api::V1::AuthenticationHelper
 				end
 			end
 		end
-			
+
 		message
 	end
 
@@ -40,11 +40,11 @@ module Api::V1::AuthenticationHelper
 		elsif password.blank?
 			message = "Password can't be blank."
 		elsif password.length < 8
-			message = "Password is too short (minimum is 8 characters)"		
+			message = "Password is too short (minimum is 8 characters)"
 		else
                         message=nil;
 	        end
-			
+
 		message
 	end
 
@@ -64,7 +64,7 @@ module Api::V1::AuthenticationHelper
                         #user_verifications = UserVerification.where('lower(email) = ? and is_verified =  ?',email.downcase,'f').order('Created_at desc')
                             user22 = User.where('lower(email) = ? and healthcoach_indicator = ? AND healthcoach_user_id !=0 and  invitation_token is not  null',email.downcase,0).first
                         if uv.blank?
-                        
+
                            message = 0
                         end
                         if user1.blank?
@@ -86,19 +86,19 @@ module Api::V1::AuthenticationHelper
                          if user.blank?
                         else
                            message = 3
-                        end  
+                        end
                        if user4.blank?
                         else
                            message = 4
-                        end                        
+                        end
                        if user5
-                        
+
                            message = 5
-                        end 
+                        end
                        if user22.blank?
                         else
                            message = 1
-                        end 
+                        end
                 end
 		message
 	   end
@@ -123,11 +123,12 @@ module Api::V1::AuthenticationHelper
 				end
 			end
 		end
-			
+
 		message
 	end
 
 	def valid_user_signup_data(email, screen_name, first_name, last_name, gender, age_group, phone, location, password, password_confirmation, verification_code)
+
 		if email.blank?
 			message = "Email can't be blank."
 		elsif screen_name.blank?
@@ -159,35 +160,50 @@ module Api::V1::AuthenticationHelper
 		end
 	end
 
-      def valid_user_signup_data_withoutcode(email, screen_name, first_name, last_name, gender, age_group, phone, location, password, password_confirmation, verification_code)
-		if email.blank?
-			message = "Email can't be blank."
-		elsif screen_name.blank?
-			message = "Screen name can't be blank."
-		elsif first_name.blank?
-			message = "First name can't be blank."
-		elsif gender.blank?
-			message = "Gender can't be blank."
-		elsif age_group.blank?
-			message = "Age group can't be blank."
-		elsif password.blank?
-			message = "Password can't be blank."
-		elsif password_confirmation.blank?
-			message = "Password confirmation can't be blank."
-		#elsif verification_code.blank?
-			#message = "verification code can't be blank."
-		elsif password.length < 8
-			message = "Password is too short (minimum is 8 characters)"
-		elsif password != password_confirmation
-			message = "Password does not matches password confirmation"
-		#elsif UserVerification.where('lower(email) = ?', email.downcase).first.blank?
-			#message = "Wrong email"
-		#elsif User.where('lower(email) = ?', email.downcase).first
-		#	message = "User already registered"
-		#elsif UserVerification.where(verification_code: verification_code).first.blank?
-			#message = "Wrong verification code"
-		#elsif UserVerification.where('lower(email) = ? AND verification_code = ?', email.downcase, verification_code).first.blank?
-			#message = "Wrong email or verification code"
+      def valid_user_signup_data_withoutcode(email, screen_name, first_name, last_name, gender, age_group, phone, location, password, password_confirmation, verification_code, isMarketing)
+
+		if isMarketing == "true"
+			if email.blank?
+				message = "Email can't be blank."
+			elsif password.blank?
+				message = "Password can't be blank."
+			elsif password_confirmation.blank?
+				message = "Password confirmation can't be blank."
+			elsif password.length < 8
+				message = "Password is too short (minimum is 8 characters)"
+			elsif password != password_confirmation
+				message = "Password does not matches password confirmation"
+			end
+		else
+			if email.blank?
+				message = "Email can't be blank."
+			elsif screen_name.blank?
+				message = "Screen name can't be blank."
+			elsif first_name.blank?
+				message = "First name can't be blank."
+			elsif gender.blank?
+				message = "Gender can't be blank."
+			elsif age_group.blank?
+				message = "Age group can't be blank."
+			elsif password.blank?
+				message = "Password can't be blank."
+			elsif password_confirmation.blank?
+				message = "Password confirmation can't be blank."
+			#elsif verification_code.blank?
+				#message = "verification code can't be blank."
+			elsif password.length < 8
+				message = "Password is too short (minimum is 8 characters)"
+			elsif password != password_confirmation
+				message = "Password does not matches password confirmation"
+			#elsif UserVerification.where('lower(email) = ?', email.downcase).first.blank?
+				#message = "Wrong email"
+			#elsif User.where('lower(email) = ?', email.downcase).first
+			#	message = "User already registered"
+			#elsif UserVerification.where(verification_code: verification_code).first.blank?
+				#message = "Wrong verification code"
+			#elsif UserVerification.where('lower(email) = ? AND verification_code = ?', email.downcase, verification_code).first.blank?
+				#message = "Wrong email or verification code"
+			end
 		end
 	end
 end

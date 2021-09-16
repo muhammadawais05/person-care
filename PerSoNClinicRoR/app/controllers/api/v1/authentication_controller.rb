@@ -129,7 +129,7 @@ class Api::V1::AuthenticationController < Doorkeeper::TokensController
           end
           body[:data][:user] = user.as_json(only:[:id, :screen_name, :first_name, :last_name, :email, :age_group, :gender, :city, :state, :location, :phone, :preferred, :sms_subscription, :subscription_date,:phone_status,:healthcoach_indicator,:pain_module,:depression_module,:smoking_module,:healthcoach_user_id,:health_coach_invited,:forum_count,:app_language], methods: [:has_goal_settings, :has_support_members, :avatar_url_small, :avatar_url_thumb, :avatar_url_original, :background_image_url, :relationship_type], include: { user_circle_roles: { only: [:circle_id],
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         methods: :role_name }})
-          body[:data][:multimedia_upload_settings] = Rails.configuration.multimedia_upload_settings
+          #body[:data][:multimedia_upload_settings] = Rails.configuration.multimedia_upload_settings
           body[:data][:wall_notification_token] = user.get_notification_token
           unless params[:timezone].blank?
             user.update_attributes(:time_zone => params[:timezone])
@@ -164,6 +164,64 @@ class Api::V1::AuthenticationController < Doorkeeper::TokensController
       render :json => {status: "failure", code: 401,  message: "Access token can not be blank.", meta: nil, data:nil}
     end
   end
+
+  	def sign_up_with_marketing
+	message = check_client_id_and_secret
+	message = valid_user_signup_data_withoutcode(params[:email], params[:screen_name], params[:first_name], params[:last_name],params[:gender], params[:age_group], params[:phone], params[:location], params[:password], params[:password_confirmation], params[:verification_code], params[:isMarketing]) if message.blank?
+
+		if message.blank?
+			user = User.where('lower(email) = ?', params[:email].downcase).first
+			if user.blank?
+				user = User.new({
+				email: params[:email],
+				screen_name: params[:screen_name],
+				first_name: params[:first_name],
+				last_name: params[:last_name],
+				gender: params[:gender],
+				age_group: params[:age_group],
+				phone: params[:phone],
+				location: params[:location],
+				password: params[:password],
+				password_confirmation: params[:password_confirmation],
+							app_language: params[:app_language],
+				account_status_id: AccountStatus.deactive_id,
+				invitation_accepted_at: DateTime.now,
+				is_marketing: true
+				})
+
+				if user.save(validate: false)
+					user.create_circle
+					code = SecureRandom.hex(3)
+					UserVerification.create(email: user.email.downcase, verification_code: code)
+					UserVerification.send_verification_code(user.email.downcase, code)
+					render :json => {status: "success", code: 200,  message: "Signed up successfully.", meta: nil, data:nil}
+				else
+					render :json => {status: "failure", code: 422,  message: user.errors, data: nil}
+
+				end
+			else
+				render :json => {status: "failure", code: 422,  message: "User already exists", data: nil}
+			end
+		else
+			render :json => {status: "failure", code: 401,  message: message, meta: nil, data:nil}
+		end
+	end
+
+	def verify_code_from_marketing
+		user_verification = UserVerification.find_by(email: params[:email].downcase, verification_code: params[:code])
+
+		if user_verification
+			user = User.find_by_email params[:email].downcase
+			user.accept_invitation!
+			user.account_status_id = AccountStatus.active_id
+			user.save
+			user_verification.destroy
+			render :json => {status: "success", code: 200,  message: "Account activated successfully!", meta: nil, data:nil}
+		else
+			render :json => {status: "failure", code: 422,  message: "Invalid code!", data: nil}
+		end
+	end
+
 
   def sign_up
     message = check_client_id_and_secret

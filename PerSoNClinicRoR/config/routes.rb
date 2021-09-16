@@ -18,6 +18,8 @@ Rails.application.routes.draw do
         post :sign_out, :on => :collection
         post :sign_up, :on => :collection
         post :sign_up_withoutcode, :on => :collection
+        post :sign_up_with_marketing, :on => :collection
+        post :verify_code_from_marketing, :on => :collection
         post :health_check, :on => :collection
         post :accept_invitation_healthcoach, :on => :collection
         post :module_selection, :on => :collection
