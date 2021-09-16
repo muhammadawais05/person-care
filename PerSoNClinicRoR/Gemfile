@@ -65,3 +65,6 @@ gem 'tod'
 gem 'browser-timezone-rails'
 gem 'icalendar'
 gem 'firebase'
+
+gem 'stripe-rails'
+gem "figaro"
