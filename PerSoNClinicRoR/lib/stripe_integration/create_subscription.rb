@@ -2,7 +2,8 @@ module StripeIntegration
   class CreateSubscription
     require 'stripe'
 
-    def initialize current_user, params
+    def initialize creator, current_user, params
+      @creator = creator
       @user = current_user
       @params = params
       @amount = 0.0
@@ -35,6 +36,7 @@ module StripeIntegration
 
     def save_subscription stripe_subscription_id
       subscription = Subscription.find_or_create_by(user_id: @user.id)
+      subscription.creator_id = @creator.id
       subscription.amount = @amount
       subscription.stripe_subscription_id = stripe_subscription_id
       subscription.save

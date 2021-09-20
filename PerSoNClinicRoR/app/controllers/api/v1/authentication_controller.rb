@@ -280,7 +280,7 @@ class Api::V1::AuthenticationController < Doorkeeper::TokensController
 
   def sign_up_withoutcode
     message = check_client_id_and_secret
-    message = valid_user_signup_data_withoutcode(params[:email], params[:screen_name], params[:first_name], params[:last_name],params[:gender], params[:age_group], params[:phone], params[:location], params[:password], params[:password_confirmation], params[:verification_code]) if message.blank?
+    message = valid_user_signup_data_withoutcode(params[:email], params[:screen_name], params[:first_name], params[:last_name],params[:gender], params[:age_group], params[:phone], params[:location], params[:password], params[:password_confirmation], params[:verification_code], params[:isMarketing]) if message.blank?
 
     if message.blank?
       #uv = UserVerification.where('lower(email) = ? AND verification_code = ?', params[:email].downcase, params[:verification_code]).first

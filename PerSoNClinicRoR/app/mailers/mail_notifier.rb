@@ -109,7 +109,7 @@ class MailNotifier < ActionMailer::Base
      @id = id
      @email = email
      @user = User.where("id = ?",id).first
-     subject="Account activation for "+@user.screen_name+" at PerSoN."
+     subject="Account activation for #{@user.screen_name} at PerSoN."
       mail( :to => email, :subject => subject)
   end
 
@@ -117,7 +117,7 @@ class MailNotifier < ActionMailer::Base
      @id = id
      @email = email
      @user = User.where("id = ?",id).first
-     subject="Activación de cuenta para "+@user.screen_name+" at PerSoN."
+     subject="Activación de cuenta para #{@user.screen_name} at PerSoN."
       mail( :to => email, :subject => subject)
   end
 
