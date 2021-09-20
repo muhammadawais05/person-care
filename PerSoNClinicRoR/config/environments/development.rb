@@ -84,12 +84,12 @@ Rails.application.configure do
   # Do not dump schema after migrations.
   config.active_record.dump_schema_after_migration = true
 
-#  SSL configuration
-#   Person::Application.configure do
-#      config.force_ssl = true
-#   end
+  #  SSL configuration
+  #   Person::Application.configure do
+  #      config.force_ssl = true
+  #   end
 
-# Mail configuration
+  # Mail configuration
   # config.action_mailer.delivery_method = :sendmail
   # Defaults to:
   # config.action_mailer.sendmail_settings = {
@@ -100,23 +100,23 @@ Rails.application.configure do
   config.action_mailer.default :charset => "utf-8"
   config.per_page = 20
 
-  # config.action_mailer.delivery_method = :letter_opener
+  config.action_mailer.delivery_method = :letter_opener
   config.action_mailer.perform_deliveries = true
   config.action_mailer.raise_delivery_errors = true
 
   #config.action_mailer.delivery_method = :smtp
   #ActionMailer::Base.smtp_settings = {
   #:address              => "smtp.office365.com",
-#:port                 =>  587,
-#:domain               => "smtp.office365.com",
-#:user_name            => "techsupport@elevationdirect.com",
-# :password             => "smdjq3265T",
-#:authentication       => "password",
-# :enable_starttls_auto => true
-#}
-  config.action_mailer.default_url_options = { host: 'https://dev.person.clinic/' }
-  Rails.application.routes.default_url_options[:host] = 'https://dev.person.clinic/'
-  # config.action_mailer.default_url_options = { host: 'https://localhost:3000' }
+  #:port                 =>  587,
+  #:domain               => "smtp.office365.com",
+  #:user_name            => "techsupport@elevationdirect.com",
+  # :password             => "smdjq3265T",
+  #:authentication       => "password",
+  # :enable_starttls_auto => true
+  #}
+  # config.action_mailer.default_url_options = { host: 'https://dev.person.clinic/' }
+  # Rails.application.routes.default_url_options[:host] = 'https://dev.person.clinic/'
+  config.action_mailer.default_url_options = { host: 'https://localhost:3000' }
   # Rails.application.routes.default_url_options[:host] = 'https://holycrosshealth.person-clinic.com'
 
   # # Report receipients
