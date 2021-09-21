@@ -54,6 +54,15 @@ class SendNotification
         end
      end
      handle_asynchronously :send_account_activation_notification
+
+     def send_patient_account_activation_notification(email, token, language)
+        if language == 'es'
+          MailNotifier.send_patient_account_activation_toes_user(email, token).deliver
+        else
+          MailNotifier.send_patient_account_activation_to_user(email, token).deliver
+        end
+     end
+     handle_asynchronously :send_patient_account_activation_notification
      
     def send_adminaccount_activation_notification(email,id, password)
        MailNotifier.send_account_activation_to_admin(email,id, password).deliver
