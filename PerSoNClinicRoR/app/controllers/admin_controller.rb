@@ -33,9 +33,9 @@ class AdminController < ApplicationController
   end
 
   private
-    def create_params
-      screen_name = params[:user][:first_name]+ ' ' +params[:user][:last_name]
-      params.require(:user).permit( :first_name, :last_name, :email, :password, :password_confirmation, :description)
-        .merge(screen_name: screen_name, is_admin: true, account_status_id: 2)
-    end
+  def create_params
+    screen_name = params[:user][:first_name]+ ' ' +params[:user][:last_name]
+    params.require(:user).permit( :first_name, :last_name, :email, :password, :password_confirmation, :description, :counsellor_type_id )
+    .merge(screen_name: screen_name, is_admin: true, account_status_id: 2)
+  end
 end
