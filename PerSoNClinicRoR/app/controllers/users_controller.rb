@@ -1,9 +1,9 @@
 class UsersController < ApplicationController
   require 'bcrypt'
   skip_before_action :authenticate_user!, only: [:set_profile, :edit_profile, :update_profile, :show_profile, :set_healthcoach, :set_activationadmin,
-:set_accountactivation,:userdetails_get,:userdetails_insert]
+:set_accountactivation,:userdetails_get,:userdetails_insert, :account_activation, :update_password]
   skip_before_action :check_admin_user, only: [:set_profile, :edit_profile, :update_profile, :show_profile, :set_healthcoach,
-:set_activationadmin, :set_accountactivation,:userdetails_get,:userdetails_insert]
+:set_activationadmin, :set_accountactivation,:userdetails_get,:userdetails_insert, :account_activation, :update_password]
 
   before_action :setup_meeting_details, only: :meetings_details
 
@@ -162,10 +162,29 @@ healthcoach_user_id: current_user.id,spent_minutes: minutes,actions: 'monitor')
                end
       end
 
+  def account_activation
+    @user  = User.unscoped.find_by(invitation_token: params[:token])
+    redirect_to unauthenticated_root_path if @user.nil?
+  end
+
+  def update_password
+    @user  = User.unscoped.find_by(invitation_token: params[:token])
+
+    if @user.nil?
+      redirect_to unauthenticated_root_path
+
+    elsif @user.update(reset_password_params)
+      render :set_accountactivation
+
+    else
+      render :account_activation
+    end
+  end
+
         def set_activationadmin
                @user  = User.unscoped.where(:id => params[:id]).first
                @user.update_attributes(account_status_id: 1)
-               #redirect_to '/users/signin_in'
+               # redirect_to '/users/signin_in'
                reset_session
                 respond_to do |format|
                      format.html
@@ -466,4 +485,7 @@ healthcoach_user_id: params[:healthcoach_user_id],spent_minutes: params[:minutes
 user_circle_roles_attributes: [:circle_id, :user_id, :role_id, :relationship_type_id])
        end
 
+  def reset_password_params
+    params.require(:user).permit(:password, :password_confirmation).merge(account_status_id: 1, invitation_token: nil)
+  end
 end

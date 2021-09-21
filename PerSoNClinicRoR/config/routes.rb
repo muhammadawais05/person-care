@@ -183,6 +183,8 @@ Rails.application.routes.draw do
     get :set_healthcoach, :on => :collection
     get :set_accountactivation, :on => :collection
     get :set_accountactivation_es, :on => :collection
+    get :account_activation, :on => :collection
+    post :update_password, on: :collection
     get :set_activationadmin, :on => :collection
     get :userdetails_get, :on => :collection
     post :userdetails_insert, :on => :member

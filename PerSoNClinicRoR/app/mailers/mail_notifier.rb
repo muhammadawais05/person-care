@@ -113,12 +113,28 @@ class MailNotifier < ActionMailer::Base
       mail( :to => email, :subject => subject)
   end
 
+  def send_patient_account_activation_to_user(email, token)
+    @token = token
+    @email = email
+    @user = User.find_by(invitation_token: token)
+    subject="Account activation for #{@user.screen_name} at PerSoN."
+    mail( to: email, subject: subject)
+  end
+
   def send_account_activation_toes_user(email,id)
      @id = id
      @email = email
      @user = User.where("id = ?",id).first
      subject="Activación de cuenta para #{@user.screen_name} at PerSoN."
       mail( :to => email, :subject => subject)
+  end
+
+  def send_patient_account_activation_toes_user(email, token)
+    @token = token
+    @email = email
+    @user = User.find_by(invitation_token: token)
+    subject="Activación de cuenta para #{@user.screen_name} at PerSoN."
+    mail( to: email, subject: subject)
   end
 
   def send_account_activation_to_admin(email,id,password)

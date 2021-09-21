@@ -11,7 +11,8 @@ class Api::V1::PaymentsController < Api::V1::BaseController
       stripe_response = StripeIntegration::CreateSubscription.new(current_user, recipient, create_params).perform
       if (stripe_response[:success])
         recipient.create_circle
-        SendNotification.send_account_activation_notification(recipient.email.downcase, recipient.id, 'english')
+        SendNotification.send_patient_account_activation_notification(recipient.email.downcase, recipient.invitation_token, 'english')
+
         render json: stripe_response.to_json, status: 200
       else
         render json: stripe_response.to_json, status: 422
@@ -35,20 +36,21 @@ class Api::V1::PaymentsController < Api::V1::BaseController
     {
       email: params[:recipient_email],
       phone: params[:recipient_phone_number],
-      screen_name: first_name(params[:recipient_full_name]),
-      first_name: first_name(params[:recipien_full_name]),
-      last_name: last_name(params[:recipient_full_name]),
-      password: random_password
+      screen_name: first_name,
+      first_name: first_name,
+      last_name: last_name,
+      password: random_password,
+      invitation_token: SecureRandom.hex(55)
     }
   end
 
-  def first_name(full_name)
-    first_name = full_name.split(" ")[0] ? full_name.split(" ")[1] : ""
-    first_name
+  def first_name
+    return if params[:recipient_full_name].nil?
+    params[:recipient_full_name].split(" ")[0] ? params[:recipient_full_name].split(" ")[0] : ""
   end
 
-  def last_name(full_name)
-    last_name = full_name.split(" ")[1] ? full_name.split(" ")[1] : ""
-    last_name
+  def last_name
+    return if params[:recipient_full_name].nil?
+    params[:recipient_full_name].split(" ")[1] ? params[:recipient_full_name].split(" ")[1] : ""
   end
 end
