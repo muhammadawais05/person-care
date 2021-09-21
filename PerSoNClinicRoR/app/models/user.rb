@@ -30,6 +30,7 @@ class User < ActiveRecord::Base
   has_many :activity_details, :dependent => :destroy
 
   has_one :subscription, dependent: :destroy
+  belongs_to :counsellor_type
 
   has_many :edit_entries, :dependent => :destroy
   has_many :journal_reports, :dependent => :destroy
