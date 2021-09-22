@@ -135,6 +135,7 @@ Rails.application.routes.draw do
         post :healthcoach_update, :on => :collection
         post :forum_countreset, :on => :collection
         get :healthcoaches_list, :on => :collection
+        get :specific_healthcoach, :on => :collection
         resources :goal_settings
         resources :selfreports do
           post :update_report, :on => :collection
