@@ -28,3 +28,8 @@ en:
   admin:
     new:
       counsellor_type: Counsellor Type
+
+  api:
+    v1:
+      payment:
+        sponsor_not_found: Sponsor id is invalid

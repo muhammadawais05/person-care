@@ -90,6 +90,17 @@ ActiveRecord::Schema.define(version: 2021_09_23_093224) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "coupons", force: :cascade do |t|
+    t.bigint "enterprise_subscription_id"
+    t.bigint "subscription_id"
+    t.datetime "usage_date"
+    t.string "coupon", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["enterprise_subscription_id"], name: "index_coupons_on_enterprise_subscription_id"
+    t.index ["subscription_id"], name: "index_coupons_on_subscription_id"
+  end
+
   create_table "creditcard_types", force: :cascade do |t|
     t.string "card_name"
   end
@@ -210,6 +221,16 @@ ActiveRecord::Schema.define(version: 2021_09_23_093224) do
     t.index ["circle_id"], name: "index_edit_entries_on_circle_id"
     t.index ["goal_setting_id"], name: "index_edit_entries_on_goal_setting_id"
     t.index ["user_id"], name: "index_edit_entries_on_user_id"
+  end
+
+  create_table "enterprise_subscriptions", force: :cascade do |t|
+    t.string "name", null: false
+    t.float "percentage_off"
+    t.float "amount_off"
+    t.integer "number_of_subscriptions", null: false
+    t.datetime "end_of_subscription"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "forum_abuses", force: :cascade do |t|
@@ -694,8 +715,11 @@ ActiveRecord::Schema.define(version: 2021_09_23_093224) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "creator_id"
+    t.bigint "enterprise_subscription_id"
+    t.string "status"
     t.string "coupon_duration"
     t.string "promotion_code_id"
+    t.index ["enterprise_subscription_id"], name: "index_subscriptions_on_enterprise_subscription_id"
     t.index ["user_id"], name: "index_subscriptions_on_user_id"
   end
 
@@ -1011,6 +1035,8 @@ ActiveRecord::Schema.define(version: 2021_09_23_093224) do
     t.index ["user_id"], name: "index_widget_entries_on_user_id"
   end
 
+  add_foreign_key "coupons", "enterprise_subscriptions"
+  add_foreign_key "coupons", "subscriptions"
   add_foreign_key "meetings", "users", column: "scheduler_id"
   add_foreign_key "subscriptions", "users"
 end
