@@ -2,11 +2,12 @@ module StripeIntegration
   class CreateSubscription
     require 'stripe'
 
-    def initialize creator, current_user, params
+    def initialize creator, current_user, params, coupon=nil
       @creator = creator
       @user = current_user
       @params = params
       @amount = 0.0
+      @coupon = coupon
     end
 
     def perform
@@ -32,23 +33,38 @@ module StripeIntegration
       Stripe::PromotionCode.list(code: @params[:coupon]).data.empty? ? 0 : Stripe::PromotionCode.list(code: @params[:coupon]).data[0].id
     end
 
+    def create_stripe_coupon
+      return unless @coupon
+      Stripe::Coupon.create({
+                              percent_off: @coupon.enterprise_subscription.percentage_off,
+                              amount_off: @coupon.enterprise_subscription.amount_off,
+                              duration: 'forever'
+      }).id
+    end
+
     def create_subscription customer_id, promotion_code_id
       Stripe::Subscription.create(
         {
           customer: customer_id,
           items: [get_price],
           promotion_code: promotion_code_id,
+          coupon: create_stripe_coupon
         }
       )
     end
 
     def save_subscription stripe_subscription_id
       subscription = Subscription.find_or_create_by(user_id: @user.id)
-      subscription.creator_id = @creator.id
-      subscription.coupon_duration = @coupon_duration
-      subscription.promotion_code_id = @promotion_code_id
-      subscription.amount = @amount
-      subscription.stripe_subscription_id = stripe_subscription_id
+      subscription.update(
+        creator_id: @creator.id,
+        coupon_duration: @coupon_duration,
+        promotion_code_id: @promotion_code_id,
+        amount: @amount,
+        stripe_subscription_id: stripe_subscription_id,
+        status: 'active',
+        enterprise_subscription_id: @coupon.enterprise_subscription.id,
+      )
+      @coupon.update(subscription_id: subscription.id) if @coupon
       subscription.save
     end
 

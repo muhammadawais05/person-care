@@ -25,7 +25,11 @@ Rails.application.routes.draw do
         post :module_selection, :on => :collection
       end
 
-      resources :payments, only: :create
+      resources :payments, only: :create do
+        collection do
+          get :check_sponser
+        end
+      end
 
       resources :pain do
         post :pain_list, :on => :collection

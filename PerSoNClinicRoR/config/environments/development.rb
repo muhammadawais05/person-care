@@ -123,18 +123,18 @@ Rails.application.configure do
   # config.report_receipients = 'lead@personclinic.net'
 
   # # Multimedia upload configuration
-  # config.multimedia_upload_settings = {
-  #   :max_image_size => 30, # in MB
-  #   :max_audio_size => 30, # in MB
-  #   :max_video_size => 30, # in MB
-  #   :s3_input_bucket => 'media.input.bucket',
-  #   :s3_output_bucket => 'media.output.bucket',
-  #   :s3_image_upload_folder => '',
-  #   :s3_audio_upload_folder => '',
-  #   :s3_video_upload_folder => '',
-  #   :cf_image_base_url => 'https://dnxarei1wqhdd.cloudfront.net/',
-  #   :cf_audio_base_url => 'https://dnxarei1wqhdd.cloudfront.net/',
-  #   :cf_video_base_url => 'https://dnxarei1wqhdd.cloudfront.net/videos/'
-  # }
+  config.multimedia_upload_settings = {
+    :max_image_size => 30, # in MB
+    :max_audio_size => 30, # in MB
+    :max_video_size => 30, # in MB
+    :s3_input_bucket => 'media.input.bucket',
+    :s3_output_bucket => 'media.output.bucket',
+    :s3_image_upload_folder => '',
+    :s3_audio_upload_folder => '',
+    :s3_video_upload_folder => '',
+    :cf_image_base_url => 'https://dnxarei1wqhdd.cloudfront.net/',
+    :cf_audio_base_url => 'https://dnxarei1wqhdd.cloudfront.net/',
+    :cf_video_base_url => 'https://dnxarei1wqhdd.cloudfront.net/videos/'
+  }
 
 end
