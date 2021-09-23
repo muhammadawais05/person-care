@@ -13,9 +13,12 @@ module StripeIntegration
       begin
         payment = create_payment_method
         customer_id = create_customer
+        promo_id = @params[:coupon].present? ? promotion_code_id : nil
 
         attach_customer_payment payment.id, customer_id
-        subscription = create_subscription customer_id
+        subscription = create_subscription customer_id, promo_id
+        @coupon_duration = subscription&.discount&.coupon&.duration
+        @promotion_code_id = subscription&.discount&.promotion_code
         save_subscription subscription.id
 
         { success: true }
@@ -25,11 +28,16 @@ module StripeIntegration
     end
 
     private
-    def create_subscription customer_id
+    def promotion_code_id
+      Stripe::PromotionCode.list(code: @params[:coupon]).data.empty? ? 0 : Stripe::PromotionCode.list(code: @params[:coupon]).data[0].id
+    end
+
+    def create_subscription customer_id, promotion_code_id
       Stripe::Subscription.create(
         {
           customer: customer_id,
-          items: [get_price]
+          items: [get_price],
+          promotion_code: promotion_code_id,
         }
       )
     end
@@ -37,6 +45,8 @@ module StripeIntegration
     def save_subscription stripe_subscription_id
       subscription = Subscription.find_or_create_by(user_id: @user.id)
       subscription.creator_id = @creator.id
+      subscription.coupon_duration = @coupon_duration
+      subscription.promotion_code_id = @promotion_code_id
       subscription.amount = @amount
       subscription.stripe_subscription_id = stripe_subscription_id
       subscription.save
