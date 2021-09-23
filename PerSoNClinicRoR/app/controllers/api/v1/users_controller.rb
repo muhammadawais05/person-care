@@ -29,6 +29,16 @@ class Api::V1::UsersController < Api::V1::BaseController
     end
   end
 
+  def therapiests_health_coaches_list
+	result =  User.joins("INNER JOIN user_healthcoaches on user_healthcoaches.user_id = users.id").select("users.*,user_healthcoaches.healthcoach_type").joins(:counsellor_type).where(counsellor_types: {name: params[:counsellor_type]}).order("users.screen_name ASC")
+
+	if result.blank?
+		failure_response("No records found")
+	  else
+		success_array_response("Success", nil, result, HealthcoachListSerializer)
+	  end
+  end
+
 	def update_profile
 		user = current_user
 		if user.blank?
