@@ -293,7 +293,7 @@ textarea { vertical-align: top; }
                   var results = regex.exec(location.search);
                   return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
               };
-                var locationUrl = "https://holycrosshealth.person-clinic.com/";
+                var locationUrl = "https://dev.person.clinic/";
               //var locationUrl = "https://person-clinic.com";
               var kPainname = "/api/v1/pain/pain_list/";
               var kPainsymtoms = "/api/v1/pain/pain_symptoms/";
@@ -608,7 +608,7 @@ textarea { vertical-align: top; }
 
 
 
-              var locationUrl = "https://holycrosshealth.person-clinic.com/";
+              var locationUrl = "https://dev.person.clinic/";
               // var locationUrl = "https://person-clinic.com";
               var kgetpain = "/api/v1/pain/pain_detailsbyid";
 
@@ -817,7 +817,7 @@ textarea { vertical-align: top; }
               //  $('.model').remove();
 
               //alert("hi");
-              var locationUrl = "https://holycrosshealth.person-clinic.com/";
+              var locationUrl = "https://dev.person.clinic/";
               // var locationUrl = "https://person-clinic.com";
               var questions = "/api/v1/pain/get_painsymptom_answer";
               var pain_id = getUrlParameter('id');
@@ -1956,7 +1956,7 @@ textarea { vertical-align: top; }
  
     
      <script type="text/javascript">
-         var locationUrl = "https://holycrosshealth.person-clinic.com/";
+         var locationUrl = "https://dev.person.clinic/";
          // var locationUrl = "https://person-clinic.com";
          $('#male_btn').click(function () {
 
@@ -1981,7 +1981,7 @@ textarea { vertical-align: top; }
           
              //   $(".loader").show();
             
-            var locationUrl = "https://holycrosshealth.person-clinic.com/";
+            var locationUrl = "https://dev.person.clinic/";
             // var locationUrl = "https://person-clinic.com";
             
             // var kpaininsert = "/api/v1/pain/pain_update";
@@ -2239,7 +2239,7 @@ textarea { vertical-align: top; }
                              modal: true,
                              buttons: {
                                  Ok: function () {
-                                    var locationUrl = "https://holycrosshealth.person-clinic.com/";
+                                    var locationUrl = "https://dev.person.clinic/";
                                     // var locationUrl = "https://person-clinic.com/";
                                      $(this).dialog("close");
                                      window.localStorage.setItem('select_sympt', '');
@@ -2363,7 +2363,7 @@ textarea { vertical-align: top; }
              $('i').addClass('.fa fa-plus');
              $('.show').slideUp(350);
              $('.show').removeClass('show');
-            // location.href = "https://holycrosshealth.person-clinic.com//apps/PerSoN/pain/femalepain.html?action=" + window.localStorage.getItem('access_token') + "&gender=Female&id=&userid=" + window.localStorage.getItem('userid') + "&health_coach=" + window.localStorage.getItem('health_coach') + "&locationkey=" + window.localStorage.getItem('location_key') + "&lat_long=" + window.localStorage.getItem('lat_long');
+            // location.href = "https://dev.person.clinic//apps/PerSoN/pain/femalepain.html?action=" + window.localStorage.getItem('access_token') + "&gender=Female&id=&userid=" + window.localStorage.getItem('userid') + "&health_coach=" + window.localStorage.getItem('health_coach') + "&locationkey=" + window.localStorage.getItem('location_key') + "&lat_long=" + window.localStorage.getItem('lat_long');
              location.href = locationUrl+"/apps/PerSoN/painnew/femalepain.html?action=" + window.localStorage.getItem('access_token') + "&gender=Female&id=" + document.getElementById("id").value + "&userid=" + window.localStorage.getItem('userid') + "&health_coach=" + window.localStorage.getItem('health_coach') + "&locationkey=" + window.localStorage.getItem('health_coach') + "&lat_long=" + window.localStorage.getItem('lat_long')+ "&language="+ window.localStorage.getItem('language');
              window.localStorage.clear();
 
