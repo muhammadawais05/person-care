@@ -117,7 +117,7 @@ Rails.application.configure do
   # config.action_mailer.default_url_options = { host: 'https://dev.person.clinic/' }
   # Rails.application.routes.default_url_options[:host] = 'https://dev.person.clinic/'
   config.action_mailer.default_url_options = { host: 'https://localhost:3000' }
-  # Rails.application.routes.default_url_options[:host] = 'https://holycrosshealth.person-clinic.com'
+  # Rails.application.routes.default_url_options[:host] = 'https://dev.person.clinic'
 
   # # Report receipients
   # config.report_receipients = 'lead@personclinic.net'

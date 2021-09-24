@@ -297,7 +297,7 @@ textarea { vertical-align: top; }
                   return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
               };
               //var locationUrl = "https://person-clinic.com";
-                var locationUrl = "https://holycrosshealth.person-clinic.com/";
+                var locationUrl = "https://dev.person.clinic/";
               var kPainname = "/api/v1/pain/pain_list/";
               var kPainsymtoms = "/api/v1/pain/pain_symptoms/";
               var kPaintype = "/api/v1/pain/pain_types/";
@@ -612,7 +612,7 @@ textarea { vertical-align: top; }
 
 
               //var locationUrl = "https://person-clinic.com";
-                var localUrl = "https://holycrosshealth.person-clinic.com/";
+                var localUrl = "https://dev.person.clinic/";
               var kgetpain = "/api/v1/pain/pain_detailsbyid";
 
               var get_url = locationUrl.concat(kgetpain).concat(pain_id);
@@ -821,7 +821,7 @@ textarea { vertical-align: top; }
 
               //alert("hi");
               //var locationUrl = "https://person-clinic.com";
-               var locationUrl = "https://holycrosshealth.person-clinic.com/";
+               var locationUrl = "https://dev.person.clinic/";
               var questions = "/api/v1/pain/get_painsymptom_answer";
               var pain_id = getUrlParameter('id');
               var typeUrl = locationUrl.concat(questions);
@@ -1958,7 +1958,7 @@ textarea { vertical-align: top; }
  
     
      <script type="text/javascript">
-            var locationUrl = "https://holycrosshealth.person-clinic.com/";
+            var locationUrl = "https://dev.person.clinic/";
           //var locationUrl = "https://person-clinic.com";
          
          $('#male_btn').click(function () {
@@ -2237,7 +2237,7 @@ textarea { vertical-align: top; }
                              modal: true,
                              buttons: {
                                  Ok: function () {
-                                     var locationUrl = "https://holycrosshealth.person-clinic.com/";
+                                     var locationUrl = "https://dev.person.clinic/";
                                     //var locationUrl = "https://person-clinic.com";
                                      $(this).dialog("close");
                                      window.localStorage.setItem('select_sympt', '');
