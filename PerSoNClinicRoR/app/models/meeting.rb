@@ -30,19 +30,31 @@ class Meeting < ActiveRecord::Base
     !meeting_attendees.where(confirmed_at: nil).any?
   end
 
+  def get_other_chime_attendee user_id
+    attendee = nil
+    if self.scheduler_id == user_id
+      attendee = meeting_attendees.find_by_user_id(users.first.id)&.attendee_details || {}
+      attendee["Attendee"]["Avatar"] = User.find(user_id).avatar.url
+    else
+      attendee = self.scheduler_details
+      attendee["Attendee"]["Avatar"] = self.scheduler.avatar.url
+    end
+    attendee
+  end
+
   def chime_attendee user_id
     attendee = nil
 
     if self.scheduler_id == user_id
       attendee = self.scheduler_details
       attendee["Attendee"]["Avatar"] = self.scheduler.avatar.url
-
     else
       attendee = meeting_attendees.find_by_user_id(user_id)&.attendee_details || {}
       attendee["Attendee"]["Avatar"] = User.find(user_id).avatar.url
     end
 
     attendee
+
   end
 
   def create_chime_meeting

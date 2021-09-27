@@ -53,7 +53,7 @@ class MobileAppsController < Api::V1::BaseController
       @meeting.create_chime_meeting
       data = {
         Meeting: @meeting.meeting_details["Meeting"],
-        Attendee: @meeting.chime_attendee(current_user.id)["Attendee"],
+        Attendee: @meeting.get_other_chime_attendee(current_user.id)["Attendee"],
         current_user_avatar: current_user.avatar.url
       }
       render json: { status: "success", code: 200, meta: nil, data: data }
