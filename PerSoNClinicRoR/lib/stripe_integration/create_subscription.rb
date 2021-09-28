@@ -62,7 +62,7 @@ module StripeIntegration
         amount: @amount,
         stripe_subscription_id: stripe_subscription_id,
         status: 'active',
-        enterprise_subscription_id: @coupon.enterprise_subscription.id,
+        enterprise_subscription_id: @coupon&.enterprise_subscription&.id,
       )
       @coupon.update(subscription_id: subscription.id) if @coupon
       subscription.save
