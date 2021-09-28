@@ -29,11 +29,22 @@ class PaymentService
 
   def handle_stripe_subscription user
     stripe_response = StripeIntegration::CreateSubscription.new(@current_user, user, @params, @coupon).perform
-    if stripe_response[:success] && @recipient_created
-      SendNotification.send_patient_account_activation_notification(recipient.email.downcase, recipient.invitation_token, 'english')
+    if stripe_response[:success]
+      update_user_health_coach
+      send_receipent_notificaiton
     end
 
     stripe_response
+  end
+
+  def update_user_health_coach
+    @current_user.update(healthcoach_user_id: @params[:specialist_id])
+  end
+
+  def send_receipent_notificaiton
+    if @recipient_created
+      SendNotification.send_patient_account_activation_notification(recipient.email.downcase, recipient.invitation_token, 'english')
+    end
   end
 
   def create_enterprise_subscription_with_coupon user
