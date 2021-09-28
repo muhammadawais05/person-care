@@ -73,7 +73,6 @@ class MobileAppsController < Api::V1::BaseController
     @last = params[:last].nil? || params[:last] == 'true'
   end
 
-
   private
   def validate_meeting
     message = nil
