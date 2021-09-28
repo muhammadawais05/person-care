@@ -127,6 +127,7 @@ class Api::V1::AuthenticationController < Doorkeeper::TokensController
           unless params[:app_language].blank?
             user.update_attributes(:app_language => params[:app_language])
           end
+          body[:data][:is_user_subscribtion_exists] = user.subscription.present?
           body[:data][:user] = user.as_json(only:[:id, :screen_name, :first_name, :last_name, :email, :age_group, :gender, :city, :state, :location, :phone, :preferred, :sms_subscription, :subscription_date,:phone_status,:healthcoach_indicator,:pain_module,:depression_module,:smoking_module,:healthcoach_user_id,:health_coach_invited,:forum_count,:app_language], methods: [:has_goal_settings, :has_support_members, :avatar_url_small, :avatar_url_thumb, :avatar_url_original, :background_image_url, :relationship_type], include: { user_circle_roles: { only: [:circle_id],
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         methods: :role_name }})
           body[:data][:multimedia_upload_settings] = Rails.configuration.multimedia_upload_settings

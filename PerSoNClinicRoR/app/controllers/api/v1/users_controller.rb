@@ -67,19 +67,7 @@ class Api::V1::UsersController < Api::V1::BaseController
 				puts params[:depression_module]
 				puts params[:smoking_module]
 				puts params[:healthcoach_indicator]
-				user.update_attributes( screen_name: params[:screen_name],
-									first_name: params[:first_name],
-									last_name: params[:last_name],
-									age_group: params[:age_group],
-									gender: params[:gender],
-									city: params[:city],
-									state: params[:state],
-									location: params[:location],
-                                                                        pain_module: params[:pain_module],
-									depression_module: params[:depression_module],
-									smoking_module: params[:smoking_module],
-									healthcoach_indicator: params[:healthcoach_indicator],
-									preferred: params[:preferred])
+				user.update_attributes(update_user_params)
 				unless params[:avatar].blank?
 					user.update_attributes(avatar: params[:avatar])
 				end
@@ -330,4 +318,9 @@ class Api::V1::UsersController < Api::V1::BaseController
     data = {"healthcoach_id" => user.id, "healthcoach_name" => user.full_name, "healthcoach_image" => user.avatar.url(:thumb)} if user.present?
     render :json => {status: "success", code: 200,  message: "subscribed_healthcoach", meta: nil, data: data}
   end
+
+  private
+    def update_user_params
+      params.permit(:email, :password, :screen_name, :first_name, :last_name, :age_group , :gender, :city, :state, :location, :pain_module, :depression_module, :smoking_module, :healthcoach_indicator, :preferred)
+    end
 end
