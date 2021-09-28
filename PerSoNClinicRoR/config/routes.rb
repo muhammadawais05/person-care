@@ -255,6 +255,7 @@ Rails.application.routes.draw do
       get :meeting_slots
       get :calendar
       get :meeting_history
+      get :journal_chart
     end
   end
 
