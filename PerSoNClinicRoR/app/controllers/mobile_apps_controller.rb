@@ -70,11 +70,7 @@ class MobileAppsController < Api::V1::BaseController
     @date = params[:last] == 'false' ? 30.days.ago : 10.days.ago
     @questions = JournalQuestion.all
     @current_user_id = current_user.id
-    if params[:last].nil?
-      @last = 'true'
-    else
-      @last = params[:last] == 'true'
-    end
+    @last = params[:last].nil? || params[:last] == 'true'
   end
 
 
