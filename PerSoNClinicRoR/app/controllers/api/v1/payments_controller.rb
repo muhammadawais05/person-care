@@ -20,6 +20,6 @@ class Api::V1::PaymentsController < Api::V1::BaseController
   end
 
   def create_params
-    params.permit(:name, :email, :address, :city, :zip, :state, :country, :coupon, :card_number, :cvv, :month, :year, :price, :recipient_full_name, :recipient_email, :recipient_phone_number)
+    params.permit(:name, :email, :address, :city, :zip, :state, :country, :coupon, :card_number, :cvv, :month, :year, :price, :recipient_full_name, :recipient_email, :recipient_phone_number, :specialist_id)
   end
 end
