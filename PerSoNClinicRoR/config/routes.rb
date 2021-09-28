@@ -28,6 +28,7 @@ Rails.application.routes.draw do
       resources :payments, only: :create do
         collection do
           get :check_sponser
+          post :cancel_stripe_subscription
         end
       end
 
@@ -141,6 +142,7 @@ Rails.application.routes.draw do
         get :healthcoaches_list, :on => :collection
         get :specific_healthcoach, :on => :collection
         get :therapiests_health_coaches_list, :on => :collection
+        post :update_user, :on => :collection
         resources :goal_settings
         resources :selfreports do
           post :update_report, :on => :collection
