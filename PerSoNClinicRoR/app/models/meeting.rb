@@ -30,6 +30,18 @@ class Meeting < ActiveRecord::Base
     !meeting_attendees.where(confirmed_at: nil).any?
   end
 
+  def attendees_avatar user_id
+    attendee = ''
+
+    if self.scheduler_id == user_id
+      attendee = User.find(user_id).avatar.url
+    else
+      attendee = self.scheduler.avatar.url
+    end
+
+    [attendee]
+  end
+
   def chime_attendee user_id
     attendee = nil
 

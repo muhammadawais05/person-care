@@ -54,7 +54,7 @@ class MobileAppsController < Api::V1::BaseController
       data = {
         Meeting: @meeting.meeting_details["Meeting"],
         Attendee: @meeting.chime_attendee(current_user.id)["Attendee"],
-        AttendeesAvatars: @meeting.users.collect { |user| user.avatar.url },
+        AttendeesAvatars: @meeting.attendees_avatar(current_user.id),
         current_user_avatar: current_user.avatar.url
       }
       render json: { status: "success", code: 200, meta: nil, data: data }
