@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_09_23_093224) do
+ActiveRecord::Schema.define(version: 2021_09_30_085727) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pgcrypto"
@@ -481,6 +481,17 @@ ActiveRecord::Schema.define(version: 2021_09_23_093224) do
     t.index ["scheduler_id"], name: "index_meetings_on_scheduler_id"
   end
 
+  create_table "membership_histories", force: :cascade do |t|
+    t.bigint "user_id"
+    t.bigint "user_healthcoach_id"
+    t.datetime "start_date"
+    t.datetime "end_date"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_healthcoach_id"], name: "index_membership_histories_on_user_healthcoach_id"
+    t.index ["user_id"], name: "index_membership_histories_on_user_id"
+  end
+
   create_table "messagelogs", force: :cascade do |t|
     t.string "messagesid"
     t.string "phonenumber"
@@ -938,6 +949,7 @@ ActiveRecord::Schema.define(version: 2021_09_23_093224) do
     t.string "stripe_customer_id"
     t.boolean "is_marketing"
     t.bigint "counsellor_type_id"
+    t.string "counsellor_type_name"
     t.index ["counsellor_type_id"], name: "index_users_on_counsellor_type_id"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["first_name"], name: "index_users_on_first_name"
@@ -1038,5 +1050,7 @@ ActiveRecord::Schema.define(version: 2021_09_23_093224) do
   add_foreign_key "coupons", "enterprise_subscriptions"
   add_foreign_key "coupons", "subscriptions"
   add_foreign_key "meetings", "users", column: "scheduler_id"
+  add_foreign_key "membership_histories", "users"
+  add_foreign_key "membership_histories", "users", column: "user_healthcoach_id"
   add_foreign_key "subscriptions", "users"
 end

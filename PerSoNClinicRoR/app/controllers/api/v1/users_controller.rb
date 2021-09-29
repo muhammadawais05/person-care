@@ -1,17 +1,17 @@
 include Api::V1::UsersHelper
 class Api::V1::UsersController < Api::V1::BaseController
-	def basic_info
-		circles = current_user.user_circle_roles
+  def basic_info
+    circles = current_user.user_circle_roles
 
-		if circles.blank?
-			failure_response("No records found")
-		else
-			success_array_response("Record found", nil, circles, UserCircleRoleSerializer)
-		end
-	end
+    if circles.blank?
+      failure_response("No records found")
+    else
+      success_array_response("Record found", nil, circles, UserCircleRoleSerializer)
+    end
+  end
 
   def healthcoaches_list
-	result = User.joins("INNER JOIN user_healthcoaches on user_healthcoaches.user_id = users.id").select("users.*,user_healthcoaches.healthcoach_type").order("users.screen_name ASC")
+  result = User.joins("INNER JOIN user_healthcoaches on user_healthcoaches.user_id = users.id").select("users.*,user_healthcoaches.healthcoach_type").order("users.screen_name ASC")
 
     if result.blank?
       failure_response("No records found")
@@ -30,74 +30,90 @@ class Api::V1::UsersController < Api::V1::BaseController
   end
 
   def therapiests_health_coaches_list
-	result =  User.joins("INNER JOIN user_healthcoaches on user_healthcoaches.user_id = users.id").select("users.*,user_healthcoaches.healthcoach_type").joins(:counsellor_type).where(counsellor_types: {name: params[:counsellor_type]}).order("users.screen_name ASC")
+  result =  User.joins("INNER JOIN user_healthcoaches on user_healthcoaches.user_id = users.id").select("users.*,user_healthcoaches.healthcoach_type").joins(:counsellor_type).where(counsellor_types: {name: params[:counsellor_type]}).order("users.screen_name ASC")
 
-	if result.blank?
-		failure_response("No records found")
-	  else
-		success_array_response("Success", nil, result, HealthcoachListSerializer)
-	  end
+  if result.blank?
+    failure_response("No records found")
+    else
+    success_array_response("Success", nil, result, HealthcoachListSerializer)
+    end
   end
 
-	def update_profile
-		user = current_user
-		if user.blank?
-			failure_response("No records found")
-		else
-			message = validate_user_fields(params[:age_group], params[:gender], params[:preferred])
-			unless params[:relationship_type].blank?
-				rt = RelationshipType.where(name: params[:relationship_type])
-				if rt.blank?
-					message = "relationship_type not found."
-				else
-					user.user_circle_roles.first.update_attributes(relationship_type_id: rt.first.id) if user.user_circle_roles.first.role_name == 'Support Member'
-				end
-			end
+  def membership_history_list
+    result =  User.joins("INNER JOIN membership_histories on membership_histories.user_healthcoach_id = users.id")
+                  .joins("INNER JOIN user_healthcoaches on user_healthcoaches.user_id = users.id")
+                  .where("membership_histories.user_id = ?", current_user.id)
+                  .select("users.*, user_healthcoaches.healthcoach_type, membership_histories.created_at as membership_created_at")
+                  .order("users.screen_name ASC")
 
-			if params[:phone].blank?
-			  user.update_attributes(:phone => nil, :phone_status => nil, :activation_code => nil)
-			else
-			  unless (user.phone == params[:phone] && user.phone_status == 'ACTIVATED')
-			    message = "Phone number needs to be verified first"
-			  end
-			end
+    if result.blank?
+      failure_response("No records found")
+    else
+      success_array_response("Success", nil, result, MembershipHistorySerializer)
+    end
+  end
 
-			if message.blank?
+  def update_profile
+    user = current_user
+    if user.blank?
+      failure_response("No records found")
+    else
+      message = validate_user_fields(params[:age_group], params[:gender], params[:preferred])
+      unless params[:relationship_type].blank?
+        rt = RelationshipType.where(name: params[:relationship_type])
+        if rt.blank?
+          message = "relationship_type not found."
+        else
+          user.user_circle_roles.first.update_attributes(relationship_type_id: rt.first.id) if user.user_circle_roles.first.role_name == 'Support Member'
+        end
+      end
+
+      if params[:phone].blank?
+        user.update_attributes(:phone => nil, :phone_status => nil, :activation_code => nil)
+      else
+        unless (user.phone == params[:phone] && user.phone_status == 'ACTIVATED')
+          message = "Phone number needs to be verified first"
+        end
+      end
+
+      if message.blank?
                                 puts params[:pain_module]
-				puts params[:depression_module]
-				puts params[:smoking_module]
-				puts params[:healthcoach_indicator]
-				user.update_attributes(update_user_params)
-				unless params[:avatar].blank?
-					user.update_attributes(avatar: params[:avatar])
-				end
-				unless params[:background_image].blank?
-					user.update_attributes(background_image: params[:background_image])
-				end
+        puts params[:depression_module]
+        puts params[:smoking_module]
+        puts params[:healthcoach_indicator]
+        puts update_user_params.inspect
+        user.update(update_user_params)
+
+        unless params[:avatar].blank?
+          user.update_attributes(avatar: params[:avatar])
+        end
+        unless params[:background_image].blank?
+          user.update_attributes(background_image: params[:background_image])
+        end
                                 if(params[:healthcoach_indicator] == "0")
                                         user.update_attributes(health_coach_invited: 0,healthcoach_indicator: params[:healthcoach_indicator],healthcoach_user_id: 0)
                                  end
 
-				#data = user.as_json(only:[:id, :screen_name, :first_name, :last_name, :email, :age_group, :gender, :city, :state, :location, :phone, :preferred,:sms_subscription,:phone_status,:relationship_type,:healthcoach_indicator,:pain_module,:depression_module,:smoking_module,:healthcoach_user_id], methods: [:avatar_url_small, :avatar_url_thumb, :avatar_url_original, :background_image_url ], include: { user_circle_roles: { only: [:circle_id], methods: :role_name }})
-				circles = current_user.user_circle_roles
-				success_array_response("User profile updated.", nil, circles, UserCircleRoleSerializer)
-				#render :json => {status: "success", code: 200,  message: "User profile updated.", meta: nil, data:data}
-			else
-				failure_response(message)
-			end
-		end
-	end
+        #data = user.as_json(only:[:id, :screen_name, :first_name, :last_name, :email, :age_group, :gender, :city, :state, :location, :phone, :preferred,:sms_subscription,:phone_status,:relationship_type,:healthcoach_indicator,:pain_module,:depression_module,:smoking_module,:healthcoach_user_id], methods: [:avatar_url_small, :avatar_url_thumb, :avatar_url_original, :background_image_url ], include: { user_circle_roles: { only: [:circle_id], methods: :role_name }})
+        circles = current_user.user_circle_roles
+        success_array_response("User profile updated.", nil, circles, UserCircleRoleSerializer)
+        #render :json => {status: "success", code: 200,  message: "User profile updated.", meta: nil, data:data}
+      else
+        failure_response(message)
+      end
+    end
+  end
 
-	def change_password
-		message = validate_change_password_fields(params[:current_password], params[:password], params[:password_confirmation])
-		if message.blank?
-			user = current_user
-			user.update_attributes(password: params[:password])
-			success_message_response("Password changed successfully. Please sign in with your new password.")
-		else
-			failure_response(message)
-		end
-	end
+  def change_password
+    message = validate_change_password_fields(params[:current_password], params[:password], params[:password_confirmation])
+    if message.blank?
+      user = current_user
+      user.update_attributes(password: params[:password])
+      success_message_response("Password changed successfully. Please sign in with your new password.")
+    else
+      failure_response(message)
+    end
+  end
 
     def change_subscription
         message = validate_change_sms_fields(params[:sms_subscription])
@@ -182,11 +198,11 @@ class Api::V1::UsersController < Api::V1::BaseController
             success_message_response("success")
         end
 
-	def circle_feeds
-		circle_id = current_user.circles.first.id
-	#	user_wall_ids = UserWall.where("circle_id = ? AND user_id = ?", circle_id, current_user.id).pluck(:wall_id)
+  def circle_feeds
+    circle_id = current_user.circles.first.id
+  # user_wall_ids = UserWall.where("circle_id = ? AND user_id = ?", circle_id, current_user.id).pluck(:wall_id)
 
-		user_wall_ids = []
+    user_wall_ids = []
                 all_user_wall_ids = UserWall.where("circle_id = ? AND user_id = ?", circle_id, current_user.id).pluck(:wall_id)
                 all_user_wall_ids.each do |uw|
                         user_wall_ids << uw if UserWall.where(wall_id: uw).count > 1
@@ -194,79 +210,79 @@ class Api::V1::UsersController < Api::V1::BaseController
 
                 walls = Wall.where('abuse_action != ? OR abuse_action is null', "Approved").where("parent_id is null AND circle_id = ? AND (shared_with = ? OR id in (?)) AND healthcoach_indicator = ?", circle_id, "all", user_wall_ids,current_user.healthcoach_indicator).paginate(page: params[:page], per_page: params[:per_page])
 
-		#walls = Wall.where('abuse_action != ? OR abuse_action is null', "Approved").where("parent_id is null AND circle_id = ? AND (shared_with = ? OR id in (?))", circle_id, "all", user_wall_ids).page(params[:page]).per(params[:per_page])
-		if walls.blank?
-			failure_response("No records found")
-		else
-			meta = { total_pages: walls.total_pages}
-			success_array_response("Records found", meta.as_json, walls, WallSerializer)
-		end
-	end
+    #walls = Wall.where('abuse_action != ? OR abuse_action is null', "Approved").where("parent_id is null AND circle_id = ? AND (shared_with = ? OR id in (?))", circle_id, "all", user_wall_ids).page(params[:page]).per(params[:per_page])
+    if walls.blank?
+      failure_response("No records found")
+    else
+      meta = { total_pages: walls.total_pages}
+      success_array_response("Records found", meta.as_json, walls, WallSerializer)
+    end
+  end
 
-	def activity
-		require 'json'
-		activities = []
+  def activity
+    require 'json'
+    activities = []
 
-		marray = params[:module_accessed]
+    marray = params[:module_accessed]
 
-		marray.each do |m|
-			activity = UserActivity.new(
-					user_id: current_user.id,
-					module_name: m["module_name"],
-					location: m["location"],
-					start_time: Time.at(m["start_time"].to_f).utc,
-					end_time: Time.at(m["end_time"].to_f).utc,
-					parent_start_time: Time.at(m["parent_start_time"].to_f).utc
-					)
-			unless m["read_attribute_ids"].blank?
-				m["read_attribute_ids"].each do |d|
-					if m["module_name"] == "Library" && (d["view_start_time"] == 0 || d["view_start_time"].blank?)
-					else
-						activity.activity_details << ActivityDetail.new(
-							user_id: current_user.id,
-							activity_module_name: m["module_name"],
-							activity_type: "Read",
-							activity_attribute_id: d["id"].to_i,
-							start_time: Time.at(d["start_time"].to_f).utc,
-							end_time: Time.at(d["end_time"].to_f).utc,
-							view_start_time: Time.at(d["view_start_time"].to_f).utc,
-							view_end_time: Time.at(d["view_end_time"].to_f).utc
-							)
-					end
-				end
-			end
+    marray.each do |m|
+      activity = UserActivity.new(
+          user_id: current_user.id,
+          module_name: m["module_name"],
+          location: m["location"],
+          start_time: Time.at(m["start_time"].to_f).utc,
+          end_time: Time.at(m["end_time"].to_f).utc,
+          parent_start_time: Time.at(m["parent_start_time"].to_f).utc
+          )
+      unless m["read_attribute_ids"].blank?
+        m["read_attribute_ids"].each do |d|
+          if m["module_name"] == "Library" && (d["view_start_time"] == 0 || d["view_start_time"].blank?)
+          else
+            activity.activity_details << ActivityDetail.new(
+              user_id: current_user.id,
+              activity_module_name: m["module_name"],
+              activity_type: "Read",
+              activity_attribute_id: d["id"].to_i,
+              start_time: Time.at(d["start_time"].to_f).utc,
+              end_time: Time.at(d["end_time"].to_f).utc,
+              view_start_time: Time.at(d["view_start_time"].to_f).utc,
+              view_end_time: Time.at(d["view_end_time"].to_f).utc
+              )
+          end
+        end
+      end
 
-			unless m["write_attribute_ids"].blank?
-				write_ids = m["write_attribute_ids"].split(",")
-				write_ids.each do |d|
-					activity.activity_details << ActivityDetail.new(
-						user_id: current_user.id,
-						activity_module_name: m["module_name"],
-						activity_type: "Write",
-						activity_attribute_id: d.to_i,
-						start_time: Time.at(m["start_time"].to_f).utc,
-						end_time: Time.at(m["end_time"].to_f).utc,
-						)
-				end
-			end
-			activities << activity
-		end
-		if activities.each(&:save)
-			render :json => {status: "success", code: 200,  message: "User activity recorded.", meta: nil, data: nil}
-		else
-			failure_response("Activity can not be created")
-		end
-	end
+      unless m["write_attribute_ids"].blank?
+        write_ids = m["write_attribute_ids"].split(",")
+        write_ids.each do |d|
+          activity.activity_details << ActivityDetail.new(
+            user_id: current_user.id,
+            activity_module_name: m["module_name"],
+            activity_type: "Write",
+            activity_attribute_id: d.to_i,
+            start_time: Time.at(m["start_time"].to_f).utc,
+            end_time: Time.at(m["end_time"].to_f).utc,
+            )
+        end
+      end
+      activities << activity
+    end
+    if activities.each(&:save)
+      render :json => {status: "success", code: 200,  message: "User activity recorded.", meta: nil, data: nil}
+    else
+      failure_response("Activity can not be created")
+    end
+  end
 
-	def relationship_types
-		relationships = RelationshipType.all
+  def relationship_types
+    relationships = RelationshipType.all
 
-		if relationships.blank?
-			failure_response("No records found")
-		else
-			success_array_response("Record found", nil, relationships, RelationshipTypeSerializer)
-		end
-	end
+    if relationships.blank?
+      failure_response("No records found")
+    else
+      success_array_response("Record found", nil, relationships, RelationshipTypeSerializer)
+    end
+  end
 
       def email_user_reject
                  @user = User.where(:id => params[:id]).first
@@ -321,6 +337,6 @@ class Api::V1::UsersController < Api::V1::BaseController
 
   private
     def update_user_params
-      params.permit(:email, :password, :screen_name, :first_name, :last_name, :age_group , :gender, :city, :state, :location, :pain_module, :depression_module, :smoking_module, :healthcoach_indicator, :preferred)
+      params.permit(:email, :password, :screen_name, :first_name, :last_name, :age_group , :gender, :city, :state, :location, :pain_module, :depression_module, :smoking_module, :healthcoach_indicator, :preferred, :healthcoach_user_id, :counsellor_type_name)
     end
 end
