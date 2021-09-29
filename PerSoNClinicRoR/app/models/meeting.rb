@@ -30,18 +30,6 @@ class Meeting < ActiveRecord::Base
     !meeting_attendees.where(confirmed_at: nil).any?
   end
 
-  def get_other_chime_attendee user_id
-    attendee = nil
-    if self.scheduler_id == user_id
-      attendee = meeting_attendees.find_by_user_id(users.first.id)&.attendee_details || {}
-      attendee["Attendee"]["Avatar"] = User.find(user_id).avatar.url
-    else
-      attendee = self.scheduler_details
-      attendee["Attendee"]["Avatar"] = self.scheduler.avatar.url
-    end
-    attendee
-  end
-
   def chime_attendee user_id
     attendee = nil
 
@@ -79,20 +67,20 @@ class Meeting < ActiveRecord::Base
 
   def all_attendees_left?
     attendees = meeting_attendees.where("attendee_details -> 'Attendee' ->> 'Joined' = 'true' ")
-                                 .pluck("attendee_details -> 'Attendee' ->> 'Left'")
+    .pluck("attendee_details -> 'Attendee' ->> 'Left'")
 
     attendees.push(scheduler_details["Attendee"]["Left"]) if scheduler_details["Attendee"]["Joined"]
     attendees.compact.length == attendees.length
   end
 
   private
-    def confirm_meeting_scheduled
-      MailNotifier.meeting_scheduled(self).deliver_now
-    end
+  def confirm_meeting_scheduled
+    MailNotifier.meeting_scheduled(self).deliver_now
+  end
 
-    def send_meeting_updated
-      if saved_change_to_start_time? or saved_change_to_end_time?
-        MailNotifier.meeting_updated(self).deliver_now
-      end
+  def send_meeting_updated
+    if saved_change_to_start_time? or saved_change_to_end_time?
+      MailNotifier.meeting_updated(self).deliver_now
     end
+  end
 end
