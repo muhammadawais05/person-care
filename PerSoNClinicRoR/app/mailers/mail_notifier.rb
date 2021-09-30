@@ -1,6 +1,7 @@
 class MailNotifier < ActionMailer::Base
   default from: Rails.configuration.action_mailer.default_options[:from]
  require 'wicked_pdf'
+  include HTTParty
  #require 'wkhtmltopdf-binary'
  #require 'render_anywhere'
   #def send_support_member_instraction(user, code)
@@ -103,6 +104,23 @@ class MailNotifier < ActionMailer::Base
      @id = id
      @email = email
       mail( :to => email, :subject => 'PerSoN Request to Join as Health Coach User')
+  end
+
+  def send_patient_attached_to_healthcoach(email)
+    subject = "Patient attached successfully"
+    mail( :to => email, :subject => subject)
+  end
+
+  def send_payment_success_to_user(email, pdf_url)
+    resp = HTTParty.get(pdf_url)
+    file = Tempfile.new
+    file.binmode
+    file.write(resp.body)
+    file.flush
+    attachments['invoice.pdf'] = File.read(file.path)
+
+    subject = "Payment added successfully"
+    mail( :to => email, :subject => subject)
   end
 
   def send_account_activation_to_user(email,id)

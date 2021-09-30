@@ -60,7 +60,7 @@ module ApplicationHelper
 
     def report_time_format(time)
       time.blank? ? nil : time.to_datetime.strftime("%T")
-      
+
     end
 
   	# def insert_seed_data_in_drug_data(user_id, start_date, end_date, entries_count)
@@ -76,7 +76,7 @@ module ApplicationHelper
   	# 		i.times do
   	# 			k = k-1
   	# 			EditEntry.add_entry(user_id, goal_setting.circle_id, goal_setting.id, "smoke", event_date, entries_count[i] - k)
-  				
+
   	# 		end
 
   	# 		i = i +1

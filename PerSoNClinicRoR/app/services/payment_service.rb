@@ -31,6 +31,8 @@ class PaymentService
     stripe_response = StripeIntegration::CreateSubscription.new(@current_user, user, @params, @coupon).perform
     if stripe_response[:success]
       update_user_health_coach
+      send_payment_success_notification stripe_response[:invoice_id]
+      send_patient_attached_notification
       send_receipent_notificaiton
     end
 
@@ -39,6 +41,18 @@ class PaymentService
 
   def update_user_health_coach
     @current_user.update(healthcoach_user_id: @params[:specialist_id])
+  end
+
+  def send_patient_attached_notification
+    hc = User.find_by(id: @current_user.healthcoach_user_id)
+    SendNotification.send_patient_attached_notification(hc.email.downcase)
+  end
+
+  def send_payment_success_notification invoice_id
+    subscription = Subscription.find_by(user_id: @current_user.id)
+    recipt = Stripe::Invoice.retrieve(invoice_id)
+
+    SendNotification.send_payment_success_notification(@current_user.email.downcase, recipt.invoice_pdf)
   end
 
   def send_receipent_notificaiton
