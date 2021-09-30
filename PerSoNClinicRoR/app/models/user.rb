@@ -8,6 +8,8 @@ class User < ActiveRecord::Base
   PREFERRED = ["Email", "Phone"]
   HEALTHCOACH_TYPE = ["--select your service--","Smoking Addiction", "Chronic Condition","Depression"]
 
+  after_create :create_membership_histroy
+  before_update :update_membership_history
   before_save :set_account_status, :save_old_screen_name
   before_destroy :destroy_supporters, :destroy_activites
 
@@ -28,6 +30,7 @@ class User < ActiveRecord::Base
   has_one :user_drug_cost, :dependent => :destroy
   has_many :user_device_datas, :dependent => :destroy
   has_many :activity_details, :dependent => :destroy
+  has_many :membership_histories
 
   has_one :subscription, dependent: :destroy
   belongs_to :counsellor_type
@@ -61,6 +64,20 @@ class User < ActiveRecord::Base
   validates_attachment_content_type :background_image, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif"]
 
   validates_confirmation_of :password
+
+  def create_membership_histroy
+    if healthcoach_user_id.present?
+      membership_histories.create(user_healthcoach_id: healthcoach_user_id, start_date: Date.today)
+    end
+  end
+
+  def update_membership_history
+    return unless healthcoach_user_id_changed?
+    prevous_history = membership_histories.find_by(user_healthcoach_id: healthcoach_user_id_was)
+
+    prevous_history.update(end_date: Date.today) if prevous_history.present?
+    membership_histories.create(user_healthcoach_id: healthcoach_user_id, start_date: Date.today)
+  end
 
   def meetings
     Meeting.joins(:meeting_attendees)
