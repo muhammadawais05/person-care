@@ -60,8 +60,8 @@ class SendNotification
      end
      handle_asynchronously :send_patient_attached_notification
 
-     def send_payment_success_notification(email, recipt)
-        MailNotifier.send_payment_success_to_user(email, recipt).deliver
+     def send_payment_success_notification(email, pdf_url)
+        MailNotifier.send_payment_success_to_user(email, pdf_url).deliver
      end
      handle_asynchronously :send_payment_success_notification
 
