@@ -1,5 +1,5 @@
 class AccountStatus < ActiveRecord::Base
-	
+
 	has_many :users, :foreign_key => "account_status_id"
 
 	def self.active_id

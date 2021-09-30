@@ -22,8 +22,9 @@ module StripeIntegration
         @promotion_code_id = subscription&.discount&.promotion_code
         save_subscription subscription.id
 
-        { success: true }
+        { success: true, invoice_id: subscription.latest_invoice }
       rescue Stripe::StripeError => e
+        byebug
         { success: false, message: e.error.message }
       end
     end

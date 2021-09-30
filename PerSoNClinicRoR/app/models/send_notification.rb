@@ -4,11 +4,11 @@ class SendNotification
   class << self
     def send_custom_notification(message)
       unless message.blank?
-        my_logger.info "======================================= #{Time.now} ================================================" 
+        my_logger.info "======================================= #{Time.now} ================================================"
         my_logger.info "Sending custom notification message to all users"
         my_logger.info "tsetseerse"
-        
-      
+
+
 	self.categorise_users_admin(message)
         self.send_notifications_to_android(@android_users)
         self.send_notifications_to_ios(@ios_users)
@@ -24,24 +24,24 @@ class SendNotification
     def send_notifications_to_users
       self.send_notifications_to_all_users
     end
-    handle_asynchronously :send_notifications_to_users    
+    handle_asynchronously :send_notifications_to_users
 
     def email_excel_report
       MailNotifier.email_excel_report.deliver
      end
     handle_asynchronously :email_excel_report
 
-   def email_pain_report(email,start_date1,end_date1,current_user_id,healthcoach_ind)       
+   def email_pain_report(email,start_date1,end_date1,current_user_id,healthcoach_ind)
       MailNotifier.email_pain_report(email,start_date1,end_date1,current_user_id,healthcoach_ind).deliver
    end
    handle_asynchronously :email_pain_report
-       
-    def email_depression_report(email,start_date1,end_date1,uid,healthcoach_ind)      
+
+    def email_depression_report(email,start_date1,end_date1,uid,healthcoach_ind)
      MailNotifier.email_depression_report(email,start_date1,end_date1,uid,healthcoach_ind).deliver
    end
    handle_asynchronously :email_depression_report
-  
-   def email_weightlog_report(email,start_date1,end_date1,current_user_id,healthcoach_ind)      
+
+   def email_weightlog_report(email,start_date1,end_date1,current_user_id,healthcoach_ind)
       MailNotifier.email_weightlog_report(email,start_date1,end_date1,current_user_id,healthcoach_ind).deliver
      end
      handle_asynchronously :email_weightlog_report
@@ -55,6 +55,16 @@ class SendNotification
      end
      handle_asynchronously :send_account_activation_notification
 
+     def send_patient_attached_notification(email)
+        MailNotifier.send_patient_attached_to_healthcoach(email).deliver
+     end
+     handle_asynchronously :send_patient_attached_notification
+
+     def send_payment_success_notification(email, pdf_url)
+        MailNotifier.send_payment_success_to_user(email, pdf_url).deliver
+     end
+     handle_asynchronously :send_payment_success_notification
+
      def send_patient_account_activation_notification(email, token, language)
         if language == 'es'
           MailNotifier.send_patient_account_activation_toes_user(email, token).deliver
@@ -63,7 +73,7 @@ class SendNotification
         end
      end
      handle_asynchronously :send_patient_account_activation_notification
-     
+
     def send_adminaccount_activation_notification(email,id, password)
        MailNotifier.send_account_activation_to_admin(email,id, password).deliver
      end
@@ -89,17 +99,17 @@ class SendNotification
      end
      handle_asynchronously :send_email_superadmin
 
-    def emailnotification_forum(toemail,fromuser,topic)      
+    def emailnotification_forum(toemail,fromuser,topic)
       MailNotifier.emailnotification_forum(toemail,fromuser,topic).deliver
    end
-   handle_asynchronously :emailnotification_forum  
+   handle_asynchronously :emailnotification_forum
 
-   def emailnotification_wall(toemail,fromuser)      
+   def emailnotification_wall(toemail,fromuser)
       MailNotifier.emailnotification_wall(toemail,fromuser).deliver
    end
    handle_asynchronously :emailnotification_wall
 
-    def email_user_reject(id)      
+    def email_user_reject(id)
      MailNotifier.email_user_reject(id).deliver
     end
     handle_asynchronously :email_user_reject
@@ -107,41 +117,41 @@ class SendNotification
   end
 
 
-   
+
 
   def self.my_logger
     @@my_logger = Logger.new("#{Rails.root}/log/notifications/notification-#{Date.today}.log")
   end
-  
+
   def self.send_notifications_to_all_users
-    my_logger.info "======================================= #{Time.now} ================================================" 
+    my_logger.info "======================================= #{Time.now} ================================================"
     categorise_users(nil)
     send_notifications_to_android(@android_users)
     send_notifications_to_ios(@ios_users)
   end
 
  def self.send_notifications_to_all_users_admin
-    my_logger.info "======================================= #{Time.now} ================================================"    
+    my_logger.info "======================================= #{Time.now} ================================================"
     categorise_users_admin(nil)
     send_notifications_to_android(@android_users)
     send_notifications_to_ios(@ios_users)
   end
 
-  
 
 
-def self.send_notifications_to_android(android_users)     
-    fcm = FCM.new(ENV['fcm_key'])     
+
+def self.send_notifications_to_android(android_users)
+    fcm = FCM.new(ENV['fcm_key'])
     android_users.each do |user|
        unless user[:message].blank?
             puts "testandroid"
 	    registration_ids= [user[:registration_id]] # an array of one or more client registration tokens
             puts registration_ids
 	    options = {data: {message: user[:message]},sound: 'true',priority: 'high'}
-	    response = fcm.send(registration_ids, options) 
+	    response = fcm.send(registration_ids, options)
             puts response
-              my_logger.info "user_id : #{user[:user_id]} | message: #{user[:message]}| device :android | token: #{user[:registration_id]} | response: #{response}"  
-         
+              my_logger.info "user_id : #{user[:user_id]} | message: #{user[:message]}| device :android | token: #{user[:registration_id]} | response: #{response}"
+
             #my_logger.info "user_id : #{user[:user_id]} | message: #{user[:message]}"
              #resjson = response.to_json
              #puts resjson
@@ -153,20 +163,20 @@ def self.send_notifications_to_android(android_users)
          #    my_logger.error "Unable to send android notification to user_id #{user[:user_id]} => #{e.message}"
         #  end
        end
-      end    
+      end
   end
 
 
 
-def self.send_notifications_to_ios(ios_users) 
+def self.send_notifications_to_ios(ios_users)
     fcm = FCM.new(ENV['fcm_key'])
     puts "test"
     ios_users.each do |user|
     unless user[:message].blank?
     puts "testios"
-                 
+
 	    registration_ids= [user[:registration_id]]
-             
+
 	    options = {notification: {body: user[:message],sound: 'true', badge: user[:badge]},priority: 'high'}
 	    response = fcm.send(registration_ids, options)
             #puts response
@@ -221,7 +231,7 @@ def self.send_notifications_to_ios(ios_users)
 	    notification.reload
 	    my_logger.info "Notification successfully pushed through!. Results #{notification.results.success} succeded, #{notification.results.failed} failed"
  	  rescue => e
-	    my_logger.error "Unable to send ios notification to user_id #{user[:user_id]} => {e.message}" 	
+	    my_logger.error "Unable to send ios notification to user_id #{user[:user_id]} => {e.message}"
 	  end
         else
 	  my_logger.error notification.errors.full_messages
@@ -255,26 +265,26 @@ def self.send_notifications_to_ios(ios_users)
   def self.categorise_users_admin(custom_message)
     @android_users = []
     @ios_users = []
-    users = User.all.order("id ASC") 
+    users = User.all.order("id ASC")
     users.each do |user|
       if custom_message
         message = custom_message
       #else
-        #message = user.get_user_notification 
+        #message = user.get_user_notification
       #end
-         
+
       Notification.create(:activity_id => nil, :user_id => user.id, :read => false) unless message.nil?
       notification_count = user.notifications.unread.count
       user.user_device_datas.each do |device|
         if device.device_type == "android"
-          #my_logger.info "==========android========================= #{user.id} ================================================" 
-       
+          #my_logger.info "==========android========================= #{user.id} ================================================"
+
           @android_users.push({:user_id => user.id, :registration_id => device.registration_id, :message => message})
         else
-         
-           #my_logger.info "==========ios========================= #{user.id} ================================================" 
-       
-          @ios_users.push({:user_id => user.id, :registration_id => device.registration_id, :message => message, :badge => notification_count})  
+
+           #my_logger.info "==========ios========================= #{user.id} ================================================"
+
+          @ios_users.push({:user_id => user.id, :registration_id => device.registration_id, :message => message, :badge => notification_count})
         end
         end
       end
@@ -286,16 +296,16 @@ def self.send_notifications_to_ios(ios_users)
     @android_users = []
     @ios_users = []
     users = User.all.order("id ASC")
-    users.each do |user|     
-     usertime=Time.now.in_time_zone(user.time_zone)  
+    users.each do |user|
+     usertime=Time.now.in_time_zone(user.time_zone)
       if custom_message
         message = custom_message
       else
         message = get_user_notification_timezone(user.id,usertime.to_date,user.smoking_module) #"smoking  data"
-      end  
+      end
      # usertime = Time.now.in_time_zone(user.time_zone)
-      puts usertime  
-      if(usertime.to_s(:time) == "07:50" ||usertime.to_s(:time) == "15:50")                 
+      puts usertime
+      if(usertime.to_s(:time) == "07:50" ||usertime.to_s(:time) == "15:50")
       Notification.create(:activity_id => nil, :user_id => user.id, :read => false) unless message.nil?
       notification_count = user.notifications.unread.count
       user.user_device_datas.each do |device|
@@ -329,14 +339,14 @@ if (moduleaccess==1)
         goal_setting = GoalSetting.where("user_id=?",id).first
         unless goal_setting.blank?
             start_date = goal_setting.goal_start_date
-            end_date = goal_setting.goal_end_date    
+            end_date = goal_setting.goal_end_date
             if start_date.to_date > currentdate #Date.today
                 msg = "Your PerSoN goals are going to start in #{(start_date.to_date - currentdate).to_i} day(s)"
-            elsif start_date.to_date == currentdate  
+            elsif start_date.to_date == currentdate
                 msg = "Your goals are starting today. Your goal is to smoke no more than #{UserDrugData.totay_target(goal_setting)} cigarette(s) today. Good luck!"
             elsif start_date.to_date < currentdate && end_date.to_date >= currentdate
-                 msg = "Your goal is to smoke no more than #{UserDrugData.totay_target(goal_setting)} cigarette(s) today. Good luck!"    
-                                 
+                 msg = "Your goal is to smoke no more than #{UserDrugData.totay_target(goal_setting)} cigarette(s) today. Good luck!"
+
             else
                 msg = nil
             end
