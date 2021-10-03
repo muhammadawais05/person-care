@@ -335,8 +335,21 @@ class Api::V1::UsersController < Api::V1::BaseController
     render :json => {status: "success", code: 200,  message: "subscribed_healthcoach", meta: nil, data: data}
   end
 
+  def update_counsellor_name
+    user = current_user
+    if user&.counsellor_type&.update(update_user_counsellor_params)
+      success_message_response("User Counsellor name updated.")
+    else
+      failure_response("User Counsellor name does not update.")
+    end
+  end
+
   private
     def update_user_params
       params.permit(:email, :password, :screen_name, :first_name, :last_name, :age_group , :gender, :city, :state, :location, :pain_module, :depression_module, :smoking_module, :healthcoach_indicator, :preferred, :healthcoach_user_id, :counsellor_type_name)
     end
+
+    def update_user_counsellor_params
+      params.permit(:name)
+     end
 end
