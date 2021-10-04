@@ -300,6 +300,10 @@ class User < ActiveRecord::Base
     end
   end
 
+  def attached_counsoller_type
+    self.healthcoach_user_id && CounsellorType.joins(:users).where(users: {id: self.healthcoach_user_id}).first&.name
+  end
+
   def destroy_activites
     Wall.where(:from_user_id => self.id).destroy_all
     @painsym = Pain.where(:user_id => self.id)
