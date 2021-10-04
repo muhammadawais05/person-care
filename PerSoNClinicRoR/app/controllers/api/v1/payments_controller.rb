@@ -15,13 +15,13 @@ class Api::V1::PaymentsController < Api::V1::BaseController
   end
 
   def cancel_stripe_subscription
-    if current_user&.subscription&.stripe_subscription_id.present?
+    if current_user&.subscription&.stripe_subscription_id.present? && current_user&.subscription&.status === "active"
       charge = get_subscription_invoice_charge
       stripe_response = Stripe::Subscription.delete(current_user&.subscription&.stripe_subscription_id)
-      current_user.subscription.destroy
+      current_user.subscription.update(status: "inactive")
 
       if stripe_response[:status] === "canceled" && (Date.today - current_user&.subscription&.created_at.to_date).to_i <= 7
-        response = Stripe::Refund.create({ charge: charge, amount: current_user&.subscription&.amount })
+        response = Stripe::Refund.create({ charge: charge, amount: (current_user&.subscription&.amount*100).to_i })
         render json: response.to_json, status: response[:status] ? 200 : 422
       # elsif stripe_response[:status] === "canceled" && (Date.today - current_user&.subscription&.created_at.to_date).to_i <= 31
       #   refund_amount = get_refund_amount
