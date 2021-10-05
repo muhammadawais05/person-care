@@ -144,6 +144,7 @@ Rails.application.routes.draw do
         get :membership_history_list, on: :collection
         get :therapiests_health_coaches_list, :on => :collection
         post :update_user, :on => :collection
+        post :update_user_healthcoach, on: :collection
         resources :goal_settings
         resources :selfreports do
           post :update_report, :on => :collection

@@ -81,7 +81,6 @@ class Api::V1::UsersController < Api::V1::BaseController
         puts params[:depression_module]
         puts params[:smoking_module]
         puts params[:healthcoach_indicator]
-        puts update_user_params.inspect
         user.update(update_user_params)
 
         unless params[:avatar].blank?
@@ -335,8 +334,18 @@ class Api::V1::UsersController < Api::V1::BaseController
     render :json => {status: "success", code: 200,  message: "subscribed_healthcoach", meta: nil, data: data}
   end
 
+  def update_user_healthcoach
+    response = current_user.update(healthcoach_user_id: params[:healthcoach_user_id].to_i)
+    if response
+      data = {counsellor_type: current_user.attached_counsoller_type }
+      render :json => {status: "success", code: 200,  message: "User healthcoach updated", data: data}
+    else
+      render :json => {status: "failed", code: 422,  message: "User healthcoach not updated"}
+    end
+  end
+
   private
   def update_user_params
-    params.permit(:email, :password, :screen_name, :first_name, :last_name, :age_group , :gender, :city, :state, :location, :pain_module, :depression_module, :smoking_module, :healthcoach_indicator, :preferred, :healthcoach_user_id, :counsellor_type_name)
+    params.permit(:email, :password, :screen_name, :first_name, :last_name, :age_group , :gender, :city, :state, :location, :pain_module, :depression_module, :smoking_module, :healthcoach_indicator, :preferred, :healthcoach_user_id)
   end
 end
