@@ -66,7 +66,7 @@ class User < ActiveRecord::Base
   validates_confirmation_of :password
 
   def create_membership_histroy
-    if healthcoach_user_id.present?
+    if healthcoach_user_id.present? && healthcoach_user_id != 0
       membership_histories.create(user_healthcoach_id: healthcoach_user_id, start_date: Date.today)
     end
   end
