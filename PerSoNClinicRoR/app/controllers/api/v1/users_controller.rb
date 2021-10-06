@@ -335,8 +335,13 @@ class Api::V1::UsersController < Api::V1::BaseController
   end
 
   def update_user_healthcoach
+    user_counsellor_before_update = current_user.attached_counsoller_type
     response = current_user.update(healthcoach_user_id: params[:healthcoach_user_id].to_i)
     if response
+      user_counsellor_after_update = current_user.attached_counsoller_type
+      if user_counsellor_before_update === 'Therapiests' && user_counsellor_after_update === 'Health/Life Style Coaches'
+        update_response = DownGradeSubscriptionService.update_subscription current_user
+      end
       data = {counsellor_type: current_user.attached_counsoller_type }
       render :json => {status: "success", code: 200,  message: "User healthcoach updated", data: data}
     else
