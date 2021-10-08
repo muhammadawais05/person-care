@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_10_03_101547) do
+ActiveRecord::Schema.define(version: 2021_10_08_100425) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pgcrypto"
@@ -488,6 +488,7 @@ ActiveRecord::Schema.define(version: 2021_10_03_101547) do
     t.datetime "end_date"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.float "amount"
     t.index ["user_healthcoach_id"], name: "index_membership_histories_on_user_healthcoach_id"
     t.index ["user_id"], name: "index_membership_histories_on_user_id"
   end
