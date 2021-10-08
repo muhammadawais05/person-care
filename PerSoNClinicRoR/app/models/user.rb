@@ -67,7 +67,7 @@ class User < ActiveRecord::Base
 
   def create_membership_histroy
     if healthcoach_user_id.present? && healthcoach_user_id != 0
-      membership_histories.create(user_healthcoach_id: healthcoach_user_id, start_date: Date.today)
+      membership_histories.create(user_healthcoach_id: healthcoach_user_id, start_date: Date.today, amount: subscription.amount)
     end
   end
 
@@ -75,8 +75,8 @@ class User < ActiveRecord::Base
     return unless healthcoach_user_id_changed?
     prevous_history = membership_histories.find_by(user_healthcoach_id: healthcoach_user_id_was)
 
-    prevous_history.update(end_date: Date.today) if prevous_history.present?
-    membership_histories.create(user_healthcoach_id: healthcoach_user_id, start_date: Date.today)
+    prevous_history.update(end_date: Date.today, amount: subscription.amount) if prevous_history.present?
+    membership_histories.create(user_healthcoach_id: healthcoach_user_id, start_date: Date.today, amount: subscription.amount)
   end
 
   def meetings

@@ -43,7 +43,7 @@ class Api::V1::UsersController < Api::V1::BaseController
     result =  User.joins("INNER JOIN membership_histories on membership_histories.user_healthcoach_id = users.id")
     .joins("INNER JOIN user_healthcoaches on user_healthcoaches.user_id = users.id")
     .where("membership_histories.user_id = ?", current_user.id)
-    .select("users.*, user_healthcoaches.healthcoach_type, membership_histories.created_at as membership_created_at")
+    .select("users.*, user_healthcoaches.healthcoach_type, membership_histories.created_at as membership_created_at, membership_histories.amount as subscription_plan_amount")
     .order("users.screen_name ASC")
 
     if result.blank?
