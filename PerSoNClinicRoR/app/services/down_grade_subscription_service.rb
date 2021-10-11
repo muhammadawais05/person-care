@@ -54,7 +54,7 @@ class DownGradeSubscriptionService
       product_name = Stripe::Product.retrieve(price.product).name
       if product_name === "Standard"
         @standard_subscription_price_id = price.id
-        @amount = price.unit_amount / 100
+        @amount = price.unit_amount / 100.to_f
         break
       end
     end
