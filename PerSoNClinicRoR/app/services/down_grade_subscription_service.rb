@@ -68,6 +68,5 @@ class DownGradeSubscriptionService
       stripe_subscription_id: stripe_subscription_id,
       status: 'active',
     )
-    subscription.save
   end
 end

@@ -24,7 +24,6 @@ module StripeIntegration
 
         { success: true, invoice_id: subscription.latest_invoice }
       rescue Stripe::StripeError => e
-        byebug
         { success: false, message: e.error.message }
       end
     end
