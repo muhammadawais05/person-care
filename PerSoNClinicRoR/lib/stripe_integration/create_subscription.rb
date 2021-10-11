@@ -70,7 +70,7 @@ module StripeIntegration
 
     def get_price
       price = Stripe::Price.retrieve(@params[:price])
-      @amount = price.unit_amount / 100
+      @amount = price.unit_amount / 100.to_f
       { price: price.id }
     end
 
