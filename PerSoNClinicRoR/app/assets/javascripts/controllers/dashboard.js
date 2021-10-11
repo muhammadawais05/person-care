@@ -12,6 +12,36 @@ $(document).on('click', '.day', function(e) {
 
   var selected_date = moment(moment($('#currentDate').text()).format("DD/MM/YYYY"),'DD/MM/YYYY');
 
+  var elmClass = this.className.split(" ");
+
+  var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  if(elmClass.includes("prev-month")) {
+    selected_date = moment(moment($('#currentDate').text()).subtract(1, 'month').format("DD/MM/YYYY"),'DD/MM/YYYY');
+
+    var updated_day = selected_date.format('D');
+    var updated_month = selected_date.format('M') - 1;
+    var updated_year = selected_date.format('Y');
+
+    var updated_current_date = updated_day + ' ' + months[updated_month] + ', ' + updated_year;
+
+    $('#currentDate').text(updated_current_date);
+    $('#meetingDate').val(updated_current_date);
+
+  } else if(elmClass.includes("next-month")) {
+    selected_date = moment(moment($('#currentDate').text()).add(1, 'M').format("DD/MM/YYYY"),'DD/MM/YYYY');
+
+    var updated_day = selected_date.format('D');
+    var updated_month = selected_date.format('M') - 1;
+    var updated_year = selected_date.format('Y');
+
+    var updated_current_date = updated_day + ' ' + months[updated_month] + ', ' + updated_year;
+
+    $('#currentDate').text(updated_current_date);
+    $('#meetingDate').val(updated_current_date);
+
+  }
+
   if(current_date.isAfter(selected_date)) {
     $.ajax({
       type: 'GET',
