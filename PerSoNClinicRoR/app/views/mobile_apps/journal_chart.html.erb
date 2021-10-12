@@ -5,7 +5,7 @@
     </div>
     <%=
         line_chart @questions.map { |question|
-            {name: question.question_text, data: question.journal_answers.goal_chart(@current_user_id,@date)}
+            {name: "#{question.question_text.first(30)}...", data: question.journal_answers.goal_chart(@current_user_id,@date)}
         }
     %>
 </div>
