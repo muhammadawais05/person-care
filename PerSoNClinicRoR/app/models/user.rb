@@ -73,10 +73,10 @@ class User < ActiveRecord::Base
 
   def update_membership_history
     return unless healthcoach_user_id_changed?
-    subscription.reload
+    subscription.reload if subscription.present?
     prevous_history = membership_histories.find_by(user_healthcoach_id: healthcoach_user_id_was)
     prevous_history.update(end_date: Date.today) if prevous_history.present?
-    membership_histories.create(user_healthcoach_id: healthcoach_user_id, start_date: Date.today, amount: subscription.amount)
+    membership_histories.create(user_healthcoach_id: healthcoach_user_id, start_date: Date.today, amount: subscription&.amount)
   end
 
   def meetings
