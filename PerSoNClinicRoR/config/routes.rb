@@ -270,6 +270,7 @@ Rails.application.routes.draw do
       get :chime_call
       get :meeting_notes
       get :edit_meeting
+      get :update_actual_start_time
     end
 
     collection do
