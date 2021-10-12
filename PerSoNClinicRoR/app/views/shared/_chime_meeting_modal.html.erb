@@ -322,12 +322,10 @@
           $('#toastNotification .text').html("has joined")
           $('#toastNotification').removeClass("hide")
           attendeeJoined = true;
-
           $.ajax({
             url: "<%= update_actual_start_time_meeting_path(meeting) %>",
             context: document.body
           })
-
           if ( totalSeconds === 0)
             setInterval(setTime, 1000);
           handleCurrentUserDisplay();

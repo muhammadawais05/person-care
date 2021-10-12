@@ -27,13 +27,9 @@ class MeetingsController < ApplicationController
   def meeting_notes
     @meeting = current_user.meetings.find(params[:id])
     @current_user_id = current_user.id
-
     @meeting.actual_end_time = Time.now
-
     @meeting.duration = ((@meeting.actual_end_time - @meeting.actual_start_time)  / 1.hour).round(2)
-
     @meeting.save
-
     if current_user.is_admin
       MailNotifier.send_meeting_details(@meeting).deliver_now
     else
@@ -43,12 +39,11 @@ class MeetingsController < ApplicationController
 
   def update_actual_start_time
     @meeting = current_user.meetings.find(params[:id])
-    @current_user_id = current_user.id
-
     if @meeting.actual_start_time.nil?
       @meeting.actual_start_time = Time.now
       @meeting.save
     end
+    head :ok
   end
 
   def edit_meeting
