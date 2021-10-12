@@ -15,7 +15,10 @@ class Api::V1::PaymentsController < Api::V1::BaseController
   end
 
   def cancel_stripe_subscription
-    if current_user&.subscription&.stripe_subscription_id.present? && current_user&.subscription&.status === "active"
+    if current_user&.subscription&.enterprise_subscription&.percentage_off == 100
+      current_user.subscription.update(status: "inactive", enterprise_subscription_id: nil)
+      render json:  { status: "canceled", code: 200, message: 'Subscription canceled' }
+    elsif current_user&.subscription&.stripe_subscription_id.present? && current_user&.subscription&.status === "active"
       stripe_response = Stripe::Subscription.delete(current_user&.subscription&.stripe_subscription_id)
       current_user.subscription.update(status: "inactive")
       if stripe_response[:status] === "canceled"
