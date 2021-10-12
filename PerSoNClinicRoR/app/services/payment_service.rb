@@ -63,6 +63,7 @@ class PaymentService
 
   def create_enterprise_subscription_with_coupon user
     subscription = create_subscription_with_coupon user
+    update_user_health_coach
     @coupon.update(subscription_id: subscription.id)
 
     { message: 'Subscribed successfully', success: true }
