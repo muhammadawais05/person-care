@@ -28,6 +28,7 @@ Rails.application.routes.draw do
       resources :payments, only: :create do
         collection do
           get :check_sponser
+          get :check_coupon
           post :cancel_stripe_subscription
         end
       end
