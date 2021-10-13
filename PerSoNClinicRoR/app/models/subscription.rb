@@ -4,21 +4,10 @@ class Subscription < ActiveRecord::Base
   has_one :coupon, dependent: :nullify
 
   def refund_subscription_amount
-    discounted_amount = get_discounted_amount
-    if get_subscription_days <= 7 && discounted_amount.present?
-      Stripe::Refund.create({ charge: get_subscription_invoice_charge, amount: discounted_amount})
-    elsif get_subscription_days <= 7
+    if get_subscription_days <= 7
       Stripe::Refund.create({ charge: get_subscription_invoice_charge, amount: (amount*100).to_i })
     else
       Stripe::Refund.create({ charge: get_subscription_invoice_charge, amount: get_refund_amount })
-    end
-  end
-
-  def get_discounted_amount
-    if Stripe::Subscription.retrieve(stripe_subscription_id).discount.present?
-      percent_off = Stripe::Subscription.retrieve(stripe_subscription_id).discount.coupon.percent_off
-      discounted_amount = ((amount).to_i - ((percent_off/100)*(amount).to_i)).to_i*100
-      discounted_amount
     end
   end
 

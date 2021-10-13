@@ -14,10 +14,10 @@ module StripeIntegration
       begin
         payment = create_payment_method
         customer_id = create_customer
-        promo_id = @params[:coupon].present? ? promotion_code_id : nil
+        @promo_id = @params[:coupon].present? ? promotion_code_id : nil
 
         attach_customer_payment payment.id, customer_id
-        subscription = create_subscription customer_id, promo_id
+        subscription = create_subscription customer_id, @promo_id
         @coupon_duration = subscription&.discount&.coupon&.duration
         @promotion_code_id = subscription&.discount&.promotion_code
         save_subscription subscription.id
@@ -30,7 +30,11 @@ module StripeIntegration
 
     private
     def promotion_code_id
-      Stripe::PromotionCode.list(code: @params[:coupon]).data.empty? ? 0 : Stripe::PromotionCode.list(code: @params[:coupon]).data[0].id
+      begin
+        Stripe::PromotionCode.list(code: @params[:coupon]).data&.first&.id
+      rescue Stripe::StripeError => e
+        nil
+      end
     end
 
     def create_stripe_coupon
@@ -53,13 +57,35 @@ module StripeIntegration
       )
     end
 
+    def get_amount
+      return @amount unless @promo_id.present?
+      begin
+        promotion_code = Stripe::PromotionCode.retrieve(@promo_id)
+        if promotion_code.present?
+          discounted_amount = @amount
+          if promotion_code.coupon.amount_off.present?
+            amount_off = promotion_code.coupon.amount_off/100
+            discounted_amount = @amount - amount_off
+          elsif promotion_code.coupon.percent_off.present?
+            percent_off = promotion_code.coupon.percent_off
+            discounted_amount = @amount - ((percent_off/100)*@amount).round(2)
+          end
+          discounted_amount
+        else
+          @amount
+        end
+      rescue Stripe::StripeError => e
+        @amount
+      end
+    end
+
     def save_subscription stripe_subscription_id
       subscription = Subscription.find_or_create_by(user_id: @user.id)
       subscription.update(
         creator_id: @creator.id,
         coupon_duration: @coupon_duration,
         promotion_code_id: @promotion_code_id,
-        amount: @amount,
+        amount: get_amount,
         stripe_subscription_id: stripe_subscription_id,
         status: 'active',
         enterprise_subscription_id: @coupon&.enterprise_subscription&.id,
