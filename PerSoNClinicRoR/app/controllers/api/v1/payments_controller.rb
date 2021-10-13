@@ -14,6 +14,15 @@ class Api::V1::PaymentsController < Api::V1::BaseController
     end
   end
 
+  def check_coupon
+    if Stripe::PromotionCode.list(code: params[:coupon_id]).present?
+      percent_off = Stripe::PromotionCode.list(code: params[:coupon_id]).data[0].coupon.percent_off
+      formated_response("Success", 200, nil, nil, percent_off )
+    else
+      render json: { message: t('api.v1.payment.coupon_not_found') }, status: 404
+    end
+  end
+
   def cancel_stripe_subscription
     if current_user&.subscription&.enterprise_subscription&.percentage_off == 100
       current_user.subscription.update(status: "inactive", enterprise_subscription_id: nil)
