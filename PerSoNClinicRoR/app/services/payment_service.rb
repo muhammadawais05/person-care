@@ -74,7 +74,8 @@ class PaymentService
     subscription.update(
       creator_id: @current_user.id,
       enterprise_subscription_id: @coupon.enterprise_subscription.id,
-      status: 'active'
+      status: 'active',
+      amount: 0.0
     )
     subscription
   end

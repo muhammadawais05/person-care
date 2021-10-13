@@ -15,9 +15,11 @@ class Api::V1::PaymentsController < Api::V1::BaseController
   end
 
   def check_coupon
-    if Stripe::PromotionCode.list(code: params[:coupon_id]).present?
-      percent_off = Stripe::PromotionCode.list(code: params[:coupon_id]).data[0].coupon.percent_off
-      formated_response("Success", 200, nil, nil, percent_off )
+    promotion_code = Stripe::PromotionCode.list(code: params[:coupon_id]).data&.first
+    if promotion_code.present?
+      amount_off = promotion_code.coupon.amount_off.present? ? promotion_code.coupon&.amount_off/100 : nil
+      percent_off = promotion_code.coupon.percent_off
+      formated_response("Success", 200, nil, nil, {amount_off: amount_off, percent_off: percent_off})
     else
       render json: { message: t('api.v1.payment.coupon_not_found') }, status: 404
     end
