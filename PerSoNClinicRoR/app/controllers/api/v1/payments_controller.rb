@@ -1,5 +1,6 @@
 class Api::V1::PaymentsController < Api::V1::BaseController
   before_action :load_coupon
+  before_action :check_both_coupon_and_sponsor, only: :create
 
   def create
     result = PaymentService.handle_payment params, current_user, @coupon
@@ -46,6 +47,12 @@ class Api::V1::PaymentsController < Api::V1::BaseController
   private
   def load_coupon
     @coupon = Coupon.includes(:enterprise_subscription).find_by(coupon: params[:sponsor_id], subscription_id: nil)
+  end
+
+  def check_both_coupon_and_sponsor
+    if params[:coupon_id].present? && @params[:sponsor_id].present?
+      render json: { message: t('api.v1.payment.not_allowed') }, status: 422
+    end
   end
 
   def create_params
