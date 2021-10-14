@@ -34,3 +34,4 @@ en:
       payment:
         sponsor_not_found: Sponsor id is invalid
         coupon_not_found: Coupon id is invalid
+        not_allowed: You can not apply both Coupon ID and Sponsor ID at the same time.

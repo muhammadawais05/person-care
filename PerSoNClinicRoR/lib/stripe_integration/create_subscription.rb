@@ -47,30 +47,37 @@ module StripeIntegration
     end
 
     def create_subscription customer_id, promotion_code_id
+      coupon = create_stripe_coupon
       Stripe::Subscription.create(
         {
           customer: customer_id,
           items: [get_price],
-          promotion_code: promotion_code_id,
-          coupon: create_stripe_coupon
+          coupon: coupon,
+          promotion_code: coupon.present? ? nil : promotion_code_id,
         }
       )
     end
 
+    def get_discounted_amount amount_off, percentage_off
+      discounted_amount = @amount
+      if amount_off.present?
+        discounted_amount = @amount - amount_off/100
+      elsif percentage_off.present?
+        discounted_amount = (@amount - ((percentage_off/100)*@amount)).truncate(2)
+      else
+        discounted_amount
+      end
+    end
+
     def get_amount
-      return @amount unless @promo_id.present?
       begin
-        promotion_code = Stripe::PromotionCode.retrieve(@promo_id)
-        if promotion_code.present?
-          discounted_amount = @amount
-          if promotion_code.coupon.amount_off.present?
-            amount_off = promotion_code.coupon.amount_off/100
-            discounted_amount = @amount - amount_off
-          elsif promotion_code.coupon.percent_off.present?
-            percent_off = promotion_code.coupon.percent_off
-            discounted_amount = @amount - ((percent_off/100)*@amount).round(2)
+        if @coupon.present?
+          get_discounted_amount @coupon.enterprise_subscription.amount_off, @coupon.enterprise_subscription.percentage_off
+        elsif @promo_id.present?
+          promotion_code = Stripe::PromotionCode.retrieve(@promo_id)
+          if promotion_code.present?
+            get_discounted_amount promotion_code.coupon.amount_off, promotion_code.coupon.percent_off
           end
-          discounted_amount
         else
           @amount
         end
@@ -84,11 +91,11 @@ module StripeIntegration
       subscription.update(
         creator_id: @creator.id,
         coupon_duration: @coupon_duration,
-        promotion_code_id: @promotion_code_id,
         amount: get_amount,
         stripe_subscription_id: stripe_subscription_id,
         status: 'active',
         enterprise_subscription_id: @coupon&.enterprise_subscription&.id,
+        promotion_code_id: @coupon&.enterprise_subscription&.id.present? ? nil : @promotion_code_id
       )
       @coupon.update(subscription_id: subscription.id) if @coupon
       subscription.save
