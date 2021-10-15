@@ -16,8 +16,8 @@ class PaymentService
   private
 
   def handle_user_subscription
-    recipient = find_or_create_recipient
-    user = recipient || @current_user
+    @recipient = find_or_create_recipient
+    user = @recipient || @current_user
 
     if @coupon && @coupon.enterprise_subscription.percentage_off == 100
       create_enterprise_subscription_with_coupon user
@@ -57,7 +57,7 @@ class PaymentService
 
   def send_receipent_notificaiton
     if @recipient_created
-      SendNotification.send_patient_account_activation_notification(recipient.email.downcase, recipient.invitation_token, 'english')
+      SendNotification.send_patient_account_activation_notification(@recipient.email.downcase, @recipient.invitation_token, 'english')
     end
   end
 

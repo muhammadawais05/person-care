@@ -33,6 +33,7 @@ class Api::V1::PaymentsController < Api::V1::BaseController
     elsif current_user&.subscription&.stripe_subscription_id.present? && current_user&.subscription&.status === "active"
       stripe_response = Stripe::Subscription.delete(current_user&.subscription&.stripe_subscription_id)
       current_user.subscription.update(status: "inactive")
+      current_user.update(healthcoach_user_id: nil)
       if stripe_response[:status] === "canceled"
         refund_response = current_user.subscription.refund_subscription_amount
         render json:  { status: "canceled", code: 200, message: 'Subscription canceled' }
