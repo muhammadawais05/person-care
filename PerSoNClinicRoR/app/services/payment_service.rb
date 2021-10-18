@@ -45,7 +45,8 @@ class PaymentService
   end
 
   def send_patient_attached_notification
-    hc = User.find_by(id: @current_user.healthcoach_user_id)
+    hc = User.find_by(id: @user.healthcoach_user_id)
+    # byebug
     SendNotification.send_patient_attached_notification(hc.email.downcase)
   end
 
