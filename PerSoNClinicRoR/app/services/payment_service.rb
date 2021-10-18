@@ -17,18 +17,19 @@ class PaymentService
 
   def handle_user_subscription
     @recipient = find_or_create_recipient
-    user = @recipient || @current_user
+    @user = @recipient || @current_user
 
     if @coupon && @coupon.enterprise_subscription.percentage_off == 100
-      create_enterprise_subscription_with_coupon user
+      create_enterprise_subscription_with_coupon
 
     else
-      handle_stripe_subscription user
+      handle_stripe_subscription
     end
   end
 
-  def handle_stripe_subscription user
-    stripe_response = StripeIntegration::CreateSubscription.new(@current_user, user, @params, @coupon).perform
+  def handle_stripe_subscription
+    stripe_response = StripeIntegration::CreateSubscription.new(@current_user, @user, @params, @coupon).perform
+
     if stripe_response[:success]
       update_user_health_coach
       send_payment_success_notification stripe_response[:invoice_id]
@@ -40,7 +41,7 @@ class PaymentService
   end
 
   def update_user_health_coach
-    @current_user.update(healthcoach_user_id: @params[:specialist_id])
+    @user.update(healthcoach_user_id: @params[:specialist_id])
   end
 
   def send_patient_attached_notification
@@ -61,16 +62,17 @@ class PaymentService
     end
   end
 
-  def create_enterprise_subscription_with_coupon user
-    subscription = create_subscription_with_coupon user
+  def create_enterprise_subscription_with_coupon
+    subscription = create_subscription_with_coupon
     update_user_health_coach
     @coupon.update(subscription_id: subscription.id)
+    send_receipent_notificaiton
 
     { message: 'Subscribed successfully', success: true }
   end
 
-  def create_subscription_with_coupon user
-    subscription = Subscription.find_or_create_by(user_id: user.id)
+  def create_subscription_with_coupon
+    subscription = Subscription.find_or_create_by(user_id: @user.id)
     subscription.update(
       creator_id: @current_user.id,
       enterprise_subscription_id: @coupon.enterprise_subscription.id,
