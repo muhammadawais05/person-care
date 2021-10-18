@@ -26,22 +26,21 @@ class Api::V1::PaymentsController < Api::V1::BaseController
     end
   end
 
-  def cancel_stripe_subscription
-    if current_user&.subscription&.enterprise_subscription&.percentage_off == 100
-      current_user.subscription.update(status: "inactive", enterprise_subscription_id: nil)
-      render json:  { status: "canceled", code: 200, message: 'Subscription canceled' }
-    elsif current_user&.subscription&.stripe_subscription_id.present? && current_user&.subscription&.status === "active"
-      stripe_response = Stripe::Subscription.delete(current_user&.subscription&.stripe_subscription_id)
-      current_user.subscription.update(status: "inactive")
-      current_user.update(healthcoach_user_id: nil)
-      if stripe_response[:status] === "canceled"
-        refund_response = current_user.subscription.refund_subscription_amount
-        render json:  { status: "canceled", code: 200, message: 'Subscription canceled' }
-      else
-        render json:  { status: "failed", code: 400, message: 'Subscription not canceled' }
-      end
+  def cancel_gift_subscription
+    subscription = Subscription.where(creator_id: current_user.id, user_id: params[:id]).first
+
+    if subscription && subscription.cancel_stripe_subscription
+      render json:  { status: "success", code: 200, message: 'Subscription canceled' }
     else
-      render json:  { status: "failed", code: 400, message: 'Subscription not found' }
+      render json:  { status: "failed", code: 422, message: 'Subscription not canceled' }
+    end
+  end
+
+  def cancel_stripe_subscription
+    if current_user.subscription.cancel_stripe_subscription
+      render json:  { status: "success", code: 200, message: 'Subscription canceled' }
+    else
+      render json:  { status: "failed", code: 422, message: 'Subscription not canceled' }
     end
   end
 

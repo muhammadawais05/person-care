@@ -31,6 +31,10 @@ Rails.application.routes.draw do
           get :check_coupon
           post :cancel_stripe_subscription
         end
+
+        member do
+          post :cancel_gift_subscription
+        end
       end
 
       resources :pain do
@@ -143,6 +147,7 @@ Rails.application.routes.draw do
         get :healthcoaches_list, :on => :collection
         get :specific_healthcoach, :on => :collection
         get :membership_history_list, on: :collection
+        get :get_recipient_list, on: :collection
         get :therapiests_health_coaches_list, :on => :collection
         post :update_user, :on => :collection
         post :update_user_healthcoach, on: :collection

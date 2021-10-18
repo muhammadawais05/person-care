@@ -3,11 +3,30 @@ class Subscription < ActiveRecord::Base
   belongs_to :enterprise_subscription, optional: true
   has_one :coupon, dependent: :nullify
 
+  def cancel_stripe_subscription
+    if enterprise_subscription&.percentage_off == 100
+      self.update(status: "inactive", enterprise_subscription_id: nil)
+
+    elsif stripe_subscription_id.present? && status === "active"
+      stripe_response = Stripe::Subscription.delete(stripe_subscription_id)
+      self.update(status: "inactive")
+      user.update(healthcoach_user_id: nil)
+      if stripe_response[:status] === "canceled"
+        refund_subscription_amount
+        true
+      else
+        false
+      end
+    else
+      false
+    end
+  end
+
   def refund_subscription_amount
     if get_subscription_days <= 7
-      refund_response = Stripe::Refund.create({ charge: get_subscription_invoice_charge, amount: (amount*100).to_i })
+      Stripe::Refund.create({ charge: get_subscription_invoice_charge, amount: (amount*100).to_i })
     else
-      refund_response = Stripe::Refund.create({ charge: get_subscription_invoice_charge, amount: get_refund_amount })
+      Stripe::Refund.create({ charge: get_subscription_invoice_charge, amount: get_refund_amount })
     end
   end
 

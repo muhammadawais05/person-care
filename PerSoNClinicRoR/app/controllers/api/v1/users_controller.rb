@@ -53,6 +53,19 @@ class Api::V1::UsersController < Api::V1::BaseController
     end
   end
 
+  def get_recipient_list
+    recipients =  User.joins(:subscription)
+    .where(subscriptions: { creator_id: current_user.id, status: "active" })
+    .where.not(subscriptions: { user_id: current_user.id })
+    .order("users.created_at DESC")
+
+    if recipients.blank?
+      failure_response("No records found")
+    else
+      success_array_response("Success", nil, recipients, RecipientSerializer)
+    end
+  end
+
   def update_profile
     user = current_user
     if user.blank?
