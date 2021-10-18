@@ -5,10 +5,14 @@ class Subscription < ActiveRecord::Base
 
   def refund_subscription_amount
     if get_subscription_days <= 7
-      Stripe::Refund.create({ charge: get_subscription_invoice_charge, amount: (amount*100).to_i })
+      refund_response = Stripe::Refund.create({ charge: get_subscription_invoice_charge, amount: (amount*100).to_i })
     else
-      Stripe::Refund.create({ charge: get_subscription_invoice_charge, amount: get_refund_amount })
+      refund_response = Stripe::Refund.create({ charge: get_subscription_invoice_charge, amount: get_refund_amount })
     end
+  end
+
+  def get_stripe_subscription
+    Stripe::Subscription.retrieve(stripe_subscription_id)
   end
 
   def get_subscription_invoice_charge

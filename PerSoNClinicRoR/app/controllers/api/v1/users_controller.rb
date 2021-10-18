@@ -335,22 +335,40 @@ class Api::V1::UsersController < Api::V1::BaseController
   end
 
   def update_user_healthcoach
-    user_counsellor_before_update = current_user.attached_counsoller_type
-    healthcoach_user = User.find_by_id(params[:healthcoach_user_id].to_i)
-    user_counsellor_after_update = healthcoach_user&.counsellor_type&.name
-    if user_counsellor_before_update === 'Therapiests' && user_counsellor_after_update === 'Health/Life Style Coaches'
-      downgrade_response = DownGradeSubscriptionService.update_subscription current_user
-    end
-    response = current_user.update(healthcoach_user_id: params[:healthcoach_user_id].to_i)
-    if response
-      data = {counsellor_type: current_user.attached_counsoller_type }
-      render :json => {status: "success", code: 200,  message: "User healthcoach updated", data: data}
+    if membership_histories_count < 3
+      if update_healthcoach
+        data = { counsellor_type: current_user.attached_counsoller_type }
+        render json: { status: "success", code: 200,  message: "User healthcoach updated", data: data }
+
+      else
+        render json: { status: "failed", code: 422,  message: "User healthcoach not updated" }
+      end
+
     else
-      render :json => {status: "failed", code: 422,  message: "User healthcoach not updated"}
+      render json: { status: "failed", code: 422,  message: "You can not switch between counselors more than three times in a month." }
     end
   end
 
   private
+
+  def update_healthcoach
+    DownGradeSubscriptionService.update_subscription(current_user) if down_grade_required?
+    current_user.update(healthcoach_user_id: params[:healthcoach_user_id].to_i)
+  end
+
+  def down_grade_required?
+    current_user.attached_counsoller_type == 'Therapiests' && user_counsellor_after_update == 'Health/Life Style Coaches'
+  end
+
+  def user_counsellor_after_update
+    User.find_by_id(params[:healthcoach_user_id].to_i)&.counsellor_type&.name
+  end
+
+  def membership_histories_count
+    subscription_start_date = Time.at(current_user.subscription.get_stripe_subscription.current_period_start).to_datetime
+    MembershipHistory.where("created_at >=  ?", subscription_start_date).count
+  end
+
   def update_user_params
     params.permit(:email, :password, :screen_name, :first_name, :last_name, :age_group , :gender, :city, :state, :location, :pain_module, :depression_module, :smoking_module, :healthcoach_indicator, :preferred, :healthcoach_user_id)
   end
