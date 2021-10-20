@@ -106,8 +106,22 @@ class MailNotifier < ActionMailer::Base
       mail( :to => email, :subject => 'PerSoN Request to Join as Health Coach User')
   end
 
-  def send_patient_attached_to_healthcoach(email)
+  def send_patient_attached_to_healthcoach(email, screen_name)
+    @screen_name = screen_name
     subject = "Patient attached successfully"
+    mail( :to => email, :subject => subject)
+  end
+
+  def send_patient_removed_notification(email, screen_name)
+    @screen_name = screen_name
+    subject = "Patient removed successfully"
+    mail( :to => email, :subject => subject)
+  end
+
+  def send_hc_added_notification(email, old_hc_screen_name, new_hc_screen_name)
+    @old_hc_screen_name = old_hc_screen_name
+    @new_hc_screen_name = new_hc_screen_name
+    subject = "Healthcoach added successfully"
     mail( :to => email, :subject => subject)
   end
 

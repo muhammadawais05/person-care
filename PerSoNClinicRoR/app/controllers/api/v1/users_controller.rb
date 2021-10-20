@@ -348,21 +348,31 @@ class Api::V1::UsersController < Api::V1::BaseController
   end
 
   def update_user_healthcoach
-    if membership_histories_count < 3
+    if membership_histories_count < Subscription::MEMBERSHIP_HISTORY_COUNT
+      old_hc = User.find_by(healthcoach_user_id: current_user.healthcoach_user_id)
       if update_healthcoach
+        current_user.meetings.where("actual_start_time IS NULL AND start_time >= ?", Time.now).destroy_all
+        new_hc = User.find_by(healthcoach_user_id: params["healthcoach_user_id"])
+        send_emails_on_update_healthcoach(new_hc, old_hc)
+
         data = { counsellor_type: current_user.attached_counsoller_type }
         render json: { status: "success", code: 200,  message: "User healthcoach updated", data: data }
-
       else
         render json: { status: "failed", code: 422,  message: "User healthcoach not updated" }
       end
 
     else
-      render json: { status: "failed", code: 422,  message: "You can not switch between counselors more than three times in a month." }
+      render json: { status: "failed", code: 422,  message: "You already have attended three meetings in this month, that's why you cannot change your counsellor." }
     end
   end
 
   private
+
+  def send_emails_on_update_healthcoach(new_hc, old_hc)
+    SendNotification.send_patient_attached_notification(new_hc.email.downcase, current_user.screen_name)
+    SendNotification.send_patient_removed_notification(old_hc.email.downcase, current_user.screen_name)
+    SendNotification.send_hc_added_notification(current_user.email.downcase, old_hc.screen_name, new_hc.screen_name)
+  end
 
   def update_healthcoach
     DownGradeSubscriptionService.update_subscription(current_user) if down_grade_required?
@@ -378,11 +388,11 @@ class Api::V1::UsersController < Api::V1::BaseController
   end
 
   def membership_histories_count
-    subscription_start_date = Time.at(current_user.subscription.get_stripe_subscription.current_period_start).to_datetime
-    MembershipHistory.where("created_at >=  ?", subscription_start_date).count
+    current_user.meetings.where("actual_start_time IS NOT NULL AND actual_start_time >= ?", 30.day.ago).count
   end
 
   def update_user_params
     params.permit(:email, :password, :screen_name, :first_name, :last_name, :age_group , :gender, :city, :state, :location, :pain_module, :depression_module, :smoking_module, :healthcoach_indicator, :preferred, :healthcoach_user_id)
   end
 end
+

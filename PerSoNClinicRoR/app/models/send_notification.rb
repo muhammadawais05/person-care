@@ -55,10 +55,20 @@ class SendNotification
      end
      handle_asynchronously :send_account_activation_notification
 
-     def send_patient_attached_notification(email)
-        MailNotifier.send_patient_attached_to_healthcoach(email).deliver
+     def send_patient_attached_notification(email, screen_name)
+        MailNotifier.send_patient_attached_to_healthcoach(email, screen_name).deliver
      end
      handle_asynchronously :send_patient_attached_notification
+
+     def send_patient_removed_notification(email, screen_name)
+      MailNotifier.send_patient_removed_notification(email, screen_name).deliver
+     end
+     handle_asynchronously :send_patient_removed_notification
+
+     def send_hc_added_notification(email, old_hc_screen_name, new_hc_screen_name)
+      MailNotifier.send_hc_added_notification(email, old_hc_screen_name, new_hc_screen_name).deliver
+     end
+     handle_asynchronously :send_hc_added_notification
 
      def send_payment_success_notification(email, pdf_url)
         MailNotifier.send_payment_success_to_user(email, pdf_url).deliver
