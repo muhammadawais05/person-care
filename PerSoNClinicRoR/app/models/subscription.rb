@@ -3,6 +3,8 @@ class Subscription < ActiveRecord::Base
   belongs_to :enterprise_subscription, optional: true
   has_one :coupon, dependent: :nullify
 
+  MEMBERSHIP_HISTORY_COUNT = 3
+
   def cancel_stripe_subscription
     if enterprise_subscription&.percentage_off == 100
       self.update(status: "inactive", enterprise_subscription_id: nil)
