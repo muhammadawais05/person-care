@@ -6,14 +6,18 @@ class MobileAppsController < Api::V1::BaseController
   before_action :setup_meeting_details, only: :meeting_history
 
   def create_meetng
-    ActiveRecord::Base.transaction do
-      meeting = current_user.scheduled_meetings.create(create_params)
+    if Meeting.limit_create(JSON.parse(params[:meeting][:user_ids])) >= 3
+      flash[:error] = "Can't schedule meeting, this user has already three meetings scheduled in this month!"
+    else
+      ActiveRecord::Base.transaction do
+        meeting = current_user.scheduled_meetings.create(create_params)
 
-      users_params.each do |id|
-        meeting.meeting_attendees.create(user_id: id)
+        users_params.each do |id|
+          meeting.meeting_attendees.create(user_id: id)
+        end
       end
+      flash[:success] = "Meeting created, and verification email has been sent to user!"
     end
-    flash[:success] = "Meeting created, and verification email has been sent to user!"
   end
 
   def update_meeting
@@ -98,6 +102,7 @@ class MobileAppsController < Api::V1::BaseController
     @calender_type = params[:calender_type] || "day"
 
     @health_coach = current_user.healthcoach_user || current_user
+
     @today = current_user.meetings.includes(:users).limit_day(@current_date)
 
     @current_user = current_user

@@ -115,15 +115,24 @@
       totalSeconds = totalSeconds + seconds;
     }
 
-    setInterval(setTime, 1000);
+    let handle;
+    handle = setInterval(setTime, 1000);
 
     console.log(meeting)
     console.log(moment().toString())
 
     function setTime() {
       ++totalSeconds;
+      checkHour();
       secondsLabel.innerHTML = pad(totalSeconds % 60);
       minutesLabel.innerHTML = pad(parseInt(totalSeconds / 60));
+    }
+    function checkHour() {
+      if(totalSeconds === 3600) {
+        clearInterval(handle);
+        handle = 0;
+        leave();
+      }
     }
 
     function pad(val) {

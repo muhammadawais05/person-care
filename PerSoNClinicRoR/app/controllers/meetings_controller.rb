@@ -11,6 +11,8 @@ class MeetingsController < ApplicationController
   def create
     if Time.zone.today > params[:meeting][:date].to_date
       flash[:error] = "Can't create meeting, date has passed!"
+    elsif Meeting.limit_create(JSON.parse(params[:meeting][:user_ids])) >= 3
+      flash[:error] = "Can't schedule meeting, this user has already three meetings scheduled in this month!"
     else
       ActiveRecord::Base.transaction do
         meeting = current_user.scheduled_meetings.new(create_params)

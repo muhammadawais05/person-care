@@ -13,6 +13,11 @@ class Meeting < ActiveRecord::Base
   after_create :confirm_meeting_scheduled
   after_update :send_meeting_updated
 
+  def self.limit_create(selected_user_id)
+    selected_user = User.find_by(id: selected_user_id)
+    selected_user.meetings.where("start_time IS NOT NULL AND start_time >=?", 30.days.ago).count
+  end
+
   def self.limit_date(date, type)
     all
   end
