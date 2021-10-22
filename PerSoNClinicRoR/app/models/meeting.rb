@@ -14,13 +14,9 @@ class Meeting < ActiveRecord::Base
   after_update :send_meeting_updated
 
   def self.check_meeting_scheduled_count(selected_user_id)
-    check = false
     selected_user = User.find_by(id: selected_user_id)
     meeting_count = selected_user.meetings.where("start_time >=?", 30.days.ago).count
-    if meeting_count >= Subscription::MEMBERSHIP_HISTORY_COUNT
-      check = true
-    end
-    check
+    meeting_count >= Subscription::MEMBERSHIP_HISTORY_COUNT
   end
 
   def self.limit_date(date, type)
