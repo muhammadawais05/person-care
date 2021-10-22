@@ -95,7 +95,8 @@ module StripeIntegration
         stripe_subscription_id: stripe_subscription_id,
         status: 'active',
         enterprise_subscription_id: @coupon&.enterprise_subscription&.id,
-        promotion_code_id: @coupon&.enterprise_subscription&.id.present? ? nil : @promotion_code_id
+        promotion_code_id: @coupon&.enterprise_subscription&.id.present? ? nil : @promotion_code_id,
+        duration: @params[:months_count]
       )
       @coupon.update(subscription_id: subscription.id) if @coupon
       subscription.save
