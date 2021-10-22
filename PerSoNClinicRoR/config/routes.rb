@@ -275,6 +275,7 @@ Rails.application.routes.draw do
     member do
       get :chime_call
       get :meeting_notes
+      get :leave_meeting
       get :edit_meeting
       get :update_actual_start_time
     end

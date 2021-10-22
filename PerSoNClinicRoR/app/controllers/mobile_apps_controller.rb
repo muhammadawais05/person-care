@@ -6,14 +6,18 @@ class MobileAppsController < Api::V1::BaseController
   before_action :setup_meeting_details, only: :meeting_history
 
   def create_meetng
-    ActiveRecord::Base.transaction do
-      meeting = current_user.scheduled_meetings.create(create_params)
+    if Meeting.check_meeting_scheduled_count(current_user.id)
+      flash[:error] = "Can't schedule meeting, you already scheduled three meetings in this month!"
+    else
+      ActiveRecord::Base.transaction do
+        meeting = current_user.scheduled_meetings.create(create_params)
 
-      users_params.each do |id|
-        meeting.meeting_attendees.create(user_id: id)
+        users_params.each do |id|
+          meeting.meeting_attendees.create(user_id: id)
+        end
       end
+      flash[:success] = "Meeting created, and verification email has been sent to user!"
     end
-    flash[:success] = "Meeting created, and verification email has been sent to user!"
   end
 
   def update_meeting
