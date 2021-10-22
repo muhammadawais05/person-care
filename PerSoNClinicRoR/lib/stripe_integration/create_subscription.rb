@@ -125,15 +125,15 @@ module StripeIntegration
     end
 
     def create_customer
-      return @user.stripe_customer_id if @user.stripe_customer_id.present?
+      return @creator.stripe_customer_id if @creator.stripe_customer_id.present?
 
       customer = Stripe::Customer.create(
         {
-          email: @user.email,
-          name: @user.name,
+          email: @creator.email,
+          name: @creator.name,
         }
       )
-      @user.update(stripe_customer_id: customer.id)
+      @creator.update(stripe_customer_id: customer.id)
       customer.id
     end
 
