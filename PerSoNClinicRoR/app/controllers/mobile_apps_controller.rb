@@ -6,8 +6,8 @@ class MobileAppsController < Api::V1::BaseController
   before_action :setup_meeting_details, only: :meeting_history
 
   def create_meetng
-    if Meeting.limit_create(JSON.parse(params[:meeting][:user_ids])) >= 3
-      flash[:error] = "Can't schedule meeting, this user has already three meetings scheduled in this month!"
+    if Meeting.check_meeting_scheduled_count(current_user.id)
+      flash[:error] = "Can't schedule meeting, you already scheduled three meetings in this month!"
     else
       ActiveRecord::Base.transaction do
         meeting = current_user.scheduled_meetings.create(create_params)
@@ -102,7 +102,6 @@ class MobileAppsController < Api::V1::BaseController
     @calender_type = params[:calender_type] || "day"
 
     @health_coach = current_user.healthcoach_user || current_user
-
     @today = current_user.meetings.includes(:users).limit_day(@current_date)
 
     @current_user = current_user

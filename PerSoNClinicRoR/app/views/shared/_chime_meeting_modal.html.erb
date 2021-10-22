@@ -127,11 +127,17 @@
       secondsLabel.innerHTML = pad(totalSeconds % 60);
       minutesLabel.innerHTML = pad(parseInt(totalSeconds / 60));
     }
+
     function checkHour() {
       if(totalSeconds === 3600) {
         clearInterval(handle);
         handle = 0;
-        leave();
+        leaveMeeting();
+      }
+      else if(totalSeconds > 3600) {
+        clearInterval(handle);
+        handle = 0;
+        leaveMeetingError();
       }
     }
 
@@ -278,6 +284,24 @@
       $('#enableVideoButton').removeClass("hide");
       isVideoEnabled = true;
       handleCurrentUserDisplay();
+    }
+
+    function leaveMeeting() {
+      meetingSession.audioVideo.stop();
+      $('#chimeMeetingModal').modal('hide');
+      $.ajax({
+        url: "<%= meeting_notes_meeting_path(meeting) %>",
+        context: document.body
+      })
+    }
+
+    function leaveMeetingError() {
+      meetingSession.audioVideo.stop();
+      $('#chimeMeetingModal').modal('hide');
+      $.ajax({
+        url: "<%= leave_meeting_meeting_path(meeting) %>",
+        context: document.body
+      })
     }
 
     function leave(redirectURL) {
