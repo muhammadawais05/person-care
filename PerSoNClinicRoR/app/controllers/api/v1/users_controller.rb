@@ -342,7 +342,7 @@ class Api::V1::UsersController < Api::V1::BaseController
 
   def get_subscribed_healthcoach
     user = User.find(current_user.healthcoach_user_id) if current_user.healthcoach_user_id and current_user.healthcoach_user_id != 0
-    data = {}
+    data = { "user_image" => current_user.avatar.options[:default_url] }
     data = {"healthcoach_id" => user.id, "healthcoach_name" => user.full_name, "healthcoach_image" => user.avatar.url(:thumb)} if user.present?
     render :json => {status: "success", code: 200,  message: "subscribed_healthcoach", meta: nil, data: data}
   end
