@@ -40,12 +40,15 @@ class Meeting < ActiveRecord::Base
     attendee = ''
 
     if self.scheduler_id == user_id
-      attendee = User.find(user_id).avatar.url
+      attendee = User.find(user_id)
     else
-      attendee = self.scheduler.avatar.url
+      attendee = self.scheduler
     end
 
-    [attendee]
+    {
+      avatar_url: attendee.avatar.url,
+      username: attendee.name
+    }
   end
 
   def chime_attendee user_id
