@@ -23,7 +23,7 @@ module Calendarable
   protected
 
   def calendar_current_date
-    Time.zone.parse(params[:current_date]&.to_datetime.to_s) || Time.current
+    Time.zone.parse(params[:current_date]&.to_date.to_s) || Time.current
   end
 
   def load_meetings
