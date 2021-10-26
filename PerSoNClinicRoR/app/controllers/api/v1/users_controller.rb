@@ -357,7 +357,7 @@ class Api::V1::UsersController < Api::V1::BaseController
           send_emails_on_update_healthcoach(new_hc, old_hc)
 
           data = { counsellor_type: current_user.attached_counsoller_type }
-          render json: { status: "success", code: 200,  message: "User healthcoach updated", data: data }
+          success_response("Success", nil, current_user, MarketingUserSerializer)
         else
           render json: { status: "failed", code: 422,  message: "User healthcoach not updated" }
         end
