@@ -39,6 +39,15 @@ class Api::V1::UsersController < Api::V1::BaseController
     end
   end
 
+  def check_user_subscription
+    user = User.find_by(id: params[:id]);
+    data = {
+      is_subscription_exists: user&.subscription&.status === "active" ? true : false,
+      user_counsellor_type: user&.attached_counsoller_type
+    }
+    render :json => {status: "success", code: 200, meta: nil, data:data  }
+  end
+
   def membership_history_list
     result =  User.joins("INNER JOIN membership_histories on membership_histories.user_healthcoach_id = users.id")
     .joins("INNER JOIN user_healthcoaches on user_healthcoaches.user_id = users.id")
