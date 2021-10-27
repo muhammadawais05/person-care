@@ -146,6 +146,7 @@ Rails.application.routes.draw do
         post :forum_countreset, :on => :collection
         get :healthcoaches_list, :on => :collection
         get :specific_healthcoach, :on => :collection
+        get :check_user_subscription, on: :collection
         get :membership_history_list, on: :collection
         get :get_recipient_list, on: :collection
         get :therapiests_health_coaches_list, :on => :collection
