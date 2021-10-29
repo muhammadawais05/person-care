@@ -174,7 +174,6 @@ class Api::V1::AuthenticationController < Doorkeeper::TokensController
   def sign_up_with_marketing
     message = check_client_id_and_secret
     message = valid_user_signup_data_withoutcode(params[:email], params[:screen_name], params[:first_name], params[:last_name],params[:gender], params[:age_group], params[:phone], params[:location], params[:password], params[:password_confirmation], params[:verification_code], params[:isMarketing]) if message.blank?
-
     if message.blank?
       user = User.where('lower(email) = ?', params[:email].downcase).first
       if user.blank?
