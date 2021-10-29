@@ -165,6 +165,12 @@ module Api::V1::AuthenticationHelper
 		if isMarketing == "true"
 			if email.blank?
 				message = "Email can't be blank."
+			elsif screen_name.blank?
+				message = "Screen name can't be blank"
+			elsif gender.blank?
+				message = "Please select gender"
+			elsif age_group.blank?
+				message = "Please select age group"
 			elsif password.blank?
 				message = "Password can't be blank."
 			elsif password_confirmation.blank?
