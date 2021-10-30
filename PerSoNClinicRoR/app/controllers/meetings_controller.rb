@@ -40,7 +40,10 @@ class MeetingsController < ApplicationController
   end
 
   def leave_meeting
-    @message = "Can't call, you already have a 1 hour meeting session!"
+    @message = "Can't call, you already have a 40 minutes meeting session!"
+    if(params[:meetingEndSoonMessage])
+      @message = "Meeting will end soon"
+    end
   end
 
   def update_actual_start_time
