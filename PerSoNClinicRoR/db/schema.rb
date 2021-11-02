@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_10_22_161645) do
+ActiveRecord::Schema.define(version: 2021_11_02_070625) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pgcrypto"
@@ -727,10 +727,10 @@ ActiveRecord::Schema.define(version: 2021_10_22_161645) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "creator_id"
-    t.bigint "enterprise_subscription_id"
-    t.string "status"
     t.string "coupon_duration"
     t.string "promotion_code_id"
+    t.bigint "enterprise_subscription_id"
+    t.string "status"
     t.integer "duration"
     t.index ["enterprise_subscription_id"], name: "index_subscriptions_on_enterprise_subscription_id"
     t.index ["user_id"], name: "index_subscriptions_on_user_id"
@@ -951,6 +951,10 @@ ActiveRecord::Schema.define(version: 2021_10_22_161645) do
     t.string "stripe_customer_id"
     t.boolean "is_marketing"
     t.bigint "counsellor_type_id"
+    t.text "focus"
+    t.text "licenses_and_certifications"
+    t.text "clinical_approaches"
+    t.integer "years_of_experience", default: 0, null: false
     t.index ["counsellor_type_id"], name: "index_users_on_counsellor_type_id"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["first_name"], name: "index_users_on_first_name"

@@ -45,6 +45,22 @@ td, th {
       <td class="text-right"><b>Service</b></td>
       <td><% unless @user.healthcoach_type.include?"--"  %><%=@user.healthcoach_type%><% end %></td>
     </tr>
+    <tr>
+      <td class="text-right"><b>Focus</b></td>
+      <td><%=@user.focus%></td>
+    </tr>
+    <tr>
+      <td class="text-right"><b>Licenses & Certifications</b></td>
+      <td><%=@user.licenses_and_certifications%></td>
+    </tr>
+    <tr>
+      <td class="text-right"><b>Clinical Approaches</b></td>
+      <td><%=@user.clinical_approaches%></td>
+    </tr>
+    <tr>
+      <td class="text-right"><b>Years of Experience</b></td>
+      <td><%=@user.years_of_experience%></td>
+    </tr>
    <tr>
       <td class="text-right"><b>Brief Description about your service</b></td>
       <td><%=@user.description%><% if  @user.description.chars.count > 80 %>

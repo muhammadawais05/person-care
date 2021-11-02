@@ -52,6 +52,26 @@
           <div id="healthcoach_type_error" class="error_div left_20"></div>
         </div>
         <div class="form-group">
+          <%= f.label "Years of Experience *" , class: "col-sm-3 control-label" %>
+          <div class="col-sm-8"><%= f.number_field :years_of_experience, class: "form-control", placeholder: "Years of Experience", id: "yearsOfExperience" %></div>
+          <div id="years_of_experience_error" class="error_div"></div>
+        </div>
+        <div class="form-group">
+          <%= f.label "Focus *" , class: "col-sm-3 control-label" %>
+          <div class="col-sm-8"><%= f.text_area :focus, class: "form-control", placeholder: "Focus" %></div>
+          <div id="focus_error" class="error_div"></div>
+        </div>
+        <div class="form-group">
+          <%= f.label "Licenses & Certifications *" , class: "col-sm-3 control-label" %>
+          <div class="col-sm-8"><%= f.text_area :licenses_and_certifications, class: "form-control", placeholder: "Licenses & Certifications" %></div>
+          <div id="license_and_certification_error" class="error_div"></div>
+        </div>
+        <div class="form-group">
+          <%= f.label "Clinical Approaches *" , class: "col-sm-3 control-label" %>
+          <div class="col-sm-8"><%= f.text_area :clinical_approaches, class: "form-control", placeholder: "Clinical Approaches" %></div>
+          <div id="clinical_approaches_error" class="error_div"></div>
+        </div>
+        <div class="form-group">
           <%= f.label "Brief Description about your service", class: "col-sm-3 control-label" %>
           <div class="col-sm-8">
             <%= f.text_area :description, class: "form-control",:maxlength =>8000%>
@@ -75,7 +95,14 @@
       var email_regex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
       $(".error_div").addClass('hide')
       $(".form-group").removeClass('active_error')
-  
+
+      if (parseInt($('#yearsOfExperience').val()) < 3) {
+        $("#years_of_experience_error").html("Years of experience must be greater than or equal to 3.");
+        $("#years_of_experience_error").removeClass('hide');
+        $("#years_of_experience_error").closest('.form-group').addClass('active_error');
+        valid = false;
+      }
+
       if($.trim($("#user_first_name").val()).length == 0){
         $("#first_name_error").html("First name can't be blank.");
         $("#first_name_error").removeClass('hide');
@@ -130,10 +157,7 @@
         $("#password_confirmation_error").closest('.form-group').addClass('active_error');
         valid = false;
       }
-  
-  
-  
-  
+
       if(!$("#user_first_name").val().match(regex)){
         $("#first_name_error").html("Only characters are allowed.");
         $("#first_name_error").removeClass('hide');
