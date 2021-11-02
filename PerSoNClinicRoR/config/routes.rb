@@ -14,6 +14,7 @@ Rails.application.routes.draw do
       resources :forgot_password
       resources :authentication do
         post :accept_invitation, :on => :collection
+        post :get_started_info, :on => :collection
         post :sign_in, :on => :collection
         post :sign_out, :on => :collection
         post :sign_up, :on => :collection

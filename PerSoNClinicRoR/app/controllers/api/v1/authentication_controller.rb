@@ -107,6 +107,18 @@ class Api::V1::AuthenticationController < Doorkeeper::TokensController
 
   end
 
+  def get_started_info
+    is_licensed = params["is_licensed"]
+    license_type = params["license_type"]
+    first_name = params["first_name"]
+    last_name = params["last_name"]
+    email = params["email"]
+    resume = params["resume"]
+
+    MailNotifier.send_get_started_info_email(is_licensed, license_type, first_name, last_name, email, resume).deliver_now
+
+    render :json => {status: "success", code: 200,  message: "We've saved your information, we will contact you once it is processed.", meta: nil, data:nil}
+  end
 
   def sign_in
     message = check_client_id_and_secret

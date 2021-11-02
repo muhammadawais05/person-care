@@ -125,6 +125,21 @@ class MailNotifier < ActionMailer::Base
     mail( :to => email, :subject => subject)
   end
 
+  def send_get_started_info_email(is_licensed, license_type, first_name, last_name, email, resume)
+    @is_licensed = is_licensed
+    @license_type = license_type
+    @first_name = first_name
+    @last_name = last_name
+    @email = email
+    @resume = resume
+    email = 'anas@personclinic.net'
+
+    attachments[resume.original_filename] = resume.read
+
+    subject = "New counselor information received!"
+    mail( to: email, subject: subject)
+  end
+
   def send_payment_success_to_user(email, pdf_url)
     resp = HTTParty.get(pdf_url)
     file = Tempfile.new
