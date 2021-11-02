@@ -11,7 +11,7 @@ class DownGradeSubscriptionService
       subscription = create_subscription customer_id
       save_subscription subscription.id
 
-      { status: "success", code:200, message: "User Healthcoach and Subscription updated" }
+      { status: "success", invoice_id: subscription.latest_invoice, code:200, message: "User Healthcoach and Subscription updated" }
     rescue Stripe::StripeError => e
       { status: "failed", code:422 ,message: e.error.message }
     end

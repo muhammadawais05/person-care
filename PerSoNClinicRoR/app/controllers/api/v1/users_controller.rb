@@ -43,7 +43,8 @@ class Api::V1::UsersController < Api::V1::BaseController
     user = User.find_by(id: params[:id]);
     data = {
       is_subscription_exists: user&.subscription&.status === "active" ? true : false,
-      user_counsellor_type: user&.attached_counsoller_type
+      user_counsellor_type: user&.attached_counsoller_type,
+      user_counsellor_screen_name: User.find_by(id: user&.healthcoach_user_id)&.name
     }
     render :json => {status: "success", code: 200, meta: nil, data:data  }
   end
@@ -359,12 +360,11 @@ class Api::V1::UsersController < Api::V1::BaseController
   def update_user_healthcoach
     if !is_upgrading
       if membership_histories_count < Subscription::MEMBERSHIP_HISTORY_COUNT
-        old_hc = User.find_by(healthcoach_user_id: current_user.healthcoach_user_id)
+        old_hc = User.find_by(id: current_user.healthcoach_user_id)
         if update_healthcoach
           current_user.meetings.where("actual_start_time IS NULL AND start_time >= ?", Time.now).destroy_all
-          new_hc = User.find_by(healthcoach_user_id: params["healthcoach_user_id"])
+          new_hc = User.find_by(id: params["healthcoach_user_id"])
           send_emails_on_update_healthcoach(new_hc, old_hc)
-
           data = { counsellor_type: current_user.attached_counsoller_type }
           success_response("Success", nil, current_user, MarketingUserSerializer)
         else
@@ -382,13 +382,16 @@ class Api::V1::UsersController < Api::V1::BaseController
   private
 
   def send_emails_on_update_healthcoach(new_hc, old_hc)
-    SendNotification.send_patient_attached_notification(new_hc.email.downcase, current_user.screen_name)
-    SendNotification.send_patient_removed_notification(old_hc.email.downcase, current_user.screen_name)
-    SendNotification.send_hc_added_notification(current_user.email.downcase, old_hc.screen_name, new_hc.screen_name)
+    SendNotification.send_patient_attached_notification(new_hc.email.downcase, current_user.name)
+    SendNotification.send_patient_removed_notification(old_hc.email.downcase, current_user.name)
+    SendNotification.send_hc_added_notification(current_user.email.downcase, old_hc.name, new_hc.name)
   end
 
   def update_healthcoach
-    DownGradeSubscriptionService.update_subscription(current_user) if down_grade_required?
+    if down_grade_required?
+      stripe_response = DownGradeSubscriptionService.update_subscription(current_user)
+      send_payment_success_notification stripe_response[:invoice_id]
+    end
     current_user.update(healthcoach_user_id: params[:healthcoach_user_id].to_i)
   end
 
@@ -410,5 +413,12 @@ class Api::V1::UsersController < Api::V1::BaseController
 
   def update_user_params
     params.permit(:email, :password, :screen_name, :first_name, :last_name, :age_group , :gender, :city, :state, :location, :pain_module, :depression_module, :smoking_module, :healthcoach_indicator, :preferred, :healthcoach_user_id)
+  end
+
+  def send_payment_success_notification invoice_id
+    subscription = Subscription.find_by(user_id: @current_user.id)
+    recipt = Stripe::Invoice.retrieve(invoice_id)
+
+    SendNotification.send_payment_success_notification(@current_user.email.downcase, recipt.invoice_pdf)
   end
 end
