@@ -191,7 +191,7 @@ end
                  end
                  healthservice = UserHealthcoach.new(user_id: params[:id],healthcoach_type: params[:user][:healthcoach_type])
                  if healthservice.save 
-                  @user.update_all( screen_name: params[:user][:screen_name], age_group: params[:user][:age_group],gender: params[:user][:gender],phone: params[:user][:phone],description: params[:user][:description])
+                  @user.update_all( screen_name: params[:user][:screen_name], age_group: params[:user][:age_group],gender: params[:user][:gender],phone: params[:user][:phone],focus: params[:user][:focus],licenses_and_certifications: params[:user][:licenses_and_certifications], clinical_approaches: params[:user][:clinical_approaches], years_of_experience: params[:user][:years_of_experience] ,description: params[:user][:description])
                     unless params[:user][:encrypted_password].blank?
                      @user.update_all(encrypted_password: my_password)
                     end
