@@ -4,9 +4,9 @@
         <%= link_to 'Last 30 Days', journal_chart_mobile_apps_path(last: false) ,class: "btn #{!@last && 'btn-primary'}" , id: 'btnThirty' %>
     </div>
     <%=
-        line_chart @questions.map { |question|
-            {name: "#{question.question_text.first(30)}...", data: question.journal_answers.goal_chart(@current_user_id,@date)}
-        }
+        line_chart  @questions.map { |question|
+        {name: "#{question.question_text.first(30)}...", data: question.journal_answers.goal_chart(@current_user_id,@date)}
+    }, min: 0, max: 9
     %>
 </div>
 
