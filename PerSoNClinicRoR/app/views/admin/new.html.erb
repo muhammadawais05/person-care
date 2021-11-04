@@ -22,6 +22,18 @@
           <div id="last_name_error" class="error_div"></div>
         </div>
         <div class="form-group">
+          <%= f.label "Gender *" , class: "col-sm-3 control-label" %>
+          <div class="col-sm-8">
+            <%= f.select :gender, User::GENDER, {}, {class: "form-control"} %>
+          </div>
+        </div>
+        <div class="form-group">
+          <%= f.label "Age Group *" , class: "col-sm-3 control-label" %>
+          <div class="col-sm-8">
+            <%= f.select :age_group, User::AGE_GROUP, {}, {class: "form-control"} %>
+          </div>
+        </div>
+        <div class="form-group">
           <%= f.label "Email *" , class: "col-sm-3 control-label" %>
           <div class="col-sm-8"><%= f.email_field :email, class: "form-control", placeholder: "Email" %></div>
           <div id="email_error" class="error_div"></div>
