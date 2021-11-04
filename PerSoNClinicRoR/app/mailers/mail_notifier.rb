@@ -14,7 +14,9 @@ class MailNotifier < ActionMailer::Base
         @code = code
         subject =  User.find(@user.invited_by_id).name+" Patient has invited you to join PerSoN"
 	#subject =  "SarahPatient has invited you to join PerSoN"
-    mail( :to => @user.email, :subject => subject)
+    mail( :to => @user.email, :subject => subject) do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
    end
 
   def send_meeting_confirmation(user, meeting, token)
@@ -36,7 +38,9 @@ class MailNotifier < ActionMailer::Base
     ical.append_custom_property('METHOD', 'REQUEST')
     mail.attachments['appointment_invitation.ics'] = { :mime_type => 'text/calendar', content: ical.to_ical }
 
-    mail( to: @user.email, subject: subject)
+    mail( to: @user.email, subject: subject) do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
   end
 
   def meeting_scheduled(meeting)
@@ -56,7 +60,9 @@ class MailNotifier < ActionMailer::Base
     ical.append_custom_property('METHOD', 'REQUEST')
     mail.attachments['appointment_invitation.ics'] = { :mime_type => 'text/calendar', content: ical.to_ical }
 
-    mail( to: meeting.scheduler.email, subject: subject)
+    mail( to: meeting.scheduler.email, subject: subject) do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
   end
 
   def meeting_updated(meeting)
@@ -79,50 +85,66 @@ class MailNotifier < ActionMailer::Base
     ical.append_custom_property('METHOD', 'REQUEST')
     mail.attachments['appointment_invitation.ics'] = { :mime_type => 'text/calendar', content: ical.to_ical }
 
-    mail( to: @emails, subject: subject)
+    mail( to: @emails, subject: subject) do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
   end
 
   def send_meeting_details(meeting)
-   @meeting = meeting
-   @emails = meeting.users.pluck(:email).push(meeting.scheduler.email)
-   subject =  "Meeting scheduled with " + meeting.scheduler.name + " has ended"
+    @meeting = meeting
+    @emails = meeting.users.pluck(:email).push(meeting.scheduler.email)
+    subject =  "Meeting scheduled with " + meeting.scheduler.name + " has ended"
 
-   mail( to: @emails, subject: subject)
+    mail( to: @emails, subject: subject) do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
  end
 
   def send_account_status_details(user)
   	@user = user
-  	mail( :to => @user.email, :subject => 'PerSoN Account status changed')
+  	mail( :to => @user.email, :subject => 'PerSoN Account status changed') do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
   end
 
   def send_verification_code_to_user(email, code)
   	@code = code
-  	mail( :to => email, :subject => 'PerSoN Registration code')
+  	mail( :to => email, :subject => 'PerSoN Registration code') do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
   end
 
   def send_heathcoach_notification_to_user(email,id)
-     @id = id
-     @email = email
-      mail( :to => email, :subject => 'PerSoN Request to Join as Health Coach User')
+    @id = id
+    @email = email
+    mail( :to => email, :subject => 'PerSoN Request to Join as Health Coach User') do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
   end
 
   def send_patient_attached_to_healthcoach(email, screen_name)
     @screen_name = screen_name
     subject = "Patient attached successfully"
-    mail( :to => email, :subject => subject)
+    mail( :to => email, :subject => subject) do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
   end
 
   def send_patient_removed_notification(email, screen_name)
     @screen_name = screen_name
     subject = "Patient removed successfully"
-    mail( :to => email, :subject => subject)
+    mail( :to => email, :subject => subject) do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
   end
 
   def send_hc_added_notification(email, old_hc_screen_name, new_hc_screen_name)
     @old_hc_screen_name = old_hc_screen_name
     @new_hc_screen_name = new_hc_screen_name
     subject = "Healthcoach added successfully"
-    mail( :to => email, :subject => subject)
+    mail( :to => email, :subject => subject) do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
   end
 
   def send_get_started_info_email(is_licensed, license_type, first_name, last_name, email, resume)
@@ -137,7 +159,9 @@ class MailNotifier < ActionMailer::Base
     attachments[resume.original_filename] = resume.read
 
     subject = "New counselor information received!"
-    mail( to: email, subject: subject)
+    mail( to: email, subject: subject) do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
   end
 
   def send_payment_success_to_user(email, pdf_url)
@@ -149,15 +173,19 @@ class MailNotifier < ActionMailer::Base
     attachments['invoice.pdf'] = File.read(file.path)
 
     subject = "Payment added successfully"
-    mail( :to => email, :subject => subject)
+    mail( :to => email, :subject => subject) do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
   end
 
   def send_account_activation_to_user(email,id)
-     @id = id
-     @email = email
-     @user = User.where("id = ?",id).first
-     subject="Account activation for #{@user.screen_name} at PerSoN."
-      mail( :to => email, :subject => subject)
+    @id = id
+    @email = email
+    @user = User.where("id = ?",id).first
+    subject="Account activation for #{@user.screen_name} at PerSoN."
+    mail( :to => email, :subject => subject) do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
   end
 
   def send_patient_account_activation_to_user(email, token)
@@ -165,15 +193,19 @@ class MailNotifier < ActionMailer::Base
     @email = email
     @user = User.find_by(invitation_token: token)
     subject="Account activation for #{@user.screen_name} at PerSoN."
-    mail( to: email, subject: subject)
+    mail( to: email, subject: subject) do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
   end
 
   def send_account_activation_toes_user(email,id)
-     @id = id
-     @email = email
-     @user = User.where("id = ?",id).first
-     subject="Activación de cuenta para #{@user.screen_name} at PerSoN."
-      mail( :to => email, :subject => subject)
+    @id = id
+    @email = email
+    @user = User.where("id = ?",id).first
+    subject="Activación de cuenta para #{@user.screen_name} at PerSoN."
+    mail( :to => email, :subject => subject) do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
   end
 
   def send_patient_account_activation_toes_user(email, token)
@@ -181,7 +213,9 @@ class MailNotifier < ActionMailer::Base
     @email = email
     @user = User.find_by(invitation_token: token)
     subject="Activación de cuenta para #{@user.screen_name} at PerSoN."
-    mail( to: email, subject: subject)
+    mail( to: email, subject: subject) do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
   end
 
   def send_account_activation_to_admin(email,id,password)
@@ -190,7 +224,9 @@ class MailNotifier < ActionMailer::Base
     @password = password
     @user = User.where("id = ?",id).first
     subject="Account activation for "+@user.screen_name+" at PerSoN."
-    mail( :to => email, :subject => subject)
+    mail( :to => email, :subject => subject) do |format|
+      format.html { render layout: 'mail_notifier' }
+    end
    end
 
   def  send_email_to_health(email,id,user_id)

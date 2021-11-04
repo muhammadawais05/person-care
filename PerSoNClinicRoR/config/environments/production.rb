@@ -108,6 +108,8 @@ Rails.application.configure do
   config.action_mailer.default_url_options = { host: 'https://dev.person.clinic' }
   Rails.application.routes.default_url_options[:host] = 'https://dev.person.clinic'
 
+  config.action_controller.asset_host = ENV['SERVER_BASE_URL']
+  config.action_mailer.asset_host = config.action_controller.asset_host
   # Report receipients
   config.report_receipients = 'lead@personclinic.net'
 
