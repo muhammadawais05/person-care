@@ -481,7 +481,7 @@ healthcoach_user_id: params[:healthcoach_user_id],spent_minutes: params[:minutes
 
        def user_params
       params.require(:user).permit(:account_status_id, :first_name, :last_name, :screen_name, :gender, :age_group, :phone, :preferred, :location, :avatar,:healthcoach_indicator,
-:credit_card_name,  :credit_card_type, :credit_card_number, :month, :year, :cvv,:healthcoach_user_id,:description,
+:credit_card_name,  :credit_card_type, :credit_card_number, :month, :year, :cvv,:healthcoach_user_id, :focus, :licenses_and_certifications, :clinical_approaches, :years_of_experience, :description,
 user_circle_roles_attributes: [:circle_id, :user_id, :role_id, :relationship_type_id])
        end
 
